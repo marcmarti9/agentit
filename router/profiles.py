@@ -673,6 +673,11 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # Emit UTF-8 with LF on every platform: shell installers read these IDs
+    # line by line, and Windows text mode would append a carriage return.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", newline="\n")
     parser = _parser()
     args = parser.parse_args(argv)
     try:

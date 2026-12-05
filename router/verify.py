@@ -220,6 +220,8 @@ def _run_command(command: list[str], *, cwd: Path, timeout: int = 300) -> dict[s
             command,
             cwd=cwd,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             capture_output=True,
             check=False,
             timeout=timeout,

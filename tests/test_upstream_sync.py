@@ -3,6 +3,7 @@
 import importlib.util
 import io
 import json
+import os
 import tarfile
 import tempfile
 import unittest
@@ -153,6 +154,7 @@ class UpstreamSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(sync.SyncError, "non-regular"):
             sync.select_package(files, self.lock["mappings"][0])
 
+    @unittest.skipIf(os.name == "nt", "Windows cannot represent POSIX permission bits")
     def test_integrity_covers_original_license_and_package_modes(self):
         old, updated, desired = self.candidate()
         sync.apply_candidate(self.root, old, updated, desired)

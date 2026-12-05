@@ -64,6 +64,19 @@ def file_record(data: bytes, mode: int) -> dict:
     return {"sha256": digest(data), "mode": mode}
 
 
+def comparable(record: dict | None) -> dict | None:
+    """Make a recorded or observed file record comparable on this platform.
+
+    Windows only has a read-only bit, so stat() cannot round-trip POSIX modes:
+    writable files report 0o666 and read-only files 0o444. Content hashes are
+    compared exactly everywhere; modes are compared as far as the platform can
+    observe them.
+    """
+    if record is None or os.name != "nt":
+        return record
+    return {**record, "mode": 0o666 if record["mode"] & 0o200 else 0o444}
+
+
 def add_owned_files(target: dict, entries: dict) -> None:
     for raw, content in entries.items():
         path = relative_path(raw)
@@ -121,19 +134,27 @@ def managed_files(lock: dict) -> dict[str, dict]:
     return result
 
 
+def same_state(left: tuple[bytes, int] | None, right: tuple[bytes, int] | None) -> bool:
+    """Compare (content, mode) file states as far as this platform observes modes."""
+    if left is None or right is None or os.name != "nt":
+        return left == right
+    return left[0] == right[0] and bool(left[1] & 0o200) == bool(right[1] & 0o200)
+
+
 def check_integrity(root: Path, lock: dict) -> dict:
     validate_layout(lock)
     if not all(item.get("files") for item in lock["mappings"]):
         raise SyncError("lock has no file integrity records; run a reviewed --refresh first")
     for item in lock["mappings"]:
         actual = installed_files(root, package_destination(item))
-        if actual != item["files"]:
-            changed = sorted(k for k in actual.keys() | item["files"].keys() if actual.get(k) != item["files"].get(k))
+        expected = item["files"]
+        changed = sorted(k for k in actual.keys() | expected.keys() if comparable(actual.get(k)) != comparable(expected.get(k)))
+        if changed:
             raise SyncError(f"package integrity differs: {item['skill']}: {', '.join(changed[:8])}")
     files = managed_files(lock)
     for relative, record in files.items():
         path = destination(root, relative)
-        if not path.is_file() or file_record(path.read_bytes(), stat.S_IMODE(path.stat().st_mode)) != record:
+        if not path.is_file() or comparable(file_record(path.read_bytes(), stat.S_IMODE(path.stat().st_mode))) != comparable(record):
             raise SyncError(f"managed file integrity differs: {relative}")
     return {"status": "verified", "packages": len(lock["mappings"]), "files": len(files), "sources": len({item["repo"] for item in lock.get("licenses", [])})}
 
@@ -338,7 +359,7 @@ def apply_candidate(root: Path, old: dict, updated: dict, desired: dict) -> dict
         path = destination(root, relative)
         current = (path.read_bytes(), stat.S_IMODE(path.stat().st_mode)) if path.is_file() else None
         wanted = desired.get(relative)
-        if current == wanted:
+        if same_state(current, wanted):
             continue
         if path.exists() and not path.is_file():
             raise SyncError(f"managed destination is not a file: {relative}")
@@ -353,7 +374,7 @@ def apply_candidate(root: Path, old: dict, updated: dict, desired: dict) -> dict
             before, wanted = changed[relative]
             path = destination(root, relative)
             current = (path.read_bytes(), stat.S_IMODE(path.stat().st_mode)) if path.is_file() else None
-            if current != before:
+            if not same_state(current, before):
                 raise SyncError(f"managed file changed during refresh: {relative}")
             applied.append(relative)
             if wanted is None:
@@ -373,9 +394,9 @@ def apply_candidate(root: Path, old: dict, updated: dict, desired: dict) -> dict
             except (SyncError, OSError):
                 conflicts.append(relative)
                 continue
-            if current == before:
+            if same_state(current, before):
                 continue
-            if current != wanted:
+            if not same_state(current, wanted):
                 conflicts.append(relative)
                 continue
             if before is None:
@@ -397,7 +418,7 @@ def main(argv=None) -> int:
     parser.add_argument("--offline", action="store_true", help="Require cached snapshots and --heads-file for a refresh.")
     args = parser.parse_args(argv)
     try:
-        lock = json.loads((ROOT / LOCK).read_text())
+        lock = json.loads((ROOT / LOCK).read_text(encoding="utf-8"))
         if not args.refresh:
             if args.apply or args.heads_file:
                 raise SyncError("--apply and --heads-file require --refresh")
@@ -405,7 +426,7 @@ def main(argv=None) -> int:
         else:
             if args.offline and not args.heads_file:
                 raise SyncError("offline refresh requires --heads-file")
-            raw = json.loads(args.heads_file.read_text()) if args.heads_file else source_heads(lock)
+            raw = json.loads(args.heads_file.read_text(encoding="utf-8")) if args.heads_file else source_heads(lock)
             heads = {repo: value["sha"] if isinstance(value, dict) else value for repo, value in raw.items()}
             expected = {item["repo"] for item in lock["mappings"]}
             if set(heads) != expected:

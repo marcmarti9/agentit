@@ -21,9 +21,13 @@ The current automated test surface includes deterministic contracts for:
 
 The public verification CLI additionally has regression coverage for explicit semantic signals: `--signal auth` can activate an auth-specific probe while natural-language task text alone is not parsed as a semantic router.
 
+## Paired agent-level evidence
+
+The first paired run (2026-12-05/06, six small coding tasks, one run per cell, `sonnet`) is recorded in [`paired/README.md`](paired/README.md). Baseline and Agentit both passed 27/27 hidden acceptance checks; Agentit used about 10% more tokens. The tasks are at the ceiling for a current model, so the run shows Agentit's cost on small work and no quality difference in either direction.
+
 ## Evidence that is intentionally not claimed
 
-The repository currently does **not** provide a controlled agent-level benchmark proving that Agentit:
+The repository still does **not** provide evidence that Agentit:
 
 - produces better code than the same frontier model without Agentit;
 - reduces tokens or cost;
@@ -31,7 +35,7 @@ The repository currently does **not** provide a controlled agent-level benchmark
 - improves every task type or provider equally;
 - makes multi-agent execution worthwhile in all cases.
 
-Those questions require paired real-agent experiments against a baseline as described in [`evaluation-plan.md`](evaluation-plan.md).
+Those questions need paired runs on harder ground than the first one covered: tasks that need domain expertise, multi-session work, delegation and several repetitions per cell. See [`evaluation-plan.md`](evaluation-plan.md).
 
 ## Historical results
 

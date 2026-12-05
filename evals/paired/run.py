@@ -190,8 +190,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
-            stream.reconfigure(encoding="utf-8", newline="
-")
+            stream.reconfigure(encoding="utf-8", newline="\n")
 
     if args.command == "list":
         print("\n".join(sorted(p.name for p in TASKS.iterdir() if (p / "task.md").is_file())))

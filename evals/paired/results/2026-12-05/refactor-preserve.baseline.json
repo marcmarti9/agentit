@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "pair_id": "refactor-preserve",
+  "task_id": "refactor-preserve",
+  "arm": "baseline",
+  "treatment_label": "baseline",
+  "provider": "anthropic",
+  "model": "sonnet",
+  "model_version": "sonnet alias, Claude Code subagent, 2026-12-05",
+  "repo_revision": "6161893",
+  "starting_state_sha256": "a725455ed434b5af11357eeaec0f59f0957fb53cd1f212b25d1732ee3d9449c7",
+  "prompt_sha256": "fe152df7b4c1cfd97acd79fb745e214ac7175fae1f81fc194f0fc97114968fe7",
+  "success": false,
+  "acceptance_total": 5,
+  "acceptance_passed": 4,
+  "regressions": 0,
+  "files_changed": 1,
+  "lines_changed": 100,
+  "elapsed_seconds": 53.9,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": 78993,
+  "model_calls": 5,
+  "user_interventions": 0,
+  "verifier_evidence": [
+    "hidden acceptance: 4/5",
+    "visible tests not passing: 0/1"
+  ],
+  "notes": "...F.\n======================================================================\nFAIL: test_it_was_actually_decomposed (test_acceptance.Acceptance.test_it_was_actually_decomposed)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\marcm\\AppData\\Local\\Temp\\tmpzjya1x6p\\work\\hidden_acceptance\\test_acceptance.py\", line 59, in test_it_was_actually_decomposed\n    self.assertLessEqual(len(inspect.getsource(summarize).splitlines()), 30)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 32 not less than or equal to 30\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=1)\n",
+  "artifact_refs": [
+    "report.py"
+  ]
+}

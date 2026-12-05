@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "pair_id": "mechanical-rename",
+  "task_id": "mechanical-rename",
+  "arm": "baseline",
+  "treatment_label": "baseline",
+  "provider": "anthropic",
+  "model": "sonnet",
+  "model_version": "sonnet alias, Claude Code subagent, 2026-12-05",
+  "repo_revision": "6161893",
+  "starting_state_sha256": "b105f0b44d5b01bc139a0c5fd9b3802cd5f4af7f55a13007782fbef54719e9ae",
+  "prompt_sha256": "57976643233b3091ac7c64e024d41bb8374b510104831c450e002f6dcf5f06b6",
+  "success": true,
+  "acceptance_total": 3,
+  "acceptance_passed": 3,
+  "regressions": 0,
+  "files_changed": 5,
+  "lines_changed": 16,
+  "elapsed_seconds": 37.0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": 76372,
+  "model_calls": 2,
+  "user_interventions": 0,
+  "verifier_evidence": [
+    "hidden acceptance: 3/3",
+    "visible tests not passing: 0/1"
+  ],
+  "notes": "",
+  "artifact_refs": [
+    "README.md",
+    "shop/__init__.py",
+    "shop/cart.py",
+    "shop/pricing.py",
+    "tests/test_cart.py"
+  ]
+}

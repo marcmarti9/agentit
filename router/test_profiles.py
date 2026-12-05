@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -136,7 +137,7 @@ class ProjectProfileCliTests(unittest.TestCase):
     def run_cli(self, *args):
         environment = os.environ.copy()
         return subprocess.run(
-            [str(REPOSITORY / "agentit"), *args, "--project", str(self.project)],
+            [sys.executable, str(REPOSITORY / "agentit"), *args, "--project", str(self.project)],
             cwd=REPOSITORY,
             env=environment,
             text=True,
@@ -363,6 +364,7 @@ class ProjectProfileCliTests(unittest.TestCase):
         def run_fixture(*args):
             return subprocess.run(
                 [
+                    sys.executable,
                     str(repository / "agentit"),
                     *args,
                     "--repo-root",

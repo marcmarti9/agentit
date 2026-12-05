@@ -132,7 +132,7 @@ def _write_recovery_receipt(
     fd, temporary_name = tempfile.mkstemp(prefix=".agentit-recovery-", dir=backup_root)
     temporary = Path(temporary_name)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             json.dump(payload, stream, ensure_ascii=False, indent=2, sort_keys=True)
             stream.write("\n")
             stream.flush()

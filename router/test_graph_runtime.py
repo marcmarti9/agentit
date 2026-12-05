@@ -3,8 +3,8 @@ from __future__ import annotations
 import copy
 import unittest
 
-from graph_runtime import GraphRuntimeError, complete_node, new_graph, ready_nodes, validate_graph
-from loop_runtime import loop_receipt, new_loop, record_attempt
+from router.graph_runtime import GraphRuntimeError, complete_node, new_graph, ready_nodes, validate_graph
+from router.loop_runtime import loop_receipt, new_loop, record_attempt
 
 
 class GraphRuntimeTests(unittest.TestCase):

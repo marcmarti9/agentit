@@ -81,11 +81,12 @@ def _save(path: Path, data: dict[str, Any]) -> None:
     directory = path.parent
     _ensure_private_directory(directory)
     content = yaml.safe_dump(data, default_flow_style=False, sort_keys=False)
-    fd, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.tmp-", dir=directory, text=True)
+    fd, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.tmp-", dir=directory)
     temporary_path = Path(temporary_name)
     try:
-        os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+            os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())

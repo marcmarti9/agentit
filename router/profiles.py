@@ -277,12 +277,13 @@ def _write_manifest(path: Path, payload: dict[str, Any], *, project_root: Path) 
     path.parent.mkdir(parents=True, exist_ok=True)
     _assert_safe_path(path.parent, root=project_root)
     fd, temporary_name = tempfile.mkstemp(
-        prefix=f".{path.name}.tmp-", dir=path.parent, text=True
+        prefix=f".{path.name}.tmp-", dir=path.parent
     )
     temporary_path = Path(temporary_name)
     try:
-        os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+            os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             json.dump(payload, stream, ensure_ascii=False, indent=2, sort_keys=True)
             stream.write("\n")
         os.replace(temporary_path, path)

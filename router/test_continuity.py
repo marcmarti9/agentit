@@ -25,7 +25,8 @@ class ContinuityAndProjectSignalTests(unittest.TestCase):
             path = ensure_state_file(root, goal="Ship continuity")
             self.assertEqual(root / ".agentit" / "STATE.md", path)
             self.assertTrue(path.is_file())
-            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
             self.assertTrue(parse_state(path)["complete"])
             self.assertTrue(resume_report(root)["resumable"])
             self.assertFalse(resume_report(root)["cross_machine_verified"])
@@ -54,7 +55,8 @@ class ContinuityAndProjectSignalTests(unittest.TestCase):
             root = Path(tmp)
             path = write_checkpoint(root, label="milestone", payload={"x": 1})
             self.assertTrue(path.is_file())
-            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
             self.assertEqual(1, len(list_checkpoints(root)))
 
     def test_project_signals_detect_python_repo(self):
@@ -154,6 +156,7 @@ class PrivateGitContinuityTests(unittest.TestCase):
                     self.assertEqual(before_exclude, exclude.read_bytes())
                     self.assertEqual(before, {p: p.read_bytes() for p in state.parent.rglob("*") if p.is_file()})
 
+    @unittest.skipIf(os.name == "nt", "Windows forbids \"*\" in file names, which this fixture needs")
     def test_subdirectory_with_gitignore_metacharacters_uses_literal_exclusion(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -3,6 +3,7 @@
 import contextlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -53,7 +54,8 @@ class CleanupTests(unittest.TestCase):
         result = cleanup.check(self.project)
         self.assertTrue(result["allowed"], result)
         receipt_path = self.project / cleanup.RECEIPT
-        self.assertEqual(0o600, receipt_path.stat().st_mode & 0o777)
+        if os.name != "nt":  # NTFS has no POSIX permission bits
+            self.assertEqual(0o600, receipt_path.stat().st_mode & 0o777)
         self.assertNotIn(str(self.project), json.dumps(result))
         self.assertEqual(0, result["retained_resources"])
 
@@ -112,7 +114,7 @@ class CleanupTests(unittest.TestCase):
 
     def test_capacity_uses_available_blocks_and_peak_plus_reserve(self):
         fs = type("FS", (), {"f_bavail": 10, "f_bfree": 10000, "f_frsize": 1024, "f_blocks": 100000})()
-        with patch("router.cleanup.os.statvfs", return_value=fs):
+        with patch("router.cleanup.os.statvfs", return_value=fs, create=True):
             result = cleanup.local_capacity(self.project, planned_peak_bytes=9000, reserve_bytes=2000)
         self.assertFalse(result["allowed"])
         self.assertEqual(10240, result["available_bytes"])
@@ -134,7 +136,7 @@ class CleanupTests(unittest.TestCase):
     def test_capacity_rechecked_at_publication(self):
         self.review()
         fs = type("FS", (), {"f_bavail": 0, "f_frsize": 4096, "f_blocks": 100000})()
-        with patch("router.cleanup.os.statvfs", return_value=fs):
+        with patch("router.cleanup.os.statvfs", return_value=fs, create=True):
             result = cleanup.check(self.project)
         self.assertFalse(result["allowed"])
         self.assertIn("insufficient_capacity", result["blocking_reasons"])

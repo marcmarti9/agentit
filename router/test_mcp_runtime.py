@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
@@ -94,7 +95,7 @@ class McpRuntimeTestCase(unittest.TestCase):
 
     def test_cli_status(self) -> None:
         proc = subprocess.run(
-            [str(AGENTIT_CLI), "mcp", "status", "--project", str(self.project)],
+            [sys.executable, str(AGENTIT_CLI), "mcp", "status", "--project", str(self.project)],
             capture_output=True,
             text=True,
             check=True,
@@ -106,6 +107,7 @@ class McpRuntimeTestCase(unittest.TestCase):
     def test_cli_enable_apply_project_only(self) -> None:
         proc = subprocess.run(
             [
+                sys.executable,
                 str(AGENTIT_CLI),
                 "mcp",
                 "enable",
@@ -128,6 +130,7 @@ class McpRuntimeTestCase(unittest.TestCase):
     def test_cli_enable_stack_rejects_unknown_stack_instead_of_falling_back(self) -> None:
         proc = subprocess.run(
             [
+                sys.executable,
                 str(AGENTIT_CLI),
                 "mcp",
                 "enable-stack",

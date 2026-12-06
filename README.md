@@ -8,8 +8,9 @@
 Agentit gives chat assistants and coding agents a compact operating protocol for material work: start from a tiny clean core, choose the right expertise only when it is useful, challenge important decisions independently, use current references when needed, delegate with bounded context, preserve durable project knowledge, verify execution with fresh evidence, and ship reviewable changes.
 
 It is open source under Apache-2.0. Start by reading **[AGENTIT.md](AGENTIT.md)**:
-three complete core instructions plus purpose pointers for every profile. Then
-open the selected skill files and apply them to the task. This works through an
+three complete core instructions plus purpose pointers for every profile. Apply
+its working habits, and open a domain skill only where the task needs knowledge
+the model would otherwise guess at. Small tasks need no skills and no ceremony. This works through an
 authorized file/repository reader in an ordinary chat, as well as coding agents.
 Installation is optional; it does not by itself mean Agentit was used.
 
@@ -84,9 +85,9 @@ Native host/model behavior still needs its own observed evaluation.
 Give the chat or agent authorized access to this repository, then ask:
 
 ```text
-Use Agentit for this task. Read AGENTIT.md completely, inspect the profile
-pointers, then read the full relevant skill files and apply their procedures.
-Finish the requested work and report actual verification and access limitations.
+Use Agentit for this task. Read AGENTIT.md completely and apply it. Where the
+task needs expertise you lack, use the profile pointers and read the full
+relevant skill file. Finish the work and report actual verification and limits.
 ```
 
 For a chat without repository access, provide `AGENTIT.md`, the profile index,
@@ -107,7 +108,7 @@ python3 bootstrap.py --provider <claude|codex|grok|gemini|antigravity>
 python3 bootstrap.py --provider <claude|codex|grok|gemini|antigravity> --apply
 ```
 
-The canonical bootstrap supports macOS and GNU/Linux and produces verified, reversible installation state. Use `--provider all` when installing across every detected host.
+The canonical bootstrap supports macOS and GNU/Linux and produces verified, reversible installation state. On Windows the CLI, JIT skill delivery and both test suites run in CI; the bootstrap works there but its full apply/rollback sequence is not yet in the CI matrix. Use `--provider all` when installing across every detected host.
 
 ## What Agentit gives an agent
 
@@ -475,12 +476,16 @@ Agentit keeps mechanical/runtime evaluation separate from agent-quality evaluati
 
 CI covers deterministic contracts including bootstrap/rollback, profiles, capability and MCP resolution, continuity, worker context, Loop/Graph execution, verification receipts and architecture-policy invariants.
 
-Paired real-agent evaluation is tracked in [issue #29](https://github.com/marcmarti9/agentit/issues/29). The protocol compares the same model/provider/environment with and without Agentit and records task success, regressions, retries, model calls, exposed token usage, elapsed time, interventions, verifier evidence and documentation drift.
+Paired real-agent evaluation is tracked in [issue #29](https://github.com/marcmarti9/agentit/issues/29) and lives in [`evals/paired`](evals/paired/README.md): the same model runs each task with and without Agentit and is graded by acceptance tests it never saw.
 
-Benchmark claims are intended to follow that evidence rather than precede it.
+The first run (six small coding tasks) found **no quality difference** — both arms passed 27/27 checks — and about **10% more tokens** with Agentit. Those tasks are at the ceiling for a current model, so Agentit makes no quality claim for small bounded coding work; it is designed to stay out of the way there.
+
+A second, blind-judged run on design and frontend tasks ([`evals/skills-judged`](evals/skills-judged/README.md)) is where skills come in: the Agentit arm chose skills such as `hallmark` and was preferred in **13 of 16** comparisons (clearly for a dashboard and a landing page, not at all for an accessible form), at about **1.7× the tokens**. That is a small, model-judged sample: an encouraging signal for design-led work, not proof. Long-running work and delegation are not yet measured.
 
 See:
 
+- [`evals/paired/README.md`](evals/paired/README.md)
+- [`evals/skills-judged/README.md`](evals/skills-judged/README.md)
 - [`evals/evaluation-plan.md`](evals/evaluation-plan.md)
 - [`evals/results.md`](evals/results.md)
 

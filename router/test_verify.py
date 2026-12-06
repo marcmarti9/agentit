@@ -1,5 +1,6 @@
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -150,6 +151,7 @@ class VerifyCliTests(unittest.TestCase):
             (project / "package.json").write_text('{"name":"x"}\n', encoding="utf-8")
             completed = subprocess.run(
                 [
+                    sys.executable,
                     str(REPOSITORY / "agentit"),
                     "verify",
                     "landing page UI change",

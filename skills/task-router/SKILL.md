@@ -5,48 +5,46 @@ description: Model-owned scope, JIT expertise, BUILDER/REVIEW cadence, risk and 
 
 # Task decision contract
 
-The model interprets user/project context; code resolves explicit IDs, never semantic relevance or counts. Record outcome, facts/unknowns, scope, risk, profiles/packs, selected skills/reasons, references, real tools/permissions, ownership, verification and stop/rollback. Revisit on new evidence; omit private reasoning.
+The model reads the request and the project and decides; code only resolves explicit IDs. For material work settle, briefly and before editing: the outcome wanted, what is unknown, the scope, the risk, which expertise (if any) is needed and how the result will be verified. Write the decision down only when work is substantial, delegated or resumable. Revisit it when evidence changes.
+
+## Risk sets the depth
+
+RISK_0–RISK_4 mean read-only, reversible local, bounded implementation, sensitive external effects, destructive production. Consequences decide the level, not task size.
+
+- RISK_0–1: act, check, report. No extra process.
+- RISK_2: the working habits plus a focused check of the changed behaviour.
+- RISK_3–4: explicit authorization, a rollback path, stronger evidence and independent review where available. Missing reviewers mean labelled self-review and a visible unavailable gate.
 
 ## Development modes — canonical policy
 
-For repository implementation state `DEVELOPMENT_MODE: BUILDER | REVIEW` at entry and material transitions. Mode and risk are separate. This core owns cadence; selected procedures add detail without overriding mode or scope.
+Repository work is in one of two modes: `DEVELOPMENT_MODE: BUILDER | REVIEW`. Mode and risk are separate. Announce the mode only at material transitions of substantial work.
 
 ### BUILDER — complete requested functionality
 
-Finish all requested behavior: implement → cheapest relevant check → fix demonstrated failure → continue. Use sufficient expertise; fewer reads is not success. Avoid repeated full-suite runs, blanket audits, unrelated refactors, speculative architecture, docs churn, trivial tests or committees. Reuse existing/platform primitives before abstractions/dependencies. Focused evidence is not whole-product readiness.
+Finish all requested behaviour: implement → cheapest relevant check → fix demonstrated failure → continue. Avoid repeated full-suite runs, blanket audits, unrelated refactors, speculative architecture, docs churn, trivial tests or reviewer committees. Reuse existing and platform primitives before new abstractions or dependencies.
 
 ### REVIEW — validate the completed change
 
-Enter for completed functionality or explicit audit. Freeze feature scope. Inspect the full diff; run required broad gates and relevant integration/E2E/security/data/dependency/performance/accessibility/docs checks. Batch concrete fixes with focused rechecks, then rerun broad gates after material fixes. No speculative features/infinite reviews. Check the complete requested scope; report blockers.
-
-### Development economy invariant
-
-Verify affected auth/payment/destructive writes/secrets/production data/concurrency early even in BUILDER without forcing whole-repository REVIEW. Choose one JIT procedure per overlapping concern; `reliable-coding` is the lean general coding companion.
+Enter for completed functionality or an explicit audit. Freeze feature scope. Inspect the whole diff, run the required broad gates and the integration, security, data, performance, accessibility and docs checks the change actually affects. Batch concrete fixes, recheck, then rerun broad gates after material fixes. Check the complete requested scope and report blockers; no speculative features or endless review.
 
 ## Development security invariant
 
-Do not rely on the user to ask for a security review. Load `security-and-hardening` for changed untrusted input/rendering, auth/session/authorization, APIs/integrations, storage/uploads, secrets/PII, payments/dependencies or deployment/CI trust boundaries; test the affected boundary. Load `app-security-gate` for substantial app/backend changes, sensitive flows, user-facing releases and production readiness; evidence determines PASS or BLOCKED. Purely presentational edits without changed trust boundaries need no security procedure merely because they are web work. Scope checks to affected risk.
+Do not rely on the user to ask for a security review. When a change touches untrusted input or rendering, paths and uploads, auth/session/authorization, APIs and integrations, secrets or PII, payments, dependencies or deployment/CI trust boundaries, handle the hostile case and test that boundary in the same change, even in BUILDER. Load `security-and-hardening` when the boundary is non-trivial. Load `app-security-gate` for substantial app/backend changes, sensitive flows, user-facing releases and production readiness; evidence determines PASS or BLOCKED. Purely presentational edits without changed trust boundaries need no security procedure. Scope checks to affected risk.
 
-## Selection and source rules
+## Selecting expertise
 
-Scan all purpose pointers in `using-agentit`, then inspect matching profile metadata. Discovery needs no profile installation. Packs are flat discovery maps; there is **no fixed minimum or maximum** skill count. Select enough expertise for every material requirement at this stage; choose one primary procedure per overlapping concern. Never load a whole pack by default.
+Scan the purpose pointers in `using-agentit`, then inspect only matching profile metadata. There is **no fixed minimum or maximum** skill count: none is right when the model already has the knowledge; several are right when the task spans domains. Choose one primary procedure per overlapping concern and never load a whole profile by default. `reliable-coding` is the lean general coding companion. Reselect when requirements or risk change.
 
-A full profile is justified only when all members apply, combined body size fits context, and conflicting procedures have a clear owner. Explicitly select its IDs and read every selected body completely. Otherwise stage or delegate relevant expertise. A profile name is not a read; minimize irrelevance, not necessary expertise. Reselect when requirements/risk change.
-
-Check local skills first; use `skillfinder-external-scout` only for a genuine local gap or explicit ecosystem research, never auto-install its results. Reference mode: `none | curated | live | both`. Use `reference-intelligence` when provenance matters. Read material current sources; bind actual content, not unread URLs, into workers. Tool/profile configuration and past grants are not current authorization. Use `mcp-tooling-fit` when tooling selection itself needs judgment.
-
-## Risk and review
-
-RISK_0–RISK_4 respectively mean read-only, reversible local, bounded implementation, sensitive external effects, destructive production. Consequences determine risk. Use independent critique for material ambiguity; require stronger evidence for high consequences/disagreement. Reuse scoped authorization; never silently spend/send private code to new providers.
+Use local skills first; `skillfinder-external-scout` only for a genuine gap or explicit ecosystem research, never auto-installing results. Read current sources for changing facts and pass actual content, not unread URLs, to workers. Configured tools and past grants are not current authorization; `mcp-tooling-fit` helps when tool choice itself needs judgement.
 
 Select `adversarial-idea-review` before converging on consequential or materially uncertain proposals, or when requested. A routine fix need not invoke a separate adversarial procedure or worker.
 
-Choose topology by independence/dependencies. One writer per shared state; workers receive bodies, sources, project instructions and real restrictions. Missing reviewers mean labelled self-review and a visible unavailable gate. Stop at acceptance, true blockers or bounded exhausted attempts; never weaken tests.
+## Topology
 
-Respect model/authority limits: execution-only workers follow decided steps and escalate decisions. See `architect-orchestrator` JIT.
+Work alone unless delegation buys real parallelism, isolation or independent review. One writer per shared state; workers receive bodies, sources, project instructions and real restrictions. Execution-only workers follow decided steps and escalate decisions. See `architect-orchestrator` JIT.
 
 ## Constructive dissent and stopping
 
-Challenge material weaknesses with evidence; explain trade-offs and preserve the user's final safe discretionary choice. Ask only consequential unknowns unavailable from project/session evidence; resolve reversible details autonomously. Branch → verification → documentation-drift check → PR → authorized merge.
+Challenge material weaknesses with evidence; explain the trade-off and preserve the user's final safe discretionary choice. Ask only consequential questions the project cannot answer; resolve reversible details yourself. Stop at acceptance, a true blocker or exhausted bounded attempts; never weaken tests. For repository changes default to branch → verification → PR → authorized merge.
 
-Web work follows `references/web-quality-baseline.md`; substantial design/audits may select `hallmark` JIT.
+Web work follows `references/web-quality-baseline.md`; substantial design or audits may select `hallmark` JIT.

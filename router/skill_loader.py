@@ -234,7 +234,7 @@ def write_delivery_receipt(receipt: dict[str, Any], *, project_root: Path) -> Pa
         directory.mkdir(mode=0o700, exist_ok=True)
     path = directory/f'{uuid.uuid4().hex}.json'
     fd = os.open(path, os.O_WRONLY|os.O_CREAT|os.O_EXCL, 0o600)
-    with os.fdopen(fd,'w',encoding='utf-8') as handle:
+    with os.fdopen(fd,'w',encoding='utf-8',newline="\n") as handle:
         json.dump(receipt,handle,ensure_ascii=False,indent=2); handle.write('\n')
     return path
 

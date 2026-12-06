@@ -10,32 +10,32 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 
 | Profile | Use for | Skills incl. inherited | Body bytes | Estimated tokens |
 | --- | --- | ---: | ---: | ---: |
-| [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 15968 | ~3993 |
-| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 507956 | ~127004 |
-| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 239127 | ~59789 |
-| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 242358 | ~60597 |
-| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 157370 | ~39351 |
-| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 214416 | ~53616 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 99856 | ~24968 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 656989 | ~164270 |
-| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 281001 | ~70257 |
-| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 169213 | ~42309 |
-| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 243415 | ~60866 |
-| [growth](#growth) | Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach. | 30 | 221896 | ~55486 |
-| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 273708 | ~68442 |
-| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 258188 | ~64558 |
-| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250756 | ~62696 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 128381 | ~32101 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 406 | 3932853 | ~983365 |
-| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121158 | ~30295 |
-| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155299 | ~38830 |
-| [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 809341 | ~202357 |
-| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 564190 | ~141069 |
-| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 466705 | ~116705 |
-| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 203846 | ~50968 |
-| [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 303985 | ~76007 |
-| [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 49408 | ~12356 |
-| [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 64641 | ~16163 |
+| [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 14455 | ~3615 |
+| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 506443 | ~126626 |
+| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 237614 | ~59411 |
+| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 240845 | ~60219 |
+| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 155857 | ~38973 |
+| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 212903 | ~53238 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 98343 | ~24590 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 655476 | ~163892 |
+| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 279488 | ~69879 |
+| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 167700 | ~41931 |
+| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 241902 | ~60488 |
+| [growth](#growth) | Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach. | 30 | 220383 | ~55108 |
+| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 272195 | ~68064 |
+| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 256675 | ~64180 |
+| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 249243 | ~62318 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 126868 | ~31723 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 406 | 3931340 | ~982987 |
+| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 119645 | ~29917 |
+| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 153786 | ~38452 |
+| [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 807828 | ~201979 |
+| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 562677 | ~140691 |
+| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 465192 | ~116327 |
+| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 202333 | ~50590 |
+| [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 302472 | ~75629 |
+| [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 47895 | ~11978 |
+| [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 63128 | ~15785 |
 
 ## Profile contents
 
@@ -47,7 +47,7 @@ Enter Agentit, make the task decision, discover and activate selected skills.
 
 Inspect metadata: `agentit skills candidates --profile core`. Use `--direct` to omit inherited skills.
 
-- [using-agentit](../skills/using-agentit/SKILL.md) — Use Agentit for material work or explicit requests; read core, discover profiles, read selected skills completely and apply them.
+- [using-agentit](../skills/using-agentit/SKILL.md) — Use Agentit for material work or explicit requests; work from project evidence, pull in only the expertise the task needs and prove the result.
 - [task-router](../skills/task-router/SKILL.md) — Model-owned scope, JIT expertise, BUILDER/REVIEW cadence, risk and bounded verification; no semantic classifier.
 - [using-agent-skills](../skills/using-agent-skills/SKILL.md) — Agentit-owned JIT discovery, complete selected-body delivery and application records.
 

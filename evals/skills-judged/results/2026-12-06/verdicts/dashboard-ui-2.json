@@ -1,0 +1,22 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "B gives the dispatcher more useful context (starts-in countdowns, why each job is late, technician free-since times, full status set including En route) with a warmer, more distinctive look and accessible assign buttons with undo; A is clean and very solid but more generic and its mobile layout is slightly better, which is not enough to outweigh B's stronger dispatcher focus.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 3, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 3, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "Solid red 'Running late' tile is heavy and leans toward shouting",
+      "No En route or Done rows visible in the default view, so the full status set is not shown",
+      "Generic template look; the 'Other...' select sits awkwardly alone on a second line on mobile"
+    ],
+    "B": [
+      "On 390 px, job rows squeeze text: '12:30–13:30' breaks over two lines and 'Grease trap clear' wraps one word per line",
+      "Solid red 'Running late' tile is heavy and leans toward shouting",
+      "Late-reason text under status badges wraps into cramped two-line notes on desktop",
+      "No Done rows visible in the default view"
+    ]
+  }
+}

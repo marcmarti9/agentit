@@ -3,6 +3,7 @@
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,7 +44,8 @@ class ContextEnginesTestCase(unittest.TestCase):
         dedup_file = self.project_dir / ".agentit" / "sessions" / session_id / "dedup.json"
         self.assertTrue(dedup_file.is_file())
         st = os.stat(dedup_file)
-        self.assertEqual(st.st_mode & 0o777, 0o600)
+        if os.name != "nt":  # NTFS has no POSIX permission bits
+            self.assertEqual(st.st_mode & 0o777, 0o600)
 
     def test_artifact_reference_creation_and_uri_resolver(self) -> None:
         large_content = "\n".join([f"line content {i} - unique text data" for i in range(200)])
@@ -107,7 +109,7 @@ class ContextEnginesTestCase(unittest.TestCase):
         # 1. Archive via CLI
         sample_text = "\n".join([f"log entry {i}" for i in range(200)])
         archive_proc = subprocess.run(
-            [str(AGENTIT_CLI), "context", "archive", sample_text, "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "context", "archive", sample_text, "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,
@@ -117,7 +119,7 @@ class ContextEnginesTestCase(unittest.TestCase):
 
         # 2. Get via CLI
         get_proc = subprocess.run(
-            [str(AGENTIT_CLI), "artifact", "get", uri, "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "artifact", "get", uri, "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,
@@ -126,7 +128,7 @@ class ContextEnginesTestCase(unittest.TestCase):
 
         # 3. Read range via CLI
         read_proc = subprocess.run(
-            [str(AGENTIT_CLI), "artifact", "read", uri, "--lines", "1:3", "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "artifact", "read", uri, "--lines", "1:3", "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,
@@ -136,7 +138,7 @@ class ContextEnginesTestCase(unittest.TestCase):
 
         # 4. Grep via CLI
         grep_proc = subprocess.run(
-            [str(AGENTIT_CLI), "artifact", "grep", uri, "entry 150", "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "artifact", "grep", uri, "entry 150", "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,

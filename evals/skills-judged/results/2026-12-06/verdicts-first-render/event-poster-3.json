@@ -1,0 +1,23 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "B is the more elegant, poster-like piece, but it never shows the single required action until the very bottom of the page (no CTA in the hero at either width) and its form fails silently on invalid input; A puts 'Reserve a place' front and centre, covers every fact clearly (including the inventive tide chart) and has properly labelled, announced validation.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 3, "responsive": 4, "usability": 5},
+    "B": {"fit": 4, "hierarchy": 3, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 3, "usability": 3}
+  },
+  "defects": {
+    "A": [
+      "First-screen captures show the top line ('Cineclub Amposta presents') clipped at the top edge on desktop and mobile",
+      "Sun/sunset motif is large and somewhat generic retro-sunset; mobile hero pushes the title below a big empty sun area",
+      "Footer small text in blue on near-black is low contrast"
+    ],
+    "B": [
+      "No 'Reserve a place' action in the hero; the only CTA is in the form at the end of the page",
+      "Mobile first screen is mostly empty sky with a small title and no action or key facts",
+      "Form validation only moves focus with no visible or announced error message",
+      "Gradient fade on 'Tide' makes the lower half of the title low contrast",
+      "Tiny monospace labels (e.g. 'Registration is required') are hard to read"
+    ]
+  }
+}

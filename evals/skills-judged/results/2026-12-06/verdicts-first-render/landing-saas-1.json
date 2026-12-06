@@ -1,0 +1,21 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "Both cover the brief cleanly, but B has a real point of view (a paper-ledger booking sheet, ruled editorial sections, stat-led benefit rows) and a tighter, more confident hierarchy and mobile layout, while A reads as a well-made but generic SaaS card template whose product mock wraps awkwardly at 390 px.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 5, "typography": 5, "colour": 4, "distinctiveness": 5, "polish": 4, "responsive": 5, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "Benefit stat 'Fewer no-shows' breaks as 'no- / shows' in large display type and has no number, unlike the other two cards",
+      "At 390 px the dashboard mock is cramped: stat labels and row metadata wrap ('booked by / phone', 'free at / 20:40')",
+      "Three equal white cards and a centred quote feel like a generic SaaS template"
+    ],
+    "B": [
+      "Desktop benefit label 'No-shows' breaks as 'No- / shows' in the left column",
+      "Top navigation offers only 'Pricing', with no link to benefits or how it works",
+      "At 390 px the hero underline splits across two lines, and footer links are small and low-emphasis"
+    ]
+  }
+}

@@ -7,15 +7,22 @@ The separately configured remote MUST be private and access-controlled.
 from __future__ import annotations
 
 import hashlib
-import fcntl
 from contextlib import contextmanager
+import errno
 import json
 import os
 import re
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from urllib.request import url2pathname
+
+if os.name == "nt":
+    import msvcrt
+else:
+    import fcntl
 
 try:
     from .continuity import ContinuityError, _atomic_write_text, parse_state, state_path
@@ -49,11 +56,19 @@ def _git(*argv: str, cwd: Path | None = None, raw: bool = False, input_data: byt
     return result.stdout if raw else result.stdout.strip()
 
 
+_WINDOWS_DRIVE_PATH = re.compile(r"[A-Za-z]:[\\/]")
+
+
+def _is_local_path(remote: str) -> bool:
+    """POSIX absolute path; on Windows also a drive-letter path (C:/repo or C:\\repo)."""
+    return remote.startswith("/") or (os.name == "nt" and _WINDOWS_DRIVE_PATH.match(remote) is not None)
+
+
 def _validate_remote(remote: str) -> str:
     remote = remote.strip()
     if not remote or remote.startswith("-") or "\n" in remote or "\r" in remote:
         raise ContinuityError("Invalid continuity remote")
-    if remote.startswith("/"):
+    if _is_local_path(remote):
         return remote  # Local bare Git remote; useful for self-hosted sync/tests.
     if re.fullmatch(r"[A-Za-z0-9_.-]+@[A-Za-z0-9_.-]+:[A-Za-z0-9_./-]+", remote):
         return remote  # SCP-style SSH, no embedded password.
@@ -115,7 +130,7 @@ def _remote_identity(remote: str, root: Path) -> tuple[str, str, str]:
     Only GitHub's repository path has a known case-insensitive contract.
     ``www.github.com`` and ``ssh.github.com`` are the same host for that contract.
     """
-    if remote.startswith("/"):
+    if _is_local_path(remote):
         return ("local", "", str(Path(remote).resolve()))
     scp = re.fullmatch(r"(?:[^@/\s]+@)?([^:/\s]+):(.+)", remote) if "://" not in remote else None
     if scp:
@@ -127,7 +142,7 @@ def _remote_identity(remote: str, root: Path) -> tuple[str, str, str]:
         if parsed.scheme == "file":
             if parsed.netloc not in {"", "localhost"}:
                 raise ValueError("nonlocal file URL")
-            return ("local", "", str(Path(unquote(parsed.path)).resolve()))
+            return ("local", "", str(Path(url2pathname(parsed.path)).resolve()))
         if not parsed.scheme:
             return ("local", "", str((root / remote).resolve()))
         if not parsed.hostname or not parsed.path:
@@ -284,6 +299,29 @@ def _digest(data: bytes | None) -> str | None:
     return hashlib.sha256(data).hexdigest() if data is not None else None
 
 
+def _lock_exclusive(fd: int) -> None:
+    if os.name != "nt":
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        return
+    os.lseek(fd, 0, os.SEEK_SET)
+    while True:  # LK_LOCK gives up after ~10s; keep waiting like a blocking flock.
+        try:
+            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+            return
+        except OSError as exc:
+            if exc.errno not in (errno.EACCES, errno.EDEADLK):
+                raise
+            time.sleep(0.05)
+
+
+def _unlock(fd: int) -> None:
+    if os.name != "nt":
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return
+    os.lseek(fd, 0, os.SEEK_SET)
+    msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+
+
 @contextmanager
 def _project_lock(root: Path):
     directory = root / ".agentit"
@@ -295,10 +333,10 @@ def _project_lock(root: Path):
     try:
         fd = os.open(lock_path, flags, 0o600)
         try:
-            fcntl.flock(fd, fcntl.LOCK_EX)
+            _lock_exclusive(fd)
             yield
         finally:
-            fcntl.flock(fd, fcntl.LOCK_UN)
+            _unlock(fd)
             os.close(fd)
     except OSError as exc:
         raise ContinuityError("Cannot lock continuity sync state") from exc

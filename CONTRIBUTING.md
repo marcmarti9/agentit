@@ -95,8 +95,8 @@ Runtime contributions should preserve:
 Before opening a PR, run the relevant suites:
 
 ```bash
-python3 -m unittest discover -s router -p "test_*.py"
-python3 -m unittest discover -s tests
+python3 scripts/run_tests.py          # router/ and tests/, same behaviour on Linux, macOS and Windows
+python3 scripts/run_tests.py tests    # one suite, a file or a dotted test name
 bash -n install.sh update.sh security/harden-local.sh
 ```
 

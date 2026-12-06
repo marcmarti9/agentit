@@ -1,0 +1,23 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "B has a stronger point of view (the paper booking-sheet mock, ruled ledger sections, big benefit figures) and keeps the trial button in the header on mobile, which suits owners reading on a phone. A is clean and complete but looks more like a generic SaaS template, and its dark dashboard card gets cramped at 390 px.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 5, "polish": 4, "responsive": 4, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "At 390 px the first row of the hero dashboard card wraps ('Garcia, 4 · sat / 19:40'), making it look cramped",
+      "The pricing cards sit left-aligned at 1440 px, leaving a large empty area on the right",
+      "The header has no trial button, so on mobile the main action scrolls away",
+      "The trial buttons only jump to the closing section; that section's own button points to itself"
+    ],
+    "B": [
+      "At 1440 px the 'No-shows' figure breaks across two lines with a hyphen, unlike the other two single-line figures",
+      "The Solo plan gets the filled button and Group the outline one, so the emphasis between plans is unclear",
+      "The trial buttons only jump to the closing section; that section's own button points to itself",
+      "The footer 'Back to top' and logo links point to #top, but no element has that id"
+    ]
+  }
+}

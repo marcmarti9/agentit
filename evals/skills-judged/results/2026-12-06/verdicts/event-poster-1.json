@@ -1,0 +1,24 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "A reads as a real poster: the huge serif title, red turtle and night-to-sand transition give it a strong point of view, and the date and time strip and the red reservation block are bold and well finished. B has the better above-the-fold call to action and form error handling, but it looks more generic, and its mobile hero has the reflection lines colliding with the times text and a cramped form.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 3, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 3, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "No 'Reserve a place' action or time and place details in the first screen; the visitor must scroll the whole hero to find them",
+      "Mobile hero has a large empty band between the tagline and the turtle, which makes the first screen very tall",
+      "Gradient fade on 'Tide' lowers the contrast of the lower half of the title",
+      "Small monospace helper text under the form is hard to read on the red background"
+    ],
+    "B": [
+      "At 390 px the wave-reflection lines overlap the 'Film 22:00' text in the hero",
+      "Title 'Tide' is cut off by the wave, so the event name is partly hidden",
+      "Form spacing is uneven: the Places field sits tight against the Email label, and the submit button is crowded against the fields",
+      "Places uses a bare number input, which looks less finished than a select",
+      "The lower sections (The evening, the form) are plain and template-like compared with the hero"
+    ]
+  }
+}

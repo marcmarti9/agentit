@@ -1,0 +1,23 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "A has a stronger point of view: the booking-timeline hero shows the product promise directly, the pine/rust palette and type feel made for restaurants, and it keeps a trial CTA in the header. B is clean and competent but more template-like, and its desktop pricing leaves an awkward empty column.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 4, "usability": 5},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Desktop benefit rows are indented further on each row, so the staircase reads as misalignment",
+      "Benefit body text on desktop is small and light against the large headings",
+      "Timeline labels inside the hero illustration are small at 390 px"
+    ],
+    "B": [
+      "Two pricing cards are left-aligned at 1440 px, leaving the right third of the section empty",
+      "Header has no trial CTA, only a Pricing link",
+      "The first row of the hero screen wraps awkwardly at 390 px ('sat / 19:40')",
+      "Benefit cards are a generic three-card pattern; on desktop, uneven content leaves the cards with unbalanced empty space",
+      "No skip link"
+    ]
+  }
+}

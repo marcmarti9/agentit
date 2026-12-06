@@ -1,0 +1,23 @@
+{
+  "winner": "A",
+  "confidence": "high",
+  "reason": "A is a complete, cohesive poster with every brief fact and a visible, working reservation form at both widths. In B's full-page screenshots the reservation form never appears: a scroll-reveal leaves a large empty navy void where it should be. B's hero also clips the 'Tide' wordmark under the sea, and on mobile the reflection lines overlap 'Film 22:00'.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 3, "hierarchy": 3, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 2, "responsive": 2, "usability": 2}
+  },
+  "defects": {
+    "A": [
+      "No 'Reserve a place' action in the hero at either width; the only call to action is at the bottom of the page",
+      "Mobile first screen has a large empty band between the tagline and the turtle, and none of the key details (times, place, action) appear before scrolling",
+      "Hero date/location line is small, low-contrast monospace text"
+    ],
+    "B": [
+      "The reservation form is invisible in both full-page screenshots: content that fades in on scroll leaves a huge blank navy area, so the main action appears to have no destination",
+      "The 'Tide' wordmark is cut off by the sea at both widths and reads as clipped",
+      "At 390 px the reflection lines overlap the 'Film 22:00' heading",
+      "The 'The evening' section on desktop is followed by a long empty stretch before the footer",
+      "The footer tagline breaks awkwardly, leaving 'in.' alone on its own line"
+    ]
+  }
+}

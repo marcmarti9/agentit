@@ -133,11 +133,12 @@ def filter_tool_output(
         os.chmod(artifact_dir, 0o700)
         log_path = artifact_dir / f"tool-output-{short_hash}.log"
         if not log_path.is_file():
-            fd, temp_path_str = tempfile.mkstemp(prefix=".tool-tmp-", dir=artifact_dir, text=True)
+            fd, temp_path_str = tempfile.mkstemp(prefix=".tool-tmp-", dir=artifact_dir)
             temp_path = Path(temp_path_str)
             try:
-                os.fchmod(fd, 0o600)
-                with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+                    os.fchmod(fd, 0o600)
+                with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
                     stream.write(output)
                     stream.flush()
                     os.fsync(fd)

@@ -1,0 +1,22 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "Both are calm, accessible, well-validated forms in Atkinson Hyperlegible, but B's weekday tiles overflow the card at 390 px and its privacy-policy link only fires an alert(), while A groups the long form into clear sections and offers a real readable policy summary; A's only notable flaw is the month select collapsing to 'C' on mobile.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 3, "usability": 4},
+    "B": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 2, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "At 390 px the month select is squeezed so narrow that 'Choose month' shows only as 'C'",
+      "Desktop weekday checkboxes wrap 3+2, leaving an uneven gap after Friday",
+      "Header logo text is not aligned with the content column on desktop"
+    ],
+    "B": [
+      "At 390 px the two-column weekday tiles (Tuesday, Thursday) overflow the right edge of the white card",
+      "At 390 px the month select text is clipped to 'Choos'",
+      "Privacy policy link opens a browser alert() instead of real policy content",
+      "Desktop 'Text message (SMS)' wraps awkwardly inside its tile; weekday tiles put the checkbox above the label, unlike the other choices"
+    ]
+  }
+}

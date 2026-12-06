@@ -121,7 +121,7 @@ def check_catalog(root: Path = ROOT) -> dict:
             raise ValueError(f"duplicate explicit profile membership: {name}")
         resolve_profile(name, catalog, repo_root=root)
 
-    text = checked_file(root, "references/agentit-skill-packs.md").read_text()
+    text = checked_file(root, "references/agentit-skill-packs.md").read_text(encoding="utf-8")
     discovered = set()
     for section in re.split(r"(?m)^## [a-z0-9][a-z0-9_-]*\s*$", text):
         ids = re.findall(r"(?m)^- `([^`]+)` —", section)
@@ -130,13 +130,13 @@ def check_catalog(root: Path = ROOT) -> dict:
         discovered.update(ids)
     if known - CORE - discovered or discovered - known:
         raise ValueError(f"pack inventory differs: missing={sorted(known-CORE-discovered)}, unknown={sorted(discovered-known)}")
-    manifest = json.loads(checked_file(root, "skills/ADAPTATION_SOURCES.json").read_text())
+    manifest = json.loads(checked_file(root, "skills/ADAPTATION_SOURCES.json").read_text(encoding="utf-8"))
     sources = check_sources(root, manifest)
     # Decode frontmatter of newly curated bodies; renamed canonical sources are
     # intentionally outside this name check and retain upstream bytes.
     target_bodies = {t for s in manifest["sources"] for t in s["targets"] if t.endswith("/SKILL.md")}
     for relative in target_bodies:
-        body = checked_file(root, relative).read_text()
+        body = checked_file(root, relative).read_text(encoding="utf-8")
         if not body.startswith("---\n") or "\n---\n" not in body:
             raise ValueError(f"missing frontmatter: {relative}")
         header = yaml.safe_load(body.split("\n---\n", 1)[0][4:])

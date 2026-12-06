@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Tide · Open-air cinema on the beach · Sat 19 July</title>
+<meta name="description" content="Low Tide: one night, one film, one beach. The Red Turtle under the open sky at Platja del Trabucador, Delta de l'Ebre. Free, 300 places, registration required.">
+<meta name="theme-color" content="#0d1a2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1a2b'/%3E%3Cpath d='M5 22a11 11 0 0 1 22 0z' fill='%23e8573f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · macrostructure: Poster (custom, bespoke) · tone: hushed, nocturnal, tidal · anchor hue: turtle red 30deg
+ * theme: custom (night-sea ink / sand / turtle red) · display Fraunces roman + body Geist + outlier Geist Mono (labels, times)
+ * enrichment: Tier B hand-built SVG (waves, moon, shell) · nav: none (single action) · footer: statement
+ * pre-emit critique: P4 H5 E4 S5 R4 V4 */
+
+:root {
+  /* tokens: every colour and font lives here */
+  --color-night:   oklch(19% 0.045 255);
+  --color-night-2: oklch(25% 0.06 240);
+  --color-sea:     oklch(31% 0.07 225);
+  --color-sea-hi:  oklch(42% 0.08 220);
+  --color-moon:    oklch(95% 0.03 95);
+  --color-sand:    oklch(90% 0.045 85);
+  --color-sand-2:  oklch(82% 0.06 80);
+  --color-ink:     oklch(22% 0.04 255);
+  --color-ink-soft:oklch(40% 0.04 250);
+  --color-red:     oklch(66% 0.19 33);
+  --color-red-deep:oklch(52% 0.2 30);
+  --color-text:    oklch(93% 0.02 90);
+  --color-text-dim:oklch(78% 0.03 230);
+  --color-focus:   oklch(92% 0.1 95);
+
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body:    "Geist", ui-sans-serif, "Segoe UI", sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4.5rem;
+  --space-2xl: 7rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+html { background: var(--color-night); scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-night);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-style: normal; font-weight: 300; line-height: 1; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ---------- Button (the one action) ---------- */
+.btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0 2rem;
+  border: 0; border-radius: 999px;
+  background: var(--color-red);
+  color: var(--color-night);
+  font: 600 1.0625rem/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+.btn:hover, .btn.is-hover { background: oklch(72% 0.18 38); transform: translateY(-2px); }
+.btn:active, .btn.is-active { transform: translateY(1px); background: var(--color-red-deep); color: var(--color-moon); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn .arrow { display: inline-block; transition: transform var(--dur) var(--ease-out); }
+.btn:hover .arrow { transform: translateY(3px); }
+
+/* ---------- 1. Poster / hero ---------- */
+.poster {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  padding: var(--space-md) var(--gutter) 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 78% 24%, oklch(30% 0.08 235 / 0.8), transparent 70%),
+    linear-gradient(to bottom, var(--color-night) 0%, var(--color-night-2) 62%, var(--color-sea) 100%);
+  overflow: clip;
+}
+.stars {
+  position: absolute; inset: 0; z-index: -1;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, var(--color-moon), transparent),
+    radial-gradient(1px 1px at 21% 31%, var(--color-moon), transparent),
+    radial-gradient(1.5px 1.5px at 34% 8%, var(--color-moon), transparent),
+    radial-gradient(1px 1px at 46% 24%, var(--color-moon), transparent),
+    radial-gradient(1px 1px at 58% 11%, var(--color-moon), transparent),
+    radial-gradient(1.5px 1.5px at 66% 36%, var(--color-moon), transparent),
+    radial-gradient(1px 1px at 91% 9%, var(--color-moon), transparent),
+    radial-gradient(1px 1px at 14% 44%, var(--color-moon), transparent),
+    radial-gradient(1.5px 1.5px at 88% 41%, var(--color-moon), transparent),
+    radial-gradient(1px 1px at 52% 40%, var(--color-moon), transparent);
+  opacity: 0.7;
+}
+.moon {
+  position: absolute; z-index: -1;
+  top: clamp(4.5rem, 11vh, 8rem);
+  right: clamp(1.5rem, 9vw, 9rem);
+  width: clamp(5.5rem, 15vw, 13rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, var(--color-moon), oklch(85% 0.05 95) 70%);
+  box-shadow: 0 0 0 1px oklch(95% 0.03 95 / 0.2), 0 0 90px 20px oklch(80% 0.08 230 / 0.28);
+}
+.moon::after { /* a few maria */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle at 60% 30%, oklch(80% 0.04 90 / 0.55) 0 9%, transparent 10%),
+    radial-gradient(circle at 34% 62%, oklch(80% 0.04 90 / 0.5) 0 13%, transparent 14%),
+    radial-gradient(circle at 68% 68%, oklch(80% 0.04 90 / 0.4) 0 6%, transparent 7%);
+}
+
+.poster__top {
+  white-space: nowrap;
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);
+  color: var(--color-text-dim);
+}
+.poster__top .date { color: var(--color-text); }
+
+.poster__title {
+  margin-top: auto;
+  padding-top: var(--space-xl);
+  position: relative; z-index: 1;
+}
+.poster__title h1 {
+  font-size: clamp(5.25rem, 33vw, 17rem);
+  letter-spacing: -0.045em;
+  line-height: 0.84;
+  color: var(--color-sand);
+  font-variation-settings: "opsz" 144;
+}
+.poster__title h1 span { display: block; }
+.poster__title h1 span + span { margin-left: 0.18em; }
+.poster__kicker {
+  margin-bottom: var(--space-md);
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+/* the water rises over the lower part of the title */
+.sea {
+  position: relative; z-index: 2;
+  margin: calc(var(--sea-overlap) * -1) calc(var(--gutter) * -1) 0;
+  --sea-overlap: clamp(1rem, 3.4vw, 3.25rem);
+  padding: calc(var(--sea-overlap) + 1.25rem) var(--gutter) var(--space-lg);
+  background: linear-gradient(to bottom, oklch(31% 0.07 225 / 0.78) 0, var(--color-sea) 4.5rem, var(--color-night-2) 100%);
+}
+.sea__waves {
+  position: absolute; left: 0; top: -1.6rem; width: 100%; height: 3.2rem;
+  overflow: hidden; pointer-events: none;
+}
+.sea__waves svg { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: drift 26s linear infinite; }
+.sea__waves svg:nth-child(2) { top: 0.5rem; opacity: 0.55; animation-duration: 38s; animation-direction: reverse; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+.sea__grid {
+  display: grid; gap: var(--space-md);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+.facts { display: grid; gap: var(--space-xs); }
+.facts .when {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--color-moon);
+}
+.facts .where { color: var(--color-text-dim); }
+.sea__cta { display: grid; gap: var(--space-xs); justify-items: start; }
+.sea__cta small { color: var(--color-text-dim); font-size: 0.9375rem; }
+
+/* turtle shell breaking the surface */
+.turtle {
+  position: absolute; right: clamp(1rem, 12vw, 12rem); top: calc(var(--sea-overlap) * -0.18 - 2.1rem);
+  width: clamp(4.5rem, 10vw, 8rem); height: auto; z-index: 3;
+}
+.reflection {
+  position: absolute; right: clamp(2.2rem, 11vw, 11rem); top: 1.2rem;
+  width: clamp(3rem, 7vw, 6rem); display: grid; gap: 7px; justify-items: center; opacity: 0.8;
+  pointer-events: none;
+}
+.reflection i { display: block; height: 2px; border-radius: 2px; background: var(--color-moon); }
+.reflection i:nth-child(1) { width: 100%; }
+.reflection i:nth-child(2) { width: 78%; opacity: 0.8; }
+.reflection i:nth-child(3) { width: 56%; opacity: 0.6; }
+.reflection i:nth-child(4) { width: 34%; opacity: 0.4; }
+.reflection i:nth-child(5) { width: 16%; opacity: 0.25; }
+
+@media (min-width: 900px) {
+  .poster { padding-top: var(--space-lg); }
+  .sea__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-xl); }
+  .sea__cta { justify-items: end; text-align: right; }
+}
+
+/* ---------- 2. The film (sand) ---------- */
+.beach {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  padding: var(--space-2xl) var(--gutter) var(--space-2xl);
+  position: relative;
+}
+.beach::before { /* tide line where water met sand */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px;
+  background:
+    radial-gradient(circle at 14px 0, var(--color-night-2) 13px, transparent 14px) 0 0 / 28px 14px repeat-x;
+}
+.wrap { max-width: 78rem; margin-inline: auto; }
+.film {
+  display: grid; gap: var(--space-lg);
+  grid-template-columns: minmax(0, 1fr);
+}
+.film h2 {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 300; letter-spacing: -0.035em; line-height: 0.95;
+}
+.film h2 em { font-style: normal; font-weight: 600; color: var(--color-red-deep); }
+.film__meta {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+  margin-top: var(--space-sm);
+  color: var(--color-ink-soft);
+}
+.film__text { display: grid; gap: var(--space-sm); max-width: 38rem; font-size: 1.1875rem; line-height: 1.6; }
+.film__text strong { font-weight: 600; }
+
+.rules {
+  list-style: none; margin: var(--space-xl) 0 0; padding: 0;
+  display: grid; gap: 0; grid-template-columns: minmax(0, 1fr);
+  border-top: 2px solid var(--color-ink);
+}
+.rules li {
+  display: grid; gap: 0.35rem; padding: var(--space-md) 0;
+  border-bottom: 1px solid oklch(22% 0.04 255 / 0.28);
+}
+.rules .label { color: var(--color-red-deep); }
+.rules .big { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+.rules p { color: var(--color-ink-soft); max-width: 34ch; }
+
+@media (min-width: 900px) {
+  .film { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: end; }
+  .rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rules li { padding: var(--space-md) var(--space-md) var(--space-md) 0; border-bottom: 0; border-right: 1px solid oklch(22% 0.04 255 / 0.28); }
+  .rules li + li { padding-left: var(--space-md); }
+  .rules li:last-child { border-right: 0; }
+}
+
+/* ---------- 3. The evening ---------- */
+.evening {
+  background: var(--color-night-2);
+  padding: var(--space-2xl) var(--gutter);
+}
+.evening h2 { font-size: clamp(2.25rem, 5vw, 4rem); letter-spacing: -0.03em; color: var(--color-sand); }
+.timeline {
+  list-style: none; margin: var(--space-lg) 0 0; padding: 0;
+  display: grid; gap: var(--space-md);
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+}
+.timeline li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-sm); align-items: baseline; padding-top: var(--space-sm); border-top: 1px solid oklch(78% 0.03 230 / 0.35); }
+.timeline time { font-family: var(--font-mono); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 500; color: var(--color-red); font-variant-numeric: tabular-nums; }
+.timeline p { color: var(--color-text); }
+.timeline p span { display: block; color: var(--color-text-dim); font-size: 0.9375rem; }
+@media (min-width: 900px) {
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+}
+
+/* ---------- 4. Reserve ---------- */
+.reserve {
+  background: linear-gradient(to bottom, var(--color-night-2), var(--color-night));
+  padding: var(--space-2xl) var(--gutter) var(--space-2xl);
+  scroll-margin-top: 0;
+}
+.reserve__grid { display: grid; gap: var(--space-xl); grid-template-columns: minmax(0, 1fr); }
+.reserve h2 { font-size: clamp(2.75rem, 7vw, 5.5rem); letter-spacing: -0.035em; color: var(--color-sand); line-height: 0.95; }
+.reserve__lede { margin-top: var(--space-md); max-width: 32ch; font-size: 1.1875rem; color: var(--color-text); }
+.form { display: grid; gap: var(--space-md); align-content: start; }
+.field { display: grid; gap: 0.5rem; }
+.field label { color: var(--color-text-dim); }
+.field input {
+  width: 100%; min-height: 3.5rem; padding: 0 1rem;
+  font: 400 1.0625rem/1 var(--font-body);
+  color: var(--color-moon);
+  background: oklch(25% 0.06 240 / 0.6);
+  border: 1.5px solid oklch(78% 0.03 230 / 0.55);
+  border-radius: 0.75rem;
+  transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+.field input:hover { border-color: var(--color-text-dim); }
+.field input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-focus); }
+.field input[aria-invalid="true"] { border-color: var(--color-red); }
+.field .err { color: var(--color-red); font-size: 0.9375rem; min-height: 0; }
+.field .err:empty { display: none; }
+.form__row { display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+.form__note { color: var(--color-text-dim); font-size: 0.9375rem; max-width: 44ch; }
+.form [type="submit"] { justify-self: start; }
+.confirm {
+  display: none; padding: var(--space-md); border-radius: 0.75rem;
+  border: 1.5px solid var(--color-sand-2); background: oklch(25% 0.06 240 / 0.6);
+}
+.confirm h3 { font-size: 1.75rem; font-weight: 600; color: var(--color-sand); margin-bottom: 0.5rem; }
+.reserve.is-done .form form { display: none; }
+.reserve.is-done .confirm { display: block; }
+@media (min-width: 640px) { .form__row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+@media (min-width: 900px) { .reserve__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); } }
+
+/* ---------- Footer: a statement ---------- */
+.foot {
+  background: var(--color-night);
+  padding: var(--space-xl) var(--gutter) var(--space-lg);
+  border-top: 1px solid oklch(78% 0.03 230 / 0.2);
+}
+.foot__line { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.5rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 24ch; color: var(--color-sand); }
+.foot__meta { margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--color-text-dim); }
+
+/* ---------- Reveal + reduced motion ---------- */
+.rise { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.rise.in { opacity: 1; transform: none; }
+.js-off .rise { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sea__waves svg { animation: none; }
+  .rise { transition: opacity 150ms linear; transform: none; }
+  .btn, .btn .arrow { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="poster" id="top">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+
+  <div class="poster__top label">
+    <span>Cineclub Amposta</span>
+    <span class="date">Sat 19 July</span>
+  </div>
+
+  <div class="poster__title">
+    <p class="poster__kicker">One night, one film, and a screen on the sand.</p>
+    <h1><span>Low</span><span>Tide</span></h1>
+  </div>
+
+  <div class="sea">
+    <div class="sea__waves" aria-hidden="true">
+      <svg viewBox="0 0 1200 52" preserveAspectRatio="none"><path d="M0 26 C100 6 200 6 300 26 S500 46 600 26 S800 6 900 26 S1100 46 1200 26 V52 H0Z" fill="oklch(31% 0.07 225)"/></svg>
+      <svg viewBox="0 0 1200 52" preserveAspectRatio="none"><path d="M0 26 C100 46 200 46 300 26 S500 6 600 26 S800 46 900 26 S1100 6 1200 26 V52 H0Z" fill="oklch(42% 0.08 220)"/></svg>
+    </div>
+
+    <svg class="turtle" viewBox="0 0 120 56" aria-hidden="true" focusable="false">
+      <path d="M4 52 A56 50 0 0 1 116 52 Z" fill="oklch(60% 0.2 30)"/>
+      <path d="M22 52 Q60 30 98 52 M40 52 Q60 40 80 52" fill="none" stroke="oklch(40% 0.17 28)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M60 4 V24 M34 16 L48 28 M86 16 L72 28" fill="none" stroke="oklch(40% 0.17 28)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M108 44 q12 -2 10 -12 q-9 2 -10 12z" fill="oklch(60% 0.2 30)"/>
+    </svg>
+    <div class="reflection" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="sea__grid">
+      <div class="facts">
+        <p class="when">Doors 20:30 &middot; Film 22:00</p>
+        <p class="where">Platja del Trabucador, Delta de l&rsquo;Ebre</p>
+      </div>
+      <div class="sea__cta">
+        <a class="btn" href="#reserve">Reserve a place <span class="arrow" aria-hidden="true">&darr;</span></a>
+        <small>Free entry. 300 places.</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="beach" aria-labelledby="film-h">
+    <div class="wrap">
+      <div class="film">
+        <div class="rise">
+          <p class="label" style="color: var(--color-red-deep)">The film</p>
+          <h2 id="film-h" style="margin-top: var(--space-sm)">The <em>Red</em> Turtle</h2>
+          <p class="film__meta label"><span>2016</span><span>80 min</span><span>No dialogue</span></p>
+        </div>
+        <div class="film__text rise">
+          <p>A castaway, a small island and a red turtle. The story is told without a single spoken line, so it plays the same in Catalan, Spanish or any other language, and the sea and the wind fill in the rest.</p>
+          <p>We will run it after dark, on the beach itself. <strong>Bring your own blanket.</strong></p>
+        </div>
+      </div>
+
+      <ul class="rules rise">
+        <li>
+          <span class="label">Entry</span>
+          <span class="big">Free</span>
+          <p>No ticket price, but you need to register to get in.</p>
+        </li>
+        <li>
+          <span class="label">Places</span>
+          <span class="big">300</span>
+          <p>Registration is required to secure a place.</p>
+        </li>
+        <li>
+          <span class="label">Bring</span>
+          <span class="big">A blanket</span>
+          <p>The seats are the sand. Bring your own blanket.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="evening" aria-labelledby="eve-h">
+    <div class="wrap">
+      <h2 id="eve-h" class="rise">The evening</h2>
+      <ol class="timeline rise">
+        <li><time datetime="20:30">20:30</time><p>Doors open<span>Find your spot on the sand.</span></p></li>
+        <li><time datetime="22:00">22:00</time><p>The film begins<span>The Red Turtle, 80 minutes.</span></p></li>
+        <li><time datetime="23:20">~23:20</time><p>Credits<span>Calculated from the 80 minute running time.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="res-h">
+    <div class="wrap reserve__grid">
+      <div class="rise">
+        <p class="label" style="color: var(--color-red)">Registration required</p>
+        <h2 id="res-h" style="margin-top: var(--space-sm)">Save your place on the sand</h2>
+        <p class="reserve__lede">Free entry, 300 places. Sat 19 July, doors 20:30.</p>
+      </div>
+
+      <div class="form rise">
+        <form id="reserve-form" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <label class="label" for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+              <p class="err" id="name-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label class="label" for="places">Places</label>
+              <input id="places" name="places" type="number" inputmode="numeric" min="1" value="1" required aria-describedby="places-err">
+              <p class="err" id="places-err" role="alert"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+            <p class="err" id="email-err" role="alert"></p>
+          </div>
+          <button class="btn" type="submit">Reserve a place</button>
+          <p class="form__note">Organised by Cineclub Amposta. Bring your own blanket.</p>
+        </form>
+        <div class="confirm" role="status" tabindex="-1" id="confirm">
+          <h3>You are on the list.</h3>
+          <p id="confirm-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__line">The sea goes out. The film comes in.</p>
+  <p class="foot__meta label">
+    <span>Organised by Cineclub Amposta</span>
+    <span>Platja del Trabucador, Delta de l&rsquo;Ebre</span>
+    <span>Sat 19 July</span>
+  </p>
+</footer>
+
+<script>
+(function () {
+  var doc = document.documentElement;
+
+  // Reveal on scroll (content stays visible without JS or when motion is reduced)
+  var items = document.querySelectorAll('.rise');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || calm) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // Registration form.
+  // NOTE: no backend was specified. Wire `ENDPOINT` to the club's registration service;
+  // until then the form validates locally and shows the confirmation state only.
+  var ENDPOINT = null;
+  var form = document.getElementById('reserve-form');
+  var section = document.getElementById('reserve');
+
+  function setErr(input, msg) {
+    var out = document.getElementById(input.id + '-err');
+    out.textContent = msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = form.elements.name, email = form.elements.email, places = form.elements.places;
+    var bad = null;
+    setErr(name, ''); setErr(email, ''); setErr(places, '');
+    if (!name.value.trim()) { setErr(name, 'Tell us who to put on the list.'); bad = bad || name; }
+    if (!email.validity.valid || !email.value.trim()) { setErr(email, 'Enter an email address we can confirm to.'); bad = bad || email; }
+    var n = parseInt(places.value, 10);
+    if (!(n >= 1)) { setErr(places, 'At least 1 place.'); bad = bad || places; }
+    if (bad) { bad.focus(); return; }
+
+    var payload = { name: name.value.trim(), email: email.value.trim(), places: n };
+    var done = function () {
+      document.getElementById('confirm-text').textContent =
+        payload.name + ', we have your request for ' + payload.places + (payload.places === 1 ? ' place' : ' places') +
+        '. Sat 19 July, doors 20:30, film at 22:00. Bring your own blanket.';
+      section.classList.add('is-done');
+      document.getElementById('confirm').focus();
+    };
+    if (ENDPOINT) {
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); done(); })
+        .catch(function () { setErr(email, 'Could not send your registration. Please try again.'); email.focus(); });
+    } else {
+      done();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "winner": "B",
+  "confidence": "low",
+  "reason": "A has the more distinctive point of view (the table-timeline illustration and green/rust palette), but its desktop benefits rows are progressively indented so they read as misaligned, and its 'how it works' is not named as such. B covers every brief item plainly, with labelled sections, full nav, reassurance copy under the CTA and a consistently polished, scannable layout that suits busy, sceptical owners.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 3, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 5, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "Desktop benefits rows are stepped right (2nd and 3rd rows indented), so headings and body text no longer line up",
+      "Three-step section is titled 'Ready before this weekend's service' with no 'How it works' label",
+      "Header nav has only Pricing; no route to benefits or how-it-works",
+      "Pricing card body text and footer text are small at desktop"
+    ],
+    "B": [
+      "Desktop pricing cards occupy only two-thirds of the width, leaving an empty right column",
+      "At 390 px the hero schedule card cramps: stat labels and row details wrap awkwardly ('walk-ins / seated', 'booked by / phone')",
+      "Benefit cards' large orange headline plus bold subheading duplicates the message and feels generic SaaS-template"
+    ]
+  }
+}

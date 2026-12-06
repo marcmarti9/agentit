@@ -478,11 +478,14 @@ CI covers deterministic contracts including bootstrap/rollback, profiles, capabi
 
 Paired real-agent evaluation is tracked in [issue #29](https://github.com/marcmarti9/agentit/issues/29) and lives in [`evals/paired`](evals/paired/README.md): the same model runs each task with and without Agentit and is graded by acceptance tests it never saw.
 
-The first run (six small coding tasks) found **no quality difference** — both arms passed 27/27 checks — and about **10% more tokens** with Agentit. Those tasks are at the ceiling for a current model, so Agentit makes no quality claim for small bounded coding work; it is designed to stay out of the way there and to pay for itself where domain expertise, long-running work or delegation matter. That part is not yet measured.
+The first run (six small coding tasks) found **no quality difference** — both arms passed 27/27 checks — and about **10% more tokens** with Agentit. Those tasks are at the ceiling for a current model, so Agentit makes no quality claim for small bounded coding work; it is designed to stay out of the way there.
+
+A second, blind-judged run on design and frontend tasks ([`evals/skills-judged`](evals/skills-judged/README.md)) is where skills come in: the Agentit arm chose skills such as `hallmark` and was preferred in **13 of 16** comparisons (clearly for a dashboard and a landing page, not at all for an accessible form), at about **1.7× the tokens**. That is a small, model-judged sample: an encouraging signal for design-led work, not proof. Long-running work and delegation are not yet measured.
 
 See:
 
 - [`evals/paired/README.md`](evals/paired/README.md)
+- [`evals/skills-judged/README.md`](evals/skills-judged/README.md)
 - [`evals/evaluation-plan.md`](evals/evaluation-plan.md)
 - [`evals/results.md`](evals/results.md)
 

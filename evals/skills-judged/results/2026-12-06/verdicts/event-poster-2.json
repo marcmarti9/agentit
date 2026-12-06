@@ -1,0 +1,23 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "B has the stronger poster hero and more refined type, but its single action never appears in the first screen at either width, and its 390 px hero is mostly empty gradient. A puts the date, times, place and 'Reserve a place' above the fold, and its reservation form is visible on the page with labelled, validated fields.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 3, "responsive": 3, "usability": 5},
+    "B": {"fit": 4, "hierarchy": 3, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 3, "usability": 3}
+  },
+  "defects": {
+    "A": [
+      "At 390 px the sun's reflection lines run into the 'Film 22:00' heading",
+      "The wave band crops the lower part of 'Tide' in the hero at both widths, and the red sun/turtle shape looks clipped at the waterline",
+      "The form fields are tightly stacked, with the EMAIL label sitting right against the field above it",
+      "The footer tagline breaks with a one-word orphan ('in.')"
+    ],
+    "B": [
+      "The 'Reserve a place' CTA is not in the first screen at 1440 px or 390 px; it only appears after scrolling past the whole info section",
+      "At 390 px roughly the lower 40% of the first screen is empty gradient before the waves",
+      "The date, doors and film times are missing from the hero; they appear only in the header strip and further down",
+      "The registration form is hidden behind a button toggle, so the visible page shows no form fields"
+    ]
+  }
+}

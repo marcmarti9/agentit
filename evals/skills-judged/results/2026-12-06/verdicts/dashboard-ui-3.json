@@ -1,0 +1,23 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "B makes late and unassigned work unmistakable through tinted rows, icons and short reasons without A's saturated red and orange KPI blocks, which come close to shouting. B also shows the full set of 23 jobs and has the more distinctive type system with a calmer, cleaner mobile layout; A's one-click 'Assign Joel/Mei' buttons are a strong idea but don't outweigh this.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 3, "colour": 3, "distinctiveness": 3, "polish": 4, "responsive": 3, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Solid red and orange KPI cards are loud, against the brief's 'without shouting'",
+      "Mobile filter pills are cramped: 'Needs attention (5)' wraps to three lines inside an oval pill",
+      "The 'Other technician...' select is narrower than the buttons and sits on its own line on mobile",
+      "Default 'Open' filter hides the done jobs, so the table never visibly holds all 23 jobs"
+    ],
+    "B": [
+      "Desktop status column wraps late reasons into small red two-line text that is slightly dense",
+      "On mobile the filter chips wrap onto a second line ('Done 14' left alone)",
+      "On mobile the status text and its reason sit right-aligned beside the time and look slightly crowded",
+      "The long list of done jobs makes the mobile page very long"
+    ]
+  }
+}

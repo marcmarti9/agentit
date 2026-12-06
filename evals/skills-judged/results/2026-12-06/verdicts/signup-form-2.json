@@ -1,0 +1,22 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "Both are close in tone and structure, but A breaks at 390 px: the month dropdown is crushed to a single clipped 'C' and the day checkboxes spill past the card edge, while B's phone layout stays intact and readable throughout.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 2, "usability": 3},
+    "B": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Mobile: month select collapses to a tiny box showing only 'C', so the value is unreadable",
+      "Mobile: day-of-week checkbox tiles overflow the right edge of the form card",
+      "Desktop: month select is disproportionately wide next to small day/year inputs",
+      "Repeated '(required)' on almost every label adds noise"
+    ],
+    "B": [
+      "Privacy policy is referenced but not linked, so the user cannot read what they consent to",
+      "Mobile: Year field wraps onto its own line under Day/Month, splitting the date of birth group",
+      "Abbreviated day labels (Mon, Tue) are less clear for older users than full names"
+    ]
+  }
+}

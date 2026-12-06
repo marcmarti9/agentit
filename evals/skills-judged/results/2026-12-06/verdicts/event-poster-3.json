@@ -1,0 +1,23 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "B is the more beautiful, poster-like piece, but it never shows the one required action until the bottom of the page: there is no Reserve button in the hero, and its 390 px first screen is mostly empty sky. A puts a clear 'Reserve a place' button on the first screen at both widths and backs it with an accessible, validated form, while still feeling like an event of its own.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 4, "usability": 5},
+    "B": {"fit": 4, "hierarchy": 3, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 3, "usability": 3}
+  },
+  "defects": {
+    "A": [
+      "Doors and film times appear twice side by side (big numerals and again as labels on the tide chart), which is redundant",
+      "Sun disc is clipped at the right edge on desktop and mobile; the stripe reflection below it feels detached from the rest of the layout",
+      "The film's year, length and dialogue line is small, low-contrast text"
+    ],
+    "B": [
+      "No call to action above the fold; 'Reserve a place' appears only in the last section",
+      "The 390 px first screen is mostly empty sky; the title is small and the date and details are pushed far down",
+      "The gradient fade on 'Tide' makes the lower half of the title low-contrast",
+      "Form validation only moves focus to the field, with no visible error message or aria-invalid; the success message is not focused when it appears",
+      "Small monospace labels (WHERE, FILM, etc.) and the 'Registration is required' note on the red block are low-contrast"
+    ]
+  }
+}

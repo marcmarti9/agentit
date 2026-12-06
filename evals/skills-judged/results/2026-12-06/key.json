@@ -1,0 +1,114 @@
+{
+  "dashboard-ui-1": {
+    "task": "dashboard-ui",
+    "A": "base:base-1",
+    "B": "agentit:agentit-1",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "dashboard-ui-2": {
+    "task": "dashboard-ui",
+    "A": "base:base-2",
+    "B": "agentit:agentit-1",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "dashboard-ui-3": {
+    "task": "dashboard-ui",
+    "A": "base:base-1",
+    "B": "agentit:agentit-2",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "dashboard-ui-4": {
+    "task": "dashboard-ui",
+    "A": "agentit:agentit-2",
+    "B": "base:base-2",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "event-poster-1": {
+    "task": "event-poster",
+    "A": "base:base-1",
+    "B": "agentit:agentit-1",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "event-poster-2": {
+    "task": "event-poster",
+    "A": "agentit:agentit-1",
+    "B": "base:base-2",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "event-poster-3": {
+    "task": "event-poster",
+    "A": "agentit:agentit-2",
+    "B": "base:base-1",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "event-poster-4": {
+    "task": "event-poster",
+    "A": "base:base-2",
+    "B": "agentit:agentit-2",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "landing-saas-1": {
+    "task": "landing-saas",
+    "A": "base:base-1",
+    "B": "agentit:agentit-1",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "landing-saas-2": {
+    "task": "landing-saas",
+    "A": "base:base-2",
+    "B": "agentit:agentit-1",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  },
+  "landing-saas-3": {
+    "task": "landing-saas",
+    "A": "agentit:agentit-2",
+    "B": "base:base-1",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "landing-saas-4": {
+    "task": "landing-saas",
+    "A": "agentit:agentit-2",
+    "B": "base:base-2",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "signup-form-1": {
+    "task": "signup-form",
+    "A": "agentit:agentit-1",
+    "B": "base:base-1",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "signup-form-2": {
+    "task": "signup-form",
+    "A": "agentit:agentit-1",
+    "B": "base:base-2",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "signup-form-3": {
+    "task": "signup-form",
+    "A": "agentit:agentit-2",
+    "B": "base:base-1",
+    "A_arm": "agentit",
+    "B_arm": "base"
+  },
+  "signup-form-4": {
+    "task": "signup-form",
+    "A": "base:base-2",
+    "B": "agentit:agentit-2",
+    "A_arm": "base",
+    "B_arm": "agentit"
+  }
+}

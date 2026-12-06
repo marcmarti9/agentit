@@ -50,6 +50,21 @@ def _skip_symlink_tests_without_privilege() -> None:
     os.symlink = symlink
 
 
+def _use_canonical_temp_dir() -> None:
+    """Give fixtures one spelling of the temporary directory.
+
+    Windows may hand out TEMP as an 8.3 short path (``RUNNER~1``) while resolved
+    paths use the long name (``runneradmin``). Containment checks under test
+    compare the two, so fixtures created under the short spelling look like they
+    escape their own root.
+    """
+    canonical = os.path.realpath(tempfile.gettempdir())
+    tempfile.tempdir = canonical
+    for name in ("TMPDIR", "TEMP", "TMP"):
+        if name in os.environ:
+            os.environ[name] = canonical
+
+
 def _load(loader: unittest.TestLoader, target: str) -> unittest.TestSuite:
     path = ROOT / target
     if path.is_dir():
@@ -65,6 +80,7 @@ def main(argv: list[str] | None = None) -> int:
         return subprocess.call([sys.executable, "-X", "utf8", str(Path(__file__).resolve()), *args], cwd=ROOT)
     os.chdir(ROOT)
     sys.path.insert(0, str(ROOT))
+    _use_canonical_temp_dir()
     _skip_symlink_tests_without_privilege()
     loader = unittest.TestLoader()
     suite = unittest.TestSuite(_load(loader, target) for target in (args or SUITES))

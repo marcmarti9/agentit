@@ -82,6 +82,7 @@ class MaintenanceTests(unittest.TestCase):
                 self.assertEqual(0o755, (project / 'skills/humanizer/scripts/never-run.sh').stat().st_mode & 0o777)
             self.assertEqual(b'Shared checklist\n', (project / 'references/fixture-check.md').read_bytes())
 
+    @unittest.skipIf(os.name == 'nt', 'the hook is a POSIX shell script; "bash" on Windows may be WSL or Git Bash with different path rules')
     def test_optional_compaction_hook_does_not_invoke_model_or_rewrite_memory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

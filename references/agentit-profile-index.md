@@ -10,32 +10,33 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 
 | Profile | Use for | Skills incl. inherited | Body bytes | Estimated tokens |
 | --- | --- | ---: | ---: | ---: |
-| [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 15968 | ~3993 |
-| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 507956 | ~127004 |
-| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 239127 | ~59789 |
-| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 242358 | ~60597 |
-| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 157370 | ~39351 |
-| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 214416 | ~53616 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 99856 | ~24968 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 656989 | ~164270 |
-| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 281001 | ~70257 |
-| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 169213 | ~42309 |
-| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 243415 | ~60866 |
-| [growth](#growth) | Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach. | 30 | 221896 | ~55486 |
-| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 273708 | ~68442 |
-| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 258188 | ~64558 |
-| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250756 | ~62696 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 128381 | ~32101 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 406 | 3932853 | ~983365 |
-| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121158 | ~30295 |
-| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155299 | ~38830 |
-| [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 809341 | ~202357 |
-| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 564190 | ~141069 |
-| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 466705 | ~116705 |
-| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 203846 | ~50968 |
-| [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 303985 | ~76007 |
-| [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 49408 | ~12356 |
-| [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 64641 | ~16163 |
+| [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 15993 | ~3999 |
+| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 507981 | ~127010 |
+| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 239152 | ~59795 |
+| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 242383 | ~60603 |
+| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 157395 | ~39357 |
+| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 214441 | ~53622 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 99881 | ~24974 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 657014 | ~164276 |
+| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 281026 | ~70263 |
+| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 169238 | ~42315 |
+| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 243440 | ~60872 |
+| [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 30 | 221921 | ~55492 |
+| [social](#social) | Social posts, Reels and stories. | 47 | 338838 | ~84725 |
+| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 273733 | ~68448 |
+| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 258213 | ~64564 |
+| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250781 | ~62702 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 128406 | ~32107 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 419 | 3993025 | ~998411 |
+| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121183 | ~30301 |
+| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155324 | ~38836 |
+| [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 809366 | ~202363 |
+| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 564215 | ~141075 |
+| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 466730 | ~116711 |
+| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 203871 | ~50974 |
+| [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 304010 | ~76013 |
+| [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 49433 | ~12362 |
+| [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 64666 | ~16169 |
 
 ## Profile contents
 
@@ -376,7 +377,7 @@ Inspect metadata: `agentit skills candidates --profile research`. Use `--direct`
 
 ## growth
 
-Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach.
+Plan marketing, SEO, campaigns, lead intelligence and outreach.
 
 Inherits: [product](#product).
 
@@ -393,6 +394,32 @@ Inspect metadata: `agentit skills candidates --profile growth`. Use `--direct` t
 - [investor-outreach](../vendor/ecc/skills/investor-outreach/SKILL.md) — Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising. Use when the user wants outreach to angels, VCs, strategic investors, or accelerators and needs concise, personalized, investor-facing messaging.
 - [social-publisher](../vendor/ecc/skills/social-publisher/SKILL.md) — Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. Use when the user wants to publish to X, LinkedIn, Instagram, Facebook Pages, TikTok, Discord, Telegram, YouTube, Reddit, WordPress, or Pinterest — or when managing campaigns, uploading media, or monitoring post delivery status.
 - [x-api](../vendor/ecc/skills/x-api/SKILL.md) — X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. Covers OAuth auth patterns, rate limits, and platform-native content posting. Use when the user wants to interact with X programmatically.
+
+## social
+
+Social posts, Reels and stories.
+
+Inherits: [growth](#growth).
+
+Inspect metadata: `agentit skills candidates --profile social`. Use `--direct` to omit inherited skills.
+
+- [ig-plan](../skills/ig-plan/SKILL.md) — Build the week on Instagram - what to post, which format, when, and who to engage with. Use when the user says "plan my week", "what should I post", "content calendar", "I have nothing to post about", or wants a posting schedule and an engagement list.
+- [ig-reel](../skills/ig-reel/SKILL.md) — Write an Instagram Reel from a raw idea - hook options off 26 formulas, the spoken script, the on-screen text, and a timed beat sheet - in the user's own voice and scored before they shoot it. Use whenever the user wants a Reel, a short-form video script, a hook, a voiceover, "make a reel about X", "what should I say in this video", or is about to record and does not have the first line yet.
+- [ig-caption](../skills/ig-caption/SKILL.md) — Write the Instagram caption - the line that survives the "... more" cut, the body, the single ask, the search terms and the three hashtags - and lint it before it goes out. Use when the user says "write the caption", "caption this", "what do I put in the description", has a reel or a carousel ready and needs the text, or asks about hashtags.
+- [ig-carousel](../skills/ig-carousel/SKILL.md) — Build an Instagram carousel - the cover that earns the swipe, slide-by-slide copy, and the 1080x1350 files to upload. Use when the user says "carousel", "slides", "swipe post", "turn this into a carousel", or has a list-shaped or step-shaped idea that would die as a single image.
+- [ig-story](../skills/ig-story/SKILL.md) — Write the day's Instagram Stories - the frame-by-frame sequence, which stickers to use where, and the one that moves people into the DMs. Use when the user says "stories", "what do I post on my story", "story sequence", "poll idea", "I have nothing to story about", or wants to sell something without making a post about it.
+- [ig-profile](../skills/ig-profile/SKILL.md) — Score an Instagram profile out of 100 against a 12-part rubric and rewrite the parts that lose points - name field, bio, link, highlights, pinned three, grid. Use when the user says "optimize my profile", "fix my bio", "score my Instagram", "why don't people follow me", or pastes their profile and asks how it reads.
+- [ig-comment](../skills/ig-comment/SKILL.md) — Write comments on other people's Instagram posts and reels that read as a person with an opinion, not a bot. Use when the user pastes a post or a reel and wants a comment, says "comment on this", "engage with this", "what do I say here", or wants a batch for their daily engagement round.
+- [ig-reply](../skills/ig-reply/SKILL.md) — Handle the comments under the user's own reels and posts - draft replies to the ones worth answering, sorted by which ones are. Use when the user pastes their comments, says "reply to these", "handle my comments", "someone said X on my reel", or is dealing with a critic, a hater or a lead in the comments.
+- [ig-dm](../skills/ig-dm/SKILL.md) — Write Instagram DMs that get replies - the keyword delivery, the first message to someone who engaged, the collab pitch, and the two follow-ups. Use when the user says "DM this person", "what do I send them", "outreach message", "how do I follow up", "pitch this brand", or is reaching out to someone specific.
+- [ig-repurpose](../skills/ig-repurpose/SKILL.md) — Turn one long asset - a YouTube video, podcast, livestream, newsletter, blog post or client call - into a week of reels and carousels. Use when the user says "repurpose this", "turn this into reels", "I have a video/podcast/ transcript", "cut this up", or pastes something long and wants it on Instagram.
+- [ig-audit](../skills/ig-audit/SKILL.md) — Post-mortem on what the user has already posted - which reels actually worked, why, and what to stop making. Use when the user pastes their Instagram insights or past posts and asks "what's working", "why did this flop", "read my analytics", "audit my content", or wants to know what to do more of.
+- [ig-viral](../skills/ig-viral/SKILL.md) — Go and find the reels that are actually working right now in the user's niche, rank them by how far each beat its own account, name the hook formula each one used, and turn that into a swipe file they can shoot from. Use when the user says "find viral videos", "what's working right now", "what are people posting in my niche", "reverse engineer this account", "build me a swipe file", "why is this reel doing numbers", or asks what to make next and has no evidence to answer with.
+- [ig-human](../skills/ig-human/SKILL.md) — Strip the machine fingerprint out of any draft - em dashes, AI slop words, invisible watermark characters - and score it against a five-check detection panel before it goes out. Use whenever text needs to sound human, when the user says humanize, "does this sound like AI", "remove the em dashes", "de-slop this", "this sounds like ChatGPT", or before any caption, script, comment, reply or DM is shown to the user.
+- [brand-voice](../vendor/ecc/skills/brand-voice/SKILL.md) — Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes.
+- [humanizer](../skills/humanizer/SKILL.md) — Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's "Signs of AI writing."
+- [santa-method](../vendor/ecc/skills/santa-method/SKILL.md) — Multi-agent adversarial verification: two independent reviewers with the same rubric must both pass before output ships, with a fix-and-re-review convergence loop and human escalation cap. Use when gating publishing, production deploys, compliance or brand-sensitive content, or hallucination-prone claims before they ship.
+- [remotion-video-engineering](../skills/remotion-video-engineering/SKILL.md) — Engineer, create, upgrade, preview, render, and verify an explicitly selected Remotion workflow or project. Use for composition structure, deterministic frame timing, assets, fonts, editable props, Studio/render workflows, maps, captions, multimedia, Remotion-backed product architecture, and version-safe upgrades. Do not use merely because a task mentions video, animation, React, or motion.
 
 ## agency
 
@@ -502,7 +529,7 @@ Inspect metadata: `agentit skills candidates --profile artifacts`. Use `--direct
 
 Inspect the complete canonical inventory only when explicitly needed; never auto-activate.
 
-Inherits: [core](#core), [frontend](#frontend), [backend](#backend), [supabase](#supabase), [product](#product), [executive](#executive), [writing](#writing), [design](#design), [mobile](#mobile), [release](#release), [research](#research), [growth](#growth), [agency](#agency), [data](#data), [security](#security), [artifacts](#artifacts), [design-review](#design-review), [video](#video), [languages](#languages), [engineering](#engineering), [agent-systems](#agent-systems), [infrastructure](#infrastructure), [operations](#operations), [healthcare](#healthcare), [financial-protocols](#financial-protocols).
+Inherits: [core](#core), [frontend](#frontend), [backend](#backend), [supabase](#supabase), [product](#product), [executive](#executive), [writing](#writing), [design](#design), [mobile](#mobile), [release](#release), [research](#research), [growth](#growth), [social](#social), [agency](#agency), [data](#data), [security](#security), [artifacts](#artifacts), [design-review](#design-review), [video](#video), [languages](#languages), [engineering](#engineering), [agent-systems](#agent-systems), [infrastructure](#infrastructure), [operations](#operations), [healthcare](#healthcare), [financial-protocols](#financial-protocols).
 
 Inspect metadata: `agentit skills candidates --profile all`. Use `--direct` to omit inherited skills.
 

@@ -29,7 +29,8 @@ In chats use an authorized file/repository reader. Scan profile purposes, inspec
 | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | `mobile` |
 | Prepare CI, migrations, security gates, launch and operational readiness. | `release` |
 | Investigate current sources, competitors and scientific literature; check evidence quality. | `research` |
-| Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach. | `growth` |
+| Plan marketing, SEO, campaigns, lead intelligence and outreach. | `growth` |
+| Social posts, Reels and stories. | `social` |
 | Deliver client product/growth work with implementation and Git handoffs. | `agency` |
 | Analyze data, build pipelines, work with databases and machine learning. | `data` |
 | Investigate vulnerabilities, threat models, dependency risks and hardening. | `security` |

@@ -20,6 +20,8 @@ For an actionable visual/copy second opinion choose `design-critique` or the Imp
 
 For an existing AI-generic screen requiring implementation changes, choose `unslop` as the primary visual-remediation workflow instead of stacking other broad taste workflows. New UI needs a greenfield design owner; native iOS/Android needs platform-aware design; prose uses `humanizer` or `stop-slop`. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Unslop's canonical optional scripts do not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
 
+For text that must not sound machine-written choose one primary pass: `ig-human` for Instagram drafts (its scripts measure typography and slop words), or `humanizer` for general prose. Do not run both over the same text by default.
+
 Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `humanizer` or `stop-slop` as alternative editorial passes, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
 
 ## Worker projection contract
@@ -540,7 +542,7 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 
 ## growth
 
-**Use for:** Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach.
+**Use for:** Plan marketing, SEO, campaigns, lead intelligence and outreach. Social media publishing and content live in `social`.
 
 **Skills in this pack:**
 
@@ -555,6 +557,37 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 - `investor-outreach` — Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising. Use when the user wants outreach to angels, VCs, strategic investors, or accelerators and needs concise, personalized, investor-facing messaging.
 - `social-publisher` — Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. Use when the user wants to publish to X, LinkedIn, Instagram, Facebook Pages, TikTok, Discord, Telegram, YouTube, Reddit, WordPress, or Pinterest — or when managing campaigns, uploading media, or monitoring post delivery status.
 - `x-api` — X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. Covers OAuth auth patterns, rate limits, and platform-native content posting. Use when the user wants to interact with X programmatically.
+
+---
+
+## social
+
+**Use for:** running social media accounts (Instagram first, plus TikTok, YouTube Shorts and other short-form video): weekly plan, Reel scripts and hooks, captions, carousels, stories, profile, comments, replies, DMs, repurposing, performance audits and pre-publication review. Every skill here drafts; none publishes, sends, logs in or scrapes. Publishing belongs to a reviewed official integration with human approval.
+
+**Skills in this pack:**
+
+- `ig-plan` — the week on Instagram: what to post, which format, when, and who to engage with.
+- `ig-reel` — Reel from a raw idea: hook options off 26 scored formulas (`hooks.json`, `hookscore.py`), spoken script, on-screen text and timed beat sheet (`beats.py`).
+- `ig-caption` — caption that survives the "… more" cut, one ask, search terms and three hashtags, linted by `caption.py`.
+- `ig-carousel` — cover that earns the swipe, slide-by-slide copy and 1080×1350 files.
+- `ig-story` — the day's story sequence, which sticker goes where and the frame that moves people to DMs.
+- `ig-profile` — score a profile out of 100 on a 12-part rubric and rewrite what loses points.
+- `ig-comment` — comments on other accounts' posts that read as a person with an opinion; never auto-posted.
+- `ig-reply` — triage and draft replies under the account's own posts.
+- `ig-dm` — keyword delivery, first message, collab pitch and two follow-ups; never automated outreach.
+- `ig-repurpose` — turn one long asset (video, podcast, newsletter, call) into a week of Reels and carousels.
+- `ig-audit` — post-mortem on published content and insights: what worked, why, what to stop.
+- `ig-viral` — human-speed research of what works in the niche, ranked by outlier multiple, into a swipe file (`swipe.py`).
+- `ig-human` — strip the machine fingerprint (dashes, slop words, invisible characters) and score the draft (`humanize.py`, `detect.py`).
+- `content-engine` — platform-native systems across TikTok, YouTube, LinkedIn, X and newsletters when the work is multi-platform.
+- `crosspost` — adapt one piece across X, LinkedIn, Threads and Bluesky without identical posts.
+- `brand-voice` — source-derived voice profile reused across posts, captions and replies.
+- `humanizer` — preserve claims and voice while removing generic AI wording; alternative to `ig-human`.
+- `santa-method` — two independent reviewers gate compliance- or brand-sensitive content before it ships.
+- `advertising-video-production` — paid or conversion-goal short videos with proof and controlled variants.
+- `remotion-video-engineering` — programmatic Reel/Short rendering when the account generates video from code.
+- `social-publisher` — third-party (SocialClaw) scheduling across 13 platforms; requires its own trust and credential review before use.
+- `marketing-and-growth` — positioning, channel economics and measurement around the social programme.
 
 ---
 

@@ -55,6 +55,7 @@ profiles:
     - frontend-patterns
     - inherit-legacy-style
     - make-interfaces-feel-better
+    - refine-ui-design
     - motion-advanced
     - motion-foundations
     - motion-patterns
@@ -221,6 +222,7 @@ profiles:
     - design-system
     - accessibility
     - make-interfaces-feel-better
+    - refine-ui-design
     - brand-discovery
     - taste
     - taste-application

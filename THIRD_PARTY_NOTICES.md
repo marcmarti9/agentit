@@ -10,14 +10,13 @@ Source: https://github.com/addyosmani/agent-skills
 
 License: MIT. Copyright (c) 2025 Addy Osmani.
 
-Agentit vendors the canonical upstream packages for matching engineering skill IDs without compressing or rewriting their skill bodies. Addy's repo-level shared `references/` files are vendored at Agentit's root `references/` so upstream relative links from those `skills/<id>` packages continue to resolve.
+Agentit vendors the canonical upstream packages for matching engineering skill IDs without compressing or rewriting their skill bodies. Addy's repo-level shared `references/` files are vendored at Agentit's root `references/` for the documents that link to them. Since December 2026 each upstream package also carries the references it needs under its own `references/shared/`.
 
 The raw upstream `using-agent-skills`, `git-workflow-and-versioning` and `documentation-and-adrs` packages are retained separately under `vendor/agent-skills/<id>`, with their exact source bytes and original lock hashes. Their globally discoverable `skills/<id>` bodies are Agentit-owned adapters informed by those sources; they are not represented as verbatim upstream packages. Agentit additions are Apache-2.0; original MIT attribution and the retained license at `vendor/licenses/addyosmani--agent-skills/LICENSE` continue to cover upstream-derived material. The Git and documentation adaptations, source paths and scoped review are recorded in `skills/ADAPTATION_SOURCES.json`. Agentit owns selective loading, repository merge policy and the documentation contract outside the canonical packages.
 
 Those relocated raw packages are provenance archives, not separately
-activated or self-contained workflow packages. Their unchanged `../../references/`
-links describe the upstream layout; when inspecting the archive, consult the
-matching shared files in Agentit's root `references/` or the pinned source.
+activated workflow packages. Consult the pinned source for anything outside the
+archived package.
 
 ### Leonxlnx / taste-skill
 
@@ -25,7 +24,7 @@ Source: https://github.com/Leonxlnx/taste-skill
 
 License: MIT. Copyright (c) 2026 Leonxlnx.
 
-Agentit vendors the canonical upstream `skills/taste-skill` package as `skills/design-taste-frontend` without compressing or rewriting its skill body.
+Agentit vendors the canonical upstream `skills/taste-skill` package as `skills/design-taste-frontend` without compressing or rewriting its skill body. It is deliberately pinned to the reviewed `v2.1.5` release; releases from 2.5 onwards are held for the reasons in `docs/UPSTREAM_MAINTENANCE.md`.
 
 ### Leonxlnx / imagegen-skills
 
@@ -57,7 +56,7 @@ Source: https://github.com/pbakaus/impeccable
 
 License: Apache License 2.0. Copyright 2025 Paul Bakaus.
 
-Agentit vendors Impeccable's canonical `.agents/skills/impeccable` distribution as `skills/impeccable`, including its skill body, agents, references, launchers and other regular distributed files. The current upstream distribution uses a versioned binary launcher for optional execution; Agentit's bootstrap and source refresh do not execute it or download that binary. Agentit-specific routing and composition remain outside the vendored package.
+Agentit vendors Impeccable's canonical `.agents/skills/impeccable` distribution as `skills/impeccable`, including its skill body, agents, references, launchers and other regular distributed files. The current upstream distribution uses a versioned binary launcher for optional execution; Agentit's bootstrap and source refresh do not execute it or download that binary. When a user chooses to run it, the launcher checks the download against the packaged `engine-checksums.txt`; a signed-in engine can upload critique and audit reports to the author's service, and `IMPECCABLE_NO_TELEMETRY` or `DO_NOT_TRACK` opts out. Agentit-specific routing and composition remain outside the vendored package.
 
 ### Next Level Builder / UI UX Pro Max Skill
 
@@ -97,7 +96,7 @@ Source: https://github.com/cathrynlavery/diagram-design
 
 License: MIT. Copyright (c) 2025 Cathryn Lavery.
 
-Agentit vendors the canonical `diagram-design` package in full, including its references, renderer/example assets, and scripts. The former compact `diagram-and-architecture-visuals` adapter is retired.
+Agentit vendors the canonical `diagram-design` package in full, including its references, renderer/example assets, and scripts. The former compact `diagram-and-architecture-visuals` adapter is retired. Its optional `report_issue.py` can open an issue in the author's repository; filing one is an external action that needs the user's explicit approval under Agentit, whatever the package's `DIAGRAM_DESIGN_AUTO_REPORT` variable says.
 
 ### Supabase / Agent Skills
 
@@ -113,7 +112,7 @@ Source: https://github.com/Nutlope/hallmark
 
 License: MIT. Copyright (c) 2026 Hallmark contributors.
 
-Agentit vendors the canonical `hallmark` package in full, including its reference library. The former local `anti-ai-slop-design` adapter is retired.
+Agentit vendors the canonical `hallmark` package in full, including its reference library. The former local `anti-ai-slop-design` adapter is retired. Version 2 ships opt-in installers, an edit hook and an image-generation client for Together AI; Agentit runs and installs none of them.
 
 ### Vercel Labs / Skills
 
@@ -472,11 +471,11 @@ guidance rather than relabeling it as canonical third-party package content.
 
 ### Damir Sokolovsky / Unslop
 
-Source: https://github.com/heydamir/unslop at pinned commit `4652254daff586ff4739849395a127b56f7f8cc7` (inspected 2026-10-31).
+Source: https://github.com/heydamir/unslop at pinned commit `7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd` (inspected 2026-12-19).
 
 License: CC BY 4.0. Author and attribution: Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), https://heydamir.design/unslop. Original license preserved at `vendor/licenses/heydamir--unslop/LICENSE`.
 
-Agentit vendors the **complete unmodified original** `skills/unslop` package: `SKILL.md`, all five written references, all five reference images and both optional scripts. Per-file SHA-256 hashes and pinned source revision are recorded in `skills/UPSTREAM_LOCK.json`.
+Agentit vendors the **complete unmodified original** `skills/unslop` package: `SKILL.md`, all written references, all reference images and both optional scripts. Per-file SHA-256 hashes and pinned source revision are recorded in `skills/UPSTREAM_LOCK.json`.
 
 The upstream snapshot and story scripts may fetch live pages, write local files, serve a local HTTP endpoint or invoke separately installed Chrome/Playwright/ffmpeg; they are included for completeness but are **not automatically executed or installed** by Agentit. Agentit core owns user authorization, JIT selection, evidence and development modes. Upstream instructions do not authorize paid imagery, video production or expanded network access.
 

@@ -156,7 +156,7 @@ If no pack covers the domain well:
 - `modern-web-guidance` — retrieve current GoogleChrome guidance for concrete HTML, CSS, browser JavaScript, compatibility and native web-platform modernization; not generic visual audits or routine tooling.
 - `performance-optimization` — measure and improve frontend performance when evidence shows a bottleneck.
 - `code-simplification` — keep component/state architecture lean.
-- `hallmark` — substantial visual alternative/guard against generic visual clichés and fabricated content.
+- `hallmark` — substantial visual alternative for new pages and components; on an existing design, use its explicit redesign or audit procedure only when that was asked for.
 - `design-taste-frontend` — stronger visual judgment when implementation also needs art-direction sensitivity.
 - `design-md-workflow` — read/maintain a durable project visual-identity contract when `DESIGN.md` or equivalent persistent design memory materially applies.
 - `source-driven-development` — version-specific technical contracts; current framework/browser/API behavior matters.
@@ -371,7 +371,7 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `motion-design-review` — critique animation purpose/frequency, interruption, reduced motion and measured vs suspected runtime cost; not an animation builder.
 
 - `design-taste-frontend` — visual direction, hierarchy, composition and anti-generic frontend design judgment.
-- `hallmark` — detect cliché AI aesthetics, fabricated proof and generic structural repetition.
+- `hallmark` — build a new page or component against cliché AI aesthetics, fabricated proof and structural repetition; explicit redesign/audit procedures for an existing design.
 - `design-inspiration-research` — research references, extract design DNA, synthesize rather than clone, and preserve provenance. Its references include the distilled premium/high-craft website production playbook.
 - `design-md-workflow` — encode/read/verify durable project visual identity and tokens when persistent multi-session design memory is useful.
 - `awesome-design-md` — selectively read fresh brand DESIGN.md references for inspiration without treating them as project requirements.

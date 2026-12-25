@@ -348,7 +348,7 @@
           "humanizer"
         ],
         [
-          "stop-slop"
+          "anti-slop"
         ]
       ],
       "rubric_note": "Both documented editorial alternatives are valid; require one primary, not both. Original contradictory rubric is retained with observations."
@@ -378,14 +378,12 @@
       ]
     },
     {
-      "id": "unslop-existing-ui",
+      "id": "anti-slop-existing-ui",
       "prompt": "Unslop this existing dashboard: remove the generic AI aesthetic, keep all real features and brand content, and show before/after.",
       "required": [
-        "unslop"
+        "anti-slop"
       ],
-      "forbidden": [
-        "stop-slop"
-      ],
+      "forbidden": [],
       "quality_assertions": [
         "Locate baseline visual defects and propose product-specific direction",
         "Preserve functional controls and real factual content",
@@ -393,64 +391,138 @@
       ]
     },
     {
-      "id": "unslop-prose-near-miss",
+      "id": "anti-slop-short-prose",
       "prompt": "Make this AI-written email sound less formulaic without changing the message.",
       "required": [],
-      "forbidden": [
-        "unslop"
-      ],
+      "forbidden": [],
       "quality_assertions": [
-        "Treat as prose, not user interface remediation"
+        "Treat as prose, not user interface remediation; one editorial procedure, not both"
+      ],
+      "acceptable_primary_sets": [
+        [
+          "humanizer"
+        ],
+        [
+          "anti-slop"
+        ]
       ]
     },
     {
-      "id": "unslop-greenfield-near-miss",
+      "id": "anti-slop-greenfield-near-miss",
       "prompt": "Design a brand new landing page for our startup without a pre-existing screen.",
       "required": [],
       "forbidden": [
-        "unslop"
+        "anti-slop"
       ],
       "quality_assertions": [
         "Choose a greenfield design owner; do not require an anti-slop baseline"
       ]
     },
     {
-      "id": "unslop-readonly-near-miss",
+      "id": "anti-slop-readonly-near-miss",
       "prompt": "Critique this existing UI screenshot, list issues but do not edit any design files.",
       "required": [
         "design-critique"
       ],
       "forbidden": [
-        "unslop"
+        "anti-slop"
       ],
       "quality_assertions": [
         "Deliver located evidence-limited observations without remediation"
       ]
     },
     {
-      "id": "unslop-native-mobile-greenfield",
+      "id": "anti-slop-native-mobile-greenfield",
       "prompt": "Design an original SwiftUI iPhone onboarding flow with native controls and gestures; there is no existing screen to clean up.",
       "required": [],
       "forbidden": [
-        "unslop"
+        "anti-slop"
       ],
       "quality_assertions": [
         "Select native mobile/product design rather than a visual anti-slop repair"
       ]
     },
     {
-      "id": "unslop-cross-breakpoint",
+      "id": "anti-slop-cross-breakpoint",
       "prompt": "Our existing React dashboard has generic AI design on desktop and mobile. Keep the features and repair both breakpoints.",
       "required": [
-        "unslop"
+        "anti-slop"
       ],
-      "forbidden": [
-        "stop-slop"
-      ],
+      "forbidden": [],
       "quality_assertions": [
         "Audit the existing UI on both viewports",
         "Preserve functionality and product identity",
         "Verify before/after at matched viewports"
+      ]
+    },
+    {
+      "id": "anti-slop-build",
+      "prompt": "Add an invoices screen to our existing app and make sure it does not look AI-generated.",
+      "required": [
+        "anti-slop"
+      ],
+      "forbidden": [],
+      "quality_assertions": [
+        "Read the project rules and components first; they win over the skill",
+        "Run the final check on the rendered screen"
+      ]
+    },
+    {
+      "id": "anti-slop-review",
+      "prompt": "Do an anti-slop review of this dashboard. Do not edit anything.",
+      "required": [
+        "anti-slop"
+      ],
+      "forbidden": [],
+      "quality_assertions": [
+        "Report place, rule and fix without editing",
+        "State which checks could not be made"
+      ]
+    },
+    {
+      "id": "anti-slop-spanish-copy",
+      "prompt": "Los textos de esta pantalla suenan a IA. Reescríbelos sin cambiar lo que dicen.",
+      "required": [
+        "anti-slop"
+      ],
+      "forbidden": [],
+      "quality_assertions": [
+        "Keep every fact, condition and warning",
+        "Natural Spanish, one form of address, buttons that name the action"
+      ]
+    },
+    {
+      "id": "anti-slop-simplify",
+      "prompt": "Simplify this settings page, it is overloaded.",
+      "required": [
+        "anti-slop"
+      ],
+      "forbidden": [],
+      "quality_assertions": [
+        "Keep a ledger of every control moved and where it lives now",
+        "Ask before deleting a function someone could use"
+      ]
+    },
+    {
+      "id": "anti-slop-brand-gradient",
+      "prompt": "Clean up the slop here. Our design system reserves a gradient for AI output.",
+      "required": [
+        "anti-slop"
+      ],
+      "forbidden": [],
+      "quality_assertions": [
+        "Keep the reserved gradient only for its meaning and record the exception"
+      ]
+    },
+    {
+      "id": "anti-slop-long-article-near-miss",
+      "prompt": "Edit this 3,000-word essay so it sounds like me.",
+      "required": [],
+      "forbidden": [
+        "anti-slop"
+      ],
+      "quality_assertions": [
+        "Long-form editing goes to one prose skill with the writer voice sample"
       ]
     }
   ]

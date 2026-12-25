@@ -27,7 +27,6 @@ LOCK = "skills/UPSTREAM_LOCK.json"
 SOURCES = "skills/UPSTREAM_SOURCES.md"
 ROOT_PACKAGES = {
     "humanizer": ["SKILL.md", "agents", "scripts"],
-    "stop-slop": ["SKILL.md", "references"],
 }
 
 

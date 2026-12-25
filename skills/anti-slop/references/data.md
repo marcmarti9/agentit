@@ -1,0 +1,54 @@
+# Data
+
+Detail for D1 to D4, T12 and Y5.
+
+## Figures
+
+Before drawing a tile, finish this sentence: "If this number changes, the person will...". No ending, no tile. Four tiles on top of a screen are usually there because the template had four.
+
+A figure is a label, a number with its unit, and a comparison with its period: "18 repairs, 3 more than last Tuesday". Leave the comparison out when there is nothing fair to compare with. No icon in a circle, no miniature chart, no arrow without words. Green and red mean good and bad, not up and down.
+
+## Truth
+
+- The same fact in two places comes from one variable.
+- Parts add up to the total as displayed, after rounding.
+- Zero is "0". Missing is "No data". Not finished is "In progress". They never look alike.
+- A percentage of three things is not a percentage: write "2 of 3".
+- An estimate is called an estimate.
+- Say when it was updated if it can be old.
+
+## Tables
+
+- Text on the left, numbers on the right with tabular figures, headers aligned like their column.
+- Headers in sentence case. A hairline or space between rows. No stripes, no filled header band by default.
+- Columns as wide as their content needs. The name gets the free width.
+- The first column stays when it scrolls sideways, and the scroll is visible.
+- One action per row in view, the rest in a menu. Actions for many rows appear when rows are selected.
+- Sorting and filters show their state and keep it after a reload.
+- For a short list, show it all instead of paginating.
+
+## Charts
+
+First ask if a number, a sentence or a short sorted table answers better.
+
+| Question | Form |
+| --- | --- |
+| Is it going up? | Line, or columns if there are few periods |
+| Which is bigger? | Sorted horizontal bars |
+| What part? | One stacked bar, five parts at most |
+| How far from the goal? | Bar with a mark at the goal |
+
+- One series by default. For another measure, a control changes it.
+- One hue for the subject, greys for the context. No colour per bar.
+- Straight segments. Smoothing draws values that never existed.
+- Square corners on bars, and bars start at zero.
+- A point with no neighbours needs a visible mark, or it vanishes. A gap in the data is a gap in the line.
+- A scale people can read: 3 to 5 faint lines with round values.
+- Direct labels before a legend. With one series, no legend.
+- Mark the event that explains a jump, in words.
+- What has not happened yet is drawn differently from what has.
+- A chart without data keeps its frame and says when there will be some.
+
+## Diagrams
+
+The same rules: no glow, no icon in every node, no identical boxes for different things. A box means a component and a line means a relation you can name. Labels are horizontal and do not touch the lines. The layout a tool produces by itself is a draft. One accent for the point of the diagram. Animate only to explain an order.

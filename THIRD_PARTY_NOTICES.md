@@ -89,7 +89,7 @@ Source: https://github.com/hardikpandya/stop-slop
 
 License: MIT. Copyright (c) 2025 Hardik Pandya.
 
-Agentit vendors the canonical Stop Slop package and references instead of folding its guidance into a compressed local wrapper.
+The original package is no longer distributed here (retired 2026-12-25). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `8da1f030185bdfe8471220585162991eaeb970e9`. Original license preserved at `vendor/adaptation-licenses/hardikpandya--stop-slop/LICENSE`.
 
 ### Cathryn Lavery / diagram-design
 
@@ -474,14 +474,18 @@ guidance rather than relabeling it as canonical third-party package content.
 
 Source: https://github.com/heydamir/unslop at pinned commit `4652254daff586ff4739849395a127b56f7f8cc7` (inspected 2026-10-31).
 
-License: CC BY 4.0. Author and attribution: Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), https://heydamir.design/unslop. Original license preserved at `vendor/licenses/heydamir--unslop/LICENSE`.
+License: CC BY 4.0. Author and attribution: Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), https://heydamir.design/unslop. Original license preserved at `vendor/adaptation-licenses/heydamir--unslop/LICENSE`.
 
-Agentit vendors the **complete unmodified original** `skills/unslop` package: `SKILL.md`, all five written references, all five reference images and both optional scripts. Per-file SHA-256 hashes and pinned source revision are recorded in `skills/UPSTREAM_LOCK.json`.
-
-The upstream snapshot and story scripts may fetch live pages, write local files, serve a local HTTP endpoint or invoke separately installed Chrome/Playwright/ffmpeg; they are included for completeness but are **not automatically executed or installed** by Agentit. Agentit core owns user authorization, JIT selection, evidence and development modes. Upstream instructions do not authorize paid imagery, video production or expanded network access.
+The original package, its images and its scripts are no longer distributed here (retired 2026-12-25). `skills/anti-slop` is an adaptation: its signs, order of passes and design guidance were selected, reworded, merged with other sources and changed by Agentit. The author does not endorse the adaptation. License text: https://creativecommons.org/licenses/by/4.0/.
 
 ### GoogleChrome / Modern Web Guidance (reference-only adapter)
 
 Source: https://github.com/GoogleChrome/modern-web-guidance
 
 License: Apache-2.0 (upstream). Agentit includes an original `modern-web-guidance` adapter referring to the official upstream CLI on an opt-in, permission-checked basis. No upstream skill body, npm package, scripts or guide database are vendored. The external package's own license and distribution notices apply when installed separately. The adapter's command examples opt out of optional CLI telemetry; loading the skill does not execute code or grant network access.
+
+### Agentit / anti-slop (source-informed synthesis)
+
+`skills/anti-slop` is original Agentit text, code and examples (Apache-2.0) informed by these packages: heydamir/unslop (CC BY 4.0, Damir Sokolovsky; adapted, with changes), hardikpandya/stop-slop, blader/humanizer, Nutlope/hallmark, Leonxlnx/taste-skill, Leonxlnx/imagegen-skills, nextlevelbuilder/ui-ux-pro-max-skill, Appllama/appllama-skills and cathrynlavery/diagram-design (MIT), and pbakaus/impeccable (Apache-2.0, notice retained). Pinned revisions, inspected paths and license hashes are in `skills/ADAPTATION_SOURCES.json`. `unslop` and `stop-slop` were retired in its favour; the other original packages remain vendored and unchanged.
+
+Two further sources publish no license, so only general ideas were used, in new words, and nothing was copied: the `deslop-ui` skill in https://github.com/gwevans/skills and the videos "How to unslop your UI" by `@gkurttech`. Credits travel with the skill in `skills/anti-slop/references/sources.md`.

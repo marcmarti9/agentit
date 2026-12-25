@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class UpstreamSkillRegistryTests(unittest.TestCase):
     def test_every_canonical_mapping_exists_as_complete_skill_package(self):
         lock = json.loads((ROOT / "skills" / "UPSTREAM_LOCK.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(lock["mappings"]), 43)
+        # 44 until unslop and stop-slop were retired in favour of anti-slop.
+        self.assertGreaterEqual(len(lock["mappings"]), 42)
         self.assertTrue({"image-to-code", "playwright-cli"}.issubset({item["skill"] for item in lock["mappings"]}))
         meta = next(item for item in lock["mappings"] if item["skill"] == "using-agent-skills")
         self.assertEqual(meta["destination"], "vendor/agent-skills/using-agent-skills")
@@ -30,6 +31,8 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
             "ui-ux-pro-max-intelligence",
             "mobile-native-app-design",
             "diagram-and-architecture-visuals",
+            "unslop",
+            "stop-slop",
         ):
             self.assertFalse((ROOT / "skills" / skill_id).exists(), skill_id)
 
@@ -70,7 +73,7 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
         resolved = resolve_profile("all", catalog, repo_root=ROOT)
         for skill_id in (
             "humanizer",
-            "stop-slop",
+            "anti-slop",
             "i-have-adhd",
             "constraint-driven-development",
             "hallmark",

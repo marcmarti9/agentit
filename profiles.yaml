@@ -165,8 +165,8 @@ profiles:
     skills:
     - documentation-and-adrs
     - skill-authoring-and-evals
+    - anti-slop
     - humanizer
-    - stop-slop
     - i-have-adhd
     - artifact-production
     - reference-intelligence
@@ -184,7 +184,7 @@ profiles:
     - ui-ux-pro-max
     - design-taste-frontend
     - impeccable
-    - unslop
+    - anti-slop
     - emil-design-eng
     - design-inspiration-research
     - design-md-workflow
@@ -427,7 +427,7 @@ profiles:
     - artifact-production
     - reference-intelligence
     - humanizer
-    - stop-slop
+    - anti-slop
     - brand-voice
     purpose: Produce editable documents, spreadsheets, slide decks, reports and translations.
   all:

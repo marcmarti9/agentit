@@ -18,9 +18,9 @@ A new execution session starts semantically cold: installed profiles and skill f
 
 For an actionable visual/copy second opinion choose `design-critique` or the Impeccable critique procedure as the primary method. Their overlapping generic judgment is an explicit alternative, not a reason to load both. Task-flow, accessibility and motion critics have distinct evidence scopes; choose only the lenses that change this review. Creation, system engineering, chart encoding and editorial composition have separate deliverables.
 
-For an existing AI-generic screen requiring implementation changes, choose `unslop` as the primary visual-remediation workflow instead of stacking other broad taste workflows. New UI needs a greenfield design owner; native iOS/Android needs platform-aware design; prose uses `humanizer` or `stop-slop`. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Unslop's canonical optional scripts do not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
+For an existing AI-generic screen requiring implementation changes, choose `anti-slop` as the primary remediation workflow instead of stacking other broad taste workflows. It is the single entry for anti-slop work: building without the usual marks, reviewing and cleaning interfaces, interface text and motion. New UI without a direction still needs a greenfield design owner; native iOS/Android needs platform-aware design; long-form prose uses `humanizer`. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Its optional detector script does not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
 
-Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `humanizer` or `stop-slop` as alternative editorial passes, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
+Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `humanizer` (long-form) or `anti-slop` (interface text, short prose) as alternative editorial passes, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
 
 ## Worker projection contract
 
@@ -333,9 +333,9 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `artifact-production` — reusable PDF/document/spreadsheet/deck production and verification; not ordinary chat prose.
 
 
-- `stop-slop` — optional alternative editorial pass to humanizer; do not stack rigid style rules or remove factual qualifications.
+- `anti-slop` — the single anti-slop owner: interface text in English and Spanish, short prose, and UI; before/after examples and a sign detector. Not for long-form editing.
 
-- `humanizer` — primary editorial rewrite preserving meaning/voice; choose it or stop-slop, not both by default.
+- `humanizer` — primary editorial rewrite preserving meaning/voice; choose it for long-form text and `anti-slop` for interface text and short prose, not both by default.
 - `i-have-adhd` — reshape output for an ADHD reader: next action first, numbered steps, restated state, no tangents.
 - `documentation-and-adrs` — durable technical/project documentation and decision records.
 - `skill-authoring-and-evals` — create/edit agent-facing skills and instruction docs, tune triggers, progressive disclosure and selection/delivery evals.
@@ -378,7 +378,7 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `image-to-code` — image-first visual direction and faithful implementation of visual section references when authorized and useful.
 - `diagram-design` — route branded/general diagrams, code-grounded architecture maps, or simpler project-native diagrams without defaulting to AI-slop boxes.
 - `impeccable` — structured visual critique and polish passes.
-- `unslop` — complete pinned upstream visual-redline workflow for cleaning an existing AI-generic UI; primary remediation owner, not for prose rewriting or greenfield/native-platform design from scratch.
+- `anti-slop` — primary owner for building, reviewing and cleaning UI, interface text and motion that must not look generated; merged rules, before/after examples and a sign detector. Not a brand direction from nothing.
 - `ui-ux-pro-max` — broader UI/UX pattern intelligence when the task benefits from it.
 - `emil-design-eng` — interaction craft and design-engineering judgment.
 - `design-trend-researcher` — investigate current visual/interaction patterns when freshness matters.
@@ -687,7 +687,7 @@ If no existing data skill fits the actual engine/domain, discover a better skill
 - `artifact-production` — Produce or review a reusable PDF, editable document, spreadsheet or slide deck whose rendering, structure and data correctness matter. Own file delivery and visual/semantic verification. Not for ordinary chat prose, code documentation, image/video generation, or an analytical method without a file deliverable.
 - `reference-intelligence` — Decide whether a task materially benefits from external references, then use the smallest domain-appropriate curated/live set. Distinguish authority, actually read material sources, distill useful knowledge into existing skills, and record durable provenance without making the user re-paste references.
 - `humanizer` — Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's "Signs of AI writing."
-- `stop-slop` — Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.
+- `anti-slop` — Build, review or clean up interface text, short prose, UI and motion that must not read as machine-made, in English and Spanish. Not for long-form editing.
 - `brand-voice` — Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes.
 
 ---

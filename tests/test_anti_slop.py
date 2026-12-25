@@ -43,6 +43,7 @@ class DetectorTests(unittest.TestCase):
         "caps": ("a.css", ".e { text-transform: uppercase; letter-spacing: .12em; }"),
         "separator": ("a.html", "<p>3 items \u00b7 Paid \u00b7 Tuesday</p>"),
         "button-label": ("a.html", "<button>Submit</button>"),
+        "text-action": ("a.html", '<a class="underline" href="/plan">Ver tu plan</a>'),
         "hype": ("a.html", "<p>Supercharge your workflow</p>"),
         "greeting": ("a.html", "<h1>Welcome back, Ana</h1>"),
         "dash": ("a.html", "<p>It is fast \u2014 and small</p>"),
@@ -59,6 +60,9 @@ class DetectorTests(unittest.TestCase):
         "a modifier class and a flag": ("a.html", '<p class="card card--big">Use --strict</p>'),
         "a button that names the action": ("a.html", "<button>Send quote</button>"),
         "a CSS comment": ("a.css", "/* border-left: 4px solid red; */"),
+        "an underlined document": ("a.html", '<a class="underline" href="/c">Ver condiciones</a>'),
+        "an underlined reference": ("a.html", '<p>Read <a class="underline" href="/m">the manual</a> first</p>'),
+        "a link underlined on hover": ("a.html", '<a class="hover:underline" href="/p">Ver tu plan</a>'),
         "a spinner": ("a.css", ".busy { border: 3px solid #ddd; border-left-color: #0b6b5d; border-radius: 50%; }"),
         "a CSS triangle": ("a.css", ".tip { width: 0; height: 0; border-left: 6px solid #0b6b5d; }"),
         "a table column": ("a.css", ".prices td { border-right: 2px solid #0b6b5d; }"),
@@ -126,6 +130,11 @@ class DetectorTests(unittest.TestCase):
     def test_a_filler_name_is_only_a_warning(self) -> None:
         self.assertEqual({"sample-name"}, names("a.html", "<p>Acme Corp</p>"))
 
+    def test_a_button_drawn_as_text(self) -> None:
+        self.assertEqual({"text-action"}, names("a.css", ".btn-more { text-decoration: underline; }"))
+        self.assertEqual(set(), names("a.css", ".btn:hover, a { text-decoration: underline; }"))
+        self.assertEqual(set(), names("a.css", ".note a:not(.btn) { text-decoration: underline; }"))
+
     def test_tailwind_arbitrary_values_and_every_class_string(self) -> None:
         cases = {
             "glow": '<div className="shadow-[0_0_20px_rgba(139,92,246,0.5)]" />',
@@ -173,7 +182,7 @@ class SkillTests(unittest.TestCase):
         self.page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
 
     def test_rule_ids_are_unique(self) -> None:
-        self.assertEqual(58, len(self.rules))
+        self.assertEqual(59, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
     def test_references_point_to_real_rules_and_files(self) -> None:

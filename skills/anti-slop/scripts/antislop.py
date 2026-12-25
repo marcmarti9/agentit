@@ -43,6 +43,7 @@ CHECKS = {
     "numbering": ("T5", ERROR, "Zero-padded numbering as decoration. Remove it, or use a real list."),
     "separator": ("T6", ERROR, "Values joined with a separator. Give each its own place in the layout."),
     "button-label": ("T4", ERROR, "The label does not name the action. Say what happens."),
+    "text-action": ("B9", WARN, "Action drawn as underlined text. Use a button, or a row that can be pressed."),
     "hype": ("T3", ERROR, "Sales language. Say what it does."),
     "claim": ("T7", WARN, "Unsupported-looking claim. Confirm the source or remove it."),
     "placeholder": ("T7", ERROR, "Placeholder content. Use plausible data from this product."),
@@ -84,6 +85,9 @@ EMOJI = re.compile("[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u231A\u231B\u23E
 LABELS = {"submit", "ok", "okay", "yes", "click here", "learn more", "read more", "get started", "go", "let's go", "proceed",
           "aceptar", "enviar", "sí", "vale", "haz clic aquí", "pulsa aquí", "más información", "saber más", "leer más",
           "empezar", "comenzar", "empieza ya", "proceder", "confirm", "confirmar"}
+# Underlined text is right for documents and references, wrong for "show more" and "see your plan".
+MORE = re.compile(r"^(?:ver|mostrar|see|show|view)\b", re.I)
+DOCUMENT = re.compile(r"condici|privaci|pol[ií]tica|legal|cookies|t[ée]rmin|terms|privacy|policy|ayuda|help|docs|documenta|gu[ií]a|guide|licen", re.I)
 HYPE = re.compile(
     r"\b(supercharge\w*|unleash\w*|unlock (?:the|your) (?:\w+ )?(?:power|potential|growth|magic|future|value)|seamless(?:ly)?|effortless(?:ly)?|game[- ]chang\w+|revolutioni[sz]\w+|"
     r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content)|"
@@ -336,6 +340,10 @@ def scan_css(f: File, base: int, css: str):
             track = re.search(r"letter-spacing\s*:\s*(\d*\.?\d+)(em|px|rem)", m[1], re.I)
             wide = track and float(track[1]) >= (0.4 if track[2] == "px" else 0.03)
             f.add("caps" if wide else "uppercase", base + m.start(1) + up.start(), up[0] + ("; " + track[0] if wide else ""))
+    for m in re.finditer(r"text-decoration(?:-line)?\s*:\s*underline", css, re.I):
+        selector = re.sub(r":not\([^)]*\)", "", rule_at(css, m.start())[0])
+        if re.search(r"(?<![a-z])(?:button|btn|boton)", selector, re.I) and ":hover" not in selector:
+            f.add("text-action", base + m.start(), selector + " " + m[0])
     for m in re.finditer(r"font-?style\s*:\s*['\"]?italic", css, re.I):
         f.add("italic", base + m.start(), m[0])
 
@@ -454,9 +462,12 @@ def scan_text(f: File, code: str):
         if t.endswith("!") and re.search(r"[^\W_]\s?!+$", t) and (markup or " " in t):
             f.add("exclamation", lead, t)
     if f.ext in SCRIPT | MARKUP:
-        for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b(?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*>\s*([^<>{}]{1,40}?)\s*</\1>", code):
-            if m[2].strip(" .!→>").lower() in LABELS:
-                f.add("button-label", m.start(2), m[2])
+        for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b((?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*)>\s*([^<>{}]{1,40}?)\s*</\1>", code):
+            if m[3].strip(" .!→>").lower() in LABELS:
+                f.add("button-label", m.start(3), m[3])
+            drawn = re.search(r"(?<![\w:-])underline(?![\w-])", m[2])
+            if drawn and (m[1].lower() not in ("a", "link") or MORE.match(m[3])) and not DOCUMENT.search(m[3]):
+                f.add("text-action", m.start(3), m[3])
         for m in re.finditer(r"<input\b[^>]*type=\"submit\"[^>]*value=\"([^\"]+)\"", code, re.I):
             if m[1].strip().lower() in LABELS:
                 f.add("button-label", m.start(1), m[1])

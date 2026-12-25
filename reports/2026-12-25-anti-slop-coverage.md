@@ -2,8 +2,8 @@
 
 Date: 2026-12-25. Skill: `skills/anti-slop`. One row for each rule, or tight group of rules, in each source. The ids are those of `SKILL.md`; file names are in its `references/`; "decision N" is a row of `references/decisions.md`.
 
-- 14 sources, 301 rows. 288 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
-- They become 58 rules. 25 contradictions are resolved.
+- 14 sources, 302 rows. 289 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
+- They become 59 rules. 25 contradictions are resolved.
 - Rules written for this skill, with no direct source: D4, M2.
 - `unslop` and `stop-slop` are retired in the same change, by decision of the owner. What they had and this skill does not is marked below.
 
@@ -402,6 +402,7 @@ Generalised, without naming any product.
 | Each animation shows what happens | M1 |  |
 | Simplifying keeps every function, with a list of what moved | P4 |  |
 | A project rule can reserve a gradient | Who decides, P1 |  |
-| Reserved scrollbar space must not cut the header | S10 |  |
+| Reserved scrollbar space must not cut the header | interface.md |  |
 | Locked options stay visible after the available ones | B7, decision 24 |  |
 | Native Spanish wording | text.md |  |
+| Actions are buttons or rows, not underlined text; underline stays for documents and links in a sentence | B9, interface.md | Decision of the user |

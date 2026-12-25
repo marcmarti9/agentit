@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Anti-slop
 
-Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision about this product, most often to delete decoration or words, never a function.
+Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
 
 ## Who decides
 
@@ -70,7 +70,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
-- **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls. Reserving scrollbar space must not cut a header or a background short.
+- **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
 
 ### Type
 
@@ -102,6 +102,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
 - **B7 Hide what does not apply, summarise the rest.** Show available things first. Locked features stay visible, after them.
 - **B8 Nothing important only on hover.** Filters, tabs and searches survive a reload and the back button.
+- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure.
 
 ### Motion
 
@@ -122,7 +123,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 ### Process
 
 - **P1 Exceptions are written down** with their reason, next to the code.
-- **P2 Study real products** that people use daily for the same task. Copy the reasoning, not the screen.
+- **P2 Study real products** used daily for the same task. Copy the reasoning, not the screen.
 - **P3 Fix the pattern, not the instance.** Change the shared component and check every place that uses it. Remove the styles and code it leaves behind.
 - **P4 Simplifying never removes a function.** Keep a ledger: each control or fact taken off a screen, and where it lives now. "Deleted" needs the user's yes when someone could have been using it.
 
@@ -140,11 +141,11 @@ For a large redesign, sketch three options that differ in structure, not colour,
 | [references/decisions.md](references/decisions.md) | Where the merged sources disagreed, which rule won and why |
 | [references/sources.md](references/sources.md) | Credits and licences |
 
-`examples/screen-before.html` and `examples/screen-after.html` show the whole method on one screen, with its ledger.
+`examples/screen-before.html` and `screen-after.html` show the whole method.
 
 ## Final check
 
-Answer each with yes or no, looking at the rendered result. One no means it is not finished.
+Answer yes or no from the rendered result. One no means it is not finished.
 
 1. Do the user's decisions and the project's rules still hold?
 2. Can someone new say in five seconds what this screen is for and what to do?
@@ -162,4 +163,4 @@ Answer each with yes or no, looking at the rendered result. One no means it is n
 14. Is there something here that only this product could have?
 15. Does the script finish with no errors, or with a written reason for each exception?
 
-In the report give what changed, the ledger, the exceptions with their reasons and what you could not check. Claim it converts better or feels faster only if you measured it.
+Report what changed, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.

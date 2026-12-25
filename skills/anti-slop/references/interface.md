@@ -1,6 +1,6 @@
 # Interface
 
-Detail for S1, S3, S6, S7, S10, B1 to B8, P3 and P4.
+Detail for S1, S3, S6, S7, S10, B1 to B9, P3 and P4.
 
 ## Delete first
 
@@ -44,7 +44,7 @@ A pulsing dot claims "this is happening now". It needs a connection or a running
 ## Rows
 
 - The row opens the main thing. One link covers it, so it can be opened in a new tab and reached with Tab once.
-- The cue is always visible: a chevron, or the name styled as a link. A pointer cursor is not a cue on a phone.
+- The cue is always visible, such as a chevron. A pointer cursor is not a cue on a phone.
 - Checkbox, switch and menu sit above that link and keep their own click.
 - A disabled control has no hover style, says why it is disabled and does not let the click fall through to the row.
 
@@ -55,6 +55,17 @@ A pulsing dot claims "this is happening now". It needs a connection or a running
 ```
 
 A disabled button lets the click pass in some browsers. Keep it in the layer above, wrapped in an element that takes the click.
+
+## Button, row or underlined text (B9)
+
+| What it does | Shape |
+| --- | --- |
+| Shows more, opens a list, goes to another screen of the product: "Ver más", "Ver todos", "Ver tu plan" | A secondary button, or a row with a chevron |
+| Opens a document or a reference: terms, privacy, help, an external site | Underlined text |
+| A link in the middle of a sentence | Underlined text |
+| A figure people can open | The row or tile that holds it, never the number underlined |
+
+A quiet button is enough: a border, the size of the other buttons, no accent. If a card ends in a line of underlined text, that line is a button or the card itself opens.
 
 ## Dialogs
 

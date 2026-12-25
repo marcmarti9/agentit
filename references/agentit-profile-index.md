@@ -16,8 +16,8 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 | [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 242358 | ~60597 |
 | [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 157370 | ~39351 |
 | [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 214416 | ~53616 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 109290 | ~27326 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 637829 | ~159480 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 109289 | ~27326 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 637828 | ~159480 |
 | [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 281001 | ~70257 |
 | [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 169213 | ~42309 |
 | [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 243415 | ~60866 |
@@ -25,8 +25,8 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 | [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 273708 | ~68442 |
 | [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 258188 | ~64558 |
 | [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250756 | ~62696 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 137815 | ~34459 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 405 | 3911064 | ~977917 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 137814 | ~34459 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 405 | 3911063 | ~977917 |
 | [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121158 | ~30295 |
 | [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155299 | ~38830 |
 | [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 809341 | ~202357 |

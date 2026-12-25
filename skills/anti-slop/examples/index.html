@@ -19,7 +19,7 @@
     p { margin: 0; }
     .intro { font-size: 16px; max-width: 62ch; margin-top: 12px; color: var(--muted); }
     nav.groups { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 20px; }
-    nav.groups a { color: var(--accent); padding-block: 8px; }
+    nav.groups a { color: var(--accent); padding-block: 8px; text-decoration: none; }
     .top { position: sticky; top: 0; z-index: 1; background: var(--surface); border-bottom: 1px solid var(--line); }
     .top > div { display: flex; align-items: center; gap: 12px 24px; min-height: 56px; flex-wrap: wrap; }
     fieldset { display: flex; border: 1px solid var(--line-strong); border-radius: 8px; padding: 0; margin: 0; overflow: hidden; }
@@ -37,7 +37,8 @@
     code { font: 12px/1.5 ui-monospace, monospace; color: var(--muted); }
     .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
     .bar { display: flex; justify-content: space-between; align-items: center; min-height: 32px; font-weight: 500; }
-    .play { font: inherit; font-weight: 400; color: var(--accent); background: none; border: 0; min-height: 32px; padding: 0; cursor: pointer; text-decoration: underline; }
+    .play { font: inherit; font-weight: 400; color: inherit; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; min-height: 32px; padding: 0 12px; cursor: pointer; }
+    .play:hover { background: var(--hover); }
     pre { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); overflow-x: auto; font: 12px/1.55 ui-monospace, monospace;
       scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
     [data-view="before"] [data-pane="after"], [data-view="after"] [data-pane="before"] { display: none; }
@@ -953,6 +954,42 @@
               <label class="row">Email the customer <input type="checkbox" class="switch" checked></label>
               <label class="row">Print a label <input type="checkbox" class="switch" checked></label>
             </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="B9" data-rule="B9">
+      <header><h3>An action looks like a button</h3><code>B9</code>
+        <p>Underlined text is for the conditions. What opens something is a button or a row.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before" lang="es"><template shadowrootmode="open">
+            <style>u { cursor: pointer; } label.o { display: flex; gap: 8px; font-weight: 400; } .card + .card { margin-top: 12px; }</style>
+            <div class="card form"><h4>Marca</h4>
+              <label class="o"><input type="checkbox"> Alder</label>
+              <label class="o"><input type="checkbox"> Norrland</label>
+              <div><u>Ver más</u></div></div>
+            <div class="card form"><h4>Plan Taller</h4>
+              <p>Has usado <u>42</u> de 60 reparaciones.</p>
+              <div><u>Ver tu plan</u></div>
+              <small>Ver condiciones</small></div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after" lang="es"><template shadowrootmode="open">
+            <style>label.o { display: flex; gap: 8px; font-weight: 400; } .card + .card { margin-top: 12px; } small a { color: inherit; }</style>
+            <div class="card form"><h4>Marca</h4>
+              <label class="o"><input type="checkbox"> Alder</label>
+              <label class="o"><input type="checkbox"> Norrland</label>
+              <div><button class="btn">Ver más</button></div></div>
+            <div class="card form"><h4>Plan Taller</h4>
+              <p>Has usado 42 de 60 reparaciones.</p>
+              <div><button class="btn">Ver tu plan</button></div>
+              <small><a href="#B9">Ver condiciones</a></small></div>
           </template></div>
         </div>
       </div>

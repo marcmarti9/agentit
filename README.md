@@ -213,12 +213,12 @@ Non-trivial ideation cannot jump from `idea-refine` to a recommended direction. 
 
 Design work stays JIT. The `design` and `mobile` profiles are installation/discovery bundles, not context dumps. Craft specialties cover typography, cross-media identity, implemented design systems, chart encoding and editorial composition. The `design-review` profile offers visual/copy, task-flow, accessibility (with optional cognitive branch) and motion critics. Choose the relevant lens JIT. Anti-slop work on interfaces, their text and their motion has one owner, `anti-slop`. Other capabilities include visual taste (`design-taste-frontend`, `hallmark`, `impeccable`, `emil-design-eng`), durable design memory (`design-md-workflow`) and reference scouting (`awesome-design-md`), image-first implementation (`image-to-code`), live UI audits (`web-design-guidelines`), browser QA (`playwright-cli`), diagrams (`diagram-design`), motion (`gsap-*`, `scrollytelling-web`), native app UI (`appllama-*`), and optional Figma/3D/storytelling specialists.
 
-### Writing and anti-slop
+### Writing and Marc's anti-slop
 
 Writing work can select:
 
 - `humanizer` — preserve claims and voice while removing generic/robotic wording and structural AI tells;
-- `anti-slop` — one merged rule set for interface text, short prose, UI and motion, with before/after examples ([examples](skills/anti-slop/examples/index.html)), Spanish wording and a sign detector;
+- `anti-slop` (Marc's anti-slop) — one merged rule set for interface text, short prose, UI and motion, with before/after examples ([examples](skills/anti-slop/examples/index.html)), Spanish wording and a sign detector;
 - `i-have-adhd` — reshape output for an ADHD reader: next action first, numbered steps, restated state.
 
 ### Lean CI for skill updates

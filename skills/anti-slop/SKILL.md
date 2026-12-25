@@ -1,0 +1,166 @@
+---
+name: anti-slop
+description: Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
+license: Apache-2.0
+---
+
+# Anti-slop
+
+Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
+
+## Who decides
+
+When two sources disagree, the higher one wins:
+
+1. What the user has asked for or already decided.
+2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. If a project reserves a gradient or a sparkle for one meaning, keep it for that meaning and nowhere else.
+3. The rules below.
+4. Your taste.
+
+A rule broken on purpose is not slop. Leave a comment with the reason: `anti-slop-ignore gradient: reserved for AI output`.
+
+## Three ways to use it
+
+| Job | Do | Stop when |
+| --- | --- | --- |
+| Build | Steps 1 to 6 while you write | The final check is all yes |
+| Review | Steps 1 and 2, then render and answer the final check. Change nothing | You have located findings: place, rule, fix, what gets worse if it stays |
+| Clean up | Steps 1 to 6, plus the ledger in P4 | The final check is all yes and every function still works |
+
+If the screen is already good, say so and stop.
+
+## Order of work
+
+1. **Read before touching.** Project rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what.
+2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>`, then walk the rules by eye: the script only sees mechanical signs.
+3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
+4. **Arrange.** What is left: one thing first, related things together, one alignment.
+5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
+6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove decoration or text that still fails check 3. Repeat on sibling screens.
+
+For a large redesign, sketch three options that differ in structure, not colour, and let the user choose.
+
+## The rules
+
+`python <this skill>/scripts/antislop.py example S1` prints a before and after; `examples/index.html` shows them all.
+
+### Text
+
+- **T1 Delete text nobody acts on.** Help under every field, sentences that describe the screen, and sentences that only reassure. One line of help at most; anything longer goes behind a (?).
+- **T2 Say each fact once per screen.** A title, a badge and a sentence that say the same thing are one title.
+- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, internal names or jargon.
+- **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
+- **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline.
+- **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
+- **T7 Invent nothing.** No made-up numbers, customers, quotes or uptime. Ask if an existing one is real before deleting it. Sample data is plausible and declared.
+- **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks, none of it in errors above all.
+- **T9 No formula sentences.** Not "not X but Y", no groups of three by habit, no closing one-liner, no run-up before the point.
+- **T10 Plain punctuation.** No dashes as connectors, no decorative symbols. Quotes and ellipses follow the project's language and existing style.
+- **T11 Errors say what happened and what to do. Empty states say what will appear here.** Add a button only if the person can act.
+- **T12 Every figure has its unit and its comparison.** "12 more than last week", not "+12%".
+
+### Surface
+
+- **S1 No coloured side borders** on cards, alerts, rows or callouts.
+- **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces.
+- **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A border or a shadow, not both.
+- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. Do not default to violet, to cream with terracotta, or to black with neon.
+- **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. No sparkle for "AI" unless the project defines it so. Real logos for real brands.
+- **S6 Badges are for exceptions.** If every row has one, none of them is news.
+- **S7 A dot pulses only if something is live.** Bind it to real state.
+- **S8 One radius scale.** Inner radius is the outer radius minus the padding.
+- **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
+- **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
+
+### Type
+
+- **Y1 Few sizes, clearly apart.** Five to seven in a product, fewer on a page.
+- **Y2 Hierarchy from size and position,** then colour. Two weights. No 800 or 900 headings.
+- **Y3 No italics for emphasis** and no single word in another style.
+- **Y4 Two families at most.** Monospace only for code, ids and keys.
+- **Y5 Numbers line up.** Tabular figures, right-aligned in columns, one format.
+- **Y6 Headings fit in two lines, text in 45 to 75 characters.** Nothing readable under 12px.
+
+### Layout
+
+- **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
+- **L2 Distance shows belonging.** A control sits next to what it changes. Spacing comes from one scale.
+- **L3 Same things, same size, same line.** One alignment per section.
+- **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
+- **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
+- **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
+- **L7 One part only this product could have,** made from its real content. Taking things away is not enough.
+- **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
+
+### Behaviour
+
+- **B1 The whole row is the target,** with a visible cue such as a chevron. Other controls in the row keep their own clicks, and a disabled one neither reacts nor opens the row.
+- **B2 One primary button per view.**
+- **B3 Never a dialog over a dialog.** Prefer doing it in place. Confirm only what cannot be undone; offer Undo for the rest.
+- **B4 One loading state per area,** shaped like the final layout. No chain of skeletons.
+- **B5 Reuse the component that exists.** One kind of switch, one kind of menu, one button family.
+- **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
+- **B7 Hide what does not apply, summarise the rest.** Show available things first. Locked features stay visible, after them.
+- **B8 Nothing important only on hover.** Filters, tabs and searches survive a reload and the back button.
+- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure.
+
+### Motion
+
+- **M1 Motion shows what is happening.** A file goes into the folder; a row leaves the list. If you cannot say what it depicts, delete it.
+- **M2 Success plays after success.** Wait for the real answer.
+- **M3 Move transform and opacity, name the properties.** Under 300ms, or 600 when it depicts an action (M1). Ease-out, exits quicker.
+- **M4 No loops, bounces, hover growth or fade-in on every block.** Loop only while work is running.
+- **M5 Reduced motion shows the final state at once.** Focus rings never animate.
+- **M6 Nothing playful around money, cancelling, deleting or security.**
+
+### Data
+
+- **D1 A number is on screen because someone acts on it.** Otherwise move it (P4).
+- **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
+- **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, straight lines, isolated points shown.
+- **D4 Totals add up. Zero, missing and "not yet" look different.**
+
+### Process
+
+- **P1 Exceptions are written down** with their reason, next to the code.
+- **P2 Study real products** used daily for the same task. Copy the reasoning, not the screen.
+- **P3 Fix the pattern, not the instance.** Change the shared component and check every place that uses it. Remove the styles and code it leaves behind.
+- **P4 Simplifying never removes a function.** Keep a ledger: each control or fact taken off a screen, and where it lives now. "Deleted" needs the user's yes when someone could have been using it.
+
+## Load only what you need
+
+| File | When |
+| --- | --- |
+| [references/interface.md](references/interface.md) | Boxes, badges, rows, dialogs, states, the ledger |
+| [references/text.md](references/text.md) | Interface wording and prose, English and Spanish signs |
+| [references/colour-and-type.md](references/colour-and-type.md) | Palette, contrast, sizes, weights, icons |
+| [references/layout.md](references/layout.md) | App screens, landing pages, what to put in place of the template |
+| [references/motion.md](references/motion.md) | Deciding whether to animate, timings, storytelling motion |
+| [references/data.md](references/data.md) | Figures, tables, charts, diagrams |
+| [references/mobile.md](references/mobile.md) | Phone layouts, touch, native apps |
+| [references/decisions.md](references/decisions.md) | Where the merged sources disagreed, which rule won and why |
+| [references/sources.md](references/sources.md) | Credits and licences |
+
+`examples/screen-before.html` and `screen-after.html` show the whole method.
+
+## Final check
+
+Answer yes or no from the rendered result. One no means it is not finished.
+
+1. Do the user's decisions and the project's rules still hold?
+2. Can someone new say in five seconds what this screen is for and what to do?
+3. Does every sentence, number, badge, icon and box survive the question "what goes wrong if I delete it"?
+4. Is every fact true, and does every total add up?
+5. Do the buttons say exactly what will happen?
+6. Is there one primary action and one accent, used with meaning?
+7. Is it free of side borders, gradients, glows, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
+8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language?
+9. Does nothing jump while loading, selecting or failing?
+10. Do loading, empty, error and disabled states exist, and did you see them?
+11. Can it be used with only a keyboard, and with only a thumb?
+12. Does each animation show something that really happened, and is it still with reduced motion?
+13. Does every function from before still exist, with its place in the ledger?
+14. Is there something here that only this product could have?
+15. Does the script finish with no errors, or with a written reason for each exception?
+
+Report what changed, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.

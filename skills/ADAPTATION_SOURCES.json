@@ -997,6 +997,208 @@
         ],
         "note": "Compared complete source files and original MIT license against the pinned current HEAD. Exact original packages remain in vendor/agent-skills with unchanged lock hashes. Agentit owns the public adapters: Git preserves task-scoped authorization and repository merge policy; documentation applies the project documentation contract and proportionate drift checks. Upstream blanket commit cadence, anti-squash advice and generic README checklists do not supersede Agentit policy. Agentit additions are Apache-2.0; retained MIT attribution and license continue to cover upstream-derived material."
       }
+    },
+    {
+      "repo": "heydamir/unslop",
+      "revision": "4652254daff586ff4739849395a127b56f7f8cc7",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "CC-BY-4.0",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/adaptation-licenses/heydamir--unslop/LICENSE",
+      "license_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/unslop/SKILL.md",
+        "skills/unslop/references/signs.md",
+        "skills/unslop/references/tokens.md",
+        "skills/unslop/references/visuals.md",
+        "skills/unslop/references/effects.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "hardikpandya/stop-slop",
+      "revision": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/adaptation-licenses/hardikpandya--stop-slop/LICENSE",
+      "license_sha256": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c",
+      "source_paths_required": true,
+      "source_paths": [
+        "SKILL.md",
+        "references/phrases.md",
+        "references/structures.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "blader/humanizer",
+      "revision": "8c307f367c91bd974002f10f2be2965d642c13df",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/blader--humanizer/LICENSE",
+      "license_sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
+      "source_paths_required": true,
+      "source_paths": [
+        "SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "Nutlope/hallmark",
+      "revision": "13ac0ec7e148655948100b6396439e481361d690",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/Nutlope--hallmark/LICENSE",
+      "license_sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/hallmark/SKILL.md",
+        "skills/hallmark/references/anti-patterns.md",
+        "skills/hallmark/references/slop-test.md",
+        "skills/hallmark/references/copy.md",
+        "skills/hallmark/references/microinteractions.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "revision": "6010f91a9935f1c167dfc500fb1a475681892e6b",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/Leonxlnx--taste-skill/LICENSE",
+      "license_sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/taste-skill/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "Leonxlnx/imagegen-skills",
+      "revision": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/Leonxlnx--imagegen-skills/LICENSE",
+      "license_sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/image-to-code/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "revision": "8644175285360c166e57b1e35ecadfbc85ff5209",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "Apache-2.0",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/pbakaus--impeccable/LICENSE",
+      "license_sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812",
+      "source_paths_required": true,
+      "source_paths": [
+        ".agents/skills/impeccable/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0",
+      "notice_path": "vendor/licenses/pbakaus--impeccable/NOTICE.md",
+      "notice_sha256": "c60a093c2845fd9fb82f9c6f742ece31f379f8190b535309d32d66c45ccffdcb"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "revision": "623a9a9037d006ea727f8213f084d02a6b6f11b5",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/nextlevelbuilder--ui-ux-pro-max-skill/LICENSE",
+      "license_sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014",
+      "source_paths_required": true,
+      "source_paths": [
+        ".claude/skills/ui-ux-pro-max/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "Appllama/appllama-skills",
+      "revision": "dd5caaec3d5d50ad7fc0324da238119c6b7c3707",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/Appllama--appllama-skills/LICENSE",
+      "license_sha256": "14cffee850f5c761273dfc49798cddc96786b4520c23f3ed1da727c334f07476",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/appllama-app-design-skill/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "cathrynlavery/diagram-design",
+      "revision": "7a12007b5a4246894f342a2e52e78facbc62eca3",
+      "inspected_on": "2026-12-25",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/cathrynlavery--diagram-design/LICENSE",
+      "license_sha256": "bb7e12e91fecef43024111123ff784cec6c485585561d8b552557c0173b3ed29",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/diagram-design/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
     }
   ]
 }

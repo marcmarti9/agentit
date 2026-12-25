@@ -30,6 +30,8 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
             "ui-ux-pro-max-intelligence",
             "mobile-native-app-design",
             "diagram-and-architecture-visuals",
+            "unslop",
+            "stop-slop",
         ):
             self.assertFalse((ROOT / "skills" / skill_id).exists(), skill_id)
 
@@ -70,7 +72,7 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
         resolved = resolve_profile("all", catalog, repo_root=ROOT)
         for skill_id in (
             "humanizer",
-            "stop-slop",
+            "anti-slop",
             "i-have-adhd",
             "constraint-driven-development",
             "hallmark",

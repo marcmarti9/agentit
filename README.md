@@ -218,7 +218,6 @@ Writing work can select:
 
 - `humanizer` — preserve claims and voice while removing generic/robotic wording and structural AI tells;
 - `anti-slop` — one merged rule set for interface text, short prose, UI and motion, with before/after examples ([examples](skills/anti-slop/examples/index.html)), Spanish wording and a sign detector;
-- `stop-slop` — a prose-only rule set, already merged into `anti-slop`;
 - `i-have-adhd` — reshape output for an ADHD reader: next action first, numbered steps, restated state.
 
 ### Lean CI for skill updates
@@ -436,7 +435,7 @@ This keeps semantic interpretation with the model that has the richest context w
 | `supabase` | backend plus PostgreSQL/Supabase-specific guidance |
 | `product` | discovery, adversarial ideation, requirements and product decisions |
 | `executive` | deep JIT business leadership: strategy, finance, people, legal, operations, marketing, product, board and chief-of-staff |
-| `writing` | technical writing, documentation, anti-slop, humanizer, stop-slop and ADHD-shaped output |
+| `writing` | technical writing, documentation, anti-slop, humanizer and ADHD-shaped output |
 | `design` | UI/UX, typography, brand, design systems, chart/editorial design, critique, motion and spatial craft |
 | `video` | authored motion graphics, selected Remotion engineering, video ads and conditional alternative production routes |
 | `design-review` | read-only visual/copy, task-flow, accessibility and motion criticism; select the relevant lens JIT |

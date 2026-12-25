@@ -5,6 +5,7 @@ Date: 2026-12-25. Skill: `skills/anti-slop`. One row for each rule, or tight gro
 - 14 sources, 298 rows. 285 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
 - They become 58 rules. 25 contradictions are resolved.
 - Rules written for this skill, with no direct source: D4, M2.
+- `unslop` and `stop-slop` are retired in the same change, by decision of the owner. What they had and this skill does not is marked below.
 
 ### Video part 1
 
@@ -143,9 +144,9 @@ CC BY 4.0. Signs, passes, tokens and visuals.
 | Nine ordered passes | Order of work | Reduced to six steps |
 | Token scales and radius arithmetic | S8, colour-and-type.md, layout.md |  |
 | Before and after with the same state | step 6, P4 |  |
-| Glyph, engraving and grain effects | not included | Art direction, not cleaning. Stays in the source package |
+| Glyph, engraving and grain effects | not included | Art direction, not cleaning. Goes away with the retired package |
 | Image prompts | not included | Image generation is another skill |
-| Story video and snapshot scripts | not included | Production tooling. Stays in the source package |
+| Story video and snapshot scripts | not included | Production tooling. Goes away with the retired package |
 
 ### stop-slop
 

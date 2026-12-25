@@ -1005,7 +1005,7 @@
       "relationship": "source-informed-adaptation",
       "source_license": "CC-BY-4.0",
       "license_source_path": "LICENSE",
-      "license_path": "vendor/licenses/heydamir--unslop/LICENSE",
+      "license_path": "vendor/adaptation-licenses/heydamir--unslop/LICENSE",
       "license_sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
       "source_paths_required": true,
       "source_paths": [
@@ -1028,7 +1028,7 @@
       "relationship": "source-informed-adaptation",
       "source_license": "MIT",
       "license_source_path": "LICENSE",
-      "license_path": "vendor/licenses/hardikpandya--stop-slop/LICENSE",
+      "license_path": "vendor/adaptation-licenses/hardikpandya--stop-slop/LICENSE",
       "license_sha256": "2e2b2beaf41cc0ce28485455a62aed81777cdcdf68702e142427aef1cd720f2c",
       "source_paths_required": true,
       "source_paths": [

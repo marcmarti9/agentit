@@ -1,0 +1,60 @@
+# Colour and type
+
+Detail for S2, S4, S5, S8, S9 and Y1 to Y6.
+
+## Where the palette comes from
+
+In this order: the project's tokens, the brand, the product's own world (its material, its place, its objects). Not from what is in fashion. Three looks give a generated page away because models fall into them when nobody chooses:
+
+- violet or indigo with a gradient;
+- cream background, serif title and terracotta accent, which became common as the cure for the first;
+- near-black with one neon colour and a glow.
+
+A brand that really is violet stays violet. A paper-coloured page needs a reason in the product.
+
+## Roles
+
+One background, one raised surface, one hairline, three text tones, one accent, and semantic colours for error, warning and success. Every value comes from a token. A colour typed by hand in the middle of a file is the start of the drift.
+
+- App surfaces stay neutral. People look at them for hours, and the content brings the colour.
+- White and near-black are fine. Tinting greys is a choice, not a duty.
+- One grey family, warm or cool.
+- The accent covers a few percent of the screen. If everything is highlighted, nothing is.
+- Success, warning and error appear only with that meaning. A zero change is not green.
+- Never by colour alone: add a word, a sign or a shape.
+- Check pairs on the real background, including hover, disabled, selected and dark mode.
+- Light or dark follows where and when people use it, or their system setting.
+
+## Allowed gradients
+
+A mask that fades content at a scroll edge, a skeleton shimmer, a scrim that keeps text readable over a photo, a pattern that means something in a chart, and any gradient the brand has reserved for a purpose. None of them is decoration.
+
+## Sizes
+
+A working scale for a product: 12, 14, 16, 20, 24, 32. For a landing page: 16, 20, 32 and one large size. Adjust to the typeface, then stop adding. If two neighbouring sizes are hard to tell apart, one of them is extra.
+
+- Body: 14 to 16 in apps, 16 or more in pages to read. Inputs at 16 on phones, or iOS zooms in.
+- Line height: 1.4 to 1.6 for text, 1.05 to 1.2 for large titles.
+- Letter spacing: 0 for text, slightly tighter only above about 32px.
+- Weights: 400 and 500 or 600.
+- `text-wrap: balance` on headings. No break typed by hand.
+
+## Families
+
+Keep the project's font. If there is none, the system font is a sound choice for a tool. One family is normal. A second one needs a job, such as large titles. Monospace is for things a machine reads: code, ids, keys, addresses. It does not make a product "technical".
+
+## Figures
+
+`font-variant-numeric: tabular-nums` where numbers form a column or change in place. The same decimals and the same currency position through the whole screen. In Spanish: 1.250,50 €.
+
+## Icons
+
+Use the set the project has. One size per context, one stroke width, the colour of the text next to it. An icon alone needs a name for assistive technology and usually a visible label. Drop the icon when the word already does the job.
+
+A tinted square with an icon on top of each card is the most repeated ornament there is. Remove the square first, then see whether the icon is still needed.
+
+For a real company use its real logo, with its own proportions, or write its name.
+
+## Radius
+
+State the scale in one line, such as "controls 8, cards 12, switches full". Inside a rounded box, inner radius = outer radius - padding. Not everything is a pill.

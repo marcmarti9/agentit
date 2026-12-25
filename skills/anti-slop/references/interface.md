@@ -1,0 +1,97 @@
+# Interface
+
+Detail for S1, S3, S6, S7, S10, B1 to B8, P3 and P4.
+
+## Delete first
+
+Go element by element and ask what goes wrong if it disappears. Typical losses nobody misses:
+
+- the sentence under the title that repeats the title;
+- the card around a group that already has space around it;
+- the tile that counts something nobody acts on;
+- the icon that repeats the word next to it;
+- the "View" link on every row of a list that opens on click;
+- the badge that every item carries.
+
+Do not fill the space you gain. Give it to the content that stays, or let the page be shorter.
+
+## The ledger (P4)
+
+Before removing anything a person could click or read to make a decision, write a line:
+
+| Was | Now | Checked |
+| --- | --- | --- |
+| "Export" button in the header | Menu of the table, "Export as CSV" | Opened it, file downloads |
+| Column "Created by" | Inside the detail of each job | Shown for a job with and without author |
+| Weekly summary tile | Deleted, agreed with the user | - |
+
+Hand it over with the work. A cleaner screen that lost a function is a regression.
+
+## Boxes
+
+Order of tools to separate things: space, alignment, a hairline, a tone step, a box. Use the first one that works. A box inside a box always has a simpler answer: remove the outer one, or turn the inner ones into rows with a hairline between them.
+
+Alerts: an icon, one sentence with what happened, one action. A plain surface or a pale full background with dark text of the same hue. No stripe on the side.
+
+Do not put a border under a wide soft shadow. Shadows are for things that float: menus, dialogs, dragged items.
+
+## Badges and status
+
+Show the state that needs attention and leave the normal one silent. In a list of deliveries where 40 are on time and one is late, only the late one is marked. If people filter by state, state is a column with plain words.
+
+A pulsing dot claims "this is happening now". It needs a connection or a running job behind it, and it stops when that stops. A static label such as "Updated at 14:20" is more honest than a dot that always blinks.
+
+## Rows
+
+- The row opens the main thing. One link covers it, so it can be opened in a new tab and reached with Tab once.
+- The cue is always visible: a chevron, or the name styled as a link. A pointer cursor is not a cue on a phone.
+- Checkbox, switch and menu sit above that link and keep their own click.
+- A disabled control has no hover style, says why it is disabled and does not let the click fall through to the row.
+
+```css
+.row { position: relative; }
+.row a::after { content: ""; position: absolute; inset: 0; }
+.row :is(button, input, label) { position: relative; z-index: 1; }
+```
+
+A disabled button lets the click pass in some browsers. Keep it in the layer above, wrapped in an element that takes the click.
+
+## Dialogs
+
+Use one when the person must decide before anything else can continue. Otherwise edit in place, expand the row or open a page. When a dialog needs a second decision, change the content of the same dialog and offer a way back.
+
+Reversible action: do it, then show "Job archived. Undo". Irreversible action: confirm, name the object and its consequence in the dialog, and repeat the verb in the button.
+
+## Loading
+
+- Under about 150ms show nothing.
+- When the shape is known, one skeleton for the whole area with the final sizes. It must not appear, turn into another skeleton, and then into content.
+- When only part refreshes, keep the old content and mark the part that is refreshing.
+- For long work, say what is running and how much is left if you know it.
+
+## States worth designing
+
+Empty for the first time, empty because of a filter, one item, a thousand items, a name with 80 characters, no permission, no connection, saved, not saved, expired. Each is a sentence and an action, not an illustration.
+
+Inputs keep the same border width and the same height in every state. Reserve the line for the error so the form does not move. Validate when the person leaves the field, not on each key.
+
+## Choices
+
+- One way to switch things on: the same switch everywhere, with the same shape. A checkbox selects; a switch acts at once.
+- Available options first, in the order people use them. Locked ones after, visible, with what unlocks them. Hiding them looks like a missing feature.
+- A section that does not apply to this account is not shown at all.
+- Long settings: a summary line per group and the detail behind it.
+
+## Browser surfaces
+
+Style the scrollbar to the palette and keep it thin, including inside menus and tables. If you reserve its space with `scrollbar-gutter`, paint the header and the page background under that space, or a strip of another colour appears at the edge. Set the focus ring, the selection colour and `color-scheme`. Put `accent-color` on native controls you keep.
+
+## Small signs of haste
+
+- A button, tab or menu item keeps its label on one line. Shorten the words before shrinking the text.
+- Messages that stack appear in a fixed corner and do not move the ones already there.
+- A spinner that appears stays about 300ms, so it does not flash.
+- Layers use a few named levels. `z-index: 9999` hides a problem.
+- Colours, sizes and fonts come from tokens. A new value goes into the tokens first.
+- One hover signal per element.
+- A shape that only decorates is hidden from assistive technology.

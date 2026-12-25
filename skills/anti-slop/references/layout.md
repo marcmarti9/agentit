@@ -1,0 +1,66 @@
+# Layout
+
+Detail for L1 to L8.
+
+## App screens
+
+People come back to these every day. Familiar beats original.
+
+1. Write the question the screen answers: "Which repairs are late?" The biggest thing on the screen answers it.
+2. Put the most frequent action one click away, next to that answer.
+3. Order the rest by how often it is needed. What is used once a month goes to a menu.
+4. The title is a noun, at 20 to 24px. No hero, no greeting, no banner.
+5. Use the width. A table that cuts names while half the screen is empty has the wrong layout.
+
+Neighbours align: titles on one line, columns on one line, actions on one side. Put the padding on the container, not on each child. Equal items have equal size; different items do not have to be forced into equal cards.
+
+## Pages that explain or sell
+
+- The first screen says what it is, for whom, and what to do. The name of a competitor should not fit in the sentence.
+- Show the real product, the real place or the real object, large. If you have no picture, use words and space. Never a blob, a robot, a stock illustration or a fake dashboard of grey bars.
+- Do not draw a fake browser, phone or terminal around a picture.
+- One main action. A second one only if it is really different.
+- Order the sections by the doubts a buyer has, not by the usual list of hero, logos, three features, quote, prices and call to action.
+- Neighbouring sections have different shapes because their content is different. If you have two reasons, show two.
+- Centre one short moment at most. Long text and lists align left.
+- Section labels above headings add nothing. The heading does the work.
+- Prices, limits and conditions are complete. A page can be short without hiding what people need to decide.
+
+## Instead of the template (L7)
+
+Removing every sign leaves a tidy page that could belong to anyone. Fill it with something of this product:
+
+- the thing it produces, at a readable size;
+- its real units and words: slots, looms, berths, covers;
+- the shape its data has: a tide table, a seating plan, a route;
+- one detail repeated with sense, such as the way it writes job numbers.
+
+Test: put the closest competitor's name on the page. If nothing else has to change, L7 is still missing. One such part is enough. The rest of the screen stays quiet.
+
+## Spacing
+
+One scale, such as 4, 8, 12, 16, 24, 32, 48, 64. Less space inside a group than between groups, and more above a heading than below it. Odd values such as 13px are allowed when they correct an optical error, not by accident.
+
+## Jumps
+
+- Give images and embeds `width`, `height` or `aspect-ratio`.
+- Keep the line for an error or a hint.
+- Show selection with colour or a mark. Bold makes the word wider and pushes its neighbours.
+- Keep a button's width while it changes to "Saving".
+- Messages that appear and go do not push the content.
+- A sticky header must not cover the target of an anchor.
+
+## Widths to look at
+
+320, 375, 768, 1024, 1440 and the widest one your users have. Look for sideways scrolling, buttons in two lines, words cut in half, orphan cards, a header that ends before the edge. Use `minmax(0, 1fr)` for grid columns with long content or images, and avoid `100vw`.
+
+Long words in large titles need `overflow-wrap: break-word`. Titles in capitals, if the brand has them, need line height of 1 or more when they wrap.
+
+## Header, footer and media
+
+- The header holds the few places people go. The footer holds what is true for this business: address, hours, legal text. Four columns named Product, Company, Resources and Legal need four columns of real links.
+- A second sticky bar sits below the first one, not at `top: 0`.
+- The first large image loads first; lazy loading is for what is further down.
+- Video starts muted, or when someone presses play. It has a poster and controls.
+- An animation library or a 3D scene is worth its weight only if people can handle what it shows. A photograph or a few lines of SVG usually do.
+- Do not use as decoration symbols that carry a political, religious or military meaning.

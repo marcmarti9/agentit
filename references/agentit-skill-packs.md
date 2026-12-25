@@ -18,7 +18,7 @@ A new execution session starts semantically cold: installed profiles and skill f
 
 For an actionable visual/copy second opinion choose `design-critique` or the Impeccable critique procedure as the primary method. Their overlapping generic judgment is an explicit alternative, not a reason to load both. Task-flow, accessibility and motion critics have distinct evidence scopes; choose only the lenses that change this review. Creation, system engineering, chart encoding and editorial composition have separate deliverables.
 
-For an existing AI-generic screen requiring implementation changes, choose `unslop` as the primary visual-remediation workflow instead of stacking other broad taste workflows. New UI needs a greenfield design owner; native iOS/Android needs platform-aware design; prose uses `humanizer` or `stop-slop`. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Unslop's canonical optional scripts do not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
+For an existing AI-generic screen requiring implementation changes, choose `anti-slop` as the primary remediation workflow instead of stacking other broad taste workflows. It is the single entry for anti-slop work: building without the usual marks, reviewing and cleaning interfaces, interface text and motion. `unslop` and `stop-slop` stay available as original source packages for an explicit request, not beside it. New UI without a direction still needs a greenfield design owner; native iOS/Android needs platform-aware design; long-form prose uses `humanizer`. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. The optional scripts of these skills do not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
 
 Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `humanizer` or `stop-slop` as alternative editorial passes, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
 
@@ -333,6 +333,7 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `artifact-production` — reusable PDF/document/spreadsheet/deck production and verification; not ordinary chat prose.
 
 
+- `anti-slop` — the single anti-slop owner: interface text in English and Spanish, short prose, and UI; before/after examples and a sign detector. Not for long-form editing.
 - `stop-slop` — optional alternative editorial pass to humanizer; do not stack rigid style rules or remove factual qualifications.
 
 - `humanizer` — primary editorial rewrite preserving meaning/voice; choose it or stop-slop, not both by default.
@@ -378,7 +379,8 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `image-to-code` — image-first visual direction and faithful implementation of visual section references when authorized and useful.
 - `diagram-design` — route branded/general diagrams, code-grounded architecture maps, or simpler project-native diagrams without defaulting to AI-slop boxes.
 - `impeccable` — structured visual critique and polish passes.
-- `unslop` — complete pinned upstream visual-redline workflow for cleaning an existing AI-generic UI; primary remediation owner, not for prose rewriting or greenfield/native-platform design from scratch.
+- `anti-slop` — primary owner for building, reviewing and cleaning UI, interface text and motion that must not look generated; merged rules, before/after examples and a sign detector. Not a brand direction from nothing.
+- `unslop` — complete pinned upstream visual-redline workflow, source of part of `anti-slop`; use on explicit request instead of it, never stacked.
 - `ui-ux-pro-max` — broader UI/UX pattern intelligence when the task benefits from it.
 - `emil-design-eng` — interaction craft and design-engineering judgment.
 - `design-trend-researcher` — investigate current visual/interaction patterns when freshness matters.

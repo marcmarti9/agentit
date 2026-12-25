@@ -165,6 +165,7 @@ profiles:
     skills:
     - documentation-and-adrs
     - skill-authoring-and-evals
+    - anti-slop
     - humanizer
     - stop-slop
     - i-have-adhd
@@ -184,6 +185,7 @@ profiles:
     - ui-ux-pro-max
     - design-taste-frontend
     - impeccable
+    - anti-slop
     - unslop
     - emil-design-eng
     - design-inspiration-research

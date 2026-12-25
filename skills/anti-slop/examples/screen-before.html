@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- A deliberately generic dashboard. Compare it with screen-after.html. Everything in it is invented. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KilnFlow</title>
+  <style>
+    :root { --bg: #faf6ef; --primary: #7c3aed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.5 system-ui, sans-serif; background: var(--bg); color: #1f1b2e; display: flex; }
+    aside { width: 230px; min-height: 100vh; padding: 22px 16px; color: #ede9fe; background: linear-gradient(180deg, #4c1d95, #1e3a8a); }
+    aside b { font-size: 21px; font-weight: 800; }
+    aside small { display: block; margin: 26px 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+    aside a { display: block; padding: 9px 12px; border-radius: 999px; }
+    aside a.on { background: #8b5cf6; box-shadow: 0 0 20px #8b5cf6; }
+    main { flex: 1; padding: 26px 30px; min-width: 0; }
+    .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--primary); }
+    h1 { font-size: 34px; font-weight: 800; margin: 2px 0; background: linear-gradient(90deg, #7c3aed, #2563eb); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    h1 + p { font-size: 15px; color: #6b6580; margin: 0 0 18px; }
+    .top { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+    .btn { font: inherit; font-weight: 700; color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; background: linear-gradient(90deg, #7c3aed, #2563eb); box-shadow: 0 0 24px #a78bfa; transition: all .3s; }
+    .btn:hover { transform: scale(1.05); }
+    .alert { border-left: 4px solid #f59e0b; background: #fffbeb; border-radius: 10px; padding: 12px 16px; margin-bottom: 18px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: #fff; border: 1px solid #ece7f8; border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(76, 29, 149, .09); transition: all .3s; }
+    .card:hover { transform: translateY(-6px); }
+    .ico { width: 40px; height: 40px; border-radius: 12px; background: #ede9fe; display: grid; place-items: center; font-size: 19px; }
+    .kpis h2 { font-size: 30px; font-weight: 800; margin: 8px 0 0; }
+    .kpis span { font-size: 13px; color: #16a34a; font-weight: 700; }
+    .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin: 16px 0; }
+    h3 { font-size: 17px; margin: 0 0 10px; }
+    .in { border: 1px solid #ece7f8; border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 50% { opacity: .2; } }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8b84a3; padding: 8px; }
+    td { padding: 10px 8px; border-top: 1px solid #f0ecf9; }
+    .tag { font-size: 12px; border-radius: 999px; padding: 3px 10px; background: #dcfce7; color: #166534; }
+    .tag.w { background: #fef3c7; color: #92400e; }
+    td a { color: var(--primary); font-weight: 700; }
+    em { color: #6b6580; }
+  </style>
+</head>
+<body>
+  <aside>
+    <b>✨ KilnFlow</b>
+    <small>Main menu</small>
+    <a class="on">🔥 Firings</a><a>👥 Members</a><a>🏺 Clay</a><a>📊 Reports</a>
+    <small>System</small>
+    <a>⚙️ Settings</a>
+  </aside>
+  <main>
+    <div class="top">
+      <div>
+        <div class="eyebrow">Studio overview</div>
+        <h1>Welcome back, Ingrid! 👋</h1>
+        <p>Here's what's happening in your studio today. <em>Let's make magic!</em></p>
+      </div>
+      <div><button class="btn">Get started 🚀</button> <button class="btn">Export</button></div>
+    </div>
+    <div class="alert"><b>⚠️ Heads up!</b><br>One of your upcoming firings may need your attention.</div>
+    <div class="kpis">
+      <div class="card"><div class="ico">🔥</div><h2>24</h2>Total firings <span>+12%</span></div>
+      <div class="card"><div class="ico">👥</div><h2>128</h2>Active members <span>+8%</span></div>
+      <div class="card"><div class="ico">💰</div><h2>3,480</h2>Revenue <span>+23%</span></div>
+      <div class="card"><div class="ico">⭐</div><h2>98%</h2>Happiness <span>+5%</span></div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Performance <i class="live"></i></h3>
+        <svg viewBox="0 0 420 130" width="100%"><path d="M0 100C50 20 90 20 140 70S240 130 290 50 380 20 420 40V130H0z" fill="#ddd6fe"/><path d="M0 100C50 20 90 20 140 70S240 130 290 50 380 20 420 40" fill="none" stroke="#7c3aed" stroke-width="4"/></svg>
+      </div>
+      <div class="card">
+        <h3>✨ AI-powered insights</h3>
+        <div class="in"><b>Unlock your potential</b><div class="in">Glaze firings are trending. Supercharge your studio!</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Upcoming firings</h3>
+      <table>
+        <tr><th>Firing</th><th>Details</th><th>Status</th><th></th></tr>
+        <tr><td><b>Glaze #0211</b></td><td>Tue 12 May · Kiln A · 1220 °C · 3/3 shelves</td><td><span class="tag">● Active</span></td><td><a>View</a></td></tr>
+        <tr><td><b>Bisque #0212</b></td><td>Wed 13 May · Kiln B · 1000 °C · 2/4 shelves</td><td><span class="tag">● Active</span></td><td><a>View</a></td></tr>
+        <tr><td><b>Glaze #0213</b></td><td>Fri 15 May · Kiln A · 1220 °C · 4/3 shelves</td><td><span class="tag w">● Warning</span></td><td><a>View</a></td></tr>
+        <tr><td><b>Bisque #0214</b></td><td>Sat 16 May · Kiln B · 1000 °C · 1/4 shelves</td><td><span class="tag">● Active</span></td><td><a>View</a></td></tr>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

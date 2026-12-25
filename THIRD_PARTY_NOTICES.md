@@ -485,3 +485,9 @@ The upstream snapshot and story scripts may fetch live pages, write local files,
 Source: https://github.com/GoogleChrome/modern-web-guidance
 
 License: Apache-2.0 (upstream). Agentit includes an original `modern-web-guidance` adapter referring to the official upstream CLI on an opt-in, permission-checked basis. No upstream skill body, npm package, scripts or guide database are vendored. The external package's own license and distribution notices apply when installed separately. The adapter's command examples opt out of optional CLI telemetry; loading the skill does not execute code or grant network access.
+
+### Agentit / anti-slop (source-informed synthesis)
+
+`skills/anti-slop` is original Agentit text, code and examples (Apache-2.0) informed by packages this repository already vendors: heydamir/unslop (CC BY 4.0, Damir Sokolovsky; adapted, with changes), hardikpandya/stop-slop, blader/humanizer, Nutlope/hallmark, Leonxlnx/taste-skill, Leonxlnx/imagegen-skills, nextlevelbuilder/ui-ux-pro-max-skill, Appllama/appllama-skills and cathrynlavery/diagram-design (MIT), and pbakaus/impeccable (Apache-2.0, notice retained). Pinned revisions, inspected paths and license hashes are in `skills/ADAPTATION_SOURCES.json`. The original packages remain unchanged.
+
+Two further sources publish no license, so only general ideas were used, in new words, and nothing was copied: the `deslop-ui` skill in https://github.com/gwevans/skills and the videos "How to unslop your UI" by `@gkurttech`. Credits travel with the skill in `skills/anti-slop/references/sources.md`.

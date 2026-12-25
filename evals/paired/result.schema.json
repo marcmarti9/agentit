@@ -21,25 +21,120 @@
     "verifier_evidence"
   ],
   "properties": {
-    "schema_version": {"const": 1},
-    "pair_id": {"type": "string", "minLength": 1},
-    "task_id": {"type": "string", "minLength": 1},
-    "arm": {"enum": ["baseline", "treatment"]},
-    "provider": {"type": "string", "minLength": 1},
-    "model": {"type": "string", "minLength": 1},
-    "model_version": {"type": "string", "minLength": 1},
-    "repo_revision": {"type": "string", "minLength": 1},
-    "starting_state_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "prompt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "success": {"type": "boolean"},
-    "regressions": {"type": "integer", "minimum": 0},
-    "elapsed_seconds": {"type": "number", "minimum": 0},
-    "input_tokens": {"type": ["integer", "null"], "minimum": 0},
-    "output_tokens": {"type": ["integer", "null"], "minimum": 0},
-    "model_calls": {"type": "integer", "minimum": 0},
-    "delegated_workers": {"type": "integer", "minimum": 0},
-    "user_interventions": {"type": "integer", "minimum": 0},
-    "audit_changed_plan": {"type": ["boolean", "null"]},
+    "schema_version": {
+      "const": 1
+    },
+    "pair_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arm": {
+      "enum": [
+        "baseline",
+        "treatment"
+      ]
+    },
+    "treatment_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Arm variant, e.g. the Agentit revision under test."
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repo_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "starting_state_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "acceptance_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "acceptance_passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "regressions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files_changed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "lines_changed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "elapsed_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "input_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "model_calls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "delegated_workers": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "user_interventions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "audit_changed_plan": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "constructive_dissent": {
       "enum": [
         "not_applicable",
@@ -51,12 +146,18 @@
     },
     "verifier_evidence": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
     },
-    "notes": {"type": "string"},
+    "notes": {
+      "type": "string"
+    },
     "artifact_refs": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
     }
   },
   "additionalProperties": false

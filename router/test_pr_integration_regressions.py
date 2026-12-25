@@ -136,6 +136,7 @@ class PrIntegrationRegressions(unittest.TestCase):
         with self.assertRaises(worker_context.WorkerContextError):
             worker_context.validate_for_spawn(payload)
 
+    @unittest.skipIf(os.name == "nt", "Windows has no executable permission bit to change")
     def test_passed_source_evidence_expires_on_executable_mode_change(self):
         (self.project / 'src').mkdir()
         script = self.project / 'src/check.sh'

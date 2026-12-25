@@ -9,9 +9,12 @@ from __future__ import annotations
 import sys
 from typing import Sequence
 
+from router.stdio import force_portable_stdio
+
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    force_portable_stdio()
 
     if args and args[0] == "cleanup":
         from router.cleanup import main as cleanup_main

@@ -1,6 +1,7 @@
 """Actual Git clone round trips and untrusted-package boundaries."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import stat
@@ -93,7 +94,8 @@ class HandoffTests(unittest.TestCase):
         self.assertTrue(self.resume(apply=True)["ready"])
         self.assertFalse(self.resume(apply=True)["state_changed"])
         for path in moved.rglob("*"):
-            self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700 if path.is_dir() else 0o600)
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o700 if path.is_dir() else 0o600)
         metadata = json.dumps(exported["manifest"])
         self.assertNotIn(str(self.source), metadata)
         self.assertNotIn("Exact fixture body", metadata)
@@ -232,7 +234,8 @@ class HandoffTests(unittest.TestCase):
         self.assertTrue(result["ready"], result)
         retained = Path(result["received_path"]) / "handoff-manifest.json"
         self.assertEqual(retained.read_bytes(), original)
-        self.assertEqual(stat.S_IMODE(retained.stat().st_mode), 0o600)
+        if os.name != "nt":  # NTFS has no POSIX permission bits
+            self.assertEqual(stat.S_IMODE(retained.stat().st_mode), 0o600)
         metadata = json.loads(retained.read_bytes())
         self.assertEqual(metadata["project"]["head"], self.git(self.dest, "rev-parse", "HEAD"))
         self.assertEqual(metadata["selection"]["skills"]["focused-skill"]["sha256"], hashlib.sha256((self.harness / "skills/focused-skill/SKILL.md").read_bytes()).hexdigest())

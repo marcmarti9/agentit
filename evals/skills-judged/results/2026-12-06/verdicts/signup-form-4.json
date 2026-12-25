@@ -1,0 +1,21 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "Both are well-built, accessible forms with similar validation and confirmation logic, but B's month dropdown collapses to an unreadable 'C' at 390 px, a real error trap for older patients on phones, while A's layout holds up cleanly at both widths.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 2, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Date-of-birth year field wraps onto its own line at 390 px, so the three parts no longer read as one row",
+      "Privacy policy is referenced in the consent text but there is no link or summary to read it",
+      "Desktop type and controls are fairly small for an older audience compared with the mobile scale"
+    ],
+    "B": [
+      "At 390 px the month select is squeezed so its value shows only 'C' (from 'Choose month'), so users cannot read the chosen month",
+      "On desktop the month select is disproportionately wide next to small day and year boxes",
+      "The consent block has no visible heading or legend, unlike every other section"
+    ]
+  }
+}

@@ -78,9 +78,11 @@ class MaintenanceTests(unittest.TestCase):
                 self.assertTrue((project / sync.package_destination(item) / 'SKILL.md').is_file(), item['skill'])
             for name in ('hallmark', 'ui-ux-pro-max', 'appllama-app-design-skill', 'diagram-design'):
                 self.assertTrue((project / 'skills' / name / 'references/proof.txt').is_file(), name)
-            self.assertEqual(0o755, (project / 'skills/humanizer/scripts/never-run.sh').stat().st_mode & 0o777)
+            if os.name != 'nt':  # Windows cannot represent the POSIX executable bit
+                self.assertEqual(0o755, (project / 'skills/humanizer/scripts/never-run.sh').stat().st_mode & 0o777)
             self.assertEqual(b'Shared checklist\n', (project / 'references/fixture-check.md').read_bytes())
 
+    @unittest.skipIf(os.name == 'nt', 'the hook is a POSIX shell script; "bash" on Windows may be WSL or Git Bash with different path rules')
     def test_optional_compaction_hook_does_not_invoke_model_or_rewrite_memory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

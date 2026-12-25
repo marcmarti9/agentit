@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -128,7 +129,7 @@ class McpCatalogTestCase(unittest.TestCase):
 
     def test_cli_list(self) -> None:
         proc = subprocess.run(
-            [str(AGENTIT_CLI), "mcp", "list", "--format", "json"],
+            [sys.executable, str(AGENTIT_CLI), "mcp", "list", "--format", "json"],
             capture_output=True,
             text=True,
             check=True,
@@ -140,7 +141,7 @@ class McpCatalogTestCase(unittest.TestCase):
 
     def test_cli_recommend_named_stack(self) -> None:
         proc = subprocess.run(
-            [str(AGENTIT_CLI), "mcp", "recommend", "developer_core"],
+            [sys.executable, str(AGENTIT_CLI), "mcp", "recommend", "developer_core"],
             capture_output=True,
             text=True,
             check=True,
@@ -151,7 +152,7 @@ class McpCatalogTestCase(unittest.TestCase):
 
     def test_cli_recommend_rejects_free_text(self) -> None:
         proc = subprocess.run(
-            [str(AGENTIT_CLI), "mcp", "recommend", "implement figma design"],
+            [sys.executable, str(AGENTIT_CLI), "mcp", "recommend", "implement figma design"],
             capture_output=True,
             text=True,
             check=False,
@@ -163,6 +164,7 @@ class McpCatalogTestCase(unittest.TestCase):
     def test_cli_snippet(self) -> None:
         proc = subprocess.run(
             [
+                sys.executable,
                 str(AGENTIT_CLI),
                 "mcp",
                 "snippet",

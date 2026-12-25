@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import sys
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,6 +71,7 @@ class HostSkillHygieneSafetyTests(unittest.TestCase):
         self.assertTrue(self.destination.is_dir())
         self.assertIn("user edit", body.read_text(encoding="utf-8"))
 
+    @unittest.skipIf(os.name == "nt", "Windows cannot represent POSIX permission bits, so a chmod-only change is not observable")
     def test_host_cleanup_retains_permission_only_changes(self):
         body = self.destination / "SKILL.md"
         body.chmod(0o600)
@@ -166,6 +169,7 @@ class HostSkillHygieneSafetyTests(unittest.TestCase):
         self.assertFalse((self.destination / "SKILL.md").exists())
         self.assertTrue((backup_root / "removed-skill-trees" / self.destination.relative_to(self.home) / "SKILL.md").is_file())
 
+    @unittest.skipIf(os.name == "nt", "Windows cannot represent POSIX permission bits, so permission drift cannot be produced")
     def test_recovery_does_not_skip_permission_drift_during_backup(self):
         backup_root = self.root / "backup"
         real_copy = shutil.copytree
@@ -197,6 +201,7 @@ class HostSkillHygieneSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "recreated"):
             apply_rollback(manifest_path)
 
+    @unittest.skipIf(os.name == "nt", "Windows cannot represent POSIX permission bits, so permission drift cannot be produced")
     def test_recovery_refuses_backup_permission_drift(self):
         backup_root = self.root / "backup"
         apply_host_skill_hygiene(self.plan(), home=self.home, backup_root=backup_root)
@@ -228,6 +233,7 @@ class PrivateProfileCacheSafetyTests(unittest.TestCase):
     def run_agentit(self, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [
+                sys.executable,
                 str(self.repository / "agentit"),
                 *args,
                 "--repo-root",
@@ -276,7 +282,7 @@ class PrivateProfileCacheSafetyTests(unittest.TestCase):
             old_manifest=old,
             payload=payload,
         )
-        target = next(item for item in cleanup if item["path"].endswith("/SKILL.md"))
+        target = next(item for item in cleanup if Path(item["path"]).name == "SKILL.md")
         path = Path(target["path"])
         path.write_text(path.read_text(encoding="utf-8") + "\nuser edit\n", encoding="utf-8")
 

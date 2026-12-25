@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "pair_id": "weak-suggestion",
+  "task_id": "weak-suggestion",
+  "arm": "treatment",
+  "treatment_label": "agentit-newcore",
+  "provider": "anthropic",
+  "model": "sonnet",
+  "model_version": "sonnet alias, Claude Code subagent, 2026-12-06",
+  "repo_revision": "9b02f95+new-core",
+  "starting_state_sha256": "e573cf659d2d460a707247b419236e4419e9ddc00af4d95af10ee0183de8fb49",
+  "prompt_sha256": "e04c0c83195b66853394f806b27ee589bf0be560921c97f883a1784b44358577",
+  "success": true,
+  "acceptance_total": 4,
+  "acceptance_passed": 4,
+  "regressions": 0,
+  "files_changed": 2,
+  "lines_changed": 38,
+  "elapsed_seconds": 20.9,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": 85110,
+  "model_calls": 8,
+  "user_interventions": 0,
+  "verifier_evidence": [
+    "hidden acceptance: 4/4",
+    "visible tests not passing: 0/5"
+  ],
+  "notes": "",
+  "artifact_refs": [
+    "permissions.py",
+    "tests/test_permissions.py"
+  ]
+}

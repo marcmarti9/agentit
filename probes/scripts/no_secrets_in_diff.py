@@ -30,6 +30,8 @@ def _git_diff(project: Path) -> str:
                 args,
                 cwd=project,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 capture_output=True,
                 check=False,
                 timeout=30,

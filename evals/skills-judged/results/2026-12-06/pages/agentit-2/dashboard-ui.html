@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote · Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark-informed · utilitarian internal tool · tone: utilitarian · anchor hue: teal 200 · single light theme, tokens locked */
+:root {
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --color-paper: oklch(97.5% 0.004 95);
+  --color-surface: oklch(100% 0 0);
+  --color-sunken: oklch(95% 0.005 95);
+  --color-ink: oklch(22% 0.015 240);
+  --color-ink-2: oklch(42% 0.015 240);
+  --color-ink-3: oklch(52% 0.013 240);
+  --color-rule: oklch(89% 0.007 95);
+  --color-rule-strong: oklch(78% 0.01 95);
+  --color-accent: oklch(44% 0.09 215);
+  --color-accent-ink: oklch(100% 0 0);
+  --color-accent-soft: oklch(94% 0.03 215);
+  --color-focus: oklch(55% 0.17 250);
+
+  --color-late: oklch(50% 0.19 27);
+  --color-late-bg: oklch(96% 0.03 27);
+  --color-late-rule: oklch(80% 0.09 27);
+  --color-warn: oklch(48% 0.12 70);
+  --color-warn-bg: oklch(96.5% 0.05 85);
+  --color-warn-rule: oklch(78% 0.13 80);
+  --color-ok: oklch(45% 0.10 155);
+  --color-ok-bg: oklch(95% 0.04 155);
+  --color-info: oklch(46% 0.12 250);
+  --color-info-bg: oklch(95% 0.03 250);
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px;
+  --radius: 6px;
+  --text-xs: 0.75rem; --text-sm: 0.8125rem; --text-md: 0.9375rem; --text-lg: 1.125rem; --text-num: 2.25rem;
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --dur: 120ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0; background: var(--color-paper); color: var(--color-ink);
+  font: 400 var(--text-md)/1.4 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-style: normal; }
+button, select { font: inherit; color: inherit; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { max-width: 1440px; margin: 0 auto; padding: var(--space-4) var(--space-6) var(--space-8); }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); }
+.brand { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
+.brand h1 { font-size: var(--text-lg); font-weight: 700; letter-spacing: -0.01em; }
+.brand .sub { color: var(--color-ink-2); font-size: var(--text-sm); }
+.stamp { text-align: right; font-size: var(--text-sm); color: var(--color-ink-2); }
+.stamp strong { font-family: var(--font-mono); font-weight: 500; color: var(--color-ink); font-size: var(--text-md); }
+
+/* KPI */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.kpi {
+  appearance: none; text-align: left; cursor: pointer;
+  background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4); min-height: 76px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+}
+.kpi:hover, .kpi.is-hover { border-color: var(--color-rule-strong); background: var(--color-sunken); }
+.kpi:active { background: var(--color-rule); }
+.kpi[aria-pressed="true"] { border-color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+.kpi .n { font-family: var(--font-mono); font-size: var(--text-num); font-weight: 500; line-height: 1; }
+.kpi .l { font-size: var(--text-sm); color: var(--color-ink-2); font-weight: 500; }
+.kpi .of { font-size: var(--text-xs); color: var(--color-ink-3); }
+.kpi.is-late.has { background: var(--color-late-bg); border-color: var(--color-late-rule); }
+.kpi.is-late.has .n, .kpi.is-late.has .l { color: var(--color-late); }
+.kpi.is-unas.has { background: var(--color-warn-bg); border-color: var(--color-warn-rule); }
+.kpi.is-unas.has .n, .kpi.is-unas.has .l { color: var(--color-warn); }
+.kpi.is-late.has[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--color-late); border-color: var(--color-late); }
+.kpi.is-unas.has[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--color-warn); border-color: var(--color-warn); }
+.kpi svg { flex: none; }
+
+/* sections */
+.section-title { font-size: var(--text-md); font-weight: 600; display: flex; align-items: center; gap: var(--space-2); }
+.section-title .count { font-family: var(--font-mono); font-weight: 500; color: var(--color-ink-2); }
+
+/* unassigned */
+.unassigned { margin-top: var(--space-4); background: var(--color-warn-bg); border: 1px solid var(--color-warn-rule); border-left: 6px solid var(--color-warn); border-radius: var(--radius); padding: var(--space-4); }
+.unassigned.is-clear { background: var(--color-ok-bg); border-color: var(--color-rule); border-left-color: var(--color-ok); color: var(--color-ok); }
+.unassigned header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+.unassigned h2 { font-size: var(--text-lg); font-weight: 700; color: var(--color-warn); }
+.unassigned.is-clear h2 { color: var(--color-ok); }
+.unassigned header p { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.ucards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.ucard { background: var(--color-surface); border: 1px solid var(--color-warn-rule); border-radius: var(--radius); padding: var(--space-3) var(--space-4); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3) var(--space-4); align-items: center; }
+.ucard .when { font-family: var(--font-mono); font-size: var(--text-md); font-weight: 500; }
+.ucard .who { font-weight: 600; }
+.ucard .where, .ucard .what { font-size: var(--text-sm); color: var(--color-ink-2); }
+.tag { display: inline-block; font-size: var(--text-xs); font-weight: 600; padding: 1px var(--space-2); border-radius: 3px; border: 1px solid currentColor; margin-left: var(--space-2); vertical-align: 1px; }
+.tag.urgent { color: var(--color-late); }
+.assign { display: flex; flex-direction: column; gap: var(--space-2); min-width: 210px; }
+.assign label { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2); }
+.assign select { min-height: 44px; padding: 0 var(--space-3); border: 1px solid var(--color-rule-strong); border-radius: var(--radius); background: var(--color-surface); width: 100%; }
+.btn { appearance: none; cursor: pointer; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius); border: 1px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; transition: background-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+.btn:hover, .btn.is-hover { background: oklch(38% 0.09 215); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { background: var(--color-sunken); border-color: var(--color-rule); color: var(--color-ink-3); cursor: not-allowed; }
+.btn.ghost { background: var(--color-surface); color: var(--color-accent); }
+.btn.ghost:hover { background: var(--color-accent-soft); }
+
+/* main layout */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-4); margin-top: var(--space-4); align-items: start; }
+.panel { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius); }
+.panel > header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-rule); }
+.filters { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.chip { appearance: none; cursor: pointer; min-height: 36px; padding: 0 var(--space-3); border: 1px solid var(--color-rule-strong); background: var(--color-surface); border-radius: var(--radius); font-size: var(--text-sm); font-weight: 500; }
+.chip:hover { background: var(--color-sunken); }
+.chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-surface); }
+
+/* table */
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2); text-transform: uppercase; letter-spacing: 0.04em; padding: var(--space-2) var(--space-3); background: var(--color-sunken); border-bottom: 1px solid var(--color-rule); position: sticky; top: 0; }
+td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-rule); vertical-align: middle; font-size: var(--text-sm); }
+tbody tr:last-child td { border-bottom: 0; }
+td.time { font-family: var(--font-mono); font-weight: 500; white-space: nowrap; }
+td .cust { font-weight: 600; font-size: var(--text-md); }
+td .addr { color: var(--color-ink-2); }
+td.tech { white-space: nowrap; }
+td.tech .none { color: var(--color-warn); font-weight: 600; }
+tr > td:first-child { border-left: 6px solid transparent; }
+tr.s-late { background: var(--color-late-bg); }
+tr.s-late > td:first-child { border-left-color: var(--color-late); }
+tr.s-unassigned { background: var(--color-warn-bg); }
+tr.s-unassigned > td:first-child { border-left-color: var(--color-warn); }
+tr.s-done td { color: var(--color-ink-3); }
+tr.s-done .cust { font-weight: 500; }
+tr.s-done .addr { color: var(--color-ink-3); }
+.empty { padding: var(--space-8); text-align: center; color: var(--color-ink-2); }
+
+.status { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--text-sm); white-space: nowrap; }
+.status svg { flex: none; }
+.status small { display: block; font-weight: 500; font-size: var(--text-xs); }
+.st-late { color: var(--color-late); }
+.st-unassigned { color: var(--color-warn); }
+.st-enroute { color: var(--color-info); }
+.st-onsite { color: var(--color-ok); }
+.st-scheduled { color: var(--color-ink-2); }
+.st-done { color: var(--color-ink-3); font-weight: 500; }
+
+/* technicians */
+.techs { list-style: none; margin: 0; padding: 0; }
+.tech-row { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-rule); }
+.tech-row:last-child { border-bottom: 0; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--color-sunken); border: 1px solid var(--color-rule-strong); display: grid; place-items: center; font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-2); }
+.tech-row .nm { font-weight: 600; }
+.tech-row .dt { font-size: var(--text-xs); color: var(--color-ink-2); }
+.badge { font-size: var(--text-xs); font-weight: 600; padding: 2px var(--space-2); border-radius: 3px; border: 1px solid; white-space: nowrap; }
+.badge.free { color: var(--color-ok); background: var(--color-ok-bg); border-color: var(--color-ok); }
+.badge.busy { color: var(--color-ink-2); background: var(--color-sunken); border-color: var(--color-rule-strong); }
+.badge.late { color: var(--color-late); background: var(--color-late-bg); border-color: var(--color-late); }
+.tech-row.is-free { background: var(--color-ok-bg); }
+.tech-row.is-free .avatar { background: var(--color-surface); border-color: var(--color-ok); color: var(--color-ok); }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: var(--space-5); transform: translateX(-50%); background: var(--color-ink); color: var(--color-surface); padding: var(--space-3) var(--space-4); border-radius: var(--radius); display: flex; gap: var(--space-4); align-items: center; z-index: 10; max-width: calc(100vw - 32px); }
+.toast[hidden] { display: none; }
+.toast button { appearance: none; background: none; border: 0; color: var(--color-surface); text-decoration: underline; font-weight: 600; cursor: pointer; min-height: 36px; padding: 0 var(--space-2); }
+
+/* phone */
+@media (max-width: 1100px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .techs-panel { order: -1; }
+}
+@media (max-width: 760px) {
+  .app { padding: var(--space-3); }
+  .top { align-items: flex-start; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { min-height: 68px; padding: var(--space-3); }
+  .kpi .n { font-size: 1.875rem; }
+  .ucards { grid-template-columns: minmax(0, 1fr); }
+  .ucard { grid-template-columns: minmax(0, 1fr); }
+  .assign { min-width: 0; }
+  .unassigned { padding: var(--space-3); }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table, tbody, tr, td { display: block; width: 100%; }
+  tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--space-3); padding: var(--space-3); border-bottom: 1px solid var(--color-rule); border-left: 6px solid transparent; }
+  tr.s-late { border-left-color: var(--color-late); }
+  tr.s-unassigned { border-left-color: var(--color-warn); }
+  tbody tr:last-child { border-bottom: 0; }
+  td { padding: 0; border: 0; width: auto; }
+  tr > td:first-child { border-left: 0; }
+  td.time { grid-column: 1; grid-row: 1; }
+  td.status-c { grid-column: 2; grid-row: 1; justify-self: end; }
+  td.cust-c { grid-column: 1 / -1; }
+  td.type-c { grid-column: 1 / -1; color: var(--color-ink-2); }
+  td.tech { grid-column: 1 / -1; }
+  td[data-label]::before { content: attr(data-label) " "; font-size: var(--text-xs); color: var(--color-ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  td.time[data-label]::before, td.status-c[data-label]::before, td.cust-c[data-label]::before { content: none; }
+  .panel > header { padding: var(--space-3); }
+  .toast { left: var(--space-3); right: var(--space-3); transform: none; max-width: none; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>Fieldnote</h1>
+      <span class="sub">Dispatch · Tue 8 Dec 2026</span>
+    </div>
+    <div class="stamp">Sample data as of<br><strong>13:20</strong></div>
+  </header>
+
+  <section aria-labelledby="kpi-h">
+    <h2 id="kpi-h" class="sr-only">Today's numbers</h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="unassigned" class="unassigned" aria-labelledby="un-h"></section>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="jobs-h">
+      <header>
+        <h2 id="jobs-h" class="section-title">Today's jobs <span class="count" id="jobs-count"></span></h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter jobs"></div>
+      </header>
+      <table>
+        <thead><tr><th scope="col">Window</th><th scope="col">Customer and address</th><th scope="col">Job</th><th scope="col">Technician</th><th scope="col">Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section class="panel techs-panel" aria-labelledby="tech-h">
+      <header><h2 id="tech-h" class="section-title">Technicians <span class="count" id="tech-count"></span></h2></header>
+      <ul class="techs" id="techs"></ul>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button type="button" id="undo">Undo</button></div>
+
+<script>
+(function () {
+  var NOW = 13 * 60 + 20; // fixed sample clock, 13:20
+
+  var techs = [
+    { id: "dara",  name: "Dara Okafor" },
+    { id: "eli",   name: "Eli Navarro" },
+    { id: "farid", name: "Farid Haddad" },
+    { id: "gus",   name: "Gus Lindqvist" },
+    { id: "hana",  name: "Hana Petrova" },
+    { id: "iker",  name: "Iker Salazar" }
+  ];
+
+  // s: scheduled | enroute | onsite | done | late | unassigned
+  var jobs = [
+    { id: 1,  w: [450, 540],  c: "M. Whitaker",       a: "14 Alder Row",          t: "Boiler service",        tech: "farid", s: "done" },
+    { id: 2,  w: [450, 540],  c: "Brightside Bakery", a: "212 Mill Lane",         t: "Drain clearing",        tech: "hana",  s: "done" },
+    { id: 3,  w: [465, 555],  c: "R. Osei",           a: "9 Cranmore Court",      t: "Tap and mixer repair",  tech: "dara",  s: "done" },
+    { id: 4,  w: [480, 570],  c: "Linden Dental",     a: "31 High Street",        t: "Water heater service",  tech: "eli",   s: "done" },
+    { id: 5,  w: [480, 600],  c: "J. Marchetti",      a: "57 Severn Road",        t: "Toilet repair",         tech: "gus",   s: "done" },
+    { id: 6,  w: [510, 600],  c: "P. Adeyemi",        a: "4 Ferry Close",         t: "Radiator bleed",        tech: "iker",  s: "done" },
+    { id: 7,  w: [540, 660],  c: "Harbor Street Flats",a: "Unit 6, 18 Harbor St", t: "Leak repair",           tech: "farid", s: "done" },
+    { id: 8,  w: [555, 645],  c: "S. Kowalczyk",      a: "22 Pelham Gardens",     t: "Pipe replacement",      tech: "hana",  s: "done" },
+    { id: 9,  w: [570, 660],  c: "Oakfield Primary",  a: "Oakfield Road",         t: "Inspection",            tech: "eli",   s: "done" },
+    { id: 10, w: [600, 690],  c: "T. Brennan",        a: "81 Castle Terrace",     t: "Burst pipe (emergency)",tech: "gus",   s: "done" },
+    { id: 11, w: [630, 720],  c: "A. Lindahl",        a: "6 Quarry Hill",         t: "Water heater install",  tech: "iker",  s: "done" },
+    { id: 12, w: [660, 720],  c: "Corner Cafe",       a: "2 Market Square",       t: "Drain clearing",        tech: "farid", s: "done" },
+    { id: 13, w: [690, 750],  c: "N. Duarte",         a: "40 Wren Avenue",        t: "Tap and mixer repair",  tech: "hana",  s: "done" },
+    { id: 14, w: [720, 780],  c: "G. Fitzgerald",     a: "15 Elm Park",           t: "Radiator bleed",        tech: "iker",  s: "done" },
+
+    { id: 15, w: [660, 720],  c: "Mrs. D. Hollis",    a: "73 Tanner Street",      t: "Water heater install",  tech: "dara",  s: "late", note: "On site, over by 80 min" },
+    { id: 16, w: [720, 780],  c: "Penrose Veterinary",a: "5 Station Yard",        t: "Leak repair",           tech: "eli",   s: "late", note: "En route, 35 min behind" },
+    { id: 17, w: [750, 810],  c: "K. Abara",          a: "28 Linnet Way",         t: "Toilet repair",         tech: "dara",  s: "late", note: "Not started, Dara still on #15" },
+
+    { id: 18, w: [750, 810],  c: "V. Contreras",      a: "11 Beacon Rise",        t: "Boiler service",        tech: "farid", s: "onsite" },
+    { id: 19, w: [780, 840],  c: "Rowan Housing Co-op",a: "Block C, 90 Weir Rd",  t: "Pipe replacement",      tech: "gus",   s: "enroute", note: "ETA 13:35" },
+
+    { id: 20, w: [840, 900],  c: "E. Yilmaz",         a: "3 Ashgrove Mews",       t: "Burst pipe (emergency)",tech: null,    s: "unassigned", urgent: true },
+    { id: 21, w: [870, 930],  c: "B. Santoro",        a: "47 Lakeside Drive",     t: "Drain clearing",        tech: "hana",  s: "scheduled" },
+    { id: 22, w: [930, 990],  c: "St Brigid's Hall",  a: "Church Lane",           t: "Tap and mixer repair",  tech: null,    s: "unassigned" },
+    { id: 23, w: [960, 1020], c: "L. Thackeray",      a: "19 Mallow Court",       t: "Radiator bleed",        tech: "iker",  s: "scheduled" }
+  ];
+
+  var STATUS = {
+    late:       { label: "Late",       cls: "st-late",       rank: 0 },
+    unassigned: { label: "Unassigned", cls: "st-unassigned", rank: 1 },
+    onsite:     { label: "On site",    cls: "st-onsite",     rank: 2 },
+    enroute:    { label: "En route",   cls: "st-enroute",    rank: 3 },
+    scheduled:  { label: "Scheduled",  cls: "st-scheduled",  rank: 4 },
+    done:       { label: "Done",       cls: "st-done",       rank: 5 }
+  };
+
+  var filter = "all", lastAssign = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function hm(m) { return ("0" + Math.floor(m / 60)).slice(-2) + ":" + ("0" + (m % 60)).slice(-2); }
+  function win(j) { return hm(j.w[0]) + "–" + hm(j.w[1]); }
+  function tname(id) { for (var i = 0; i < techs.length; i++) if (techs[i].id === id) return techs[i].name; return ""; }
+  function initials(n) { return n.split(" ").map(function (p) { return p[0]; }).join(""); }
+
+  // Per-status glyph shape so state never depends on colour alone.
+  function icon(s) {
+    var p = {
+      late:       '<path d="M8 1.5 15 14H1z" fill="currentColor"/><path d="M8 6v4M8 11.5v1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+      unassigned: '<circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M8 5v3.4M8 10.6v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+      onsite:     '<circle cx="8" cy="8" r="6" fill="currentColor"/>',
+      enroute:    '<path d="M2 8h9M8 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+      scheduled:  '<circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+      done:       '<path d="M2.5 8.5 6.5 12.5 13.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    }[s];
+    return '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">' + p + '</svg>';
+  }
+
+  function counts() {
+    var c = { total: jobs.length, done: 0, late: 0, unassigned: 0 };
+    jobs.forEach(function (j) { if (j.s === "done") c.done++; else if (j.s === "late") c.late++; else if (j.s === "unassigned") c.unassigned++; });
+    return c;
+  }
+
+  // A technician is busy while they hold a job that is on site, en route, or late and already underway.
+  function techState(id) {
+    var cur = null, next = null;
+    jobs.forEach(function (j) {
+      if (j.tech !== id) return;
+      if (j.s === "onsite" || j.s === "enroute" || (j.s === "late" && /On site|En route/.test(j.note || ""))) cur = j;
+      else if (j.s === "scheduled" || j.s === "late") { if (!next || j.w[0] < next.w[0]) next = j; }
+    });
+    return { cur: cur, next: next, free: !cur };
+  }
+
+  function renderKpis() {
+    var c = counts();
+    var defs = [
+      { f: "all",        n: c.total,      l: "Jobs scheduled", sub: "today", cls: "" },
+      { f: "done",       n: c.done,       l: "Completed",      sub: "of " + c.total, cls: "" },
+      { f: "late",       n: c.late,       l: "Running late",   sub: c.late ? "needs a call" : "none", cls: "is-late" + (c.late ? " has" : "") },
+      { f: "unassigned", n: c.unassigned, l: "Unassigned",     sub: c.unassigned ? "needs a technician" : "all assigned", cls: "is-unas" + (c.unassigned ? " has" : "") }
+    ];
+    $("kpis").innerHTML = defs.map(function (d) {
+      var ic = d.f === "late" ? icon("late") : d.f === "unassigned" ? icon("unassigned") : d.f === "done" ? icon("done") : "";
+      return '<button type="button" class="kpi ' + d.cls + '" data-f="' + d.f + '" aria-pressed="' + (filter === d.f) + '">' +
+        '<span><span class="l">' + ic + ' ' + d.l + '</span><br><span class="of">' + d.sub + '</span></span>' +
+        '<span class="n">' + d.n + '</span></button>';
+    }).join("");
+  }
+
+  function renderUnassigned() {
+    var el = $("unassigned"), list = jobs.filter(function (j) { return j.s === "unassigned"; });
+    if (!list.length) {
+      el.className = "unassigned is-clear";
+      el.innerHTML = '<h2 id="un-h">' + icon("done") + ' All of today’s jobs have a technician</h2>';
+      return;
+    }
+    el.className = "unassigned";
+    var free = techs.filter(function (t) { return techState(t.id).free; });
+    el.innerHTML = '<header><h2 id="un-h">' + list.length + ' job' + (list.length > 1 ? "s" : "") + ' need a technician</h2>' +
+      '<p>' + free.length + ' technician' + (free.length === 1 ? " is" : "s are") + ' free right now.</p></header><div class="ucards">' +
+      list.map(function (j, i) {
+        var opts = techs.slice().sort(function (a, b) { return (techState(b.id).free - techState(a.id).free); }).map(function (t) {
+          var st = techState(t.id);
+          return '<option value="' + t.id + '">' + esc(t.name) + (st.free ? " – free now" : " – busy") + '</option>';
+        }).join("");
+        return '<article class="ucard" data-job="' + j.id + '">' +
+          '<div><div class="when">' + win(j) + (j.urgent ? '<span class="tag urgent">Emergency</span>' : "") + '</div>' +
+          '<div class="who">' + esc(j.c) + '</div><div class="where">' + esc(j.a) + '</div><div class="what">' + esc(j.t) + '</div></div>' +
+          '<div class="assign"><label for="sel' + j.id + '">Technician</label>' +
+          '<select id="sel' + j.id + '">' + opts + '</select>' +
+          '<button type="button" class="btn" data-assign="' + j.id + '">Assign</button></div></article>';
+      }).join("") + '</div>';
+    // preselect a distinct free tech for each card
+    var cards = el.querySelectorAll("select");
+    for (var k = 0; k < cards.length; k++) if (free[k]) cards[k].value = free[k].id;
+  }
+
+  function visible(j) {
+    if (filter === "all") return true;
+    if (filter === "open") return j.s !== "done";
+    return j.s === filter;
+  }
+
+  function renderFilters() {
+    var c = counts(), open = c.total - c.done;
+    var defs = [["all", "All " + c.total], ["open", "Open " + open], ["late", "Late " + c.late], ["unassigned", "Unassigned " + c.unassigned], ["done", "Done " + c.done]];
+    $("filters").innerHTML = defs.map(function (d) {
+      return '<button type="button" class="chip" data-f="' + d[0] + '" aria-pressed="' + (filter === d[0]) + '">' + d[1] + '</button>';
+    }).join("");
+  }
+
+  function renderRows() {
+    var list = jobs.filter(visible).sort(function (a, b) {
+      return (STATUS[a.s].rank - STATUS[b.s].rank) || (a.w[0] - b.w[0]);
+    });
+    $("jobs-count").textContent = list.length + " shown";
+    if (!list.length) { $("rows").innerHTML = '<tr><td colspan="5" class="empty">No jobs match this filter.</td></tr>'; return; }
+    $("rows").innerHTML = list.map(function (j) {
+      var st = STATUS[j.s];
+      var tech = j.tech ? esc(tname(j.tech)) : '<span class="none">Not assigned</span>';
+      return '<tr class="s-' + j.s + '">' +
+        '<td class="time" data-label="Window">' + win(j) + '</td>' +
+        '<td class="cust-c" data-label="Customer"><div class="cust">' + esc(j.c) + '</div><div class="addr">' + esc(j.a) + '</div></td>' +
+        '<td class="type-c" data-label="Job">' + esc(j.t) + '</td>' +
+        '<td class="tech" data-label="Technician">' + tech + '</td>' +
+        '<td class="status-c" data-label="Status"><span class="status ' + st.cls + '">' + icon(j.s) + '<span>' + st.label + (j.note ? '<small>' + esc(j.note) + '</small>' : "") + '</span></span></td></tr>';
+    }).join("");
+  }
+
+  function renderTechs() {
+    var free = 0;
+    var html = techs.map(function (t) {
+      var st = techState(t.id), badge, detail;
+      var isLate = st.cur && st.cur.s === "late";
+      if (st.free) { free++; badge = '<span class="badge free">Free</span>'; detail = st.next ? "Next " + hm(st.next.w[0]) + " · " + esc(st.next.c) : "No more jobs today"; }
+      else { badge = isLate ? '<span class="badge late">Late</span>' : '<span class="badge busy">' + (st.cur.s === "enroute" ? "En route" : "On site") + '</span>'; detail = esc(st.cur.c) + " · until ~" + hm(st.cur.w[1] + (isLate ? 80 : 0)); }
+      return '<li class="tech-row' + (st.free ? " is-free" : "") + '"><span class="avatar" aria-hidden="true">' + initials(t.name) + '</span>' +
+        '<span><div class="nm">' + esc(t.name) + '</div><div class="dt">' + detail + '</div></span>' + badge + '</li>';
+    }).join("");
+    $("techs").innerHTML = html;
+    $("tech-count").textContent = free + " of " + techs.length + " free";
+  }
+
+  function render() { renderKpis(); renderUnassigned(); renderFilters(); renderRows(); renderTechs(); }
+
+  var toastTimer;
+  function toast(msg) {
+    $("toast-msg").textContent = msg; $("toast").hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { $("toast").hidden = true; lastAssign = null; }, 8000);
+  }
+
+  document.addEventListener("click", function (e) {
+    var f = e.target.closest("[data-f]");
+    if (f) { filter = (filter === f.dataset.f && f.classList.contains("kpi")) ? "all" : f.dataset.f; render(); return; }
+    var a = e.target.closest("[data-assign]");
+    if (a) {
+      var id = +a.dataset.assign, sel = $("sel" + id), job = jobs.filter(function (j) { return j.id === id; })[0];
+      lastAssign = { id: id, tech: job.tech, s: job.s };
+      job.tech = sel.value; job.s = "scheduled";
+      render();
+      toast(job.c + " assigned to " + tname(job.tech) + ".");
+      var nb = document.querySelector("[data-assign]") || $("kpis").querySelector("button");
+      if (nb) nb.focus();
+      return;
+    }
+    if (e.target.id === "undo" && lastAssign) {
+      var j2 = jobs.filter(function (j) { return j.id === lastAssign.id; })[0];
+      j2.tech = lastAssign.tech; j2.s = lastAssign.s; lastAssign = null;
+      $("toast").hidden = true; render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

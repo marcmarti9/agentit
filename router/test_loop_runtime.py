@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from loop_runtime import (
+from router.loop_runtime import (
     LoopRuntimeError,
     loop_receipt,
     new_loop,

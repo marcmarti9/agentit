@@ -608,6 +608,8 @@ def _install_dependencies(*, home: Path, dependencies: list[str], skip_dependenc
         completed = subprocess.run(
             [str(python), "-m", "pip", "install", "--disable-pip-version-check", *dependencies],
             text=True,
+            encoding="utf-8",
+            errors="replace",
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             check=False,

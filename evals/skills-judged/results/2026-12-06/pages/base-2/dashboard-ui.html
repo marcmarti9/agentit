@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote · Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f7; --panel:#fff; --ink:#18212b; --muted:#5b6672; --line:#dde2e8;
+  --late:#c62828; --late-bg:#fdecec; --late-ink:#8e1b1b;
+  --warn:#b45309; --warn-bg:#fff4e0; --warn-line:#f0a53a;
+  --ok:#1b7a43; --ok-bg:#e6f4ec;
+  --blue:#1d5fb4; --blue-bg:#e8f0fb;
+  --grey-bg:#eceff2;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:16px 24px 32px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 14px}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand h1{margin:0;font-size:20px;letter-spacing:-.01em}
+.brand span{color:var(--muted)}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:18px;text-align:right}
+.clock small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;border-left-width:6px}
+.kpi .n{font-size:38px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:6px;color:var(--muted);font-weight:500}
+.kpi.done{border-left-color:var(--ok)}
+.kpi.sched{border-left-color:var(--blue)}
+.kpi.late.hot{background:var(--late);border-color:var(--late);color:#fff}
+.kpi.late.hot .l{color:#ffe3e3}
+.kpi.unas.hot{background:var(--warn-bg);border-color:var(--warn-line);border-left-color:var(--warn)}
+.kpi.unas.hot .n{color:var(--warn)}
+.kpi.unas.hot .l{color:#7a4306}
+.kpi.late:not(.hot),.kpi.unas:not(.hot){border-left-color:var(--ok)}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.card>h2{margin:0;padding:12px 16px;font-size:15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card>h2 .sub{font-weight:400;color:var(--muted);font-size:13px}
+
+/* unassigned */
+.unassigned{border:2px solid var(--warn-line);background:var(--warn-bg);margin-bottom:16px}
+.unassigned>h2{border-bottom-color:var(--warn-line);color:#7a4306}
+.ua-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;padding:12px}
+.ua{background:#fff;border:1px solid var(--warn-line);border-radius:8px;padding:12px 14px}
+.ua .when{font-weight:700;font-variant-numeric:tabular-nums}
+.ua .what{font-weight:600;margin-top:2px}
+.ua .where{color:var(--muted);margin-bottom:10px}
+.ua .assign{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ua .assign span{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;width:100%}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{background:#000}
+.btn.alt{background:#fff;color:var(--ink);border-color:#9aa5b1}
+.btn.alt:hover{background:var(--grey-bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ua select{min-height:40px;border:1px solid #9aa5b1;border-radius:8px;padding:0 8px;background:#fff}
+.all-clear{padding:14px 16px;color:var(--ok);font-weight:600}
+
+/* jobs */
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:500;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600;background:#fafbfc}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td.time{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td .addr{color:var(--muted);font-size:13px}
+tr.late td{background:var(--late-bg)}
+tr.late td:first-child{box-shadow:inset 6px 0 0 var(--late)}
+tr.unassigned-row td{background:var(--warn-bg)}
+tr.unassigned-row td:first-child{box-shadow:inset 6px 0 0 var(--warn)}
+tr.done td{color:var(--muted)}
+.tech-none{color:var(--warn);font-weight:700}
+.st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-weight:600;font-size:13px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.Scheduled{background:var(--grey-bg);color:#3d4852}
+.st.Enroute{background:var(--blue-bg);color:var(--blue)}
+.st.Onsite{background:#e3f3f6;color:#0b6577}
+.st.Done{background:var(--ok-bg);color:var(--ok)}
+.st.Late{background:var(--late);color:#fff}
+.st.Unassigned{background:var(--warn);color:#fff}
+.st.Late::before,.st.Unassigned::before{background:#fff}
+.late-by{display:block;font-size:12px;color:var(--late-ink);font-weight:600;margin-top:2px}
+
+/* techs */
+.techs{list-style:none;margin:0;padding:6px 0}
+.techs li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--line)}
+.techs li:last-child{border-bottom:0}
+.techs .nm{font-weight:600}
+.techs .doing{font-size:12.5px;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.free{background:var(--ok);color:#fff}
+.tag.busy{background:var(--grey-bg);color:#3d4852}
+.tag.lt{background:var(--late-bg);color:var(--late-ink);border:1px solid var(--late)}
+
+/* phone */
+@media (max-width:1100px){
+  .grid{grid-template-columns:1fr}
+  .side{order:-1}
+}
+@media (max-width:700px){
+  .wrap{padding:10px 12px 28px}
+  header.top{padding-bottom:10px}
+  .brand span{display:none}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{padding:10px 12px}
+  .kpi .n{font-size:30px}
+  .ua-list{grid-template-columns:1fr}
+  .ua .assign .btn{flex:1 1 40%}
+  .card>h2{flex-wrap:wrap}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{position:absolute;left:-9999px}
+  tr{padding:10px 12px;border-bottom:1px solid var(--line);position:relative}
+  tbody tr:last-child{border-bottom:0}
+  td{border:0!important;padding:1px 0;background:none!important;box-shadow:none!important}
+  tr.late{border-left:6px solid var(--late);background:var(--late-bg)}
+  tr.unassigned-row{border-left:6px solid var(--warn);background:var(--warn-bg)}
+  td.time{font-size:15px}
+  td.st-cell{position:absolute;right:12px;top:10px;width:auto}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px;font-weight:500}
+  td.cust,td.time,td.st-cell{}
+  td.cust::before,td.time::before,td.st-cell::before{content:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .kpi.late.hot .n{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><h1>Fieldnote</h1><span>Dispatch &middot; Northside Plumbing</span></div>
+    <div class="clock"><span id="clock">13:42</span><small id="date">Today</small></div>
+  </header>
+
+  <section class="kpis" aria-label="Today's numbers" id="kpis"></section>
+
+  <section class="card unassigned" id="uaCard" aria-labelledby="uaH"></section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="jobsH">
+      <h2 id="jobsH">Today's jobs
+        <div class="tools" role="group" aria-label="Filter jobs" id="filters"></div>
+      </h2>
+      <table>
+        <thead><tr><th>Window</th><th>Customer / address</th><th>Job</th><th>Technician</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <aside class="side">
+      <section class="card" aria-labelledby="techH">
+        <h2 id="techH">Technicians <span class="sub" id="freeCount"></span></h2>
+        <ul class="techs" id="techs"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+// "Now" is fixed for the sample data so the screen is consistent.
+var NOW = "13:42";
+var techs = [
+  {id:"ar", name:"Ana Rivera"},
+  {id:"dk", name:"Dmitri Kowal"},
+  {id:"lo", name:"Luis Ortega"},
+  {id:"pn", name:"Priya Nair"},
+  {id:"st", name:"Sam Turner"},
+  {id:"jo", name:"Jo Okafor"}
+];
+function T(id){return techs.filter(function(t){return t.id===id})[0]}
+
+var jobs = [
+  // done (14)
+  {s:"07:30",e:"09:30",c:"Hollis Bakery",a:"212 Mill St",t:"Water heater swap",tech:"dk",st:"Done"},
+  {s:"07:30",e:"09:00",c:"M. Brandt",a:"18 Alder Ct",t:"Leaking tap",tech:"ar",st:"Done"},
+  {s:"08:00",e:"10:00",c:"Elm Park Dental",a:"90 Elm Park Rd",t:"Drain clearing",tech:"pn",st:"Done"},
+  {s:"08:00",e:"09:30",c:"R. Castellano",a:"7 Quarry Ln",t:"Toilet repair",tech:"lo",st:"Done"},
+  {s:"08:30",e:"10:30",c:"Greenway Flats",a:"4 Greenway Ave",t:"Boiler inspection",tech:"st",st:"Done"},
+  {s:"09:00",e:"11:00",c:"T. Abara",a:"63 Fenwick Rd",t:"Pipe replacement",tech:"jo",st:"Done"},
+  {s:"09:00",e:"10:30",c:"Kiln Street Cafe",a:"31 Kiln St",t:"Grease trap",tech:"dk",st:"Done"},
+  {s:"09:30",e:"11:30",c:"A. Whitlock",a:"140 Orchard Way",t:"Shower valve",tech:"ar",st:"Done"},
+  {s:"10:00",e:"12:00",c:"Dunmore School",a:"1 School Rd",t:"Radiator bleed",tech:"pn",st:"Done"},
+  {s:"10:00",e:"11:30",c:"S. Petrov",a:"29 Beech Ave",t:"Blocked sink",tech:"st",st:"Done"},
+  {s:"10:30",e:"12:30",c:"Harbor Lofts",a:"8 Wharf St",t:"Leak detection",tech:"jo",st:"Done"},
+  {s:"11:00",e:"12:30",c:"L. Mensah",a:"52 Ridge Dr",t:"Outdoor tap fit",tech:"dk",st:"Done"},
+  {s:"11:30",e:"13:00",c:"Pine Street Deli",a:"15 Pine St",t:"Dishwasher hookup",tech:"ar",st:"Done"},
+  {s:"12:00",e:"13:30",c:"G. Lindqvist",a:"77 Camden Rd",t:"Toilet install",tech:"pn",st:"Done"},
+  // late (3)
+  {s:"11:00",e:"13:00",c:"Marlow Court Apts",a:"2 Marlow Ct, unit 4B",t:"Burst pipe",tech:"lo",st:"Late",late:"42 min over"},
+  {s:"11:30",e:"13:00",c:"J. Fairweather",a:"96 Tanner Rd",t:"Water heater repair",tech:"st",st:"Late",late:"42 min over"},
+  {s:"12:00",e:"13:30",c:"Corner Bistro",a:"3 Market Sq",t:"Sewer line camera",tech:"jo",st:"Late",late:"12 min over"},
+  // on site
+  {s:"13:00",e:"15:00",c:"V. Ramanathan",a:"21 Willow Bend",t:"Bathroom re-pipe",tech:"dk",st:"On site"},
+  // upcoming
+  {s:"14:30",e:"16:00",c:"Northgate Library",a:"10 Northgate Rd",t:"Fountain repair",tech:"ar",st:"Scheduled"},
+  {s:"15:00",e:"17:00",c:"B. Oyelaran",a:"45 Hawthorn Cl",t:"Boiler service",tech:"pn",st:"Scheduled"},
+  {s:"16:00",e:"17:30",c:"Cedar Dental",a:"60 Cedar Rd",t:"Basin replacement",tech:"ar",st:"Scheduled"},
+  // unassigned (2)
+  {s:"14:00",e:"16:00",c:"K. Dlamini",a:"9 Foxglove Rd",t:"Radiator leak",tech:null,st:"Unassigned"},
+  {s:"15:30",e:"17:30",c:"Riverside Hostel",a:"1 Quay Walk",t:"No hot water",tech:null,st:"Unassigned"}
+];
+// Technicians who are free right now (no job in progress): Ana and Priya
+var freeNow = {ar:true, pn:true};
+
+var filter = "open";
+function cls(st){return st.replace(/\s/g,"")}
+function mins(h){var p=h.split(":");return +p[0]*60+ +p[1]}
+
+function render(){
+  var count = function(st){return jobs.filter(function(j){return j.st===st}).length};
+  var late = count("Late"), una = count("Unassigned"), done = count("Done");
+
+  document.getElementById("kpis").innerHTML =
+    kpi("sched","Scheduled today",jobs.length) +
+    kpi("done","Completed",done) +
+    kpi("late"+(late?" hot":""),"Running late",late) +
+    kpi("unas"+(una?" hot":""),"Unassigned",una);
+
+  // unassigned card
+  var ua = jobs.filter(function(j){return j.st==="Unassigned"});
+  var card = document.getElementById("uaCard");
+  if(!ua.length){
+    card.style.cssText="background:var(--ok-bg);border-color:#9ccfb2";
+    card.innerHTML='<h2 id="uaH" style="color:var(--ok);border:0">Unassigned jobs</h2><div class="all-clear" style="padding-top:0">All jobs have a technician.</div>';
+  } else {
+    card.removeAttribute("style");
+    var free = techs.filter(function(t){return freeNow[t.id]});
+    card.innerHTML = '<h2 id="uaH">Needs a technician now <span class="sub">'+ua.length+' unassigned</span></h2><div class="ua-list">'+
+      ua.map(function(j){
+        var i = jobs.indexOf(j);
+        return '<div class="ua"><div class="when">'+j.s+'&ndash;'+j.e+'</div>'+
+          '<div class="what">'+j.t+' &middot; '+j.c+'</div><div class="where">'+j.a+'</div>'+
+          '<div class="assign"><span>Assign to a free technician</span>'+
+          free.map(function(t){return '<button class="btn" data-job="'+i+'" data-tech="'+t.id+'">'+t.name+'</button>'}).join("")+
+          '<label class="sr" style="display:contents"><select aria-label="Assign to another technician" data-job="'+i+'"><option value="">Other&hellip;</option>'+
+          techs.filter(function(t){return !freeNow[t.id]}).map(function(t){return '<option value="'+t.id+'">'+t.name+' (busy)</option>'}).join("")+
+          '</select></label></div></div>';
+      }).join("")+'</div>';
+  }
+
+  // filters
+  var f = [["open","To do ("+(jobs.length-done)+")"],["late","Late ("+late+")"],["all","All ("+jobs.length+")"],["done","Done ("+done+")"]];
+  document.getElementById("filters").innerHTML = f.map(function(x){
+    return '<button class="chip" data-f="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>'}).join("");
+
+  // rows
+  var order={Late:0,Unassigned:1,"On site":2,"En route":3,Scheduled:4,Done:5};
+  var list = jobs.filter(function(j){
+    return filter==="all"||(filter==="open"&&j.st!=="Done")||(filter==="done"&&j.st==="Done")||(filter==="late"&&j.st==="Late")});
+  list.sort(function(a,b){return order[a.st]-order[b.st]||mins(a.s)-mins(b.s)});
+  document.getElementById("rows").innerHTML = list.map(function(j){
+    var rc = j.st==="Late"?"late":j.st==="Unassigned"?"unassigned-row":j.st==="Done"?"done":"";
+    return '<tr class="'+rc+'"><td class="time">'+j.s+'&ndash;'+j.e+'</td>'+
+      '<td class="cust"><strong>'+j.c+'</strong><div class="addr">'+j.a+'</div></td>'+
+      '<td data-l="Job">'+j.t+'</td>'+
+      '<td data-l="Tech">'+(j.tech?T(j.tech).name:'<span class="tech-none">Nobody assigned</span>')+'</td>'+
+      '<td class="st-cell"><span class="st '+cls(j.st)+'">'+j.st+'</span>'+(j.late?'<span class="late-by">'+j.late+'</span>':'')+'</td></tr>';
+  }).join("") || '<tr><td colspan="5">No jobs in this view.</td></tr>';
+
+  // techs
+  var rows = techs.map(function(t){
+    var cur = jobs.filter(function(j){return j.tech===t.id&&(j.st==="Late"||j.st==="On site"||j.st==="En route")})[0];
+    var next = jobs.filter(function(j){return j.tech===t.id&&j.st==="Scheduled"}).sort(function(a,b){return mins(a.s)-mins(b.s)})[0];
+    var isFree = !cur;
+    var tag = isFree?'<span class="tag free">Free</span>':cur.st==="Late"?'<span class="tag lt">Late</span>':'<span class="tag busy">'+cur.st+'</span>';
+    var doing = cur?cur.t+' &middot; '+cur.c:(next?'Next: '+next.s+' '+next.c:'Nothing booked');
+    return {free:isFree,html:'<li><div><div class="nm">'+t.name+'</div><div class="doing">'+doing+'</div></div>'+tag+'</li>'};
+  });
+  rows.sort(function(a,b){return (b.free?1:0)-(a.free?1:0)});
+  document.getElementById("techs").innerHTML = rows.map(function(r){return r.html}).join("");
+  document.getElementById("freeCount").textContent = rows.filter(function(r){return r.free}).length+" of "+techs.length+" free";
+}
+function kpi(c,l,n){return '<div class="kpi '+c+'"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>'}
+
+function assign(i,tid){
+  jobs[i].tech=tid; jobs[i].st="Scheduled"; render();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.tech) assign(+b.dataset.job,b.dataset.tech);
+  if(b.dataset.f){filter=b.dataset.f;render();}
+});
+document.addEventListener("change",function(e){
+  var s=e.target;
+  if(s.tagName==="SELECT"&&s.dataset.job&&s.value) assign(+s.dataset.job,s.value);
+});
+
+document.getElementById("clock").textContent = NOW;
+document.getElementById("date").textContent = new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+render();
+</script>
+</body>
+</html>

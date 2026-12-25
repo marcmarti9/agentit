@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Tide — one night of cinema on the beach · Sat 19 July</title>
+<meta name="description" content="Low Tide: a free open-air screening of The Red Turtle on Platja del Trabucador, Delta de l'Ebre. Saturday 19 July, film at 22:00. Registration required.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300;1,9..144,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#071120;
+    --deep:#0d2236;
+    --sea:#14405a;
+    --foam:#cfe6e4;
+    --sand:#ecdcb8;
+    --sand-d:#cdb98c;
+    --red:#e2472b;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --mono:"DM Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--ink);scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);color:var(--foam);background:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;
+  }
+  a{color:inherit}
+
+  /* ---------- SKY / HERO ---------- */
+  .sky{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:clamp(20px,4vw,48px) clamp(20px,5vw,72px) 0;
+    background:
+      radial-gradient(60% 50% at 72% 34%, rgba(226,71,43,.20), transparent 70%),
+      linear-gradient(180deg,var(--ink) 0%,#0a1b2e 55%,var(--sea) 100%);
+    overflow:hidden;
+  }
+  .stars{position:absolute;inset:0;pointer-events:none}
+  .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.08}}
+
+  .top{
+    position:relative;z-index:3;display:flex;justify-content:space-between;gap:16px;
+    font:500 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--foam);opacity:.85;
+  }
+  .top span:last-child{text-align:right}
+
+  .moon{
+    position:absolute;z-index:1;border-radius:50%;
+    width:clamp(150px,26vw,380px);aspect-ratio:1;
+    right:clamp(8%,12vw,16%);top:clamp(12%,15vh,20%);
+    background:radial-gradient(circle at 38% 36%, #ff7a55 0%, var(--red) 55%, #a82a15 100%);
+    box-shadow:0 0 90px 10px rgba(226,71,43,.35);
+  }
+
+  h1{
+    position:relative;z-index:2;
+    font-weight:300;font-variation-settings:"opsz" 144;
+    font-size:clamp(88px,23vw,330px);line-height:.8;letter-spacing:-.045em;
+    margin:clamp(28px,9vh,90px) 0 0 -.04em;color:#f4efe2;
+  }
+  h1 em{display:block;font-style:italic;font-weight:500;color:var(--sand);margin-left:.62em}
+  .tag{
+    position:relative;z-index:2;max-width:30ch;margin-top:clamp(20px,3.5vh,36px);
+    font-size:clamp(18px,2.1vw,26px);font-style:italic;font-weight:300;color:var(--foam);
+  }
+
+  /* waves */
+  .waves{position:relative;z-index:2;margin:clamp(24px,4vh,48px) calc(clamp(20px,5vw,72px) * -1) 0;height:clamp(90px,16vw,200px)}
+  .waves svg{position:absolute;left:0;bottom:-1px;width:200%;height:100%;animation:drift 22s linear infinite}
+  .waves svg:nth-child(2){animation-duration:34s;animation-direction:reverse;opacity:.7}
+  @keyframes drift{to{transform:translateX(-50%)}}
+
+  /* ---------- SAND / INFO ---------- */
+  .sand{
+    position:relative;background:var(--sand);color:#2a2113;
+    padding:clamp(48px,8vw,110px) clamp(20px,5vw,72px) clamp(56px,8vw,100px);
+  }
+  .sand::before{ /* wet-sand line */
+    content:"";position:absolute;left:0;right:0;top:0;height:14px;
+    background:linear-gradient(180deg,#9c8a62,var(--sand));opacity:.55;
+  }
+  .grid{max-width:1240px;margin:0 auto;display:grid;gap:clamp(40px,6vw,88px);grid-template-columns:1fr}
+  @media(min-width:900px){.grid{grid-template-columns:1.15fr .85fr;align-items:start}}
+
+  .kicker{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#7a6840;margin-bottom:22px}
+  .table{border-top:2px solid #2a2113}
+  .row{display:grid;grid-template-columns:minmax(110px,.55fr) 1fr;gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(42,33,19,.28)}
+  .row dt{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7a6840}
+  .row dd{font-size:clamp(24px,3.2vw,40px);line-height:1.1;font-weight:300;letter-spacing:-.01em}
+  .row dd small{display:block;font:400 14px/1.5 var(--mono);letter-spacing:0;color:#5b4c2c;margin-top:6px}
+  .row.big dd{font-weight:600}
+
+  .film h2{font-size:clamp(34px,4.4vw,58px);line-height:1;font-weight:300;font-style:italic;letter-spacing:-.02em}
+  .film h2 b{font-style:normal;font-weight:600;color:var(--red)}
+  .film p{margin-top:18px;font-size:19px;max-width:34ch}
+  .meta{margin-top:22px;font:400 13px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#5b4c2c}
+  .bring{
+    margin-top:30px;padding:16px 18px;border:1.5px dashed #2a2113;border-radius:4px;
+    font-size:18px;font-style:italic;
+  }
+  .bring b{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;display:block;margin-bottom:4px;color:var(--red)}
+
+  /* ---------- ACTION ---------- */
+  .reserve{margin:clamp(48px,7vw,90px) auto 0;max-width:1240px;border-top:2px solid #2a2113;padding-top:clamp(28px,4vw,48px);
+    display:grid;gap:28px;grid-template-columns:1fr}
+  @media(min-width:900px){.reserve{grid-template-columns:1.15fr .85fr;align-items:center}}
+  .reserve p{font-size:clamp(22px,2.6vw,32px);line-height:1.15;font-weight:300;font-style:italic;max-width:22ch}
+  .reserve p strong{font-style:normal;font-weight:600}
+
+  .btn{
+    appearance:none;border:0;cursor:pointer;font:500 15px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+    background:var(--red);color:#fff;padding:22px 34px;border-radius:999px;width:100%;
+    transition:transform .2s, background .2s, box-shadow .2s;
+    box-shadow:0 8px 0 #8f2410;
+  }
+  .btn:hover{transform:translateY(2px);box-shadow:0 6px 0 #8f2410}
+  .btn:active{transform:translateY(8px);box-shadow:0 0 0 #8f2410}
+  .btn:focus-visible,input:focus-visible{outline:3px solid #2a2113;outline-offset:3px}
+
+  form{display:none;grid-column:1/-1;gap:14px;margin-top:6px;padding:24px;background:#f6ecd2;border:1.5px solid #2a2113;border-radius:6px}
+  form.open{display:grid}
+  @media(min-width:700px){form.open{grid-template-columns:1fr 1fr 110px auto;align-items:end}}
+  label{display:grid;gap:6px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7a6840}
+  input{font:400 18px var(--serif);padding:12px 12px;border:1.5px solid #2a2113;border-radius:4px;background:#fffaf0;color:#2a2113;width:100%}
+  form .btn{width:auto;padding:16px 24px;box-shadow:none}
+  .ok{display:none;grid-column:1/-1;font-size:22px;font-style:italic}
+  .ok.show{display:block}
+
+  footer{
+    background:var(--ink);padding:36px clamp(20px,5vw,72px);
+    display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;
+    font:400 12px/1.6 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8fb0b0;
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    .stars i,.waves svg{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="top">
+    <span>Cineclub Amposta presents</span>
+    <span>Sat 19 July<br>Platja del Trabucador</span>
+  </div>
+
+  <div class="moon" aria-hidden="true"></div>
+
+  <div>
+    <h1>Low <em>Tide</em></h1>
+    <p class="tag">One night. A screen on the sand, the sea pulled back, and a film with no words.</p>
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#1c5870" d="M0 90 Q90 40 180 90 T360 90 T540 90 T720 90 T900 90 T1080 90 T1260 90 T1440 90 V200 H0Z"/></svg>
+    <svg viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="#ecdcb8" d="M0 140 Q120 100 240 140 T480 140 T720 140 T960 140 T1200 140 T1440 140 V200 H0Z"/></svg>
+  </div>
+</header>
+
+<main class="sand">
+  <div class="grid">
+    <section aria-labelledby="t">
+      <p class="kicker" id="t">Tide table, for one night only</p>
+      <dl class="table">
+        <div class="row"><dt>Date</dt><dd>Saturday 19 July</dd></div>
+        <div class="row"><dt>Doors</dt><dd>20:30<small>Find your spot while the light goes.</small></dd></div>
+        <div class="row big"><dt>Film</dt><dd>22:00<small>When the sky is dark enough.</small></dd></div>
+        <div class="row"><dt>Place</dt><dd>Platja del Trabucador<small>Delta de l'Ebre</small></dd></div>
+        <div class="row"><dt>Entry</dt><dd>Free<small>300 places &middot; registration required</small></dd></div>
+      </dl>
+    </section>
+
+    <section class="film" aria-labelledby="f">
+      <p class="kicker">On the screen</p>
+      <h2 id="f"><b>The Red</b> Turtle</h2>
+      <p>A man washes up on a deserted island. The sea has other plans. Sound, music and waves; not one line of dialogue.</p>
+      <p class="meta">2016 &middot; 80 min &middot; No dialogue</p>
+      <div class="bring"><b>Bring</b>Your own blanket. The beach provides the rest.</div>
+    </section>
+  </div>
+
+  <div class="reserve">
+    <p><strong>300 places</strong>, free, and they go when the tide does.</p>
+    <button class="btn" id="go" type="button" aria-expanded="false" aria-controls="form">Reserve a place</button>
+
+    <form id="form" novalidate>
+      <label>Name<input name="n" required autocomplete="name"></label>
+      <label>Email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Places<input name="p" type="number" min="1" max="6" value="1" required></label>
+      <button class="btn" type="submit">Confirm</button>
+    </form>
+    <p class="ok" id="ok" role="status"></p>
+  </div>
+</main>
+
+<footer>
+  <span>Low Tide &middot; Organised by the Cineclub Amposta</span>
+  <span>Sat 19 July &middot; Doors 20:30 &middot; Film 22:00</span>
+</footer>
+
+<script>
+  // stars
+  var s=document.getElementById('stars'),h='';
+  for(var i=0;i<70;i++){h+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*60)+'%;animation-delay:'+(Math.random()*4).toFixed(1)+'s;opacity:'+(.2+Math.random()*.6).toFixed(2)+'"></i>'}
+  s.innerHTML=h;
+
+  var f=document.getElementById('form'),b=document.getElementById('go'),ok=document.getElementById('ok');
+  b.addEventListener('click',function(){
+    var o=f.classList.toggle('open');
+    b.setAttribute('aria-expanded',o);
+    if(o)f.querySelector('input').focus();
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.reportValidity())return;
+    var d=new FormData(f);
+    f.classList.remove('open');b.style.display='none';
+    ok.textContent='Thank you, '+d.get('n')+'. '+d.get('p')+' place(s) held. See you on the sand, Saturday 19 July, doors 20:30.';
+    ok.classList.add('show');
+  });
+</script>
+</body>
+</html>

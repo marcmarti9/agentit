@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from worker_context import (
+from router.worker_context import (
     WorkerContextError,
     WorkerTaskSpec,
     assert_projection_complete,
@@ -269,7 +270,7 @@ class WorkerContextTests(unittest.TestCase):
             (root / "AGENTS.md").write_text("Never use React.\n", encoding="utf-8")
             good = subprocess.run(
                 [
-                    "python3",
+                    sys.executable,
                     str(REPOSITORY / "router" / "worker_context.py"),
                     "build",
                     "--project",
@@ -291,7 +292,7 @@ class WorkerContextTests(unittest.TestCase):
 
             bad = subprocess.run(
                 [
-                    "python3",
+                    sys.executable,
                     str(REPOSITORY / "router" / "worker_context.py"),
                     "build",
                     "--project",

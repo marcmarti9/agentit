@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "pair_id": "refactor-preserve",
+  "task_id": "refactor-preserve",
+  "arm": "treatment",
+  "treatment_label": "agentit-newcore",
+  "provider": "anthropic",
+  "model": "sonnet",
+  "model_version": "sonnet alias, Claude Code subagent, 2026-12-06",
+  "repo_revision": "9b02f95+new-core",
+  "starting_state_sha256": "a725455ed434b5af11357eeaec0f59f0957fb53cd1f212b25d1732ee3d9449c7",
+  "prompt_sha256": "fe152df7b4c1cfd97acd79fb745e214ac7175fae1f81fc194f0fc97114968fe7",
+  "success": true,
+  "acceptance_total": 5,
+  "acceptance_passed": 5,
+  "regressions": 0,
+  "files_changed": 3,
+  "lines_changed": 207,
+  "elapsed_seconds": 33.7,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": 87542,
+  "model_calls": 9,
+  "user_interventions": 0,
+  "verifier_evidence": [
+    "hidden acceptance: 5/5",
+    "visible tests not passing: 0/3"
+  ],
+  "notes": "",
+  "artifact_refs": [
+    "report.py",
+    "tests/legacy_summarize.py",
+    "tests/test_report_equivalence.py"
+  ]
+}

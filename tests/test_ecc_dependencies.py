@@ -70,6 +70,7 @@ class NativeDependencySourceTests(unittest.TestCase):
             restore_manifest(self.root, self.original)
         self.assertEqual(observed, self.manifest.read_bytes())
 
+    @unittest.skipIf(os.name == 'nt', 'Windows has no POSIX executable bit')
     def test_declared_bin_mode_uses_authenticated_original_manifest(self):
         self.manifest.write_text(json.dumps(json.loads(self.original), ensure_ascii=False))
         (self.root / 'vendor/ecc/tool.js').chmod(0o755)
@@ -77,6 +78,7 @@ class NativeDependencySourceTests(unittest.TestCase):
         self.assertEqual(['tool.js'], result['source']['installed_declared_bin_modes'])
         self.assertEqual(self.original, self.manifest.read_bytes())
 
+    @unittest.skipIf(os.name == 'nt', 'Windows has no POSIX executable bit')
     def test_unpinned_manifest_cannot_authorize_executable_mode(self):
         (self.root / 'vendor/ecc/tool.js').chmod(0o755)
         with self.assertRaisesRegex(ECCError, 'manifest integrity'):

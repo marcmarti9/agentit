@@ -1,0 +1,24 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "A makes late and unassigned work unmissable without shouting: tinted tiles with icons and concrete late reasons such as 'over by 80 min' or 'Dara still on #15'. It also shows the full 23-job list, has a more distinctive Plex Sans/Mono voice and adds an undo toast after assigning. B is clean and its one-tap assign buttons are faster, but its solid red 'Running late' tile shouts and the page reads as a generic template.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 5, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 4, "usability": 5},
+    "B": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 3, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "The header line 'Sample data as of 13:20' is awkward and wraps tightly beside the title on 390 px",
+      "On 390 px the filter chips wrap with 'Done 14' left alone on a second row",
+      "The 23-row list is very long on mobile, with completed jobs taking up most of the scroll",
+      "In the technician panel, Gus Lindqvist's status line wraps awkwardly"
+    ],
+    "B": [
+      "The solid red 'Running late' tile is the loudest element on the page and goes against the brief's 'without shouting'",
+      "The job list defaults to 'To do', so only 9 of the 23 jobs are visible",
+      "On 390 px the filter chips wrap with 'Done (14)' left alone on a second row",
+      "Late rows give only minutes over, with no reason or next action",
+      "Generic Inter-on-grey look with little point of view"
+    ]
+  }
+}

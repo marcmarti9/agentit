@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fieldnote · Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: modern-minimal (utilitarian tool) · macrostructure: Workbench · tone: utilitarian · anchor hue: ink-blue 250
+ * pre-emit critique: P4 H5 E4 S5 R4 V4 · tokens locked below */
+:root {
+  --color-paper: oklch(96.5% 0.008 85);
+  --color-surface: oklch(99% 0.004 85);
+  --color-ink: oklch(24% 0.025 255);
+  --color-muted: oklch(46% 0.02 255);
+  --color-line: oklch(89% 0.01 85);
+  --color-line-strong: oklch(78% 0.014 85);
+  --color-accent: oklch(44% 0.13 252);
+  --color-accent-tint: oklch(95% 0.03 252);
+
+  --color-late: oklch(48% 0.2 27);
+  --color-late-solid: oklch(50% 0.21 27);
+  --color-late-tint: oklch(96% 0.03 27);
+  --color-late-line: oklch(82% 0.09 27);
+
+  --color-unas: oklch(46% 0.11 62);
+  --color-unas-tint: oklch(96.5% 0.06 88);
+  --color-unas-line: oklch(70% 0.15 70);
+  --color-unas-solid: oklch(78% 0.16 78);
+
+  --color-onsite: oklch(42% 0.1 165);
+  --color-onsite-tint: oklch(95% 0.035 165);
+  --color-enroute: oklch(44% 0.13 252);
+  --color-enroute-tint: oklch(95% 0.03 252);
+  --color-done: oklch(52% 0.015 255);
+  --color-done-tint: oklch(94% 0.006 255);
+  --color-free: oklch(42% 0.1 165);
+  --color-on-solid: oklch(99% 0.004 85);
+
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --radius: 0.375rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-short: 120ms;
+  --z-toast: 30;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 0.9375rem/1.45 var(--font-body);
+  padding-inline: max(var(--space-md), env(safe-area-inset-left));
+  padding-bottom: max(var(--space-lg), env(safe-area-inset-bottom));
+}
+h1, h2, h3, p { margin: 0; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.num, .time { font-variant-numeric: tabular-nums; }
+.time { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: -0.01em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+  padding-block: var(--space-md) var(--space-sm);
+  max-width: 100rem; margin-inline: auto;
+}
+.brand { font: 800 1.25rem/1 var(--font-display); letter-spacing: -0.02em; }
+.brand small { font: 500 0.8125rem var(--font-body); color: var(--color-muted); letter-spacing: 0; margin-left: var(--space-xs); }
+.asof { font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap; }
+.asof strong { color: var(--color-ink); font-family: var(--font-mono); font-weight: 600; }
+
+.wrap { max-width: 100rem; margin-inline: auto; display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.stat {
+  display: flex; flex-direction: column; gap: var(--space-2xs);
+  background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left; width: 100%;
+}
+.stat__label { font-size: 0.8125rem; font-weight: 500; color: var(--color-muted); display: flex; align-items: center; gap: var(--space-xs); }
+.stat__value { font: 800 2.5rem/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat__sub { font-size: 0.8125rem; color: var(--color-muted); }
+.stat--late { background: var(--color-late-solid); border-color: var(--color-late-solid); color: var(--color-on-solid); }
+.stat--late .stat__label, .stat--late .stat__sub { color: var(--color-on-solid); }
+.stat--unas { background: var(--color-unas-tint); border: 2px solid var(--color-unas-line); color: var(--color-ink); }
+.stat--unas .stat__label { color: var(--color-unas); font-weight: 600; }
+.stat--unas .stat__sub { color: var(--color-unas); }
+.stat--zero.stat--late, .stat--zero.stat--unas { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink); }
+.stat--zero .stat__label, .stat--zero .stat__sub { color: var(--color-muted); }
+a.stat, button.stat { text-decoration: none; }
+button.stat:hover, a.stat:hover { border-color: var(--color-line-strong); }
+.stat--late:hover { border-color: var(--color-ink); }
+
+/* ---------- panels ---------- */
+.panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); }
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-line); }
+.panel__head h2 { font: 700 1rem/1.2 var(--font-display); letter-spacing: -0.01em; }
+.panel__head .meta { font-size: 0.8125rem; color: var(--color-muted); }
+
+/* ---------- unassigned ---------- */
+.unas { background: var(--color-unas-tint); border: 2px solid var(--color-unas-line); border-radius: var(--radius); }
+.unas__head { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); }
+.unas__head h2 { font: 800 1.125rem/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); }
+.unas__badge { background: var(--color-unas-solid); color: var(--color-ink); font: 800 0.875rem/1 var(--font-display); padding: 0.3rem 0.55rem; border-radius: 99rem; font-variant-numeric: tabular-nums; }
+.unas__list { display: grid; gap: var(--space-sm); padding: 0 var(--space-sm) var(--space-sm); margin: 0; list-style: none; }
+.ucard { background: var(--color-surface); border: 1px solid var(--color-unas-line); border-radius: var(--radius); padding: var(--space-sm) var(--space-md); display: grid; gap: var(--space-sm); }
+.ucard__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); }
+.ucard__time { font-family: var(--font-mono); font-weight: 600; font-size: 0.9375rem; }
+.ucard__soon { font-size: 0.8125rem; font-weight: 600; color: var(--color-unas); }
+.ucard__who { font-weight: 600; }
+.ucard__what { color: var(--color-muted); font-size: 0.875rem; }
+.ucard__assign { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+.ucard__assign .lbl { font-size: 0.8125rem; font-weight: 600; color: var(--color-muted); margin-right: var(--space-2xs); }
+.unas__none { padding: 0 var(--space-md) var(--space-md); color: var(--color-unas); font-size: 0.875rem; }
+.unas--clear { background: var(--color-surface); border: 1px solid var(--color-line); }
+.unas--clear .unas__badge { background: var(--color-done-tint); color: var(--color-muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 2.5rem; padding: 0 var(--space-md); white-space: nowrap;
+  border: 1px solid var(--color-line-strong); background: var(--color-surface); border-radius: var(--radius);
+  font-weight: 600; font-size: 0.875rem;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+.btn:hover { background: var(--color-accent-tint); border-color: var(--color-accent); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { color: var(--color-muted); background: var(--color-done-tint); border-color: var(--color-line); cursor: not-allowed; transform: none; }
+.btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-solid); }
+.btn--primary:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.btn--sm { min-height: 2rem; padding: 0 var(--space-sm); font-size: 0.8125rem; }
+.btn--unas { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-solid); }
+.btn--unas:hover { background: var(--color-accent); border-color: var(--color-accent); }
+
+/* ---------- filters ---------- */
+.filters { display: flex; gap: var(--space-2xs); }
+.chip { min-height: 2rem; padding: 0 var(--space-sm); border: 1px solid var(--color-line); background: var(--color-surface); border-radius: 99rem; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; color: var(--color-muted); }
+.chip:hover { border-color: var(--color-line-strong); color: var(--color-ink); }
+.chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-solid); }
+
+/* ---------- jobs list ---------- */
+.jobs { list-style: none; margin: 0; padding: 0; }
+.jobs__head { display: none; }
+.job {
+  display: grid; gap: var(--space-2xs) var(--space-sm);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "time status" "cust cust" "type tech";
+  padding: var(--space-sm) var(--space-md); border-top: 1px solid var(--color-line); align-items: center;
+}
+.job:first-child { border-top: 0; }
+.job > * { min-width: 0; }
+.job__time { grid-area: time; }
+.job__cust { grid-area: cust; }
+.job__type { grid-area: type; color: var(--color-muted); font-size: 0.875rem; }
+.job__tech { grid-area: tech; justify-self: end; font-size: 0.875rem; font-weight: 500; }
+.job__status { grid-area: status; justify-self: end; text-align: right; }
+.cust { font-weight: 600; overflow-wrap: anywhere; }
+.addr { color: var(--color-muted); font-size: 0.8125rem; overflow-wrap: anywhere; }
+.tech--none { color: var(--color-unas); font-weight: 600; }
+.job--late { background: var(--color-late-tint); border-top-color: var(--color-late-line); }
+.job--late .time { font-weight: 600; color: var(--color-late); }
+.job--unas { background: var(--color-unas-tint); }
+.job--done { color: var(--color-muted); }
+.job--done .cust { font-weight: 500; }
+.note { display: block; font-size: 0.75rem; margin-top: 0.2rem; }
+.job--late .note { color: var(--color-late); font-weight: 600; }
+.job--unas .note { color: var(--color-unas); font-weight: 600; }
+
+.pill { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem 0.2rem 0.45rem; border-radius: 99rem; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.pill svg.i { width: 0.95rem; height: 0.95rem; }
+.pill--late { background: var(--color-late-solid); color: var(--color-on-solid); }
+.pill--unas { background: var(--color-surface); color: var(--color-unas); border: 2px dashed var(--color-unas-line); }
+.pill--onsite { background: var(--color-onsite-tint); color: var(--color-onsite); border-color: var(--color-onsite); }
+.pill--enroute { background: var(--color-enroute-tint); color: var(--color-enroute); border-color: var(--color-enroute); }
+.pill--sched { background: var(--color-surface); color: var(--color-ink); border-color: var(--color-line-strong); }
+.pill--done { background: var(--color-done-tint); color: var(--color-done); }
+
+/* ---------- technicians ---------- */
+.techs { list-style: none; margin: 0; padding: 0; }
+.tech { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-sm); align-items: center; padding: var(--space-sm) var(--space-md); border-top: 1px solid var(--color-line); }
+.tech:first-child { border-top: 0; }
+.avatar { width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; font: 700 0.8125rem var(--font-display); background: var(--color-done-tint); color: var(--color-ink); border: 1px solid var(--color-line-strong); }
+.tech--free .avatar { background: var(--color-onsite-tint); border: 2px solid var(--color-free); color: var(--color-free); }
+.tech__name { font-weight: 600; }
+.tech__now { font-size: 0.8125rem; color: var(--color-muted); overflow-wrap: anywhere; }
+.tech__tag { font-size: 0.8125rem; font-weight: 600; text-align: right; white-space: nowrap; }
+.tech--free .tech__tag { color: var(--color-free); }
+.tech__tag--late { color: var(--color-late); }
+.free-count { font: 700 0.8125rem var(--font-display); background: var(--color-onsite-tint); color: var(--color-free); border: 1px solid var(--color-free); padding: 0.2rem 0.55rem; border-radius: 99rem; }
+
+/* ---------- toast ---------- */
+.toast { position: fixed; z-index: var(--z-toast); left: 50%; bottom: max(var(--space-md), env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100% - 2rem); width: max-content; background: var(--color-ink); color: var(--color-on-solid); border-radius: var(--radius); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md); display: none; align-items: center; gap: var(--space-md); font-size: 0.875rem; }
+.toast.is-on { display: flex; }
+.toast button { background: transparent; border: 1px solid var(--color-on-solid); color: var(--color-on-solid); border-radius: var(--radius); min-height: 2rem; padding: 0 var(--space-sm); font-weight: 600; }
+.toast button:hover { background: var(--color-on-solid); color: var(--color-ink); }
+
+.order-stats { order: 1; } .order-unas { order: 2; } .order-techs { order: 3; } .order-jobs { order: 4; }
+.main-col { display: contents; }
+.col { display: grid; gap: var(--space-md); align-content: start; min-width: 0; }
+
+/* ---------- wider than a phone ---------- */
+@media (min-width: 40rem) {
+  body { padding-inline: var(--space-lg); }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ucard { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .unas__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ucard { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- desktop workbench ---------- */
+@media (min-width: 64rem) {
+  body { padding-inline: var(--space-xl); }
+  .wrap { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; }
+  .order-stats { grid-column: 1 / -1; order: 0; }
+  .order-unas, .order-jobs, .order-techs { order: 0; }
+  .order-unas { grid-column: 1; grid-row: 2; }
+  .order-jobs { grid-column: 1; grid-row: 3; }
+  .order-techs { grid-column: 2; grid-row: 2 / span 2; }
+  .stat { padding: var(--space-md) var(--space-lg); }
+  .stat__value { font-size: 3.25rem; }
+
+  .jobs__head, .job {
+    grid-template-columns: 9.5rem minmax(0, 2.4fr) minmax(0, 1.3fr) 8.5rem 9.5rem;
+    grid-template-areas: "time cust type tech status";
+    column-gap: var(--space-md);
+  }
+  .jobs__head { display: grid; padding: var(--space-xs) var(--space-md); font-size: 0.75rem; font-weight: 600; color: var(--color-muted); border-bottom: 1px solid var(--color-line); background: var(--color-paper); }
+  .job__status { justify-self: start; text-align: left; }
+  .job__tech { justify-self: start; }
+}
+@media (min-width: 90rem) {
+  .wrap { grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--space-lg); }
+  .job { padding-block: 0.7rem; }
+}
+@media (max-width: 24rem) {
+  .filters { flex-wrap: wrap; }
+}
+@media (pointer: coarse) { .btn--sm { min-height: 2.5rem; } .chip { min-height: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Fieldnote<small>Dispatch</small></div>
+  <p class="asof">Today · as of <strong id="asof">13:10</strong></p>
+</header>
+
+<main class="wrap">
+  <h1 class="sr-only">Today's dispatch board</h1>
+
+  <ul class="stats order-stats" aria-label="Today's numbers" id="stats"></ul>
+
+  <div class="main-col">
+    <section class="order-unas" id="unassigned" aria-labelledby="unas-h"></section>
+    <section class="panel order-jobs" aria-labelledby="jobs-h">
+      <div class="panel__head">
+        <h2 id="jobs-h">Today's jobs</h2>
+        <div class="filters" role="group" aria-label="Filter jobs" id="filters"></div>
+      </div>
+      <div class="jobs__head" aria-hidden="true">
+        <span>Window</span><span>Customer</span><span>Job</span><span>Technician</span><span>Status</span>
+      </div>
+      <ul class="jobs" id="jobs"></ul>
+    </section>
+  </div>
+
+  <section class="panel order-techs" aria-labelledby="tech-h">
+    <div class="panel__head">
+      <h2 id="tech-h">Technicians</h2>
+      <span class="free-count" id="freeCount"></span>
+    </div>
+    <ul class="techs" id="techs"></ul>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="undo">Undo</button></div>
+
+<script>
+(function () {
+  var NOW = "13:10";
+
+  var techs = [
+    { id: "DO", name: "Dan Okafor",     state: "On site",  doing: "Burst pipe · 41 Alder Rd" },
+    { id: "PN", name: "Priya Nair",     state: "Free",     since: "12:45" },
+    { id: "LF", name: "Luis Ferreira",  state: "En route", doing: "Tap replacement · 5 Fenn St" },
+    { id: "HC", name: "Hannah Celik",   state: "On site",  doing: "Boiler service · 22 Priory Ave" },
+    { id: "TW", name: "Tomasz Wierzba", state: "Free",     since: "11:30" },
+    { id: "MB", name: "Marcus Bell",    state: "En route", doing: "Blocked drain · 7 Quay St", late: true }
+  ];
+
+  // id, window start, end, customer, address, job type, tech id, status, note
+  var raw = [
+    ["4101","07:30","09:00","Fairweather Estates","14 Beck St","Radiator valve swap","DO","Done"],
+    ["4102","07:30","09:00","J. Moyo","63 Lister Rd","Boiler service","PN","Done"],
+    ["4103","08:00","09:30","Calder Valley Vets","2 Station Yard","Blocked drain","HC","Done"],
+    ["4104","08:00","10:00","S. Brennan","17 Oakfield Close","Cistern repair","TW","Done"],
+    ["4105","08:30","10:00","Parkside Primary","Hall Rd","Tap replacement x4","LF","Done"],
+    ["4106","09:00","10:30","H. Lindqvist","5 Raven Court","Leak under bath","MB","Done"],
+    ["4107","09:30","11:00","A. Osei","120 Ings Lane","Shower mixer fit","PN","Done"],
+    ["4108","09:00","10:30","Bridge Street Chippy","31 Bridge St","Grease trap clear","DO","Done"],
+    ["4109","10:00","11:30","D. Kaplan","8 Tarn View","Immersion heater swap","TW","Done"],
+    ["4110","10:00","12:00","Westgate Flats (Mgmt)","4 Westgate","Stopcock replacement","HC","Done"],
+    ["4111","10:30","12:00","R. Pickering","77 Elmet Drive","Radiator bleed","LF","Done"],
+    ["4112","11:00","12:00","P. Daley","3 Cob Lane","Outside tap, frost split","PN","Done"],
+    ["4113","12:00","12:45","Ashby Joinery","Unit 9, Dock Rd","Washroom leak","LF","Done"],
+    ["4114","12:00","13:00","N. Yilmaz","52 Spen Rd","Sink unblock","PN","Done"],
+
+    ["4115","11:00","13:00","M. Sandhu","41 Alder Rd","Burst pipe under sink","DO","Late","On site, 10 min past window"],
+    ["4116","11:30","13:00","Harlow Dental","7 Quay St","Blocked drain, surgery","MB","Late","ETA 13:35, 35 min past window"],
+    ["4117","12:30","13:30","Greenway Cafe","18 Mill Lane","Grease trap clear","DO","Late","Dan still on the Sandhu job, starts after 13:25"],
+
+    ["4118","13:30","15:30","Bertrand family","9 Elm Grove","No hot water","","Unassigned","Starts in 20 min"],
+    ["4119","14:00","16:00","Northside Housing","Flat 12, 3 Carver Court","Ceiling leak from flat above","","Unassigned","Starts in 50 min, urgent"],
+
+    ["4120","12:45","14:15","R. Whitlock","22 Priory Ave","Boiler service","HC","On site"],
+    ["4121","13:00","14:30","Kensington Lettings","Unit 3, 5 Fenn St","Tap replacement","LF","En route"],
+    ["4122","14:30","16:00","T. Abara","88 Hollin Drive","Radiator valve, cold spot","HC","Scheduled"],
+    ["4123","15:00","17:00","Wren & Sons Bakery","3 Market Row","Dishwasher plumb-in","LF","Scheduled"]
+  ];
+  var jobs = raw.map(function (r) {
+    return { id: r[0], start: r[1], end: r[2], cust: r[3], addr: r[4], type: r[5], tech: r[6], status: r[7], note: r[8] || "" };
+  });
+
+  var filter = "open";
+  var lastAssign = null;
+  var toastTimer = null;
+
+  var ICON = {
+    Late: '<path d="M8 2.2 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.6v.1"/>',
+    Unassigned: '<circle cx="8" cy="8" r="5.6" stroke-dasharray="2.2 2.2"/><path d="M8 5.5v5M5.5 8h5"/>',
+    "On site": '<path d="M8 14.2s4.6-4 4.6-7.6a4.6 4.6 0 0 0-9.2 0c0 3.6 4.6 7.6 4.6 7.6z"/><circle cx="8" cy="6.6" r="1.5"/>',
+    "En route": '<path d="M2.5 8h10M8.5 3.8 12.7 8l-4.2 4.2"/>',
+    Scheduled: '<circle cx="8" cy="8" r="5.6"/><path d="M8 4.9V8l2.2 1.4"/>',
+    Done: '<path d="m3.2 8.4 3.1 3.1 6.5-6.9"/>'
+  };
+  var PILL = { Late: "late", Unassigned: "unas", "On site": "onsite", "En route": "enroute", Scheduled: "sched", Done: "done" };
+  var RANK = { Late: 0, Unassigned: 1, "On site": 2, "En route": 3, Scheduled: 4, Done: 5 };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function icon(name) { return '<svg class="i" viewBox="0 0 16 16" aria-hidden="true">' + ICON[name] + "</svg>"; }
+  function techById(id) { return techs.filter(function (t) { return t.id === id; })[0]; }
+  function short(name) { var p = name.split(" "); return p[0] + " " + p[1].charAt(0) + "."; }
+  function count(st) { return jobs.filter(function (j) { return j.status === st; }).length; }
+  function doneBy(id) { return jobs.filter(function (j) { return j.tech === id && j.status === "Done"; }).length; }
+  function freeTechs() { return techs.filter(function (t) { return t.state === "Free"; }); }
+  function pill(st) { return '<span class="pill pill--' + PILL[st] + '">' + icon(st) + esc(st) + "</span>"; }
+
+  function renderStats() {
+    var late = count("Late"), un = count("Unassigned"), done = count("Done");
+    var total = jobs.length;
+    var pct = Math.round(done / total * 100);
+    var html = "";
+    html += '<li><div class="stat"><span class="stat__label">Jobs scheduled</span><span class="stat__value">' + total + '</span><span class="stat__sub">today</span></div></li>';
+    html += '<li><div class="stat"><span class="stat__label">Completed</span><span class="stat__value">' + done + '</span><span class="stat__sub">' + pct + '% of ' + total + '</span></div></li>';
+    html += '<li><button type="button" class="stat stat--late' + (late ? "" : " stat--zero") + '" data-jump="Late"><span class="stat__label">' + icon("Late") + 'Running late</span><span class="stat__value">' + late + '</span><span class="stat__sub">' + (late ? "Tap to see which" : "None right now") + '</span></button></li>';
+    html += '<li><button type="button" class="stat stat--unas' + (un ? "" : " stat--zero") + '" data-jump="Unassigned"><span class="stat__label">' + icon("Unassigned") + 'Unassigned</span><span class="stat__value">' + un + '</span><span class="stat__sub">' + (un ? "Need a technician" : "All covered") + '</span></button></li>';
+    document.getElementById("stats").innerHTML = html;
+  }
+
+  function renderUnassigned() {
+    var list = jobs.filter(function (j) { return j.status === "Unassigned"; });
+    var free = freeTechs();
+    var el = document.getElementById("unassigned");
+    el.className = "order-unas unas" + (list.length ? "" : " unas--clear");
+    var html = '<div class="unas__head"><span class="unas__badge">' + list.length + '</span><h2 id="unas-h">' + (list.length ? "Unassigned jobs, pick a technician" : "Every job has a technician") + "</h2></div>";
+    if (!list.length) { el.innerHTML = html; return; }
+    html += '<ul class="unas__list">';
+    list.forEach(function (j) {
+      html += '<li class="ucard"><div><div class="ucard__top"><span class="ucard__time">' + j.start + "–" + j.end + '</span><span class="ucard__soon">' + esc(j.note) + '</span></div>' +
+        '<div class="ucard__who">' + esc(j.cust) + '</div><div class="ucard__what">' + esc(j.type) + " · " + esc(j.addr) + "</div></div>" +
+        '<div class="ucard__assign"><span class="lbl">Assign to</span>';
+      if (free.length) {
+        free.forEach(function (t) {
+          html += '<button type="button" class="btn btn--unas" data-assign="' + j.id + '" data-tech="' + t.id + '" aria-label="Assign ' + esc(j.cust) + " to " + esc(t.name) + '">' + esc(short(t.name)) + "</button>";
+        });
+      } else {
+        html += '<span class="ucard__what">No technician is free right now. Wait for a job to finish.</span>';
+      }
+      html += "</div></li>";
+    });
+    html += "</ul>";
+    el.innerHTML = html;
+  }
+
+  function renderFilters() {
+    var opts = [["open", "Open", jobs.filter(function (j) { return j.status !== "Done"; }).length], ["all", "All", jobs.length], ["done", "Done", count("Done")]];
+    document.getElementById("filters").innerHTML = opts.map(function (o) {
+      return '<button type="button" class="chip" data-filter="' + o[0] + '" aria-pressed="' + (filter === o[0]) + '">' + o[1] + ' <span class="num">' + o[2] + "</span></button>";
+    }).join("");
+  }
+
+  function renderJobs() {
+    var rows = jobs.filter(function (j) {
+      return filter === "all" ? true : filter === "done" ? j.status === "Done" : j.status !== "Done";
+    });
+    rows.sort(function (a, b) {
+      if (filter === "open") { if (RANK[a.status] !== RANK[b.status]) return RANK[a.status] - RANK[b.status]; }
+      return a.start < b.start ? -1 : a.start > b.start ? 1 : 0;
+    });
+    document.getElementById("jobs").innerHTML = rows.map(function (j) {
+      var t = j.tech ? techById(j.tech) : null;
+      var cls = j.status === "Late" ? " job--late" : j.status === "Unassigned" ? " job--unas" : j.status === "Done" ? " job--done" : "";
+      var tech = t ? esc(t.name) : '<span class="tech--none">Nobody yet</span>';
+      var status = pill(j.status) + (j.note && j.status !== "Done" ? '<span class="note">' + esc(j.note) + "</span>" : "");
+      if (j.status === "Unassigned") status = pill(j.status) + '<span class="note"><a href="#unassigned" style="color:inherit">Assign above</a></span>';
+      return '<li class="job' + cls + '"><span class="job__time time">' + j.start + "–" + j.end + '</span>' +
+        '<div class="job__cust"><div class="cust">' + esc(j.cust) + '</div><div class="addr">' + esc(j.addr) + '</div></div>' +
+        '<span class="job__type">' + esc(j.type) + '</span><span class="job__tech">' + tech + '</span>' +
+        '<div class="job__status">' + status + "</div></li>";
+    }).join("");
+  }
+
+  function renderTechs() {
+    var sorted = techs.slice().sort(function (a, b) {
+      var fa = a.state === "Free" ? 0 : 1, fb = b.state === "Free" ? 0 : 1;
+      return fa - fb;
+    });
+    var free = freeTechs().length;
+    document.getElementById("freeCount").textContent = free + " of " + techs.length + " free";
+    document.getElementById("techs").innerHTML = sorted.map(function (t) {
+      var initials = t.name.split(" ").map(function (p) { return p.charAt(0); }).join("");
+      var line, tag, tagCls = "";
+      if (t.state === "Free") { line = "Free since " + t.since + " · " + doneBy(t.id) + " done today"; tag = "Free"; }
+      else if (t.state === "Booked") { line = t.doing; tag = "Booked"; }
+      else { line = t.doing; tag = t.state; if (t.late || (t.id === "DO")) tagCls = " tech__tag--late"; }
+      return '<li class="tech' + (t.state === "Free" ? " tech--free" : "") + '"><span class="avatar" aria-hidden="true">' + initials + "</span>" +
+        '<div><div class="tech__name">' + esc(t.name) + '</div><div class="tech__now">' + esc(line) + "</div></div>" +
+        '<span class="tech__tag' + tagCls + '">' + esc(tag) + (tagCls ? " · late" : "") + "</span></li>";
+    }).join("");
+  }
+
+  function render() { renderStats(); renderUnassigned(); renderFilters(); renderJobs(); renderTechs(); }
+
+  function toast(msg, withUndo) {
+    var t = document.getElementById("toast");
+    document.getElementById("toastMsg").textContent = msg;
+    document.getElementById("undo").style.display = withUndo ? "" : "none";
+    t.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("is-on"); lastAssign = null; }, 10000);
+  }
+
+  function assign(jobId, techId) {
+    var j = jobs.filter(function (x) { return x.id === jobId; })[0];
+    var t = techById(techId);
+    if (!j || !t || j.status !== "Unassigned" || t.state !== "Free") return;
+    lastAssign = { job: j, tech: t, prev: { state: t.state, since: t.since, doing: t.doing } };
+    j.tech = t.id; j.status = "Scheduled"; j.note = "";
+    t.state = "Booked"; t.doing = j.type + " · " + j.addr + ", " + j.start;
+    render();
+    toast(j.cust + " assigned to " + t.name + ". " + t.name.split(" ")[0] + " has been notified.", true);
+  }
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-assign]");
+    if (a) { assign(a.getAttribute("data-assign"), a.getAttribute("data-tech")); return; }
+    var f = e.target.closest("[data-filter]");
+    if (f) { filter = f.getAttribute("data-filter"); renderFilters(); renderJobs(); return; }
+    var s = e.target.closest("[data-jump]");
+    if (s) {
+      var which = s.getAttribute("data-jump");
+      if (which === "Unassigned" && count("Unassigned")) { document.getElementById("unassigned").scrollIntoView({ block: "start" }); }
+      else { filter = "open"; renderFilters(); renderJobs(); var first = document.querySelector(".job--late"); if (first) first.scrollIntoView({ block: "center" }); }
+      return;
+    }
+    if (e.target.id === "undo" && lastAssign) {
+      var la = lastAssign;
+      la.job.tech = ""; la.job.status = "Unassigned"; la.job.note = la.job.id === "4118" ? "Starts in 20 min" : "Starts in 50 min, urgent";
+      la.tech.state = la.prev.state; la.tech.since = la.prev.since; la.tech.doing = la.prev.doing;
+      lastAssign = null;
+      document.getElementById("toast").classList.remove("is-on");
+      render();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

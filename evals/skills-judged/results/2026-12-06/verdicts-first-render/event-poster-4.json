@@ -1,0 +1,24 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "A is the more refined poster typographically, but its one required action is buried at the very bottom and absent from the first screen on both widths. B puts 'Reserve a place' in the hero, carries the atmosphere through a tide chart and turtle illustration, and ends in a real, accessible registration form.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 3, "typography": 5, "colour": 5, "distinctiveness": 4, "polish": 4, "responsive": 3, "usability": 3},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 3, "responsive": 4, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "No 'Reserve a place' call to action on the first screen at either width; it only appears at the bottom of the page",
+      "The reservation form is hidden behind a toggle button rather than shown directly",
+      "At 390 px the hero has a large empty band of gradient between the tagline and the waves, pushing all content far down",
+      "The small monospace caption text (labels, notes) is tiny and low-contrast on the sand background"
+    ],
+    "B": [
+      "The header line ('Cineclub Amposta presents') is clipped at the top edge in the first-screen captures at both widths",
+      "The doors and film times are repeated three times in the sand section (big numerals, chart labels, When row), which is redundant",
+      "The tide-chart labels feel cramped and loosely aligned",
+      "The Places field has no upper limit",
+      "The reflection lines under the sun run down the right edge on desktop and look slightly mechanical"
+    ]
+  }
+}

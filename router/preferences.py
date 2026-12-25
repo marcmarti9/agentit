@@ -100,11 +100,12 @@ def save_preferences(data: dict[str, Any], preferences_path: Path | None = None)
 
     content = yaml.safe_dump(data, default_flow_style=False, sort_keys=False)
 
-    fd, temporary_name = tempfile.mkstemp(prefix=f".{target.name}.tmp-", dir=parent, text=True)
+    fd, temporary_name = tempfile.mkstemp(prefix=f".{target.name}.tmp-", dir=parent)
     temporary_path = Path(temporary_name)
     try:
-        os.fchmod(fd, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+            os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(content)
             stream.flush()
             os.fsync(fd)

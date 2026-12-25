@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnote · Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f2; --surface:#fff; --ink:#1b2321; --muted:#5d6a66; --line:#dfe3df;
+  --brand:#0f5b53; --brand-ink:#fff;
+  --late:#c4231c; --late-bg:#fdeceb; --late-line:#f1b4b0;
+  --un:#a85a00; --un-bg:#fff4e0; --un-line:#f0c37a;
+  --ok:#1f7a48; --ok-bg:#e6f4ec;
+  --info:#1e5fa8; --info-bg:#e8f0fa;
+  --idle:#4a5552; --idle-bg:#eceeec;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1e5fa8;outline-offset:2px}
+.top{background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;gap:16px;padding:12px 24px}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.logo span{opacity:.65;font-weight:500;margin-left:10px;font-size:14px}
+.top .sp{flex:1}
+.clock{font-weight:600;font-size:15px}
+.clock small{font-weight:400;opacity:.75;margin-left:8px}
+main{max-width:1400px;margin:0 auto;padding:20px 24px 40px;display:grid;gap:18px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:600}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.stat .n{font-size:40px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.stat .l{color:var(--muted);font-weight:500}
+.stat .s{font-size:12px;color:var(--muted)}
+.stat.late.on{background:var(--late);border-color:var(--late);color:#fff}
+.stat.un.on{background:var(--un);border-color:var(--un);color:#fff}
+.stat.on .l,.stat.on .s{color:#fff;opacity:.92}
+.stat.late.on .n::before{content:"\25B2";font-size:18px;margin-right:8px;vertical-align:middle}
+.stat.un.on .n::before{content:"!";display:inline-grid;place-items:center;width:26px;height:26px;border:3px solid #fff;border-radius:50%;font-size:17px;margin-right:10px;vertical-align:middle}
+
+/* unassigned */
+.alert{background:var(--un-bg);border:2px solid var(--un);border-radius:var(--r);padding:14px 16px}
+.alert.clear{background:var(--ok-bg);border-color:#9fd2b5}
+.alert h2{color:var(--un);display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px}
+.alert.clear h2{color:var(--ok);margin:0}
+.ucards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ucard{background:#fff;border:1px solid var(--un-line);border-left:6px solid var(--un);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.ucard.flash{animation:fl 1.2s}
+@keyframes fl{0%,60%{box-shadow:0 0 0 4px #1e5fa8}100%{box-shadow:0 0 0 0 transparent}}
+.ucard .t{font-weight:700;font-size:16px}
+.ucard .m{color:var(--muted)}
+.ucard .win{font-weight:600}
+.assign{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.assign .lab{font-size:12px;color:var(--muted);width:100%}
+.btn{border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{background:#0b4640}
+.btn.sec{background:#fff;color:var(--brand)}
+.btn.sec:hover{background:#eef5f3}
+select.pick{border:1px solid #b9c1bd;border-radius:8px;padding:8px 10px;background:#fff;min-height:40px;max-width:100%}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--late);color:#fff;margin-left:6px;vertical-align:1px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.card-h{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.card-h h2{margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:500;min-height:32px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.time{white-space:nowrap;font-weight:600}
+td .sub{color:var(--muted);font-size:12.5px}
+tr.r-late td{background:var(--late-bg)}
+tr.r-late td:first-child{box-shadow:inset 6px 0 0 var(--late)}
+tr.r-un td{background:var(--un-bg)}
+tr.r-un td:first-child{box-shadow:inset 6px 0 0 var(--un)}
+tr.r-done td{color:#6d7874}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;padding:3px 10px 3px 8px;border-radius:99px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.Scheduled{background:var(--idle-bg);color:var(--idle)}
+.st.En-route{background:var(--info-bg);color:var(--info)}
+.st.On-site{background:#e3f1f0;color:#0d6a63}
+.st.Done{background:var(--ok-bg);color:var(--ok)}
+.st.Late{background:var(--late);color:#fff}
+.st.Late::before{content:"\25B2";background:none;width:auto;height:auto;font-size:9px}
+.st.Unassigned{background:var(--un);color:#fff}
+.st.Unassigned::before{content:"!";background:none;width:auto;height:auto;font-weight:800}
+.link{background:none;border:0;color:var(--un);font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* techs */
+.tech{display:flex;gap:10px;align-items:flex-start;padding:11px 16px;border-bottom:1px solid var(--line)}
+.tech:last-child{border-bottom:0}
+.av{width:34px;height:34px;border-radius:50%;background:var(--idle-bg);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.tech.free .av{background:var(--ok);color:#fff}
+.tech .nm{font-weight:600}
+.tech .d{font-size:12.5px;color:var(--muted)}
+.pill{margin-left:auto;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.free{background:var(--ok-bg);color:var(--ok)}
+.pill.busy{background:var(--idle-bg);color:var(--idle)}
+.pill.late{background:var(--late);color:#fff}
+.sum{padding:10px 16px;border-bottom:1px solid var(--line);font-weight:600}
+.sum b{color:var(--ok)}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+.toast.show{opacity:1}
+
+@media (max-width:1100px){
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .top{padding:10px 14px}
+  .clock small{display:none}
+  main{padding:12px 12px 40px;gap:14px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:10px 12px}
+  .stat .n{font-size:32px}
+  .ucards{grid-template-columns:1fr}
+  .btn{flex:1 1 40%}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+  tr.r-late{border-left:6px solid var(--late);background:var(--late-bg)}
+  tr.r-un{border-left:6px solid var(--un);background:var(--un-bg)}
+  tr.r-late td,tr.r-un td{background:none}
+  tr.r-late td:first-child,tr.r-un td:first-child{box-shadow:none}
+  td{padding:0;border:0}
+  td.time{grid-column:1;grid-row:1}
+  td.stc{grid-column:2;grid-row:1;text-align:right}
+  td.cust{grid-column:1/-1}
+  td.type{grid-column:1/-1;color:var(--muted)}
+  td.tchc{grid-column:1/-1}
+  td.tchc::before{content:"Tech: ";color:var(--muted)}
+  .chips{margin-left:0;width:100%}
+  .chip{flex:1;padding:5px 6px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">Fieldnote<span>Dispatch</span></div>
+  <div class="sp"></div>
+  <div class="clock" id="clock">Today, Thu 12 Mar<small>Last sync 13:20</small></div>
+</header>
+
+<main>
+  <section class="stats" aria-label="Today's numbers">
+    <div class="stat"><div class="n" id="nSched">23</div><div class="l">Jobs scheduled</div><div class="s">today</div></div>
+    <div class="stat ok"><div class="n" id="nDone">14</div><div class="l">Completed</div><div class="s" id="nDoneS">61% of day</div></div>
+    <div class="stat late" id="tLate"><div class="n" id="nLate">3</div><div class="l">Running late</div><div class="s">Customers need a call</div></div>
+    <div class="stat un" id="tUn"><div class="n" id="nUn">2</div><div class="l">Unassigned</div><div class="s">Need a technician now</div></div>
+  </section>
+
+  <section id="alert" class="alert" aria-live="polite"></section>
+
+  <div class="cols">
+    <section class="card" aria-labelledby="jobsH">
+      <div class="card-h">
+        <h2 id="jobsH">Today's jobs</h2>
+        <div class="chips" role="group" aria-label="Filter jobs" id="chips"></div>
+      </div>
+      <table>
+        <thead><tr><th>Window</th><th>Customer / address</th><th>Job type</th><th>Technician</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <aside class="card" aria-labelledby="techH">
+      <div class="card-h"><h2 id="techH">Technicians</h2></div>
+      <div class="sum" id="techSum"></div>
+      <div id="techs"></div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const NOW="13:20";
+const techs=[
+ {n:"Ana Ruiz",i:"AR"},{n:"Joel Park",i:"JP"},{n:"Ruben Castillo",i:"RC"},
+ {n:"Mei Tanaka",i:"MT"},{n:"Tomasz Wrobel",i:"TW"},{n:"Priya Nair",i:"PN"}
+];
+const J=[
+ [1,"07:30","09:00","Hartley Bakery","14 Mill Lane","Burst pipe repair","Ana Ruiz","Done"],
+ [2,"07:30","09:00","M. Okafor","82 Elm Court","Boiler service","Joel Park","Done"],
+ [3,"08:00","10:00","Greenway Dental","210 Station Rd","Water heater swap","Ruben Castillo","Done"],
+ [4,"08:00","09:30","P. Lindqvist","5 Orchard Way","Leaking tap","Mei Tanaka","Done"],
+ [5,"08:30","10:00","Brightside Primary","1 School St","Radiator bleed","Tomasz Wrobel","Done"],
+ [6,"09:00","10:30","D. Alvarez","37 Kings Ave","Blocked drain","Priya Nair","Done"],
+ [7,"09:30","11:00","Corner Cafe","9 Market Sq","Grease trap clear","Ana Ruiz","Done"],
+ [8,"09:30","11:00","S. Brennan","61 Hollis Rd","Toilet repair","Joel Park","Done"],
+ [9,"10:00","11:30","Oakmont Flats #4","33 Rye St","Pressure valve","Mei Tanaka","Done"],
+ [10,"10:30","12:00","R. Haddad","18 Birch Close","Bathroom pipework check","Priya Nair","Done"],
+ [11,"10:30","12:00","Northside Gym","400 Ring Rd","Shower mixer","Tomasz Wrobel","Done"],
+ [12,"11:00","12:30","L. Fontaine","72 Cedar Dr","Boiler service","Joel Park","Done"],
+ [13,"11:30","13:00","Parkview Care Home","3 Park Terrace","Hot water fault","Mei Tanaka","Done"],
+ [14,"12:00","13:00","T. Nguyen","26 Quarry Hill","Leak detection","Priya Nair","Done"],
+ [15,"11:00","13:00","Westbrook Hotel","2 Quay St","Boiler lockout","Ruben Castillo","Late","On site, 20 min over; still diagnosing"],
+ [16,"12:00","13:00","Fraser & Co Offices","150 High St","Burst flexi hose","Tomasz Wrobel","Late","En route, stuck in traffic, ETA 13:50"],
+ [17,"13:00","14:30","K. Mbeki","48 Lark Rd","Water heater leak","Ruben Castillo","Late","Waiting on Ruben to finish Westbrook"],
+ [18,"12:30","14:00","Sunrise Nursery","8 Willow Way","Radiator replacement","Ana Ruiz","On site"],
+ [19,"13:30","15:00","A. Kowalski","91 Fern Grove","Blocked kitchen sink","Priya Nair","En route"],
+ [20,"13:30","15:00","E. Walsh","12 Maple Court","Burst pipe under sink","","Unassigned"],
+ [21,"14:00","16:00","Riverside Takeaway","5 Dock Rd","No hot water (commercial)","","Unassigned"],
+ [22,"15:00","16:30","R. Pereira","7 Alder St","Boiler service","Joel Park","Scheduled"],
+ [23,"16:00","17:30","Delta Storage","19 Foundry Rd","Tap installation","Mei Tanaka","Scheduled"]
+].map(a=>({id:a[0],s:a[1],e:a[2],c:a[3],a:a[4],t:a[5],tech:a[6],st:a[7],note:a[8]||""}));
+
+let filter="open";
+const $=id=>document.getElementById(id);
+const cls=s=>s.replace(" ","-");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// A tech is busy right now if they have an On site / En route / Late job in progress
+function techState(name){
+  const act=J.filter(j=>j.tech===name&&["On site","En route","Late"].includes(j.st)&&!(j.st==="Late"&&j.note.startsWith("Waiting")));
+  const next=J.filter(j=>j.tech===name&&["Scheduled","Late"].includes(j.st)&&j.s>NOW||j.tech===name&&j.note.startsWith("Waiting")).sort((a,b)=>a.s<b.s?-1:1)[0];
+  const late=act.some(j=>j.st==="Late");
+  return {act:act[0],next,free:!act.length,late};
+}
+function freeTechs(){return techs.filter(t=>techState(t.n).free)}
+
+function render(){
+  const cnt=s=>J.filter(j=>j.st===s).length;
+  $("nSched").textContent=J.length;
+  $("nDone").textContent=cnt("Done");
+  $("nDoneS").textContent=Math.round(cnt("Done")/J.length*100)+"% of the day";
+  $("nLate").textContent=cnt("Late");
+  $("nUn").textContent=cnt("Unassigned");
+  $("tLate").classList.toggle("on",cnt("Late")>0);
+  $("tUn").classList.toggle("on",cnt("Unassigned")>0);
+
+  renderAlert(); renderChips(); renderRows(); renderTechs();
+}
+
+function renderAlert(){
+  const un=J.filter(j=>j.st==="Unassigned");
+  const el=$("alert"); const free=freeTechs();
+  if(!un.length){
+    el.className="alert clear";
+    el.innerHTML='<h2>All of today\'s jobs have a technician</h2>';
+    return;
+  }
+  el.className="alert";
+  const busy=techs.filter(t=>!free.includes(t));
+  el.innerHTML=`<h2>&#9888; ${un.length} unassigned job${un.length>1?"s":""} &mdash; assign now</h2><div class="ucards">`+
+   un.map(j=>`<div class="ucard" id="u${j.id}">
+     <div><div class="t">${esc(j.c)}</div><div class="m">${esc(j.a)} &middot; ${esc(j.t)}</div></div>
+     <div class="win">Window ${j.s}&ndash;${j.e}${j.s<="14:00"?' <span class="tag" style="background:var(--un)">Starts within 40 min</span>':""}</div>
+     <div class="assign"><div class="lab">${free.length?"Free now &mdash; one click to assign":"No one is free right now"}</div>
+       ${free.map(t=>`<button class="btn" data-a="${j.id}" data-t="${esc(t.n)}">Assign ${esc(t.n.split(" ")[0])}</button>`).join("")}
+       <select class="pick" aria-label="Assign ${esc(j.c)} to another technician" data-sel="${j.id}">
+         <option value="">Other technician&hellip;</option>
+         ${busy.map(t=>`<option value="${esc(t.n)}">${esc(t.n)} (busy)</option>`).join("")}
+       </select>
+     </div></div>`).join("")+"</div>";
+}
+
+function renderChips(){
+  const opts=[["open","Open",J.filter(j=>j.st!=="Done").length],["attn","Needs attention",J.filter(j=>["Late","Unassigned"].includes(j.st)).length],["done","Done",J.filter(j=>j.st==="Done").length],["all","All",J.length]];
+  $("chips").innerHTML=opts.map(o=>`<button class="chip" data-f="${o[0]}" aria-pressed="${filter===o[0]}">${o[1]} (${o[2]})</button>`).join("");
+}
+
+function renderRows(){
+  const rank={Late:0,Unassigned:1,"On site":2,"En route":3,Scheduled:4,Done:5};
+  let list=J.slice();
+  if(filter==="open")list=list.filter(j=>j.st!=="Done");
+  if(filter==="attn")list=list.filter(j=>["Late","Unassigned"].includes(j.st));
+  if(filter==="done")list=list.filter(j=>j.st==="Done");
+  list.sort((a,b)=>filter==="all"||filter==="done"?(a.s<b.s?-1:a.s>b.s?1:a.id-b.id):(rank[a.st]-rank[b.st]||(a.s<b.s?-1:1)));
+  if(!list.length){$("rows").innerHTML='<tr><td colspan="5" class="empty">Nothing here.</td></tr>';return}
+  $("rows").innerHTML=list.map(j=>{
+    const rc=j.st==="Late"?"r-late":j.st==="Unassigned"?"r-un":j.st==="Done"?"r-done":"";
+    const tech=j.tech?esc(j.tech):`<button class="link" data-go="${j.id}">Assign technician</button>`;
+    return `<tr class="${rc}">
+      <td class="time">${j.s}&ndash;${j.e}</td>
+      <td class="cust"><b>${esc(j.c)}</b><div class="sub">${esc(j.a)}</div></td>
+      <td class="type">${esc(j.t)}</td>
+      <td class="tchc">${tech}${j.note?`<div class="sub">${esc(j.note)}</div>`:""}</td>
+      <td class="stc"><span class="st ${cls(j.st)}">${j.st}</span></td></tr>`;
+  }).join("");
+}
+
+function renderTechs(){
+  const free=freeTechs().length;
+  $("techSum").innerHTML=`<b>${free} free</b> of ${techs.length} right now`;
+  const rows=techs.map(t=>({t,s:techState(t.n)})).sort((a,b)=>b.s.free-a.s.free);
+  $("techs").innerHTML=rows.map(({t,s})=>{
+    let d,p;
+    if(s.free){p='<span class="pill free">Free</span>';d=s.next?`Next: ${s.next.s} ${esc(s.next.c)}`:"No more jobs today"}
+    else{p=s.late?'<span class="pill late">Late</span>':'<span class="pill busy">'+s.act.st+'</span>';d=`${esc(s.act.c)} (until ${s.act.e})`}
+    return `<div class="tech ${s.free?"free":""}"><div class="av">${t.i}</div><div><div class="nm">${esc(t.n)}</div><div class="d">${d}</div></div>${p}</div>`;
+  }).join("");
+}
+
+function assign(id,name){
+  const j=J.find(x=>x.id==id); if(!j||!name)return;
+  j.tech=name; j.st="Scheduled"; j.note="";
+  render(); toast(`${j.c} assigned to ${name}`);
+}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2800)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.dataset.a)assign(b.dataset.a,b.dataset.t);
+  else if(b.dataset.f){filter=b.dataset.f;renderChips();renderRows()}
+  else if(b.dataset.go){
+    const c=$("u"+b.dataset.go);
+    if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}
+  }
+});
+document.addEventListener("change",e=>{
+  const s=e.target.closest("select[data-sel]");
+  if(s&&s.value)assign(s.dataset.sel,s.value);
+});
+render();
+</script>
+</body>
+</html>

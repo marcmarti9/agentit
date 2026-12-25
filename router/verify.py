@@ -220,6 +220,8 @@ def _run_command(command: list[str], *, cwd: Path, timeout: int = 300) -> dict[s
             command,
             cwd=cwd,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             capture_output=True,
             check=False,
             timeout=timeout,
@@ -404,12 +406,13 @@ def _write_receipt(project_root: Path, receipt: dict[str, Any], *, destination: 
     elif destination.parent != verify_dir:
         raise VerifyError("verification receipt destination must remain in .agentit/verify")
     fd, temporary_name = tempfile.mkstemp(
-        prefix=f".{destination.name}.tmp-", dir=verify_dir, text=True
+        prefix=f".{destination.name}.tmp-", dir=verify_dir
     )
     temporary_path = Path(temporary_name)
     try:
-        os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+            os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             json.dump(receipt, stream, ensure_ascii=False, indent=2, sort_keys=True)
             stream.write("\n")
         os.replace(temporary_path, destination)

@@ -1,0 +1,22 @@
+{
+  "winner": "A",
+  "confidence": "low",
+  "reason": "A has a stronger point of view (bold serif display type, a pine/rust palette and a table-timeline hero that shows turn times directly) and keeps a trial CTA in the header on every width; B is clean and well-structured but more template-like, and its desktop pricing leaves an empty third column.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 4, "usability": 5},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Desktop benefit rows are progressively indented (staircase), which reads as misalignment and weakens the benefits list",
+      "The three steps are not labelled 'How it works'; the heading 'Ready before this weekend's service' is less explicit",
+      "Benefit body text on desktop is small and light against the cream background"
+    ],
+    "B": [
+      "Desktop pricing cards occupy only two thirds of the width, leaving an awkward empty column",
+      "No trial CTA in the header (only a 'Pricing' link), on desktop or mobile",
+      "Mobile hero dashboard wraps 'Garcia, 4 · sat 19:40' onto two lines",
+      "Footer nav links are small, low-contrast text"
+    ]
+  }
+}

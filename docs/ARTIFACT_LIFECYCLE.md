@@ -2,8 +2,11 @@
 
 Task owners keep an inventory of the resources they create, including worktrees,
 QA copies, archives, build output, temporary databases and remote test resources.
-Review it before **each** push, PR create/update or release. The global core skill
-and provider-neutral `AGENTS.md` carry this requirement; it is not an opt-in skill.
+When a task created such resources, review that inventory before each push, PR
+create/update or release. A change that created none of them (an ordinary code or
+documentation edit) needs only a look at `git status`; the ledger and guard below
+are for work that allocates large, remote or disposable resources. `AGENTS.md`
+carries this proportional rule.
 
 `router/cleanup.py` is a small read-only review/guard. It never deletes resources,
 executes ledger commands, discovers remote hosts, installs hooks or publishes to

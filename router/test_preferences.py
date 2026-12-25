@@ -45,7 +45,8 @@ class PreferencesTestCase(unittest.TestCase):
         save_preferences({"test": 1}, preferences_path=self.prefs_file)
         self.assertTrue(self.prefs_file.is_file())
         st = os.stat(self.prefs_file)
-        self.assertEqual(st.st_mode & 0o777, 0o600)
+        if os.name != "nt":  # NTFS has no POSIX permission bits
+            self.assertEqual(st.st_mode & 0o777, 0o600)
 
     def test_defaults_load_without_persisted_file(self) -> None:
         prefs = load_preferences(self.prefs_file)

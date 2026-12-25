@@ -55,7 +55,8 @@ class CrossMachineContinuityTests(unittest.TestCase):
             self.assertEqual("pushed", sync_state(b)["status"])
             self.assertEqual("pulled", sync_state(a)["status"])
             self.assertIn("Completed on server", (a/".agentit/STATE.md").read_text())
-            self.assertEqual(0o600, stat.S_IMODE((b/".agentit/continuity-sync.json").stat().st_mode))
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(0o600, stat.S_IMODE((b/".agentit/continuity-sync.json").stat().st_mode))
             self.assertFalse((a/"projects").exists())
 
     def test_cli_reconciles_on_checkpoint_and_cold_status(self):
@@ -104,7 +105,8 @@ class CrossMachineContinuityTests(unittest.TestCase):
             previews = list((b / ".agentit/conflicts").glob("REMOTE-*.md"))
             self.assertEqual(1, len(previews))
             self.assertEqual((a / ".agentit/STATE.md").read_bytes(), previews[0].read_bytes())
-            self.assertEqual(0o600, stat.S_IMODE(previews[0].stat().st_mode))
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(0o600, stat.S_IMODE(previews[0].stat().st_mode))
 
     def test_explicit_resolution_keeps_private_backups(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -322,7 +324,7 @@ class CrossMachineContinuityTests(unittest.TestCase):
                 hook.write_text(f"#!/bin/sh\ntouch '{sentinel}'\nexit 1\n")
                 hook.chmod(0o700)
             config = root / "gitconfig"
-            config.write_text(f"[core]\n\thooksPath = {hooks}\n")
+            config.write_text(f"[core]\n\thooksPath = {hooks.as_posix()}\n")
             with mock.patch.dict(os.environ, {"GIT_CONFIG_GLOBAL": str(config)}):
                 self.assertEqual("pushed", link_remote(project, str(remote), project_key="same")["sync"]["status"])
                 self.append(project, "Next checkpoint")

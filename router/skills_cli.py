@@ -49,7 +49,8 @@ def skill_metadata(repo_root: Path = HARNESS_ROOT) -> dict[str, dict[str, object
             relative = (SOURCE / relative).as_posix()
             source = "ecc"
         text = content.decode("utf-8")
-        if not text.startswith("---\n"):
+        # CRLF is accepted for metadata parsing only; delivered and hashed bytes stay untouched.
+        if not text.startswith(("---\n", "---\r\n")):
             raise SkillDiscoveryError(f"missing skill frontmatter: {relative}")
         try:
             metadata = yaml.safe_load(text.split("---", 2)[1])

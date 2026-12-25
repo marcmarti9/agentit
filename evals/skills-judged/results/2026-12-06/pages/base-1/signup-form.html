@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New patient sign-up – Lindgren Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1b2a33;
+    --muted: #46565f;
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --line: #6b7a82;
+    --brand: #0b5c64;
+    --brand-dark: #07424a;
+    --focus: #b35a00;
+    --error: #a3102a;
+    --error-bg: #fdecef;
+    --ok: #17613a;
+    --ok-bg: #e6f4ec;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; } /* 18px base */
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible", "Segoe UI", Verdana, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem;
+    background: var(--brand-dark); color: #fff; padding: .6rem 1rem; border-radius: 6px; z-index: 10;
+  }
+  .skip:focus { top: 1rem; }
+  header.site {
+    background: var(--brand);
+    color: #fff;
+    padding: 1.1rem 1rem;
+  }
+  header.site .inner { max-width: 44rem; margin: 0 auto; display: flex; align-items: center; gap: .75rem; }
+  header.site svg { flex: none; }
+  header.site .name { font-size: 1.3rem; font-weight: 700; letter-spacing: .01em; }
+  main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: .5rem 0 .6rem; }
+  .lead { color: var(--muted); margin: 0 0 1.5rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid #d7d2c6;
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  @media (min-width: 640px) { .card { padding: 2rem 2.25rem; } h1 { font-size: 2.2rem; } }
+
+  .field, fieldset.field { margin: 0 0 1.75rem; padding: 0; border: 0; min-width: 0; }
+  label.lbl, legend.lbl { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; padding: 0; }
+  .req { color: var(--error); font-weight: 700; }
+  .opt { font-weight: 400; color: var(--muted); }
+  .hint { display: block; color: var(--muted); font-size: .95rem; margin: 0 0 .5rem; }
+
+  input[type=text], input[type=email], input[type=tel], input[type=number], select, textarea {
+    width: 100%;
+    min-height: 3.1rem;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    padding: .55rem .8rem;
+  }
+  textarea { min-height: 7rem; resize: vertical; }
+  select { appearance: auto; }
+  input:focus, select:focus, textarea:focus {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--ink);
+  }
+  [aria-invalid="true"] { border-color: var(--error); background: #fffafb; border-width: 3px; }
+
+  .dob { display: grid; grid-template-columns: 5.5rem 1fr 7rem; gap: .75rem; }
+  .dob .sub { display: block; font-size: .95rem; color: var(--muted); margin-bottom: .2rem; }
+  @media (max-width: 420px) { .dob { grid-template-columns: 4.6rem 1fr 6rem; gap: .5rem; } }
+
+  /* Radios and checkboxes: large, whole row clickable */
+  .choices { display: grid; gap: .6rem; }
+  .choice {
+    display: flex; align-items: center; gap: .85rem;
+    min-height: 3.25rem;
+    padding: .55rem .9rem;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .choice:hover { background: #f1f7f7; }
+  .choice input { width: 1.6rem; height: 1.6rem; flex: none; margin: 0; accent-color: var(--brand); }
+  .choice:has(input:checked) { border-color: var(--brand); background: #e8f3f3; }
+  .choice:has(input:focus-visible) { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .choice span.t { font-size: 1.05rem; }
+  .days { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 640px) { .days { grid-template-columns: repeat(5, 1fr); } .days .choice { flex-direction: column; justify-content: center; text-align: center; gap: .35rem; padding: .7rem .4rem; } }
+  .inline-3 { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .inline-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  .conditional { margin-top: 1rem; }
+  .conditional[hidden] { display: none; }
+
+  .consent {
+    display: flex; gap: .85rem; align-items: flex-start;
+    padding: .9rem; border: 2px solid var(--line); border-radius: 8px; background: #fff;
+  }
+  .consent input { width: 1.6rem; height: 1.6rem; flex: none; margin-top: .1rem; accent-color: var(--brand); }
+  .consent:has(input:focus-visible) { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .consent.invalid { border-color: var(--error); border-width: 3px; }
+  a { color: var(--brand-dark); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  a:focus-visible, button:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+
+  .error {
+    display: none;
+    color: var(--error);
+    font-weight: 700;
+    margin: .45rem 0 0;
+  }
+  .error.show { display: flex; gap: .45rem; align-items: flex-start; }
+  .error::before { content: "!"; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--error); color: #fff; text-align: center; line-height: 1.3rem; font-size: .9rem; margin-top: .2rem; }
+
+  .summary {
+    background: var(--error-bg);
+    border: 3px solid var(--error);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .summary[hidden] { display: none; }
+  .summary:focus { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .summary h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--error); }
+  .summary ul { margin: 0; padding-left: 1.2rem; }
+  .summary li { margin: .35rem 0; }
+  .summary a { color: var(--error); font-weight: 700; }
+
+  button.submit {
+    width: 100%;
+    min-height: 3.5rem;
+    font: inherit; font-size: 1.15rem; font-weight: 700;
+    color: #fff; background: var(--brand);
+    border: 0; border-radius: 10px;
+    padding: .8rem 1.5rem;
+    cursor: pointer;
+  }
+  button.submit:hover { background: var(--brand-dark); }
+  @media (min-width: 640px) { button.submit { width: auto; min-width: 16rem; } }
+  .fine { color: var(--muted); font-size: .95rem; margin-top: 1rem; }
+
+  .success { background: var(--ok-bg); border: 3px solid var(--ok); border-radius: 12px; padding: 1.5rem; }
+  .success:focus { outline: 4px solid var(--focus); outline-offset: 2px; }
+  .success h2 { margin: 0 0 .6rem; color: var(--ok); font-size: 1.6rem; }
+  .success dl { margin: 1rem 0; display: grid; grid-template-columns: 1fr; gap: .2rem; }
+  .success dt { font-weight: 700; margin-top: .6rem; }
+  .success dd { margin: 0; }
+  @media (min-width: 640px) { .success dl { grid-template-columns: 13rem 1fr; } .success dt { margin-top: 0; } }
+  .link-btn { font: inherit; background: none; border: 0; color: var(--brand-dark); text-decoration: underline; cursor: pointer; padding: .5rem 0; min-height: 2.75rem; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#form-area">Skip to the form</a>
+<header class="site">
+  <div class="inner">
+    <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M12 21c-1.1 0-1.6-1.4-2-3-.3-1.3-.7-2.5-1.5-2.5s-1.3 1.600-2.200 1.600C5 17 4 14.500 4 11.500 4 8 5.800 5.500 8.500 5.500c1.300 0 2.200.6 3.500.6s2.200-.6 3.500-.6C18.200 5.500 20 8 20 11.500c0 3-1 5.500-2.300 5.600-.9 0-1.200-1.600-2.200-1.600s-1.200 1.200-1.500 2.500c-.4 1.600-.9 3-2 3z"/></svg>
+    <span class="name">Lindgren Dental</span>
+  </div>
+</header>
+
+<main id="main">
+  <h1>Book your first appointment</h1>
+  <p class="lead">Welcome. Please fill in the form below and our team will contact you to confirm a time. It takes about three minutes. Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+  <div id="form-area">
+    <div id="summary" class="summary" role="alert" tabindex="-1" hidden></div>
+
+    <form id="form" class="card" novalidate aria-label="New patient sign-up">
+
+      <div class="field">
+        <label class="lbl" for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+        <span class="hint" id="name-hint">First and last name, as on your ID or insurance card.</span>
+        <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-hint name-err" aria-required="true">
+        <p class="error" id="name-err"></p>
+      </div>
+
+      <fieldset class="field" id="dob-field" aria-describedby="dob-hint dob-err" aria-required="true">
+        <legend class="lbl">Date of birth <span class="req" aria-hidden="true">*</span></legend>
+        <span class="hint" id="dob-hint">For example: 7 March 1948</span>
+        <div class="dob">
+          <div>
+            <label class="sub" for="dob-d">Day</label>
+            <input type="text" id="dob-d" name="dob-d" inputmode="numeric" maxlength="2" autocomplete="bday-day">
+          </div>
+          <div>
+            <label class="sub" for="dob-m">Month</label>
+            <select id="dob-m" name="dob-m" autocomplete="bday-month">
+              <option value="">Choose</option>
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+          <div>
+            <label class="sub" for="dob-y">Year</label>
+            <input type="text" id="dob-y" name="dob-y" inputmode="numeric" maxlength="4" autocomplete="bday-year">
+          </div>
+        </div>
+        <p class="error" id="dob-err"></p>
+      </fieldset>
+
+      <div class="field">
+        <label class="lbl" for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+        <span class="hint" id="email-hint">We will send your appointment details here.</span>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" aria-describedby="email-hint email-err" aria-required="true">
+        <p class="error" id="email-err"></p>
+      </div>
+
+      <div class="field">
+        <label class="lbl" for="phone">Mobile phone number <span class="req" aria-hidden="true">*</span></label>
+        <span class="hint" id="phone-hint">Numbers only are fine, for example 07700 900123.</span>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint phone-err" aria-required="true">
+        <p class="error" id="phone-err"></p>
+      </div>
+
+      <fieldset class="field" id="contact-field" aria-describedby="contact-err">
+        <legend class="lbl">How should we contact you? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices inline-3">
+          <label class="choice"><input type="radio" name="contact" value="Email"><span class="t">Email</span></label>
+          <label class="choice"><input type="radio" name="contact" value="Text message (SMS)"><span class="t">Text message (SMS)</span></label>
+          <label class="choice"><input type="radio" name="contact" value="Phone call"><span class="t">Phone call</span></label>
+        </div>
+        <p class="error" id="contact-err"></p>
+      </fieldset>
+
+      <fieldset class="field" id="reason-field" aria-describedby="reason-err">
+        <legend class="lbl">Reason for your visit <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="reason" value="Check-up"><span class="t">Check-up</span></label>
+          <label class="choice"><input type="radio" name="reason" value="Pain or emergency"><span class="t">Pain or emergency</span></label>
+          <label class="choice"><input type="radio" name="reason" value="Cleaning"><span class="t">Cleaning</span></label>
+          <label class="choice"><input type="radio" name="reason" value="Other"><span class="t">Other</span></label>
+        </div>
+        <div class="conditional" id="other-wrap" hidden>
+          <label class="lbl" for="other">Please tell us the reason <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="other" name="other" maxlength="200" aria-describedby="other-err" aria-required="true">
+          <p class="error" id="other-err"></p>
+        </div>
+        <p class="error" id="reason-err"></p>
+      </fieldset>
+
+      <fieldset class="field" id="days-field" aria-describedby="days-hint days-err">
+        <legend class="lbl">Preferred days <span class="req" aria-hidden="true">*</span></legend>
+        <span class="hint" id="days-hint">Choose every weekday that suits you.</span>
+        <div class="choices days">
+          <label class="choice"><input type="checkbox" name="days" value="Monday"><span class="t">Monday</span></label>
+          <label class="choice"><input type="checkbox" name="days" value="Tuesday"><span class="t">Tuesday</span></label>
+          <label class="choice"><input type="checkbox" name="days" value="Wednesday"><span class="t">Wednesday</span></label>
+          <label class="choice"><input type="checkbox" name="days" value="Thursday"><span class="t">Thursday</span></label>
+          <label class="choice"><input type="checkbox" name="days" value="Friday"><span class="t">Friday</span></label>
+        </div>
+        <p class="error" id="days-err"></p>
+      </fieldset>
+
+      <div class="field">
+        <label class="lbl" for="note">Anything we should know? <span class="opt">(optional)</span></label>
+        <span class="hint" id="note-hint">For example: nervous about treatment, mobility needs, or a preferred time of day.</span>
+        <textarea id="note" name="note" maxlength="1000" aria-describedby="note-hint"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="consent" id="consent-box">
+          <input type="checkbox" id="consent" name="consent" aria-describedby="consent-err" aria-required="true">
+          <label for="consent">I have read and agree to the <a href="#privacy" id="privacy-link">privacy policy</a>, and I consent to Lindgren Dental using my details to arrange my appointment. <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+        </div>
+        <p class="error" id="consent-err"></p>
+      </div>
+
+      <button type="submit" class="submit">Request my appointment</button>
+      <p class="fine">Nothing is charged. We will never share your details with anyone outside the practice.</p>
+    </form>
+
+    <section id="success" class="success" role="status" tabindex="-1" hidden></section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var summary = document.getElementById('summary');
+  var success = document.getElementById('success');
+  var $ = function (id) { return document.getElementById(id); };
+
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  // Reveal free text when "Other" is chosen
+  function syncOther() {
+    var other = form.elements.reason.value === 'Other';
+    $('other-wrap').hidden = !other;
+    if (!other) clearError('other');
+  }
+  Array.prototype.forEach.call(form.elements.reason, function (r) { r.addEventListener('change', syncOther); });
+
+  function setError(key, msg, controlIds, errId) {
+    var el = $(errId || key + '-err');
+    el.textContent = msg;
+    el.classList.add('show');
+    controlIds.forEach(function (id) { var c = $(id); if (c) c.setAttribute('aria-invalid', 'true'); });
+  }
+  function clearError(key) {
+    var el = $(key + '-err');
+    if (el) { el.textContent = ''; el.classList.remove('show'); }
+  }
+  function clearAll() {
+    ['name','dob','email','phone','contact','reason','other','days','consent'].forEach(clearError);
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (e) { e.removeAttribute('aria-invalid'); });
+    $('consent-box').classList.remove('invalid');
+  }
+
+  function validate() {
+    var errors = []; // {msg, focusId}
+    function fail(key, msg, ids, focusId) {
+      setError(key, msg, ids);
+      errors.push({ msg: msg, focusId: focusId || ids[0] });
+    }
+
+    var name = $('name').value.trim();
+    if (!name) fail('name', 'Enter your full name.', ['name']);
+    else if (name.split(/\s+/).length < 2) fail('name', 'Enter your first and last name, for example "Anna Lindberg".', ['name']);
+
+    // Date of birth
+    var d = $('dob-d').value.trim(), m = $('dob-m').value, y = $('dob-y').value.trim();
+    var dobMsg = null, dobIds = [];
+    if (!d && !m && !y) { dobMsg = 'Enter your date of birth: day, month and year.'; dobIds = ['dob-d','dob-m','dob-y']; }
+    else {
+      if (!/^\d{1,2}$/.test(d) || +d < 1 || +d > 31) { dobIds.push('dob-d'); }
+      if (!m) { dobIds.push('dob-m'); }
+      if (!/^\d{4}$/.test(y)) { dobIds.push('dob-y'); }
+      if (dobIds.length) {
+        var missing = [];
+        if (dobIds.indexOf('dob-d') > -1) missing.push('a day between 1 and 31');
+        if (dobIds.indexOf('dob-m') > -1) missing.push('a month');
+        if (dobIds.indexOf('dob-y') > -1) missing.push('a 4-digit year, for example 1948');
+        dobMsg = 'Your date of birth needs ' + missing.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
+      } else {
+        var dn = +d, mn = +m, yn = +y, dt = new Date(yn, mn - 1, dn);
+        if (dt.getFullYear() !== yn || dt.getMonth() !== mn - 1 || dt.getDate() !== dn) {
+          dobMsg = months[mn - 1] + ' ' + yn + ' does not have a day ' + dn + '. Please check the day.'; dobIds = ['dob-d'];
+        } else if (dt > new Date()) {
+          dobMsg = 'Your date of birth cannot be in the future. Please check the year.'; dobIds = ['dob-y'];
+        } else if (yn < 1900) {
+          dobMsg = 'Please check the year. It should be 1900 or later.'; dobIds = ['dob-y'];
+        }
+      }
+    }
+    if (dobMsg) fail('dob', dobMsg, dobIds);
+
+    var email = $('email').value.trim();
+    if (!email) fail('email', 'Enter your email address.', ['email']);
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) fail('email', 'This email address does not look right. It should look like name@example.com.', ['email']);
+
+    var phone = $('phone').value.trim();
+    var digits = phone.replace(/[\s\-().]/g, '');
+    if (!phone) fail('phone', 'Enter your mobile phone number.', ['phone']);
+    else if (!/^\+?\d+$/.test(digits)) fail('phone', 'Use digits only in your phone number. You may use spaces, and a + at the start.', ['phone']);
+    else if (digits.replace('+','').length < 8 || digits.replace('+','').length > 15) fail('phone', 'This phone number has ' + digits.replace('+','').length + ' digits. It should have between 8 and 15.', ['phone']);
+
+    if (!form.elements.contact.value) fail('contact', 'Choose how you would like us to contact you.', [], 'contact-field');
+    if (!form.elements.reason.value) fail('reason', 'Choose the reason for your visit.', [], 'reason-field');
+    else if (form.elements.reason.value === 'Other' && !$('other').value.trim()) fail('other', 'Tell us the reason for your visit in the box.', ['other']);
+
+    if (!form.querySelectorAll('input[name=days]:checked').length) fail('days', 'Choose at least one day that suits you.', [], 'days-field');
+
+    if (!$('consent').checked) {
+      fail('consent', 'You must agree to the privacy policy before we can book your appointment.', ['consent']);
+      $('consent-box').classList.add('invalid');
+    }
+    return errors;
+  }
+
+  function focusField(id) {
+    var el = $(id);
+    if (!el) return;
+    // for fieldset groups, focus the first control
+    if (el.tagName === 'FIELDSET') el = el.querySelector('input, select');
+    el.focus();
+    el.scrollIntoView({ block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearAll();
+    var errors = validate();
+    if (errors.length) {
+      var html = '<h2>' + (errors.length === 1 ? 'There is 1 thing to fix' : 'There are ' + errors.length + ' things to fix') + '</h2><ul>';
+      errors.forEach(function (er, i) {
+        html += '<li><a href="#" data-focus="' + er.focusId + '">' + er.msg.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</a></li>';
+      });
+      html += '</ul>';
+      summary.innerHTML = html;
+      summary.hidden = false;
+      summary.focus();
+      summary.scrollIntoView({ block: 'start' });
+      return;
+    }
+    summary.hidden = true;
+    showSuccess();
+  });
+
+  summary.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-focus]');
+    if (!a) return;
+    e.preventDefault();
+    focusField(a.getAttribute('data-focus'));
+  });
+
+  // Clear a field's error once the user corrects it
+  form.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.getAttribute('aria-invalid')) {
+      t.removeAttribute('aria-invalid');
+    }
+  });
+  form.addEventListener('change', function (e) {
+    var n = e.target.name;
+    var map = { contact: 'contact', reason: 'reason', days: 'days', consent: 'consent' };
+    if (map[n]) { clearError(map[n]); if (n === 'consent') { $('consent-box').classList.remove('invalid'); e.target.removeAttribute('aria-invalid'); } }
+  });
+
+  $('privacy-link').addEventListener('click', function (e) {
+    e.preventDefault();
+    alert('The privacy policy would open here. In this demo, nothing is sent anywhere.');
+  });
+
+  function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function showSuccess() {
+    var reason = form.elements.reason.value;
+    if (reason === 'Other') reason += ': ' + $('other').value.trim();
+    var days = Array.prototype.map.call(form.querySelectorAll('input[name=days]:checked'), function (c) { return c.value; }).join(', ');
+    var note = $('note').value.trim();
+    var first = $('name').value.trim().split(/\s+/)[0];
+    var rows = [
+      ['Name', $('name').value.trim()],
+      ['Date of birth', (+$('dob-d').value) + ' ' + months[+$('dob-m').value - 1] + ' ' + $('dob-y').value],
+      ['Email', $('email').value.trim()],
+      ['Mobile phone', $('phone').value.trim()],
+      ['Contact by', form.elements.contact.value],
+      ['Reason for visit', reason],
+      ['Preferred days', days]
+    ];
+    if (note) rows.push(['Your note', note]);
+    var urgent = form.elements.reason.value === 'Pain or emergency'
+      ? '<p><strong>You told us you are in pain.</strong> If it is severe, or you have swelling in your face or neck, or difficulty breathing or swallowing, do not wait for us: call your local emergency number.</p>' : '';
+    success.innerHTML =
+      '<h2>Thank you, ' + esc(first) + '. We have your request.</h2>' +
+      '<p>A member of our team will contact you by <strong>' + esc(form.elements.contact.value.toLowerCase()) + '</strong> within one working day to confirm your first appointment.</p>' +
+      urgent +
+      '<p>Here is what you sent us:</p><dl>' +
+      rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') +
+      '</dl><button type="button" class="link-btn" id="again">Something wrong? Change my details</button>';
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+    success.scrollIntoView({ block: 'start' });
+    $('again').addEventListener('click', function () {
+      success.hidden = true;
+      form.hidden = false;
+      focusField('name');
+    });
+  }
+})();
+</script>
+</body>
+</html>

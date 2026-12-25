@@ -1,0 +1,21 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "Both cover the brief cleanly, but B has a real point of view (tally-mark logo, paper booking-sheet hero, ruled editorial sections) that suits restaurant owners, and its 390 px layout stays uncramped, while A reads as a competent but generic card-grid SaaS template whose hero mock wraps awkwardly on mobile.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 3, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 5, "colour": 4, "distinctiveness": 5, "polish": 4, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Benefit headline 'Fewer no-shows' breaks as 'Fewer no- / shows' in the desktop card",
+      "At 390 px the hero dashboard mock is cramped: stat labels and booking details wrap onto two or three lines",
+      "Benefit cards and pricing cards follow a generic SaaS template pattern; pricing block sits left-aligned leaving empty space on desktop"
+    ],
+    "B": [
+      "Desktop 'No-shows' stat breaks as 'No- / shows'",
+      "Desktop header nav only offers 'Pricing', so benefits and how-it-works have no anchor links",
+      "Footer links are very small and low-contrast; closing CTA button on desktop is pushed far right, away from its copy"
+    ]
+  }
+}

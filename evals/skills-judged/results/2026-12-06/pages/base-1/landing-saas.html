@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally Room: tonight's bookings, walk-ins and table turns on one screen</title>
+<meta name="description" content="Tally Room puts phone, web and walk-in bookings on one screen for independent restaurants. Fewer no-shows, faster table turns. Free 14-day trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf6ee;
+  --paper-2:#f2ebdc;
+  --ink:#1f1a16;
+  --muted:#5e554b;
+  --line:#e0d6c3;
+  --tomato:#c2410c;
+  --tomato-d:#9a3412;
+  --green:#2f6b4f;
+  --green-bg:#e3efe7;
+  --amber-bg:#fbe9c8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;letter-spacing:-.01em;font-weight:700}
+h1{font-size:clamp(2.1rem,6.4vw,3.9rem)}
+h2{font-size:clamp(1.65rem,4.4vw,2.5rem)}
+h3{font-size:1.3rem}
+p{max-width:62ch}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:10px;background:var(--tomato);color:#fff;font-weight:600;font-size:1.05rem;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--tomato-d)}
+.btn:active{transform:translateY(1px)}
+.btn.light{background:#fff;color:var(--tomato-d)}
+.btn.light:hover{background:var(--paper-2)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.fine{font-size:.9rem;color:var(--muted)}
+
+/* header */
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.35rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:6px;background:var(--tomato);display:grid;place-items:center}
+.logo i::before{content:"";width:12px;height:12px;border:3px solid #fff;border-radius:2px}
+nav{display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:.95rem;color:#fff}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:48px 0 64px}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.eyebrow{font-weight:600;color:var(--tomato-d);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.hero p.lead{font-size:1.2rem;color:var(--muted);margin:20px 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .fine{margin-top:14px}
+@media(max-width:520px){.cta-row .btn{width:100%}}
+@media(min-width:960px){.hero{padding:88px 0 96px}.hero-grid{grid-template-columns:1.05fr 1fr;gap:64px}}
+
+/* product mock */
+.screen{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px -24px rgba(60,40,10,.35);overflow:hidden;font-size:.92rem}
+.screen-top{display:flex;justify-content:space-between;align-items:baseline;padding:14px 18px;background:var(--ink);color:#fff}
+.screen-top b{font-family:var(--serif);font-size:1.05rem}
+.screen-top span{opacity:.75;font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:12px 14px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats strong{display:block;font-family:var(--serif);font-size:1.5rem;line-height:1.1}
+.stats small{color:var(--muted);font-size:.75rem}
+.rows{list-style:none;padding:0}
+.rows li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--line)}
+.rows li:last-child{border:0}
+.rows time{font-weight:600;font-variant-numeric:tabular-nums}
+.rows em{font-style:normal;color:var(--muted);font-size:.82rem;display:block}
+.tag{font-size:.74rem;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.t-ok{background:var(--green-bg);color:var(--green)}
+.t-wait{background:var(--amber-bg);color:#8a5a00}
+.t-walk{background:#e6e9f4;color:#33407a}
+
+/* sections */
+section{padding:64px 0}
+.alt{background:var(--paper-2)}
+.head{margin-bottom:36px}
+.head p{color:var(--muted);margin-top:12px}
+@media(min-width:960px){section{padding:96px 0}}
+
+/* benefits */
+.cards{display:grid;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.card .big{font-family:var(--serif);font-size:2.6rem;font-weight:700;color:var(--tomato);line-height:1;margin-bottom:12px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--muted)}
+@media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+
+/* steps */
+.steps{list-style:none;padding:0;display:grid;gap:28px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--serif);font-weight:700;font-size:1.35rem;display:grid;place-items:center}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--muted)}
+@media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}.steps li{grid-template-columns:1fr;gap:16px}}
+
+/* pricing */
+.plans{display:grid;gap:20px;max-width:820px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--tomato)}
+.plan h3{margin-bottom:4px}
+.price{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1.1;margin:10px 0 2px}
+.price small{font-family:var(--sans);font-size:1rem;font-weight:500;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px;flex:1}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:3px;top:.45em;width:12px;height:7px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+@media(min-width:720px){.plans{grid-template-columns:1fr 1fr}}
+
+/* quote */
+.quote{text-align:center}
+blockquote{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,4.6vw,2.7rem);line-height:1.2;max-width:22em;margin:0 auto 24px}
+.quote cite{font-style:normal;color:var(--muted)}
+.quote cite b{color:var(--ink)}
+
+/* closing */
+.closing{background:var(--ink);color:#fff;text-align:center}
+.closing p{margin:16px auto 28px;color:#d8cfc0}
+.closing .fine{color:#b9ae9c;margin-top:14px}
+@media(max-width:520px){.closing .btn{width:100%}}
+
+footer{padding:36px 0;font-size:.92rem;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+.foot nav{gap:20px;flex-wrap:wrap}
+.foot nav a{display:inline!important;color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Tally Room home"><i aria-hidden="true"></i>Tally Room</a>
+    <nav aria-label="Main">
+      <a href="#benefits">Benefits</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn" href="#start">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-bottom:0;padding-top:0">
+    <div class="wrap hero-grid" style="padding-block:48px 64px">
+      <div>
+        <p class="eyebrow">For independent restaurants</p>
+        <h1>Tonight's whole book on one screen.</h1>
+        <p class="lead">Phone bookings, web bookings and walk-ins in one place, so you always know what is coming through the door and which table frees up next.</p>
+        <div class="cta-row">
+          <a class="btn" href="#start">Start a free 14-day trial</a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <p class="fine">No card needed. Set up in an afternoon. Cancel any time.</p>
+      </div>
+
+      <div class="screen" role="img" aria-label="Example Tally Room screen showing Friday's bookings: 46 covers booked, 3 walk-ins, 2 tables free soon, with a list of reservations by time.">
+        <div class="screen-top"><b>Friday night</b><span>Service 19:00 to 23:30</span></div>
+        <div class="stats">
+          <div><strong>46</strong><small>covers booked</small></div>
+          <div><strong>3</strong><small>walk-ins seated</small></div>
+          <div><strong>2</strong><small>tables free soon</small></div>
+        </div>
+        <ul class="rows">
+          <li><time>19:30</time><span>Ferrer, 4<em>Table 6 · booked by phone</em></span><span class="tag t-ok">Deposit paid</span></li>
+          <li><time>20:00</time><span>Walk-in, 2<em>Table 3 · seated 19:52</em></span><span class="tag t-walk">Walk-in</span></li>
+          <li><time>20:15</time><span>Soler, 6<em>Table 9 · booked online</em></span><span class="tag t-ok">Reminder sent</span></li>
+          <li><time>20:45</time><span>Ibáñez, 2<em>Table 3 · free at 20:40</em></span><span class="tag t-wait">Waiting for reply</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <h2>Fewer empty tables. Faster full ones.</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="big">Fewer no-shows</div>
+          <h3>Deposit reminders that guests actually answer</h3>
+          <p>Guests get a reminder and a small deposit request by text. They confirm or cancel, and you get the table back in time to fill it.</p>
+        </article>
+        <article class="card">
+          <div class="big">12 min</div>
+          <h3>Turn tables 12 minutes faster, on average</h3>
+          <p>See which tables are about to finish and who is next in line, so no one stands at the door while a clean table sits empty.</p>
+        </article>
+        <article class="card">
+          <div class="big">1 screen</div>
+          <h3>Phone, web and walk-in bookings together</h3>
+          <p>No more paper book, no more second tablet. Everything lands in the same list, so two people can never sell the same table.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>How it works</h2>
+        <p>Nothing to install, no training day. If you can send a text message, you can run it.</p>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Add your tables</h3><p>Tell us how many tables and seats you have and your opening hours. It takes about ten minutes.</p></div></li>
+        <li><div><h3>Take bookings anywhere</h3><p>Share your booking link, keep answering the phone, and type in walk-ins. All of it appears on one screen.</p></div></li>
+        <li><div><h3>Run the night from one view</h3><p>Watch the room fill, send reminders automatically, and see the next free table at a glance.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <h2>Simple pricing. Every feature, every plan.</h2>
+        <p>Pick by the number of venues. Nothing is locked behind a higher tier.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3>Solo</h3>
+          <p class="fine">For a single restaurant</p>
+          <div class="price">€39<small> / month</small></div>
+          <ul>
+            <li>1 venue</li>
+            <li>Every feature included</li>
+            <li>Deposit reminders and walk-in tracking</li>
+          </ul>
+          <a class="btn ghost" href="#start">Start a free 14-day trial</a>
+        </article>
+        <article class="plan pop">
+          <h3>Group</h3>
+          <p class="fine">For owners with more than one place</p>
+          <div class="price">€89<small> / month</small></div>
+          <ul>
+            <li>Up to 5 venues</li>
+            <li>Every feature included</li>
+            <li>Deposit reminders and walk-in tracking</li>
+          </ul>
+          <a class="btn" href="#start">Start a free 14-day trial</a>
+        </article>
+      </div>
+      <p class="fine" style="margin-top:20px">14 days free on both plans, then billed monthly. Prices in euros.</p>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="wrap">
+      <figure>
+        <blockquote>&ldquo;We stopped double-booking Friday nights in the first week.&rdquo;</blockquote>
+        <figcaption><cite><b>Marta Vidal</b>, Bar Celeste, Valencia</cite></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="start" class="closing">
+    <div class="wrap">
+      <h2>Make tonight's service the calm one.</h2>
+      <p>Try Tally Room free for 14 days. If it doesn't earn its place on your counter, walk away.</p>
+      <a class="btn light" href="#start">Start a free 14-day trial</a>
+      <p class="fine">No card needed. Cancel any time.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Tally Room. Made for restaurants that run on people.</span>
+    <nav aria-label="Footer">
+      <a href="#benefits">Benefits</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="mailto:hello@tallyroom.example">hello@tallyroom.example</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "winner": "A",
+  "confidence": "low",
+  "reason": "The two are nearly identical in structure and accessibility wiring; A edges it for older adults by spelling out '(required)' in words instead of small red asterisks, and its mobile day-grid overflow is smaller than B's, though B has a little more brand character (logo, reassurance line).",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 2, "polish": 3, "responsive": 3, "usability": 5},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 3, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Mobile: month select is squeezed so narrow that only 'C' of 'Choose month' shows",
+      "Mobile: right column of the preferred-days grid (Tuesday, Thursday) slightly overruns the field width",
+      "Generic template look; header is a bare wordmark"
+    ],
+    "B": [
+      "Mobile: month select clipped to 'Choos'",
+      "Mobile: preferred-days grid overflows noticeably past the right edge of the other fields, almost to the card border",
+      "Required fields marked only with small red asterisks, weaker for older users than spelled-out text"
+    ]
+  }
+}

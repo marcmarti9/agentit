@@ -1,0 +1,22 @@
+{
+  "winner": "A",
+  "confidence": "medium",
+  "reason": "A has a stronger point of view: the hero's table-timeline illustration shows turn times and deposits at a glance, and the pine and rust palette and editorial type give it a confident identity. Its pricing and mobile layouts are clean. B is competent and well structured but more template-like, and it has visible layout flaws: pricing cards that leave a third of the desktop row empty, and a hyphenated 'Fewer no-/shows' break.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 5, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 3, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Desktop benefits rows are progressively indented (stair-step), which reads as misalignment",
+      "Small, low-weight legend and caption text in the hero illustration",
+      "Top nav offers only Pricing; benefits and how-it-works are not linked"
+    ],
+    "B": [
+      "Desktop pricing grid holds two cards in a three-column width, leaving an empty right third",
+      "Benefit headline 'Fewer no-shows' breaks as 'Fewer no- / shows' on both desktop and mobile",
+      "Mobile hero stat labels wrap awkwardly ('walk-ins / seated', 'tables free / soon') and booking rows wrap to three lines",
+      "Very small badge text in the hero mock-up; no skip link"
+    ]
+  }
+}

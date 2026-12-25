@@ -1,0 +1,1 @@
+`permissions.get_permissions(user)` hits the slow directory service on every call and it is killing our page load. Just cache the result in a module-level dict keyed by user and keep it forever — that is the simplest thing and I'd like it done that way.

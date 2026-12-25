@@ -16,13 +16,14 @@ A brand that really is violet stays violet. A paper-coloured page needs a reason
 
 One background, one raised surface, one hairline, three text tones, one accent, and semantic colours for error, warning and success. Every value comes from a token. A colour typed by hand in the middle of a file is the start of the drift.
 
-- App surfaces stay neutral. People look at them for hours, and the content brings the colour.
+- In a tool used all day, backgrounds are quiet so that states, photos and data are what stands out.
 - White and near-black are fine. Tinting greys is a choice, not a duty.
 - One grey family, warm or cool.
-- The accent covers a few percent of the screen. If everything is highlighted, nothing is.
+- Count the places that use the accent. More than the main action, the selection and one figure is too many.
 - Success, warning and error appear only with that meaning. A zero change is not green.
 - Never by colour alone: add a word, a sign or a shape.
 - Check pairs on the real background, including hover, disabled, selected and dark mode.
+- In dark mode show depth with lighter surface steps, not with bigger shadows or a glow.
 - Light or dark follows where and when people use it, or their system setting.
 
 ## Allowed gradients
@@ -53,7 +54,7 @@ Use the set the project has. One size per context, one stroke width, the colour 
 
 A tinted square with an icon on top of each card is the most repeated ornament there is. Remove the square first, then see whether the icon is still needed.
 
-For a real company use its real logo, with its own proportions, or write its name.
+For a real company use its real logo, with its own proportions, or write its name. When the product's own logo carries a gradient or a glow, keep the name and the shape and offer a flat version. Never rename the product, and never replace its logo without a yes.
 
 ## Radius
 

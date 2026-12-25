@@ -1,10 +1,10 @@
 # Sources and credits
 
-This skill is an original synthesis written for Agentit, Apache-2.0. It merges ideas and does not copy the text, code or pictures of its sources. All examples, products and names in it are invented.
+This skill is a synthesis written for Agentit, Apache-2.0. It is adapted from the sources below: their guidance was selected, merged, reworded and changed. It includes none of their code or pictures. All examples, products and names in it are invented.
 
 | Source | Author | Licence | Used for |
 | --- | --- | --- | --- |
-| [Unslop](https://heydamir.design/unslop) | Damir Sokolovsky, `@heydamir` | CC BY 4.0 | Signs, order of the passes, "one moment, quiet chrome". Adapted, with changes |
+| [Unslop](https://heydamir.design/unslop) | Damir Sokolovsky, `@heydamir` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Signs, order of the passes, "one moment, quiet chrome". Adapted, with changes |
 | [stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | Prose structures |
 | [humanizer](https://github.com/blader/humanizer) | Siqi Chen, from Wikipedia's "Signs of AI writing" | MIT | Prose patterns, when not to act |
 | [hallmark](https://github.com/Nutlope/hallmark) | Nutlope | MIT | Named signs, input states, small motion |

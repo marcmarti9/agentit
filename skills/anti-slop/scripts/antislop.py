@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Find the slop a machine can find, and print the before/after examples.
 
-    python antislop.py check <file or folder>... [--strict] [--json] [--only a,b] [--skip a,b]
+    python antislop.py check <file or folder>... [--strict] [--json] [--only a,b] [--skip a,b] [--timeout 10]
     python antislop.py example <rule id>          e.g. S1
     python antislop.py list
 
-Reads files, writes nothing, needs only the Python standard library.
+Reads files, writes nothing, needs only the Python standard library. A file that takes longer than
+--timeout seconds, or that is not text, is reported as `unread` and the rest goes on.
 Exit code: 0 clean, 1 findings (errors; with --strict warnings too), 2 bad usage.
 
 A deliberate exception is a comment in the source, with its reason:
@@ -19,6 +20,7 @@ import argparse
 import bisect
 import colorsys
 import json
+import multiprocessing
 import re
 import sys
 from collections import defaultdict
@@ -44,6 +46,7 @@ CHECKS = {
     "hype": ("T3", ERROR, "Sales language. Say what it does."),
     "claim": ("T7", WARN, "Unsupported-looking claim. Confirm the source or remove it."),
     "placeholder": ("T7", ERROR, "Placeholder content. Use plausible data from this product."),
+    "sample-name": ("T7", WARN, "Name often used as filler. Confirm it is real, or use a plausible one."),
     "greeting": ("T8", ERROR, "Greeting. Name the screen instead."),
     "exclamation": ("T8", WARN, "Exclamation mark. End the sentence plainly."),
     "reassurance": ("T1", ERROR, "Text that only reassures. Delete it, or state the fact."),
@@ -55,6 +58,7 @@ CHECKS = {
     "bounce": ("M4", WARN, "Overshooting curve. Use an ease-out."),
     "hover-scale": ("M4", WARN, "Grows on hover. Change the colour or surface instead."),
     "reduced-motion": ("M5", WARN, "Motion without a prefers-reduced-motion rule in the scanned files."),
+    "unread": ("P1", ERROR, "File not read, so nothing is known about it. Check it by eye."),
     "ignore": ("P1", ERROR, "An exception needs a known check and a reason: `anti-slop-ignore <check>: <why>`."),
 }
 
@@ -81,10 +85,10 @@ LABELS = {"submit", "ok", "okay", "yes", "click here", "learn more", "read more"
           "aceptar", "enviar", "sí", "vale", "haz clic aquí", "pulsa aquí", "más información", "saber más", "leer más",
           "empezar", "comenzar", "empieza ya", "proceder", "confirm", "confirmar"}
 HYPE = re.compile(
-    r"\b(supercharge\w*|unleash\w*|unlock (?:the|your)|seamless(?:ly)?|effortless(?:ly)?|game[- ]chang\w+|revolutioni[sz]\w+|"
-    r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your|"
+    r"\b(supercharge\w*|unleash\w*|unlock (?:the|your) (?:\w+ )?(?:power|potential|growth|magic|future|value)|seamless(?:ly)?|effortless(?:ly)?|game[- ]chang\w+|revolutioni[sz]\w+|"
+    r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content)|"
     r"take \w+(?: \w+)? to the next level|the power of|ai[- ]powered|"
-    r"revolucion(?:a|ario|aria)|sin esfuerzo|sin complicaciones|al siguiente nivel|desbloquea|todo en uno|todo-en-uno|"
+    r"revolucion(?:a|ario|aria)|sin esfuerzo|sin complicaciones|al siguiente nivel|desbloquea (?:\w+ ){0,3}(?:potencial|poder|crecimiento)|todo en uno|todo-en-uno|"
     r"de última generación|potencia tu|impulsa tu|el poder de|a golpe de clic|solución integral|"
     r"experiencia (?:única|inigualable)|vanguardista|potenciad[oa] (?:por|con) ia)\b", re.I)
 REASSURE = re.compile(
@@ -94,9 +98,13 @@ REASSURE = re.compile(
     r"es muy (?:fácil|sencillo)|nosotros nos encargamos|estás en buenas manos)", re.I)
 GREETING = re.compile(r"^[\s¡]*(welcome back|good (?:morning|afternoon|evening)|hey there|bienvenid[oa] de nuevo|hola de nuevo|"
                       r"buen(?:os días|as tardes|as noches))\b", re.I)
-PLACEHOLDER = re.compile(r"\b(lorem ipsum|john (?:doe|smith)|jane (?:doe|smith)|acme(?: \w+)?|user ?1|foo ?bar)\b", re.I)
+PLACEHOLDER = re.compile(r"\b(lorem ipsum|john doe|jane doe|user ?1|foo ?bar)\b", re.I)
+SAMPLE_NAME = re.compile(r"\b(acme|john smith|jane smith)\b", re.I)
 CLAIM = re.compile(r"\b\d+(?:[.,]\d+)?x (?:faster|more|better|más)|\b\d+ veces más|\b\d{1,3}(?:[.,]\d{3})+\+|\+\d{1,3}(?:[.,]\d{3})+ "
                    r"(?:clientes|usuarios|empresas)|\b99[.,]9+ ?%|\b(?:trusted|loved) by\b|\bconfían en nosotros\b", re.I)
+
+
+NUM = r"-?(?:\d+\.?\d*|\.\d+)"
 
 
 def rgb(value: str):
@@ -199,13 +207,29 @@ def css_blocks(code: str, ext: str):
             yield m.start(1), re.sub(r"[A-Z]", lambda k: k[0], m[1])
 
 
+class Unread(Exception):
+    """The file is not text we can read."""
+
+
+def read(path: Path) -> str:
+    data = path.read_bytes()
+    wide = data.startswith((b"\xff\xfe", b"\xfe\xff"))
+    text = data.decode("utf-16" if wide else "utf-8-sig", errors="replace")
+    if "\0" in text:
+        raise Unread("binary, or an encoding other than UTF-8 and UTF-16")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 class File:
     def __init__(self, path: Path, shown: str):
         self.path, self.shown, self.ext = path, shown, path.suffix.lower()
-        self.raw = path.read_text(encoding="utf-8", errors="replace")
+        self.raw = read(path)
         self.code = strip_comments(self.raw, self.ext)
         self.starts = [0] + [m.end() for m in re.finditer("\n", self.raw)]
         self.found: list[tuple] = []
+        self.sizes: list[tuple] = []
+        self.motion: list[int] = []
+        self.reduced = bool(re.search(r"prefers-reduced-motion|useReducedMotion|motion-reduce:", self.code))
         self.allow_line, self.allow_file, self.off = defaultdict(set), set(), []
         self.directives()
 
@@ -254,20 +278,26 @@ def rule_at(css: str, pos: int):
     return css[head + 1:start].strip(), css[start + 1:end if end >= 0 else len(css)]
 
 
-def scan_css(f: File, base: int, css: str, totals):
+def not_a_card(selector: str, body: str) -> bool:
+    """A quotation, a caret, a CSS triangle, a spinner or a table cell may colour one side."""
+    return bool(re.search(r"blockquote|spin|loader|loading|(?<![\w.#-])(?:td|th)(?![\w-])", selector, re.I)
+                or re.search(r"position\s*:\s*absolute|border-?radius\s*:\s*['\"]?50%", body, re.I)
+                or all(re.search(rf"(?<![\w-]){side}\s*:\s*['\"]?0(?![.\d])", body) for side in ("width", "height")))
+
+
+def scan_css(f: File, base: int, css: str):
     for m in re.finditer(r"(?<![\w-])(border-?(?:left|right|inline-start|inline-end)(?:-color)?)\s*:\s*['\"]?([^;}\n]+)", css, re.I):
         width = re.search(r"(\d*\.?\d+)(px|rem|em)", m[2])
         colours = COLOR.findall(m[2])
         selector, body = rule_at(css, m.start())
         thick = not width or float(width[1]) * (1 if width[2] == "px" else 16) >= 2
-        # A quotation keeps its rule, and a positioned box is a caret or a connector, not a card.
-        if thick and "blockquote" not in selector and not re.search(r"position\s*:\s*absolute", body) and any(hue(c) is not None for c in colours):
+        if thick and not not_a_card(selector, body) and any(hue(c) is not None for c in colours):
             f.add("side-border", base + m.start(), m[0])
     for m in re.finditer(r"inset\s+-?[2-9]px\s+0(?:px)?\s+0(?:px)?\s*(?:0(?:px)?\s+)?(" + COLOR.pattern + ")", css, re.I):
         if hue(m[1]) is not None:
             f.add("side-border", base + m.start(), m[0])
 
-    for m in re.finditer(r"([\w-]+)\s*:\s*([^;{}]*?(?:linear|radial|conic)-gradient\([^;{}]*)", css, re.I):
+    for m in re.finditer(r"(?<![\w-])([\w-]+)\s*:\s*([^;{}]*?(?:linear|radial|conic)-gradient\([^;{}]*)", css, re.I):
         if "mask" in m[1].lower():
             continue
         hues = [h for h in (hue(c) for c in COLOR.findall(m[2])) if h is not None]
@@ -290,6 +320,8 @@ def scan_css(f: File, base: int, css: str, totals):
     for m in re.finditer(r"(?:(?:^|[}\s,])(?:html|body|:root)\s*\{[^}]*?background(?:-color)?|--[\w-]*(?:bg|background|paper|fondo|canvas|page)[\w-]*)"
                          r"\s*:\s*(#[0-9a-f]{3,6})\b", css, re.I):
         c = rgb(m[1])
+        if not c:
+            continue
         h, l, _ = colorsys.rgb_to_hls(*c)
         if 25 <= h * 360 <= 62 and l > 0.88 and max(c) - min(c) >= 0.03:
             f.add("palette", base + m.start(1), "cream page background " + m[1])
@@ -308,18 +340,21 @@ def scan_css(f: File, base: int, css: str, totals):
         f.add("italic", base + m.start(), m[0])
 
     for m in re.finditer(r"(?<![\w-])animation\s*:\s*([^;{}]+)", css, re.I):
-        totals["motion"].append((f, base + m.start()))
+        f.motion.append(base + m.start())
         if re.search(r"\binfinite\b", m[1]) and re.search(r"pulse|ping|blink|glow|beat|breath|float|latid|parpade|flot", m[1], re.I) \
                 and not re.search(r"skel|loading|cargando|shimmer", rule_at(css, m.start())[0], re.I):
             f.add("live-dot", base + m.start(), m[0])
     for m in re.finditer(r"(?<![\w-])transition(?:-property)?\s*:\s*([^;{}]+)", css, re.I):
-        totals["motion"].append((f, base + m.start()))
+        times = re.findall(r"(?<![\w.])(\d*\.?\d+)m?s\b", m[1])
+        if times and not any(float(t) for t in times):
+            continue
+        f.motion.append(base + m.start())
         parts = [p.strip(" '\"").split(" ")[0] for p in re.sub(r"\([^)]*\)", "", m[1]).split(",")]
         if "all" in parts or re.match(r"^\.?\d", parts[0]):
             f.add("transition-all", base + m.start(), m[0])
         elif set(parts) & {"width", "height", "top", "left", "right", "bottom", "margin", "padding", "max-height"}:
             f.add("layout-motion", base + m.start(), m[0])
-    for m in re.finditer(r"cubic-bezier\(\s*[\d.]+\s*,\s*(-?[\d.]+)\s*,\s*[\d.]+\s*,\s*(-?[\d.]+)\s*\)", css, re.I):
+    for m in re.finditer(rf"cubic-bezier\(\s*{NUM}\s*,\s*({NUM})\s*,\s*{NUM}\s*,\s*({NUM})\s*\)", css, re.I):
         if max(float(m[1]), float(m[2])) > 1.05 or min(float(m[1]), float(m[2])) < -0.05:
             f.add("bounce", base + m.start(), m[0])
     for m in re.finditer(r":hover[^{}]*\{[^{}]*?(?:transform\s*:[^;}]*scale\(\s*1\.\d+|(?<![\w-])scale\s*:\s*1\.\d+)", css, re.I):
@@ -330,18 +365,50 @@ def scan_css(f: File, base: int, css: str, totals):
         size = re.search(r"(?<![\w.-])(\d*\.?\d+)(px|rem)" if not whole else r"(?<![\w.-])(\d*\.?\d+)(px|rem)(?=\s*/|\s+[\w'\"-])", m[1])
         if size and "(" not in m[1][:size.start()]:
             px = float(size[1]) * (16 if size[2] == "rem" else 1)
-            totals["sizes"][round(px, 1)].append((f, base + m.start()))
+            f.sizes.append((round(px, 1), base + m.start()))
 
 
-def scan_classes(f: File, code: str, totals):
+def class_strings(code: str):
+    """(offset, classes) for every string in class="", className={...}, cn(...), clsx(...) and cva(...)."""
+    seen = set()
+    for m in re.finditer(r"(?:\bclass(?:Name)?=|\b(?:cn|clsx|cva|twMerge)(?=\())\s*", code):
+        i, depth, last = m.end(), 0, min(len(code), m.end() + 8000)
+        while i < last:
+            c = code[i]
+            if c in "\"'`":
+                j = i + 1
+                while j < last and code[j] != c:
+                    j += 2 if code[j] == "\\" else 1
+                # A string that is compared (variant === "italic") is a value, not a class.
+                if i not in seen and not re.search(r"[=!]=\s*$", code[max(0, i - 6):i]):
+                    seen.add(i)
+                    yield i + 1, re.sub(r"[\"'`${}]", " ", code[i + 1:j])
+                i = j
+            elif c in "({[":
+                depth += 1
+            elif c in ")}]":
+                depth -= 1
+            if depth <= 0:
+                break
+            i += 1
+
+
+def scan_classes(f: File, code: str):
     """Tailwind-style utility classes."""
-    for m in re.finditer(r"(?:class(?:Name)?=|cn\(|clsx\(|cva\()\s*\{?\s*[\"'`]([^\"'`]+)[\"'`]", code):
-        cls, at = m[1], m.start(1)
+    for at, cls in class_strings(code):
+        # Arbitrary values are CSS with underscores for spaces.
+        for m in re.finditer(r"(?<!\S)(?:[\w-]+:)*(bg|(?:text-|drop-)?shadow)-\[([^\]\s]+)\]", cls):
+            scan_css(f, at + m.start(), ("background: " if m[1] == "bg" else "box-shadow: ") + m[2].replace("_", " "))
         words = set(cls.split())
-        if re.search(r"(?<!\S)border-[lrse]-(?:[2-9]|\[\d+px\])(?!\S)", cls) and re.search(rf"(?<!\S)border(?:-[lrse])?-(?:{HUES})-\d", cls):
+        if not words & {"animate-spin", "rounded-full"} and re.search(r"(?<!\S)border-[lrse]-(?:[2-9]|\[\d+px\])(?!\S)", cls) and (
+                re.search(rf"(?<!\S)border(?:-[lrse])?-(?:{HUES})-\d", cls)
+                or any(hue(c) is not None for c in re.findall(r"(?<!\S)border(?:-[lrse])?-\[(#[^\]\s]+)\]", cls))):
             f.add("side-border", at, cls)
         stops = re.findall(rf"(?<!\S)(?:from|via|to)-({HUES})-\d", cls)
-        if len(set(stops)) > 1 or set(stops) & {"violet", "purple", "indigo", "fuchsia"}:
+        exact = {h for h in map(hue, re.findall(r"(?<!\S)(?:from|via|to)-\[([^\]\s]+)\]", cls)) if isinstance(h, int)}
+        apart = any(min(abs(a - b), 360 - abs(a - b)) > 25 for a in exact for b in exact)
+        if len(set(stops)) > 1 or set(stops) & {"violet", "purple", "indigo", "fuchsia"} or apart \
+                or any(235 <= h <= 330 for h in exact) or (stops and exact):
             f.add("gradient", at, cls)
         if "bg-clip-text" in words:
             f.add("gradient-text", at, cls)
@@ -374,20 +441,20 @@ def scan_text(f: File, code: str):
             re.search(r"[^\W_] \| [^\W_]", text) if markup and f.ext in MARKUP else None)
         if m or (not markup and re.fullmatch(r"\s*[·•]\s*", text) and text != t):
             f.add("separator", lead, t)
-        if re.search(r"[^\W\d_][\w)%\"”»]*\s+[—–]\s+\S|[^\W\d_]—[^\W\d_]|\w\s*&mdash;\s*\w|[^\W\d_]\s+--\s+[^\W\d_]", text):
+        if re.search(r"[—–]|&mdash;|--", text) and re.search(r"[^\W\d_][\w)%\"”»]*\s+[—–]\s+\S|[^\W\d_]—[^\W\d_]|\w\s*&mdash;\s*\w|[^\W\d_]\s+--\s+[^\W\d_]", text):
             f.add("dash", lead, t)
         if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t):
             f.add("numbering", lead, t)
         if " " not in t and not markup:
             continue
-        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("placeholder", PLACEHOLDER), ("greeting", GREETING), ("claim", CLAIM)):
+        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM)):
             m = pattern.search(text)
             if m:
                 f.add(check, at + m.start(), t)
-        if re.search(r"[^\W\d_][^\W_]*\s?!+$", t) and (markup or " " in t):
+        if t.endswith("!") and re.search(r"[^\W_]\s?!+$", t) and (markup or " " in t):
             f.add("exclamation", lead, t)
     if f.ext in SCRIPT | MARKUP:
-        for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b(?:[^<>]|=>|\{[^{}]*\})*>\s*([^<>{}]{1,40}?)\s*</\1>", code):
+        for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b(?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*>\s*([^<>{}]{1,40}?)\s*</\1>", code):
             if m[2].strip(" .!→>").lower() in LABELS:
                 f.add("button-label", m.start(2), m[2])
         for m in re.finditer(r"<input\b[^>]*type=\"submit\"[^>]*value=\"([^\"]+)\"", code, re.I):
@@ -410,42 +477,106 @@ def collect(paths):
                 yield q, rel.as_posix()
 
 
-def check(paths, max_sizes=7, honour_ignores=True):
-    files, totals = [], {"sizes": defaultdict(list), "motion": []}
-    reduced = False
-    for path, shown in collect(paths):
-        f = File(path, shown)
-        files.append(f)
-        reduced = reduced or bool(re.search(r"prefers-reduced-motion|useReducedMotion|motion-reduce:", f.code))
-        for base, css in css_blocks(f.code, f.ext):
-            scan_css(f, base, css, totals)
-        if f.ext not in CSS:
-            scan_classes(f, f.code, totals)
-            scan_text(f, f.code)
-    seen = [f for f in files]
-    sizes = {}
-    for px, places in totals["sizes"].items():
-        kept = [(f, at) for f, at in places if not honour_ignores or not f.allowed("font-sizes", f.line(at))]
-        if kept:
-            sizes[px] = kept
+def scan(path: Path, shown: str) -> File:
+    f = File(path, shown)
+    for base, css in css_blocks(f.code, f.ext):
+        scan_css(f, base, css)
+    if f.ext not in CSS:
+        scan_classes(f, f.code)
+        scan_text(f, f.code)
+    return f
+
+
+def serve(pipe):
+    """Child process: scan what arrives. A failure is an answer too."""
+    pipe.send("ready")
+    while True:
+        try:
+            job = pipe.recv()
+        except EOFError:
+            return
+        try:
+            pipe.send(scan(*job))
+        except Exception as err:  # reported as `unread`, never swallowed
+            pipe.send(str(err) if isinstance(err, Unread) else f"{type(err).__name__}: {err}")
+
+
+class Scanner:
+    """Scans in a child process, because a running regular expression can only be stopped from outside."""
+
+    def __init__(self, timeout: float):
+        self.timeout, self.child, self.pipe = timeout, None, None
+
+    def start(self):
+        ctx = multiprocessing.get_context("spawn")
+        self.pipe, other = ctx.Pipe()
+        self.child = ctx.Process(target=serve, args=(other,), daemon=True)
+        self.child.start()
+        other.close()
+        if not self.pipe.poll(60):
+            raise RuntimeError("the scanner did not start")
+        self.pipe.recv()
+
+    def stop(self):
+        if self.child:
+            self.pipe.close()
+            self.child.kill()
+            self.child.join()
+        self.child = None
+
+    def scan(self, path: Path, shown: str):
+        """A File, or the reason why there is none."""
+        if not self.child:
+            self.start()
+        try:
+            self.pipe.send((path, shown))
+            if self.pipe.poll(self.timeout):
+                return self.pipe.recv()
+            reason = f"stopped after {self.timeout:g} s"
+        except (EOFError, OSError):
+            reason = "the scanner stopped"
+        self.stop()
+        return reason
+
+
+def check(paths, max_sizes=7, honour_ignores=True, timeout=10.0):
+    files, count, result = [], 0, []
+    scanner = Scanner(timeout)
+    try:
+        for path, shown in collect(paths):
+            count += 1
+            f = scanner.scan(path, shown)
+            if isinstance(f, File):
+                files.append(f)
+            else:
+                rule, level, advice = CHECKS["unread"]
+                result.append({"file": shown, "line": 1, "level": level, "check": "unread", "rule": rule,
+                               "advice": advice, "excerpt": f})
+    finally:
+        scanner.stop()
+    sizes = defaultdict(list)
+    for f in files:
+        for px, at in f.sizes:
+            if not honour_ignores or not f.allowed("font-sizes", f.line(at)):
+                sizes[px].append((f, at))
     if len(sizes) > max_sizes:
         scale = ", ".join(f"{s:g}" for s in sorted(sizes))
         rare = sorted(sizes, key=lambda s: (len(sizes[s]), s))[:len(sizes) - max_sizes]
         for px in rare:
             f, at = sizes[px][0]
             f.add("font-sizes", at, f"{px:g}px, used {len(sizes[px])} times. {len(sizes)} sizes in all: {scale}")
-    if totals["motion"] and not reduced:
-        f, at = totals["motion"][0]
-        f.add("reduced-motion", at, f"{len(totals['motion'])} animated declarations")
-    result = []
-    for f in seen:
+    motion = [(f, at) for f in files for at in f.motion]
+    if motion and not any(f.reduced for f in files):
+        f, at = motion[0]
+        f.add("reduced-motion", at, f"{len(motion)} animated declarations")
+    for f in files:
         for name, line, excerpt in sorted(set(f.found), key=lambda x: (x[1], x[0])):
             if honour_ignores and f.allowed(name, line):
                 continue
             rule, level, advice = CHECKS[name]
             result.append({"file": f.shown, "line": line, "level": level, "check": name, "rule": rule,
                            "advice": advice, "excerpt": excerpt})
-    return len(files), result
+    return count, result
 
 
 def example(rule: str) -> str:
@@ -477,6 +608,7 @@ def main(argv=None) -> int:
     c.add_argument("--only", default="", help="comma-separated checks")
     c.add_argument("--skip", default="", help="comma-separated checks")
     c.add_argument("--max-sizes", type=int, default=7, help="font sizes allowed in the scanned files (default 7)")
+    c.add_argument("--timeout", type=float, default=10.0, help="seconds allowed for one file (default 10)")
     c.add_argument("--all", action="store_true", help="also show what an ignore comment covers")
     e = sub.add_parser("example", help="print one before/after pair")
     e.add_argument("rule")
@@ -498,7 +630,7 @@ def main(argv=None) -> int:
         print("unknown check: " + ", ".join(sorted((only | skip) - set(CHECKS))), file=sys.stderr)
         return 2
     try:
-        count, found = check(a.paths, a.max_sizes, not a.all)
+        count, found = check(a.paths, a.max_sizes, not a.all, a.timeout)
     except FileNotFoundError as err:
         print(f"not found: {err}", file=sys.stderr)
         return 2

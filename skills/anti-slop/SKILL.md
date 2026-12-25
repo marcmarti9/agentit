@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Anti-slop
 
-Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision about this product, and most often the decision is to delete.
+Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision about this product, most often to delete decoration or words, never a function.
 
 ## Who decides
 
@@ -24,25 +24,25 @@ A rule broken on purpose is not slop. Leave a comment with the reason: `anti-slo
 | Job | Do | Stop when |
 | --- | --- | --- |
 | Build | Steps 1 to 6 while you write | The final check is all yes |
-| Review | Steps 1, 2 and 6. Change nothing | You have located findings: place, rule, fix, what gets worse if it stays |
+| Review | Steps 1 and 2, then render and answer the final check. Change nothing | You have located findings: place, rule, fix, what gets worse if it stays |
 | Clean up | Steps 1 to 6, plus the ledger in P4 | The final check is all yes and every function still works |
 
-If the screen is already good, say so and stop. Changing a good screen to make it different is slop too.
+If the screen is already good, say so and stop.
 
 ## Order of work
 
 1. **Read before touching.** Project rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what.
-2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>`. Then walk the rules by eye, because the script only sees mechanical signs.
-3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Record anything a person could click (P4).
+2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>`, then walk the rules by eye: the script only sees mechanical signs.
+3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: one thing first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
-6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove one more thing. Apply the same change to sibling screens that use the same pattern.
+6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove decoration or text that still fails check 3. Repeat on sibling screens.
 
-For a large redesign, sketch three options that differ in structure, not in colour, and let the user choose. For a small fix, just do it.
+For a large redesign, sketch three options that differ in structure, not colour, and let the user choose.
 
 ## The rules
 
-Each rule has an id. `python scripts/antislop.py example S1` prints its before and after when there is one. Open `examples/index.html` to see them all side by side.
+`python <this skill>/scripts/antislop.py example S1` prints a before and after; `examples/index.html` shows them all.
 
 ### Text
 
@@ -52,7 +52,7 @@ Each rule has an id. `python scripts/antislop.py example S1` prints its before a
 - **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
 - **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline.
 - **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
-- **T7 Invent nothing.** No made-up numbers, customers, quotes or uptime. Sample data must be plausible and declared as sample.
+- **T7 Invent nothing.** No made-up numbers, customers, quotes or uptime. Ask if an existing one is real before deleting it. Sample data is plausible and declared.
 - **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks, none of it in errors above all.
 - **T9 No formula sentences.** Not "not X but Y", no groups of three by habit, no closing one-liner, no run-up before the point.
 - **T10 Plain punctuation.** No dashes as connectors, no decorative symbols. Quotes and ellipses follow the project's language and existing style.
@@ -107,14 +107,14 @@ Each rule has an id. `python scripts/antislop.py example S1` prints its before a
 
 - **M1 Motion shows what is happening.** A file goes into the folder; a row leaves the list. If you cannot say what it depicts, delete it.
 - **M2 Success plays after success.** Wait for the real answer.
-- **M3 Move transform and opacity, name the properties.** Under 300ms, ease-out, exits quicker than entrances.
+- **M3 Move transform and opacity, name the properties.** Under 300ms, or 600 when it depicts an action (M1). Ease-out, exits quicker.
 - **M4 No loops, bounces, hover growth or fade-in on every block.** Loop only while work is running.
 - **M5 Reduced motion shows the final state at once.** Focus rings never animate.
 - **M6 Nothing playful around money, cancelling, deleting or security.**
 
 ### Data
 
-- **D1 A number is on screen because someone acts on it.** Otherwise it goes.
+- **D1 A number is on screen because someone acts on it.** Otherwise move it (P4).
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
 - **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, straight lines, isolated points shown.
 - **D4 Totals add up. Zero, missing and "not yet" look different.**
@@ -152,7 +152,7 @@ Answer each with yes or no, looking at the rendered result. One no means it is n
 4. Is every fact true, and does every total add up?
 5. Do the buttons say exactly what will happen?
 6. Is there one primary action and one accent, used with meaning?
-7. Is it free of the marks: side borders, gradients, glows, emoji, eyebrows, separators, italics, fake live dots?
+7. Is it free of side borders, gradients, glows, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
 8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language?
 9. Does nothing jump while loading, selecting or failing?
 10. Do loading, empty, error and disabled states exist, and did you see them?
@@ -162,4 +162,4 @@ Answer each with yes or no, looking at the rendered result. One no means it is n
 14. Is there something here that only this product could have?
 15. Does the script finish with no errors, or with a written reason for each exception?
 
-In the report give what changed, the ledger, the exceptions with their reasons and what you could not check. Do not claim it converts better or feels faster unless you measured it.
+In the report give what changed, the ledger, the exceptions with their reasons and what you could not check. Claim it converts better or feels faster only if you measured it.

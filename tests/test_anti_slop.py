@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -58,6 +59,12 @@ class DetectorTests(unittest.TestCase):
         "a modifier class and a flag": ("a.html", '<p class="card card--big">Use --strict</p>'),
         "a button that names the action": ("a.html", "<button>Send quote</button>"),
         "a CSS comment": ("a.css", "/* border-left: 4px solid red; */"),
+        "a spinner": ("a.css", ".busy { border: 3px solid #ddd; border-left-color: #0b6b5d; border-radius: 50%; }"),
+        "a CSS triangle": ("a.css", ".tip { width: 0; height: 0; border-left: 6px solid #0b6b5d; }"),
+        "a table column": ("a.css", ".prices td { border-right: 2px solid #0b6b5d; }"),
+        "motion switched off": ("a.css", ".x { transition: 0s; }"),
+        "a literal elevate": ("a.html", "<p>Elevate your ramp by 3 cm</p>"),
+        "a literal unlock": ("a.html", "<p>Unlock the door before the visit</p>"),
         "a hyphenated word": ("a.html", "<p>A right-aligned column</p>"),
     }
 
@@ -75,6 +82,64 @@ class DetectorTests(unittest.TestCase):
         self.assertIn("button-label", names("a.html", "<button>Aceptar</button>"))
         self.assertIn("greeting", names("a.html", "<h1>\u00a1Bienvenido de nuevo, Marta!</h1>"))
         self.assertEqual(set(), names("a.html", "<button>Guardar cambios</button>"))
+
+    def test_ordinary_code_does_not_hang(self) -> None:
+        props = "".join(f" p{n}={{() => {{ go({n}) }}}}" for n in range(60))
+        script = "const s = '<a';\n" + "if (x) { y() }\n" * 400
+        long_word = "const d = '" + "a" * 200_000 + "';\n"
+        for label, content in (("props", f"<Button{props}>Submit"), ("script", script), ("data", long_word)):
+            with self.subTest(label):
+                start = time.monotonic()
+                self.assertNotIn("unread", names("a.tsx", content))
+                self.assertLess(time.monotonic() - start, 8)
+        self.assertIn("button-label", names("a.tsx", f"<Button{props}>Submit</Button>"))
+
+    def test_a_slow_file_is_reported_and_the_rest_goes_on(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "a.css").write_text(".x { color: red; }\n" * 200_000, encoding="utf-8")
+            (Path(folder) / "b.css").write_text(".x { border-left: 4px solid #f59e0b; }", encoding="utf-8")
+            result = run("check", folder, "--json", "--timeout", "0.05")
+        findings = [(x["file"], x["check"]) for x in json.loads(result.stdout)["findings"]]
+        self.assertIn(("a.css", "unread"), findings)
+        self.assertIn(("b.css", "side-border"), findings)
+        self.assertEqual(1, result.returncode)
+
+    def test_malformed_css_does_not_lose_the_report(self) -> None:
+        css = (".a { transition: opacity .2s cubic-bezier(1.2.3, ., -, 1..); }\n:root { --page-bg: #fffaa; }\n"
+               ".b { border-left: 4px solid #f59e0b; }")
+        self.assertEqual({"side-border", "reduced-motion"}, names("a.css", css))
+        self.assertIn("bounce", names("a.css", ".x { transition: opacity .2s cubic-bezier(.3, -.5, .6, 1.); }"))
+
+    def test_other_encodings(self) -> None:
+        css = ".b { border-left: 4px solid #f59e0b; }"
+        cases = {"utf-16": (css.encode("utf-16"), {"side-border"}), "utf-8-sig": (css.encode("utf-8-sig"), {"side-border"}),
+                 "utf-16 without a mark": (css.encode("utf-16-le"), {"unread"}), "binary": (b"\x00\x01\x02", {"unread"})}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "a.css"
+            for label, (content, expected) in cases.items():
+                with self.subTest(label):
+                    path.write_bytes(content)
+                    result = run("check", str(path), "--json")
+                    self.assertEqual(expected, {x["check"] for x in json.loads(result.stdout)["findings"]})
+                    self.assertEqual(1, result.returncode)
+
+    def test_a_filler_name_is_only_a_warning(self) -> None:
+        self.assertEqual({"sample-name"}, names("a.html", "<p>Acme Corp</p>"))
+
+    def test_tailwind_arbitrary_values_and_every_class_string(self) -> None:
+        cases = {
+            "glow": '<div className="shadow-[0_0_20px_rgba(139,92,246,0.5)]" />',
+            "gradient": '<div className="bg-gradient-to-r from-[#8b5cf6] to-[#ec4899]" />',
+            "transition-all": '<div className={cn("a", open && "transition-all")} />',
+            "caps": '<div className={cn("a", { "uppercase tracking-wide": on })} />',
+            "gradient-text": '<div className={`p-2 ${on ? "bg-clip-text" : ""}`} />',
+        }
+        for check, content in cases.items():
+            with self.subTest(check):
+                self.assertIn(check, names("a.tsx", content))
+        second = 'cn("a", x && "bg-gradient-to-r from-blue-500 to-purple-500")'
+        self.assertEqual([("gradient", 1)], found("a.tsx", f"<div className={{{second}}} />"))
+        self.assertEqual(set(), names("a.tsx", '<i className={cn("a", kind === "italic" && "shadow-[0_1px_2px_#0002]")} />'))
 
     def test_line_numbers(self) -> None:
         self.assertEqual([("side-border", 3)],

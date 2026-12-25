@@ -4,13 +4,13 @@ Detail for S1, S3, S6, S7, S10, B1 to B8, P3 and P4.
 
 ## Delete first
 
-Go element by element and ask what goes wrong if it disappears. Typical losses nobody misses:
+Go element by element and ask what goes wrong if it disappears. This is for decoration and repetition. A control, or a fact people decide with, moves to another place and goes in the ledger; it is deleted only with the user's yes. Typical losses nobody misses:
 
 - the sentence under the title that repeats the title;
 - the card around a group that already has space around it;
-- the tile that counts something nobody acts on;
+- the tile that counts something nobody acts on, once the user confirms it;
 - the icon that repeats the word next to it;
-- the "View" link on every row of a list that opens on click;
+- the "View" link on every row, once the whole row opens the same thing;
 - the badge that every item carries.
 
 Do not fill the space you gain. Give it to the content that stays, or let the page be shorter.

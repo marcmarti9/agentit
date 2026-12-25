@@ -18,6 +18,7 @@ Neighbours align: titles on one line, columns on one line, actions on one side. 
 
 - The first screen says what it is, for whom, and what to do. The name of a competitor should not fit in the sentence.
 - Show the real product, the real place or the real object, large. If you have no picture, use words and space. Never a blob, a robot, a stock illustration or a fake dashboard of grey bars.
+- No words, buttons or logos inside a generated picture. Text is real text over or beside a clean image, so it can be read, translated and clicked.
 - Do not draw a fake browser, phone or terminal around a picture.
 - One main action. A second one only if it is really different.
 - Order the sections by the doubts a buyer has, not by the usual list of hero, logos, three features, quote, prices and call to action.
@@ -27,6 +28,8 @@ Neighbours align: titles on one line, columns on one line, actions on one side. 
 - Prices, limits and conditions are complete. A page can be short without hiding what people need to decide.
 
 ## Instead of the template (L7)
+
+Do not swap one decoration for the next fashion: grain, a bento grid or neon in place of a gradient is the same slop a year later. If only a URL or a screenshot exists, rebuild the original faithfully first, so there is a true "before" and no function is lost, and then change it.
 
 Removing every sign leaves a tidy page that could belong to anyone. Fill it with something of this product:
 

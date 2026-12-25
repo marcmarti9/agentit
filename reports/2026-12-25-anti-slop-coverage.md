@@ -2,7 +2,7 @@
 
 Date: 2026-12-25. Skill: `skills/anti-slop`. One row for each rule, or tight group of rules, in each source. The ids are those of `SKILL.md`; file names are in its `references/`; "decision N" is a row of `references/decisions.md`.
 
-- 14 sources, 298 rows. 285 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
+- 14 sources, 301 rows. 288 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
 - They become 58 rules. 25 contradictions are resolved.
 - Rules written for this skill, with no direct source: D4, M2.
 - `unslop` and `stop-slop` are retired in the same change, by decision of the owner. What they had and this skill does not is marked below.
@@ -121,17 +121,20 @@ CC BY 4.0. Signs, passes, tokens and visuals.
 | Every series in shades of the accent | D3, S4 |  |
 | Sparklines on every card | D2 |  |
 | Equal cards with the same chart | L6, D1 |  |
-| Gradient or orb logos | S2, S5 |  |
+| Gradient or orb logos: keep name and shape, offer a flat one | S2, colour-and-type.md |  |
+| Do not swap a decoration for another fashion | layout.md |  |
+| Depth in dark mode by surface steps | colour-and-type.md |  |
+| Only a URL or a screenshot: rebuild the original first | layout.md |  |
 | Pill above the headline | T5 |  |
 | A headline for any product | T3, L7 |  |
 | Floating blobs, orbs and grids | S2 |  |
 | Everything centred | L6 |  |
 | Three or more buttons | B2 |  |
-| Unsourced proof | T7 |  |
+| Unsourced proof: ask if it is real first | T7, text.md |  |
 | Parallax and floating elements | M4 |  |
 | Emoji feature cards | L6, S5 |  |
 | Glossy 3D blobs, robots, brains | layout.md |  |
-| Text baked into images | layout.md | Covered by using real interface and real pictures |
+| Text, buttons or logos baked into images | layout.md |  |
 | Image edges that do not blend | decision 18 | Left to the project's art direction |
 | A visual on every section | decision 17 |  |
 | Pulse on static things | S7 |  |
@@ -160,7 +163,7 @@ MIT. Eight rules, phrase lists and structures.
 | Dramatic fragments and rhetorical setups | T9, text.md |  |
 | Active voice, a person as subject | text.md, decision 23 |  |
 | No false agency | text.md |  |
-| Be specific, no lazy extremes | T3, T7 |  |
+| Be specific, no lazy extremes | T3, text.md |  |
 | Put the reader in the room | T3 | Applied as "the user's words" |
 | Vary rhythm, two beats three | T9, text.md |  |
 | No em dash | T10 |  |

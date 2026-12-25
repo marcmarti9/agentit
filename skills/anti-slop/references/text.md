@@ -26,6 +26,7 @@ Rules of thumb:
 - Put the difference first in a list of similar names, because the end gets cut on small screens.
 - Short strings have no full stop. Sentences do.
 - Quote a deadline as a date, not as "soon".
+- A figure, review or customer name that is already there may be real. Ask before deleting it. If nobody can confirm it, say so in the report.
 
 ### Spanish
 
@@ -69,6 +70,9 @@ Release notes, help pages, emails, posts, pull requests. First find what the tex
 - A run-up: "Here's the thing", "Let's dive in", "It's worth noting", "La verdad es que".
 - A saying that sounds deep and says nothing: "Trust is the currency of teams."
 - An objection invented to be answered: "You might think...".
+- Broken-up drama: "Fast. Simple. Yours." Write one whole sentence.
+- A question the text asks so it can answer itself: "The result? Fewer calls." Give the answer.
+- A sentence that announces weight and holds no fact: "This has major consequences." Name the consequence.
 - Leftovers of a chat: "Great question", "I hope this helps", "Let me know".
 - Admitting there is no source and then guessing.
 
@@ -83,6 +87,7 @@ Release notes, help pages, emails, posts, pull requests. First find what the tex
 - Vague links: "associated with", "relacionado con". Say what the relation is if you know it.
 - Bold on every item, a bold label with a colon in front of each bullet, capitals in headings, horizontal rules between sections.
 - Things doing what people do: "the decision emerged", "the data tells us".
+- Absolute words used for force: every, always, never, todos, siempre, nunca. Keep them only where they are literally true; otherwise say how many or when.
 - Piles of caution: "could potentially perhaps". Keep the caution that is true, once.
 - Three sentences in a row with the same opening or the same length.
 - A heading followed by a sentence that repeats it.

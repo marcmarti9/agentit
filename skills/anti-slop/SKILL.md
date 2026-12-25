@@ -1,10 +1,10 @@
 ---
 name: anti-slop
-description: Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
+description: Marc's anti-slop. Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
 license: Apache-2.0
 ---
 
-# Anti-slop
+# Marc's anti-slop
 
 Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
 

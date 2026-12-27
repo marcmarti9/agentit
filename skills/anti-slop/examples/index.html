@@ -85,7 +85,7 @@
                 <input value="555 0142"></label>
               <label>Collection date
                 <small>Select the date you would like to use.</small>
-                <input value="Thu 14 May"></label>
+                <input value="14 May 2027"></label>
               <p class="muted">Don't worry, you can change this later!</p>
             </div>
           </template></div>
@@ -97,7 +97,7 @@
             <div class="card form">
               <label>Customer <input value="Dana Whitlock"></label>
               <label>Phone <input value="555 0142"></label>
-              <label>Collection date <input value="Thu 14 May"></label>
+              <label>Collection date <input value="14 May 2027"></label>
             </div>
           </template></div>
         </div>
@@ -203,9 +203,9 @@
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <div class="card list">
               <div class="row"><div><b>Dana Whitlock</b>
-                <p class="muted">Rear wheel · Ready · Thu 14 May · 48.00</p></div></div>
+                <p class="muted">Rear wheel · Ready · 14 May 2027 · €48.00</p></div></div>
               <div class="row"><div><b>Omar Reyes</b>
-                <p class="muted">New chain · Waiting · Fri 15 May · 36.50</p></div></div>
+                <p class="muted">New chain · Waiting · 15 May 2027 · €36.50</p></div></div>
             </div>
           </template></div>
         </div>
@@ -213,15 +213,14 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <div class="card list">
-              <div class="row"><div><b>Dana Whitlock</b>
-                <p class="muted">Rear wheel</p></div>
-                <div>Thu 14 May<p class="muted">Ready</p></div>
-                <span class="num">48.00</span></div>
-              <div class="row"><div><b>Omar Reyes</b>
-                <p class="muted">New chain</p></div>
-                <div>Fri 15 May<p class="muted">Waiting</p></div>
-                <span class="num">36.50</span></div>
+            <div class="card">
+              <table>
+                <tr><th>Repair</th><th>Due</th><th class="num">Price</th></tr>
+                <tr><td><b>Dana Whitlock</b><p class="muted">Rear wheel</p></td>
+                  <td>14 May 2027<p class="muted">Ready</p></td><td class="num">€48.00</td></tr>
+                <tr><td><b>Omar Reyes</b><p class="muted">New chain</p></td>
+                  <td>15 May 2027<p class="muted">Waiting</p></td><td class="num">€36.50</td></tr>
+              </table>
             </div>
           </template></div>
         </div>
@@ -247,7 +246,7 @@
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <div class="card">
               <h4>Two mechanics on Fennel Street since 2009</h4>
-              <p class="muted">Open Tuesday to Saturday, 9:00 to 18:00.</p>
+              <p class="muted">Open Tuesday to Saturday, 09:00 to 18:00.</p>
             </div>
           </template></div>
         </div>
@@ -262,7 +261,7 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <div class="card">
-              <h4>Welcome back, Lena! 👋</h4>
+              <h4>Welcome back, Lena!</h4>
               <p class="muted">Here's what's happening in your shop today.</p>
             </div>
           </template></div>
@@ -403,11 +402,16 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .alert { border-left: 4px solid #d97706; background: #fff7ed;
-                padding: 12px 16px; border-radius: 8px; }
+              .alert { display: flex; gap: 12px; align-items: center; border: 0;
+                border-left: 4px solid #d97706; background: #fff7ed; }
+              .alert > * { margin: 0; } .alert p { flex: 1; }
             </style>
-            <div class="alert"><b>Heads up</b>
-              <p class="muted">Some parts may be running low.</p></div>
+            <div class="card alert">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2 14.5 13.5h-13zM8 6.5v3M8 11.6v.2"/></svg>
+              <p>2 brake cables left</p>
+              <button class="btn">Order cables</button>
+            </div>
           </template></div>
         </div>
         <!-- anti-slop-on -->
@@ -440,10 +444,14 @@
               .plan { background: linear-gradient(135deg, #7c3aed, #2563eb);
                 box-shadow: 0 0 32px #7c3aed; color: #fff;
                 border-radius: 16px; padding: 20px; }
-              .plan .btn { background: #fff; color: #5b21b6; }
+              .plan > * + * { margin-top: 8px; }
+              .plan .btn { background: #fff; color: #5b21b6; margin-top: 16px; }
             </style>
             <div class="plan"><h4>Yearly service</h4>
-              <p>85.00 per bike</p><button class="btn">Get started</button></div>
+              
+  <p>€85.00 per bike, parts not included</p>
+  <button class="btn">Book a service</button>
+</div>
           </template></div>
         </div>
         <!-- anti-slop-on -->
@@ -452,7 +460,7 @@
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <div class="card">
               <h4>Yearly service</h4>
-              <p>85.00 per bike, parts not included</p>
+              <p>€85.00 per bike, parts not included</p>
               <button class="btn primary">Book a service</button>
             </div>
           </template></div>
@@ -460,7 +468,7 @@
       </div>
     </section>
     <section class="pair" id="S3" data-rule="S3">
-      <header><h3>Fewer borders</h3><code>S3</code>
+      <header><h3>A box round every value is too many</h3><code>S3</code>
         <p>A value does not need its own box. Headings, space and hairlines group the same facts.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
@@ -468,18 +476,22 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .in { border: 1px solid #c3cac8; border-radius: 8px; padding: 8px; margin-top: 8px; }
-              .in span.v { border: 1px solid #c3cac8; border-radius: 6px; padding: 0 8px; }
-              .in.line { display: flex; justify-content: space-between; gap: 8px; }
+              .group, .tile { border: 1px solid #c3cac8; border-radius: 8px; padding: 8px; }
+              .group + .group { margin-top: 8px; }
+              .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+              .tile span { display: block; text-align: left; }
             </style>
             <div class="card">
-              <div class="in"><b>Plan</b>
-                <div class="in line">Service <span class="v">Yearly</span></div>
-                <div class="in line">Price <span class="v">€85.00</span></div>
-                <div class="in line">Renews <span class="v">1 Mar 2027</span></div></div>
-              <div class="in"><b>Last visit</b>
-                <div class="in line">Paid <span class="v">€48.00</span></div>
-                <div class="in line">Date <span class="v">4 Jan 2027</span></div></div>
+              <div class="group"><b>Shelf</b><div class="tiles">
+                <div class="tile"><span class="muted">Place</span><span class="num">B4</span></div>
+                <div class="tile"><span class="muted">In stock</span><span class="num">12</span></div>
+                <div class="tile"><span class="muted">Reorder at</span><span class="num">5</span></div>
+              </div></div>
+              <div class="group"><b>Supplier</b><div class="tiles">
+                <div class="tile"><span class="muted">Name</span><span class="num">Spoke &amp; Hub</span></div>
+                <div class="tile"><span class="muted">Last order</span><span class="num">9 Mar 2027</span></div>
+                <div class="tile"><span class="muted">Unit cost</span><span class="num">€6.50</span></div>
+              </div></div>
             </div>
           </template></div>
         </div>
@@ -488,40 +500,36 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <div class="card list">
-              <h4>Plan</h4>
-              <div class="row"><span class="muted">Service</span><span>Yearly</span></div>
-              <div class="row"><span class="muted">Price</span><span class="num">€85.00</span></div>
-              <div class="row"><span class="muted">Renews</span><span class="num">1 Mar 2027</span></div>
-              <h4>Last visit</h4>
-              <div class="row"><span class="muted">Paid</span><span class="num">€48.00</span></div>
-              <div class="row"><span class="muted">Date</span><span class="num">4 Jan 2027</span></div>
+              <h4>Shelf</h4>
+              <div class="row"><span class="muted">Place</span><span class="num">B4</span></div>
+              <div class="row"><span class="muted">In stock</span><span class="num">12</span></div>
+              <div class="row"><span class="muted">Reorder at</span><span class="num">5</span></div>
+              <h4>Supplier</h4>
+              <div class="row"><span class="muted">Name</span><span class="num">Spoke &amp; Hub</span></div>
+              <div class="row"><span class="muted">Last order</span><span class="num">9 Mar 2027</span></div>
+              <div class="row"><span class="muted">Unit cost</span><span class="num">€6.50</span></div>
             </div>
           </template></div>
         </div>
       </div>
     </section>
     <section class="pair" id="S4" data-rule="S4">
-      <header><h3>Colour only when it means something</h3><code>S4</code>
-        <p>Five colours compete and the urgent one gets lost. With one, it is the only thing you see.</p></header>
+      <header><h3>Colour says what needs doing</h3><code>S4</code>
+        <p>Many colours compete and the low stock gets lost. With one, it is the first thing you see, and the words say it too.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>
-              .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
-              small { display: block; }
-              .t { font-size: 12px; padding: 2px 8px; border-radius: 99px; }
-            </style>
-            <div class="card list">
-              <div class="row"><span class="ic" style="background:#7c3aed;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>City bike<small style="color:#1d4ed8">Dana</small></div><span class="t" style="background:#ecfccb;color:#3f6212">Ready Friday</span></div>
-              <div class="row"><span class="ic" style="background:#0f766e;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>Cargo bike<small style="color:#be185d">Omar</small></div><span class="t" style="background:#fee2e2;color:#991b1b">Due today</span></div>
-              <div class="row"><span class="ic" style="background:#c2410c;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>Road bike<small style="color:#4d7c0f">Ivo</small></div><span class="t" style="background:#f3e8ff;color:#6b21a8">Due 21 May</span></div>
-              <div class="row"><span class="ic" style="background:#1d4ed8;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>Kids bike<small style="color:#a16207">June</small></div><span class="t" style="background:#ccfbf1;color:#115e59">Ready Monday</span></div>
+            <style>small { display: block; } .low { color: #991b1b; }</style>
+            <div class="card">
+              <table>
+                <tr><th>Part</th><th class="num">In stock</th><th class="num">Reorder at</th></tr>
+                <tr><td><span style="color:#1d4ed8">Inner tube</span><small class="low">Reorder now</small></td><td class="num" style="color:#c2410c">2</td><td class="num" style="color:#1d4ed8">10</td></tr>
+                <tr><td><span style="color:#7e22ce">Brake cable</span></td><td class="num" style="color:#3f6212">14</td><td class="num" style="color:#7e22ce">6</td></tr>
+                <tr><td><span style="color:#0f766e">Chain</span></td><td class="num" style="color:#1d4ed8">9</td><td class="num" style="color:#0f766e">4</td></tr>
+                <tr><td><span style="color:#be185d">Rim tape</span></td><td class="num" style="color:#7e22ce">21</td><td class="num" style="color:#be185d">8</td></tr>
+              </table>
             </div>
           </template></div>
         </div>
@@ -529,20 +537,15 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>
-              .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--hover); }
-              small { display: block; }
-              .t { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; }
-            </style>
-            <div class="card list">
-              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>City bike<small>Dana</small></div><span class="muted">Ready Friday</span></div>
-              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>Cargo bike<small>Omar</small></div><span class="t">Due today</span></div>
-              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>Road bike<small>Ivo</small></div><span class="muted">Due 21 May</span></div>
-              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
-                <div>Kids bike<small>June</small></div><span class="muted">Ready Monday</span></div>
+            <style>small { display: block; } .low { color: #991b1b; font-weight: 600; }</style>
+            <div class="card">
+              <table>
+                <tr><th>Part</th><th class="num">In stock</th><th class="num">Reorder at</th></tr>
+                <tr><td><span>Inner tube</span><small class="low">Reorder now</small></td><td class="num low">2</td><td class="num">10</td></tr>
+                <tr><td><span>Brake cable</span></td><td class="num">14</td><td class="num">6</td></tr>
+                <tr><td><span>Chain</span></td><td class="num">9</td><td class="num">4</td></tr>
+                <tr><td><span>Rim tape</span></td><td class="num">21</td><td class="num">8</td></tr>
+              </table>
             </div>
           </template></div>
         </div>
@@ -603,10 +606,10 @@
             <style>.b { font-size: 12px; padding: 2px 8px; border-radius: 6px;
               background: #fee2e2; color: #991b1b; }</style>
             <div class="card list">
-              <div class="row"><span>Dana Whitlock</span><span class="muted num">16 May</span></div>
-              <div class="row"><span>Omar Reyes</span><span class="muted num">18 May</span></div>
+              <div class="row"><span>Dana Whitlock</span><span class="muted num">16 May 2027</span></div>
+              <div class="row"><span>Omar Reyes</span><span class="muted num">18 May 2027</span></div>
               <div class="row"><span>Ivo Marsh</span><span class="b">2 days late</span></div>
-              <div class="row"><span>June Abara</span><span class="muted num">19 May</span></div>
+              <div class="row"><span>June Abara</span><span class="muted num">19 May 2027</span></div>
             </div>
           </template></div>
         </div>
@@ -652,8 +655,8 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>.box { height: 132px; overflow-y: scroll; scrollbar-color: #8b8b8b #e4e4e4;
-              scrollbar-width: auto; border: 2px inset #ccc; padding: 8px; }</style>
-            <div class="box" tabindex="0">
+              scrollbar-width: auto; }</style>
+            <div class="card box" tabindex="0">
               <p>Chain</p><p>Brake cable</p><p>Inner tube</p>
               <p>Rim tape</p><p>Pedals</p><p>Saddle</p><p>Bell</p>
             </div>
@@ -674,32 +677,22 @@
       </div>
     </section>
     <section class="pair" id="S11" data-rule="S11">
-      <header><h3>Do not draw the photo</h3><code>S11</code>
-        <p>A drawn sunset says nothing about a bottle. Show the product, and where there is no photo, say so.</p></header>
+      <header><h3>A drawing is not the product</h3><code>S11</code>
+        <p>A cartoon says nothing about what will arrive. Show the product, and where there is no photo, say so. The two photos here are generated samples standing in for the shop's own; in a real product they must be photos of what is sold.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>
-              .art { width: 72px; height: 72px; flex: none; border-radius: 8px; }
-              .a { background: radial-gradient(circle at 68% 34%, #fde047 0 11px, #0000 12px),
-                radial-gradient(ellipse at 30% 108%, #3b0764 0 40%, #0000 41%),
-                linear-gradient(#4c1d95, #db2777); }
-              .b { background: radial-gradient(circle at 30% 34%, #fdba74 0 11px, #0000 12px),
-                radial-gradient(ellipse at 70% 108%, #172554 0 40%, #0000 41%),
-                linear-gradient(#1e3a8a, #818cf8); }
-              .c { background: radial-gradient(circle at 55% 40%, #fef08a 0 11px, #0000 12px),
-                radial-gradient(ellipse at 40% 108%, #4c0519 0 40%, #0000 41%),
-                linear-gradient(#7f1d1d, #fb923c); }
-            </style>
-            <div class="card list">
-              <div class="row"><span class="art a"></span>
-                <div>Water bottle</div><span class="num">€12.00</span></div>
-              <div class="row"><span class="art b"></span>
-                <div>Work gloves</div><span class="num">€18.00</span></div>
-              <div class="row"><span class="art c"></span>
-                <div>Brake pads</div><span class="num">€9.50</span></div>
+            <style>.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+              .tiles p { margin: 8px 0 0; } .tiles .num { display: block; text-align: left; }
+              .pic { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; }</style>
+            <div class="card">
+              <div class="tiles">
+                <div><svg class="pic" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#dbeafe"/><rect x="34" y="12" width="12" height="10" rx="2" fill="#f97316"/><rect x="28" y="22" width="24" height="46" rx="10" fill="#2563eb"/><circle cx="36" cy="34" r="4" fill="#93c5fd"/></svg><p>Water bottle</p><span class="num muted">€12.00</span></div>
+                <div><svg class="pic" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#fef3c7"/><path d="M22 66V34a5 5 0 0 1 10 0V20a5 5 0 0 1 10 0v-4a5 5 0 0 1 10 0v10a5 5 0 0 1 10 0v26c0 10-8 14-18 14z" fill="#d97706"/><circle cx="62" cy="18" r="6" fill="#f472b6"/></svg><p>Work gloves</p><span class="num muted">€18.00</span></div>
+                <div><svg class="pic" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#dcfce7"/><path d="M14 28q26-16 52 0l-6 14q-20-10-40 0z" fill="#4b5563"/><path d="M14 52q26-16 52 0l-6 14q-20-10-40 0z" fill="#4b5563"/><circle cx="64" cy="16" r="5" fill="#22c55e"/></svg><p>Brake pads</p><span class="num muted">€9.50</span></div>
+              </div>
             </div>
           </template></div>
         </div>
@@ -707,19 +700,16 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>
-              img, .none { width: 72px; height: 72px; flex: none; border-radius: 8px; }
-              img { display: block; object-fit: cover; }
-              .none { display: grid; place-items: center; text-align: center; font-size: 12px;
-                background: var(--hover); color: var(--muted); }
-            </style>
-            <div class="card list">
-              <div class="row"><img alt="Blue water bottle" width="72" height="72" src="data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAABQFQCdASqgAKAAPpVGm0qno6Yhqbd5YPASiWUA1dn3P5QY/AGRzd5KsVhW0HsgbYAXxXV8ubXKgQdBhBRkDaAOisn89OgKFF8tD9qldSAN5LnOvEe7QZWOHSMWBhL0HXqy95tCmtnFH2CimnjfA5E9x1mzR3RvH8ozhVy2s67z4v4FOo8PUk4lmYug6gfc7qU7kws+9D+Xu7POJWBph7BWtv7vWbw8t9ZSU+cmmz9dCuo6AAD+9Tx6UOxt9jnaMTnrZS8juo2tG8PKc/DdGYqhLRntiPtyvveQzXZQHD6yRZIf12q8mgTBA8R27iTAKKL2hwcIFrkBSdYtk/dOGDFulVuyvgn8iV7NPfQdMRqsvQtFNt8yqHFvbt9tXxGYN8T71fOybQRRr9qYGd1Wv30hODY7pZCbd2NDyCuWSzp3njaAA16KgMDiesqt8z7J6e0z6WBiOxEWpXchjusqIE41YRmGJmilx92xSNcwpM6fRR1YDOTlHcOk0GckU1jArIVyexlS1vQXOWxGz8viEDEbnpyqlQZrB0ugvFVOfXOHFvLpSxdRe1HFj4FM6qyF2Ca0aIz4AUomLXcE57wcwYwMkclKU8h87QqRWWFWZ5ndtRlrciB5+LE9+ThuRsjGg+FHUL1XPyXXUfNfYv33At/QeyjjKHuiM8SO3b2ETottP35ZT9EVZmgjB15XRuAiKB9t0pGifJoejcycqgGy2qfXIlRLQqUF7GqJdPTZLg6eiCVVcGp1B2/F/N0iOb7/AHdIpxbgZKhe4kQ6B+rzcwe0ggfDU4ZN9KLnCSuX+2QpF45fvaDp7wiTSpgrQ188gn9TVYGfLJNVESjkIJUESxezJ80+3k34BNTyBXb7LLzbC448bk/AgfYsALGvXeJrMaJHOAzRbgAAAA==">
-                <div>Water bottle</div><span class="num">€12.00</span></div>
-              <div class="row"><img alt="Pair of work gloves" width="72" height="72" src="data:image/webp;base64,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">
-                <div>Work gloves</div><span class="num">€18.00</span></div>
-              <div class="row"><span class="none">No photo</span>
-                <div>Brake pads</div><span class="num">€9.50</span></div>
+            <style>.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+              .tiles p { margin: 8px 0 0; } .tiles .num { display: block; text-align: left; }
+              .pic { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; }
+              .none { display: grid; place-items: center; font-size: 12px; background: var(--hover); color: var(--muted); }</style>
+            <div class="card">
+              <div class="tiles">
+                <div><img class="pic" alt="Blue water bottle" width="160" height="160" src="data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAABQFQCdASqgAKAAPpVGm0qno6Yhqbd5YPASiWUA1dn3P5QY/AGRzd5KsVhW0HsgbYAXxXV8ubXKgQdBhBRkDaAOisn89OgKFF8tD9qldSAN5LnOvEe7QZWOHSMWBhL0HXqy95tCmtnFH2CimnjfA5E9x1mzR3RvH8ozhVy2s67z4v4FOo8PUk4lmYug6gfc7qU7kws+9D+Xu7POJWBph7BWtv7vWbw8t9ZSU+cmmz9dCuo6AAD+9Tx6UOxt9jnaMTnrZS8juo2tG8PKc/DdGYqhLRntiPtyvveQzXZQHD6yRZIf12q8mgTBA8R27iTAKKL2hwcIFrkBSdYtk/dOGDFulVuyvgn8iV7NPfQdMRqsvQtFNt8yqHFvbt9tXxGYN8T71fOybQRRr9qYGd1Wv30hODY7pZCbd2NDyCuWSzp3njaAA16KgMDiesqt8z7J6e0z6WBiOxEWpXchjusqIE41YRmGJmilx92xSNcwpM6fRR1YDOTlHcOk0GckU1jArIVyexlS1vQXOWxGz8viEDEbnpyqlQZrB0ugvFVOfXOHFvLpSxdRe1HFj4FM6qyF2Ca0aIz4AUomLXcE57wcwYwMkclKU8h87QqRWWFWZ5ndtRlrciB5+LE9+ThuRsjGg+FHUL1XPyXXUfNfYv33At/QeyjjKHuiM8SO3b2ETottP35ZT9EVZmgjB15XRuAiKB9t0pGifJoejcycqgGy2qfXIlRLQqUF7GqJdPTZLg6eiCVVcGp1B2/F/N0iOb7/AHdIpxbgZKhe4kQ6B+rzcwe0ggfDU4ZN9KLnCSuX+2QpF45fvaDp7wiTSpgrQ188gn9TVYGfLJNVESjkIJUESxezJ80+3k34BNTyBXb7LLzbC448bk/AgfYsALGvXeJrMaJHOAzRbgAAAA=="><p>Water bottle</p><span class="num muted">€12.00</span></div>
+                <div><img class="pic" alt="Pair of work gloves" width="160" height="160" src="data:image/webp;base64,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"><p>Work gloves</p><span class="num muted">€18.00</span></div>
+                <div><span class="pic none">No photo</span><p>Brake pads</p><span class="num muted">€9.50</span></div>
+              </div>
             </div>
           </template></div>
         </div>
@@ -736,11 +726,11 @@
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <div class="card">
               <p style="font-size:11px">Order 318</p>
-              <h4 style="font-size:22px;font-weight:800">Rear wheel</h4>
-              <p style="font-size:17px">Dana <i>Whitlock</i></p>
-              <p style="font-size:15px">Ready on Thursday</p>
+              <h4 style="font-size:22px">Rear wheel</h4>
+              <p style="font-size:17px">Dana Whitlock</p>
+              <p style="font-size:15px">Ready 20 May 2027</p>
               <p style="font-size:13px">Paid by card</p>
-              <p style="font-size:19px;font-weight:700">48.00</p>
+              <p style="font-size:19px;font-weight:700">€48.00</p>
             </div>
           </template></div>
         </div>
@@ -751,8 +741,8 @@
             <div class="card list">
               <h4>Order 318, rear wheel</h4>
               <div class="row"><span class="muted">Customer</span><span>Dana Whitlock</span></div>
-              <div class="row"><span class="muted">Ready</span><span>Thu 14 May</span></div>
-              <div class="row"><span class="muted">Paid by card</span><span class="num">48.00</span></div>
+              <div class="row"><span class="muted">Ready</span><span>20 May 2027</span></div>
+              <div class="row"><span class="muted">Paid by card</span><span class="num">€48.00</span></div>
             </div>
           </template></div>
         </div>
@@ -766,49 +756,12 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>td { font-family: Georgia, serif; }</style>
-            <table class="card">
-              <tr><td>Chain</td><td>24</td></tr>
-              <tr><td>Labour</td><td>112.5</td></tr>
-              <tr><td>Total</td><td>$136.50</td></tr>
-            </table>
-          </template></div>
-        </div>
-        <!-- anti-slop-on -->
-        <div class="pane" data-pane="after">
-          <div class="bar"><span>After</span></div>
-          <div class="demo" data-side="after"><template shadowrootmode="open">
-            <table class="card">
-              <tr><td>Chain</td><td class="num">24.00</td></tr>
-              <tr><td>Labour</td><td class="num">112.50</td></tr>
-              <tr><td>Total</td><td class="num">136.50</td></tr>
-            </table>
-          </template></div>
-        </div>
-      </div>
-    </section>
-    <section class="pair" id="D5" data-rule="D5">
-      <header><h3>Write dates and numbers one way</h3><code>D5</code>
-        <p>One date format, one place for the currency, the same decimals, down the column and across the product.</p></header>
-      <div class="panes">
-        <!-- anti-slop-off: deliberate bad sample -->
-        <div class="pane" data-pane="before">
-          <div class="bar"><span>Before</span></div>
-          <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>
-              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
-              th { font-weight: 500; color: var(--muted); }
-              table { width: 100%; }
-              tr > * + * { padding-left: 8px; }
-            </style>
             <div class="card">
               <table>
-                <tr><th>Customer</th><th>Date</th><th>Amount</th></tr>
-                <tr><td>Corner Bakery</td><td>Jan 4, 2027</td><td>€1,250.00</td></tr>
-                <tr><td>Hill School</td><td>05/01/27</td><td>980 EUR</td></tr>
-                <tr><td>Nora Vidal</td><td>2027-01-06</td><td>€1.4k</td></tr>
-                <tr><td>Post Office</td><td>7th of January</td><td>2310€</td></tr>
-                <tr><td>Sam Ortiz</td><td>Friday</td><td>€ 615</td></tr>
+                <tr><th>Item</th><th>Amount</th></tr>
+                <tr><td>Chain</td><td>€24</td></tr>
+                <tr><td>Labour</td><td>€112.5</td></tr>
+                <tr><td>Total</td><td>$136.50</td></tr>
               </table>
             </div>
           </template></div>
@@ -817,22 +770,48 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>
-              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
-              th { font-weight: 500; color: var(--muted); }
-              table { width: 100%; }
-              tr > * + * { padding-left: 8px; }
-              tr > :last-child { text-align: right; }
-              td { font-variant-numeric: tabular-nums; }
-            </style>
             <div class="card">
               <table>
-                <tr><th>Customer</th><th>Date</th><th>Amount</th></tr>
-                <tr><td>Corner Bakery</td><td>4 Jan 2027</td><td>€1,250.00</td></tr>
-                <tr><td>Hill School</td><td>5 Jan 2027</td><td>€980.00</td></tr>
-                <tr><td>Nora Vidal</td><td>6 Jan 2027</td><td>€1,400.00</td></tr>
-                <tr><td>Post Office</td><td>7 Jan 2027</td><td>€2,310.00</td></tr>
-                <tr><td>Sam Ortiz</td><td>8 Jan 2027</td><td>€615.00</td></tr>
+                <tr><th>Item</th><th class="num">Amount</th></tr>
+                <tr><td>Chain</td><td class="num">€24.00</td></tr>
+                <tr><td>Labour</td><td class="num">€112.50</td></tr>
+                <tr><td>Total</td><td class="num">€136.50</td></tr>
+              </table>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="D5" data-rule="D5">
+      <header><h3>One format for every date and amount</h3><code>D5</code>
+        <p>Dates in one shape, the currency in one place and the same decimals, down the column and across the product.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="card">
+              <table>
+                <tr><th>Supplier</th><th>Arrives</th><th>Cost</th></tr>
+                <tr><td>Velo Parts</td><td>Mar 9, 2027</td><td>€312.4</td></tr>
+                <tr><td>Spoke &amp; Hub</td><td>11-03-27</td><td>EUR 89</td></tr>
+                <tr><td>Chainline</td><td>2027.03.12</td><td>€2k</td></tr>
+                <tr><td>North Rubber</td><td>next Tuesday</td><td>46,50</td></tr>
+              </table>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card">
+              <table>
+                <tr><th>Supplier</th><th>Arrives</th><th class="num">Cost</th></tr>
+                <tr><td>Velo Parts</td><td>9 Mar 2027</td><td class="num">€312.40</td></tr>
+                <tr><td>Spoke &amp; Hub</td><td>11 Mar 2027</td><td class="num">€89.00</td></tr>
+                <tr><td>Chainline</td><td>12 Mar 2027</td><td class="num">€2,000.00</td></tr>
+                <tr><td>North Rubber</td><td>16 Mar 2027</td><td class="num">€46.50</td></tr>
               </table>
             </div>
           </template></div>
@@ -840,26 +819,20 @@
       </div>
     </section>
     <section class="pair" id="D5-ES" data-rule="D5-ES">
-      <header><h3>In Spanish, the Spanish format</h3><code>D5</code>
+      <header><h3>En español, como se escribe aquí</h3><code>D5</code>
         <p>Día, mes y año; punto de millares, coma decimal y el euro detrás.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>
-              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
-              th { font-weight: 500; color: var(--muted); }
-              table { width: 100%; }
-              tr > * + * { padding-left: 8px; }
-            </style>
             <div class="card" lang="es">
               <table>
-                <tr><th>Cliente</th><th>Fecha</th><th>Importe</th></tr>
-                <tr><td>Panadería Sol</td><td>Jan 4, 2027</td><td>€1,250.00</td></tr>
-                <tr><td>Colegio Loma</td><td>05/01/27</td><td>980 EUR</td></tr>
-                <tr><td>Nora Vidal</td><td>2027-01-06</td><td>1,4k €</td></tr>
-                <tr><td>Correos</td><td>7 de Enero</td><td>€ 2310</td></tr>
+                <tr><th>Proveedor</th><th>Llega</th><th>Coste</th></tr>
+                <tr><td>Velo Parts</td><td>Mar 9, 2027</td><td>€312.4</td></tr>
+                <tr><td>Spoke &amp; Hub</td><td>11-03-27</td><td>EUR 89</td></tr>
+                <tr><td>Chainline</td><td>2027.03.12</td><td>2k €</td></tr>
+                <tr><td>North Rubber</td><td>el martes</td><td>46.50</td></tr>
               </table>
             </div>
           </template></div>
@@ -868,21 +841,13 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>
-              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
-              th { font-weight: 500; color: var(--muted); }
-              table { width: 100%; }
-              tr > * + * { padding-left: 8px; }
-              tr > :last-child { text-align: right; }
-              td { font-variant-numeric: tabular-nums; }
-            </style>
             <div class="card" lang="es">
               <table>
-                <tr><th>Cliente</th><th>Fecha</th><th>Importe</th></tr>
-                <tr><td>Panadería Sol</td><td>4 ene 2027</td><td>1.250,00 €</td></tr>
-                <tr><td>Colegio Loma</td><td>5 ene 2027</td><td>980,00 €</td></tr>
-                <tr><td>Nora Vidal</td><td>6 ene 2027</td><td>1.400,00 €</td></tr>
-                <tr><td>Correos</td><td>7 ene 2027</td><td>2.310,00 €</td></tr>
+                <tr><th>Proveedor</th><th>Llega</th><th class="num">Coste</th></tr>
+                <tr><td>Velo Parts</td><td>9 mar 2027</td><td class="num">312,40 €</td></tr>
+                <tr><td>Spoke &amp; Hub</td><td>11 mar 2027</td><td class="num">89,00 €</td></tr>
+                <tr><td>Chainline</td><td>12 mar 2027</td><td class="num">2.000,00 €</td></tr>
+                <tr><td>North Rubber</td><td>16 mar 2027</td><td class="num">46,50 €</td></tr>
               </table>
             </div>
           </template></div>
@@ -898,12 +863,11 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>.k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-              .k .card { padding: 12px; } .c { width: 28px; height: 28px; border-radius: 50%;
-              background: #ede9fe; display: grid; place-items: center; }</style>
+              .k .card { padding: 12px; }</style>
             <div class="k">
-              <div class="card"><span class="c">📈</span><h4>1,204</h4><p class="muted">Visits</p></div>
-              <div class="card"><span class="c">🔧</span><h4>18</h4><p class="muted">Repairs</p></div>
-              <div class="card"><span class="c">⭐</span><h4>4.9</h4><p class="muted">Rating</p></div>
+              <div class="card"><h4>1,204</h4><p class="muted">Visits</p></div>
+              <div class="card"><h4>18</h4><p class="muted">Repairs</p></div>
+              <div class="card"><h4>4.9</h4><p class="muted">Rating</p></div>
             </div>
           </template></div>
         </div>
@@ -942,22 +906,25 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <svg class="card chart" viewBox="0 0 300 130" role="img" aria-label="Repairs a day: 3, 6, 5, closed on Friday, 4">
+            <div class="card">
+              <h4>Repairs a day</h4>
+            <svg class="chart" viewBox="0 0 300 130" role="img" aria-label="Repairs a day: 3, 6, 5, closed on Friday, 4">
               <g stroke="#dfe3e2"><path d="M28 100H290M28 60H290M28 20H290"/></g>
-              <g font-size="12" fill="#5a6361"><text x="8" y="104">0</text><text x="8" y="64">4</text><text x="8" y="24">8</text>
+              <g font-size="14.5" fill="#5a6361"><text x="8" y="104">0</text><text x="8" y="64">4</text><text x="8" y="24">8</text>
                 <text x="40" y="122">Tue</text><text x="98" y="122">Wed</text><text x="156" y="122">Thu</text>
                 <text x="206" y="122">Closed</text><text x="266" y="122">Sat</text></g>
               <path d="M50 70 108 40 166 50" fill="none" stroke="#0b6b5d" stroke-width="2"/>
               <g fill="#0b6b5d"><circle cx="50" cy="70" r="3"/><circle cx="108" cy="40" r="3"/>
                 <circle cx="166" cy="50" r="3"/><circle cx="276" cy="60" r="4"/></g>
             </svg>
+            </div>
           </template></div>
         </div>
       </div>
     </section>
     <h2 id="layout">Layout and behaviour</h2>
     <section class="pair" id="L3" data-rule="L3">
-      <header><h3>Align everything exactly</h3><code>L3</code>
+      <header><h3>Fields share their edges</h3><code>L3</code>
         <p>One left edge, one width, one height and one gap. Measure the edges instead of judging them by eye.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
@@ -965,11 +932,11 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <div class="card">
-              <h4 style="margin-left: 11px">New customer</h4>
-              <label style="margin: 8px 24px 0 0">Name <input value="Nadia Brandt" style="height: 34px"></label>
-              <label style="margin: 14px 0 0 14px">Email <input value="nadia@example.com" style="height: 46px"></label>
-              <label style="margin: 5px 9px 0 6px">Phone <input value="555 0186"></label>
-              <button class="btn primary" style="margin: 12px 0 0 -3px">Add customer</button>
+              <h4 style="margin-left: 11px">Add a part</h4>
+              <label style="margin: 8px 24px 0 0">Part name <input value="Brake pads, V type" style="height: 34px"></label>
+              <label style="margin: 14px 0 0 14px">Supplier <input value="Spoke &amp; Hub" style="height: 46px"></label>
+              <label style="margin: 5px 9px 0 6px">Shelf <input value="B4"></label>
+              <button class="btn primary" style="margin: 12px 0 0 -3px">Add part</button>
             </div>
           </template></div>
         </div>
@@ -978,11 +945,11 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <div class="card form">
-              <h4>New customer</h4>
-              <label>Name <input value="Nadia Brandt"></label>
-              <label>Email <input value="nadia@example.com"></label>
-              <label>Phone <input value="555 0186"></label>
-              <button class="btn primary" style="justify-self: start">Add customer</button>
+              <h4>Add a part</h4>
+              <label>Part name <input value="Brake pads, V type"></label>
+              <label>Supplier <input value="Spoke &amp; Hub"></label>
+              <label>Shelf <input value="B4"></label>
+              <button class="btn primary" style="justify-self: start">Add part</button>
             </div>
           </template></div>
         </div>
@@ -996,11 +963,14 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.row span { width: 33%; overflow: hidden;
+            <style>.cut { max-width: 0; width: 45%; overflow: hidden;
               white-space: nowrap; text-overflow: ellipsis; }</style>
-            <div class="card list">
-              <div class="row"><span>Front derailleur cable, stainless steel, 1.7 m</span><span>In stock</span><span>6.50</span></div>
-              <div class="row"><span>Front derailleur cable, coated, 1.7 m</span><span>In stock</span><span>18.00</span></div>
+            <div class="card">
+              <table>
+                <tr><th>Part</th><th class="num">In stock</th><th class="num">Price</th></tr>
+                <tr><td class="cut">Front derailleur cable, stainless steel, 1.7 m</td><td class="num">12</td><td class="num">€6.50</td></tr>
+                <tr><td class="cut">Front derailleur cable, coated, 1.7 m</td><td class="num">3</td><td class="num">€18.00</td></tr>
+              </table>
             </div>
           </template></div>
         </div>
@@ -1008,11 +978,12 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>.row span { white-space: nowrap; }
-              .row span:first-child { flex: 1; min-width: 0; white-space: normal; }</style>
-            <div class="card list">
-              <div class="row"><span>Front derailleur cable, stainless steel, 1.7 m</span><span>In stock</span><span class="num">6.50</span></div>
-              <div class="row"><span>Front derailleur cable, coated, 1.7 m</span><span>In stock</span><span class="num">18.00</span></div>
+            <div class="card">
+              <table>
+                <tr><th>Part</th><th class="num">In stock</th><th class="num">Price</th></tr>
+                <tr><td>Front derailleur cable, stainless steel, 1.7 m</td><td class="num">12</td><td class="num">€6.50</td></tr>
+                <tr><td>Front derailleur cable, coated, 1.7 m</td><td class="num">3</td><td class="num">€18.00</td></tr>
+              </table>
             </div>
           </template></div>
         </div>
@@ -1026,12 +997,12 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span> <button class="play" type="button">Play again</button></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.photo { height: 0; background: #b9c7c3; border-radius: 8px;
-              animation: in 0s 1s forwards; } @keyframes in { to { height: 96px; } }</style>
+            <style>.photo { height: 0; overflow: hidden; animation: in 0s 1s forwards; }
+              .photo img { display: block; } @keyframes in { to { height: 96px; } }</style>
             <div class="card">
-              <div class="photo"></div>
-              <p>Wheel after the repair</p>
-              <button class="btn primary">Approve repair</button>
+              <div class="photo"><img alt="Pair of work gloves" width="96" height="96" src="data:image/webp;base64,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"></div>
+              <p>Work gloves, €18.00</p>
+              <button class="btn primary">Add to repair</button>
             </div>
           </template></div>
         </div>
@@ -1039,47 +1010,48 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span> <button class="play" type="button">Play again</button></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>.photo { height: 96px; background: #eceeed; border-radius: 8px; overflow: hidden; }
-              .photo::after { content: ""; display: block; height: 100%; background: #b9c7c3;
-                animation: in .2s 1s both; } @keyframes in { from { opacity: 0; } }</style>
+            <style>.photo { height: 96px; }
+              .photo img { display: block; animation: in .2s 1s both; }
+              @keyframes in { from { opacity: 0; } }</style>
             <div class="card">
-              <div class="photo"></div>
-              <p>Wheel after the repair</p>
-              <button class="btn primary">Approve repair</button>
+              <div class="photo"><img alt="Pair of work gloves" width="96" height="96" src="data:image/webp;base64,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"></div>
+              <p>Work gloves, €18.00</p>
+              <button class="btn primary">Add to repair</button>
             </div>
           </template></div>
         </div>
       </div>
     </section>
     <section class="pair" id="L9" data-rule="L9">
-      <header><h3>Every page has the same width</h3><code>L9</code>
-        <p>Changing tab must not move the content. The dashed lines mark its two edges.</p></header>
+      <header><h3>Changing tab moves nothing</h3><code>L9</code>
+        <p>The content keeps one width and one left edge from tab to tab. The shaded area is the content.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-              .tabs b { box-shadow: 0 9px 0 -7px var(--ink); }
-              .tabs span { color: var(--muted); }
-              .view { border-inline: 1px dashed #c0392b; }
-              .view .row { margin: 0; padding-inline: 0; }
+              .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); }
+              .tabs a { display: flex; align-items: center; min-height: 32px; color: var(--muted); text-decoration: none; }
+              .tabs [aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+              @media (max-width: 720px) { .tabs a { min-height: 44px; } .view .row { min-height: 44px; } }
+              .view { background: var(--hover); margin-inline: -8px; }
+              .view .row { margin: 0; padding-inline: 8px; }
               .card + .card { margin-top: 8px; }
               .narrow { width: 66%; margin-inline: auto; }
             </style>
             <div class="card">
-              <div class="tabs"><b>Today</b><span>Parts</span><span>Settings</span></div>
+              <div class="tabs"><a href="#L9" aria-current="page">Bookings</a><a href="#L9">Customers</a><a href="#L9">Hours</a></div>
               <div class="view">
-                <div class="row"><span>Bikes in</span><span class="num">6</span></div>
-                <div class="row"><span>Ready to collect</span><span class="num">2</span></div>
+                  <div class="row"><span>Bikes booked in</span><span class="num">7</span></div>
+                  <div class="row"><span>Free places</span><span class="num">3</span></div>
               </div>
             </div>
             <div class="card">
-              <div class="tabs"><span>Today</span><span>Parts</span><b>Settings</b></div>
+              <div class="tabs"><a href="#L9">Bookings</a><a href="#L9">Customers</a><a href="#L9" aria-current="page">Hours</a></div>
               <div class="view narrow">
-                <div class="row"><span>Opens</span><span class="num">09:00</span></div>
-                <div class="row"><span>Language</span><span class="num">English</span></div>
+                  <div class="row"><span>Tuesday</span><span class="num">09:00 to 18:00</span></div>
+                  <div class="row"><span>Saturday</span><span class="num">10:00 to 14:00</span></div>
               </div>
             </div>
           </template></div>
@@ -1089,25 +1061,26 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <style>
-              .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-              .tabs b { box-shadow: 0 9px 0 -7px var(--ink); }
-              .tabs span { color: var(--muted); }
-              .view { border-inline: 1px dashed #c0392b; }
-              .view .row { margin: 0; padding-inline: 0; }
+              .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); }
+              .tabs a { display: flex; align-items: center; min-height: 32px; color: var(--muted); text-decoration: none; }
+              .tabs [aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
+              @media (max-width: 720px) { .tabs a { min-height: 44px; } .view .row { min-height: 44px; } }
+              .view { background: var(--hover); margin-inline: -8px; }
+              .view .row { margin: 0; padding-inline: 8px; }
               .card + .card { margin-top: 8px; }
             </style>
             <div class="card">
-              <div class="tabs"><b>Today</b><span>Parts</span><span>Settings</span></div>
+              <div class="tabs"><a href="#L9" aria-current="page">Bookings</a><a href="#L9">Customers</a><a href="#L9">Hours</a></div>
               <div class="view">
-                <div class="row"><span>Bikes in</span><span class="num">6</span></div>
-                <div class="row"><span>Ready to collect</span><span class="num">2</span></div>
+                  <div class="row"><span>Bikes booked in</span><span class="num">7</span></div>
+                  <div class="row"><span>Free places</span><span class="num">3</span></div>
               </div>
             </div>
             <div class="card">
-              <div class="tabs"><span>Today</span><span>Parts</span><b>Settings</b></div>
+              <div class="tabs"><a href="#L9">Bookings</a><a href="#L9">Customers</a><a href="#L9" aria-current="page">Hours</a></div>
               <div class="view">
-                <div class="row"><span>Opens</span><span class="num">09:00</span></div>
-                <div class="row"><span>Language</span><span class="num">English</span></div>
+                  <div class="row"><span>Tuesday</span><span class="num">09:00 to 18:00</span></div>
+                  <div class="row"><span>Saturday</span><span class="num">10:00 to 14:00</span></div>
               </div>
             </div>
           </template></div>
@@ -1152,25 +1125,27 @@
       </div>
     </section>
     <section class="pair" id="B2" data-rule="B2">
-      <header><h3>One primary button</h3><code>B2</code>
-        <p>Four filled buttons ask for four things at once, the one in the header included. One stays filled.</p></header>
+      <header><h3>One button leads</h3><code>B2</code>
+        <p>Four filled buttons ask for four things at once, the one further down included. One stays filled.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-              .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-              .acts .btn { flex: 1 1 auto; }
+              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+              .head p { margin: 0; }
+              .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+              .card { container-type: inline-size; }
+              @container (max-width: 420px) { .acts { grid-template-columns: minmax(0, 1fr); } }
             </style>
             <div class="card">
-              <div class="head"><h4>Invoice 318</h4><button class="btn primary">Edit</button></div>
-              <div class="row"><span>Yearly service</span><span class="num">€85.00</span></div>
-              <div class="row"><span>Brake pads</span><span class="num">€9.50</span></div>
-              <div class="acts"><button class="btn primary">Download</button>
-                <button class="btn primary">Duplicate</button>
-                <button class="btn primary">Send invoice</button></div>
+              <h4>Omar's rear wheel is ready</h4>
+              <p class="muted">Parts €36.50 and labour €20.00.</p>
+              <div class="acts"><button class="btn primary">Print the ticket</button>
+                <button class="btn primary">Text Omar</button>
+                <button class="btn primary">Take payment</button></div>
+              <div class="head"><p class="muted">Booked in 15 May 2027</p><button class="btn primary">Edit repair</button></div>
             </div>
           </template></div>
         </div>
@@ -1179,17 +1154,19 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <style>
-              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-              .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-              .acts .btn { flex: 1 1 auto; }
+              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+              .head p { margin: 0; }
+              .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+              .card { container-type: inline-size; }
+              @container (max-width: 420px) { .acts { grid-template-columns: minmax(0, 1fr); } }
             </style>
             <div class="card">
-              <div class="head"><h4>Invoice 318</h4><button class="btn">Edit</button></div>
-              <div class="row"><span>Yearly service</span><span class="num">€85.00</span></div>
-              <div class="row"><span>Brake pads</span><span class="num">€9.50</span></div>
-              <div class="acts"><button class="btn">Download</button>
-                <button class="btn">Duplicate</button>
-                <button class="btn primary">Send invoice</button></div>
+              <h4>Omar's rear wheel is ready</h4>
+              <p class="muted">Parts €36.50 and labour €20.00.</p>
+              <div class="acts"><button class="btn">Print the ticket</button>
+                <button class="btn">Text Omar</button>
+                <button class="btn primary">Take payment</button></div>
+              <div class="head"><p class="muted">Booked in 15 May 2027</p><button class="btn">Edit repair</button></div>
             </div>
           </template></div>
         </div>
@@ -1209,7 +1186,7 @@
             <div class="stage">
               <div class="card"><h4>Book a repair</h4><p>Customer</p></div>
               <div class="card"><h4>New customer</h4><input aria-label="Name" value="June Abara">
-                <div class="end"><button class="btn primary">OK</button></div></div>
+                <div class="end"><button class="btn primary">Add customer</button></div></div>
             </div>
           </template></div>
         </div>
@@ -1220,7 +1197,7 @@
             <div class="card form">
               <h4>Book a repair</h4>
               <label>Customer <input value="June Abara"></label>
-              <button class="btn wide">Add June Abara as a new customer</button>
+              <button class="btn wide">Add June Abara as customer</button>
               <div class="end"><button class="btn primary">Book repair</button></div>
             </div>
           </template></div>
@@ -1235,10 +1212,10 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span> <button class="play" type="button">Play again</button></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.s { position: relative; height: 146px; } .s > * { position: absolute; inset: 0; }
-              .g { background: #e3e7e6; border-radius: 8px; animation: out 0s 1s forwards; }
+            <style>.s { display: grid; padding: 4px 0; } .s > * { grid-area: 1 / 1; }
+              .g { background: #e3e7e6; margin: -4px 0; border-radius: 8px; animation: out 0s 1s forwards; }
               .h { opacity: 0; animation: mid 1s 1s; } .h i { display: block; height: 12px; margin: 14px; background: #e3e7e6; }
-              .card .r { inset: 4px 16px; opacity: 0; animation: on 0s 2s forwards; }
+              .r { padding: 0 16px; opacity: 0; animation: on 0s 2s forwards; }
               @keyframes out { to { opacity: 0; } } @keyframes mid { 0%, 99% { opacity: 1; } } @keyframes on { to { opacity: 1; } }</style>
             <div class="card s"><div class="g"></div><div class="h"><i></i><i></i><i></i></div>
               <div class="list r"><div class="row">Dana Whitlock</div><div class="row">Omar Reyes</div><div class="row">Ivo Marsh</div></div>
@@ -1297,7 +1274,7 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before" lang="es"><template shadowrootmode="open">
-            <style>u { cursor: pointer; } label.o { display: flex; gap: 8px; font-weight: 400; } .card + .card { margin-top: 12px; }</style>
+            <style>u { cursor: pointer; } label.o { display: flex; align-items: center; gap: 8px; font-weight: 400; } label.o input { margin: 0; } .card + .card { margin-top: 12px; }</style>
             <div class="card form"><h4>Marca</h4>
               <label class="o"><input type="checkbox"> Alder</label>
               <label class="o"><input type="checkbox"> Norrland</label>
@@ -1312,7 +1289,8 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after" lang="es"><template shadowrootmode="open">
-            <style>label.o { display: flex; gap: 8px; font-weight: 400; } .card + .card { margin-top: 12px; } small a { color: inherit; }</style>
+            <style>label.o { display: flex; align-items: center; gap: 8px; font-weight: 400; } label.o input { margin: 0; } .card + .card { margin-top: 12px; } small a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; }
+              @media (max-width: 720px) { small a { min-height: 44px; } }</style>
             <div class="card form"><h4>Marca</h4>
               <label class="o"><input type="checkbox"> Alder</label>
               <label class="o"><input type="checkbox"> Norrland</label>
@@ -1334,10 +1312,10 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span> <button class="play" type="button">Play again</button></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.t { animation: pop .7s .4s cubic-bezier(.34, 1.8, .64, 1) both; text-align: center; }
+            <style>.t { animation: pop .7s .4s cubic-bezier(.34, 1.8, .64, 1) both; }
               @keyframes pop { from { transform: scale(0); } }</style>
-            <div class="card t"><h4>🎉 Success! 🎉</h4>
-              <p class="muted">Your job was archived successfully!</p></div>
+            <div class="card t"><h4>Job archived</h4>
+              <p class="muted">Rear wheel, Dana Whitlock</p></div>
           </template></div>
         </div>
         <!-- anti-slop-on -->
@@ -1371,9 +1349,9 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.w { animation: shake .5s infinite alternate; text-align: center; }
+            <style>.w { animation: shake .5s infinite alternate; }
               @keyframes shake { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }</style>
-            <div class="card w"><h4>Cha-ching! 💸</h4><p class="muted">Payment complete. You rock!</p></div>
+            <div class="card w"><h4>Cha-ching! €48.00</h4><p class="muted">Payment complete. You rock!</p></div>
           </template></div>
         </div>
         <!-- anti-slop-on -->
@@ -1381,7 +1359,7 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <div class="card">
-              <h4>48.00 paid by card</h4>
+              <h4>€48.00 paid by card</h4>
               <p class="muted">Receipt sent to dana@example.com.</p>
             </div>
           </template></div>
@@ -1405,7 +1383,7 @@
       .muted { color: var(--muted); }
       .num { font-variant-numeric: tabular-nums; text-align: right; }
       .late, .error { color: #a3231a; }
-      .btn { font: inherit; font-weight: 500; min-height: 36px; padding: 0 14px; border-radius: 8px;
+      .btn { font: inherit; font-weight: 500; min-height: 40px; padding: 0 14px; border-radius: 8px;
         border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
       .btn:hover { background: var(--hover); }
       .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -1438,10 +1416,21 @@
       .nav a { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-radius: 8px; }
       .nav a.on { background: var(--hover); font-weight: 500; }
       .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-      table { border-collapse: separate; border-spacing: 0; }
-      td { padding: 6px 0; }
-      .chart { display: block; max-width: 440px; }
-      @media (max-width: 720px) { .btn, .row, .nav a, input:not([type]) { min-height: 44px; } }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; vertical-align: top; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      tr:last-child td { border-bottom: 0; }
+      th { font-weight: 500; color: var(--muted); white-space: nowrap; }
+      th + th, td + td { padding-left: 12px; }
+      th.num, td.num { text-align: right; }
+      td b { display: block; }
+      a.row > :first-child { flex: 1; min-width: 0; }
+      a.row::after { content: ""; flex: none; width: 7px; height: 7px; rotate: 45deg;
+        border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
+      @media (hover: hover) { a.row:hover { background: var(--hover); } }
+      a.row:active { background: var(--line); }
+      label.o { min-height: 32px; }
+      .chart { display: block; max-width: 300px; }
+      @media (max-width: 720px) { .btn, .row, .nav a, label.o, input:not([type]) { min-height: 44px; } }
       :is(a, button, input, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; } }
     }

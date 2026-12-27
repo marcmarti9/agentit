@@ -38,6 +38,8 @@ If the screen is already good, say so and stop.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
 6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove decoration or text that still fails check 3. Repeat on sibling screens.
 
+Applying one rule must not break another: after every change, run the whole final check again, on the example that teaches a rule as much as on the product.
+
 For a large redesign, sketch three options that differ in structure, not colour, and let the user choose.
 
 ## The rules
@@ -92,7 +94,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
 - **L7 One part only this product could have,** made from its real content. Taking things away is not enough.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
-- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. A long read or a full-screen editor may differ, with the exception written down.
+- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. Making widths equal never takes space from content that needs it: a screen with a preview, a wide table or an editor uses the full width, with the exception written down. So may a long read.
 
 ### Behaviour
 
@@ -121,7 +123,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
 - **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, straight lines, isolated points shown.
 - **D4 Totals add up. Zero, missing and "not yet" look different.**
-- **D5 Dates, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product.
+- **D5 Dates, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product. "Today" or "yesterday" may replace a date only where the whole column follows that same rule.
 
 ### Process
 
@@ -165,5 +167,6 @@ Answer yes or no from the rendered result. One no means it is not finished.
 13. Does every function from before still exist, with its place in the ledger?
 14. Is there something here that only this product could have?
 15. Does the script finish with no errors, or with a written reason for each exception?
+16. Did you run this whole list again after the last change, so that applying one rule broke no other? In every list and table, does each column keep the same edge in all rows, measured in the browser?
 
 Report what changed, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.

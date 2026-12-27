@@ -128,11 +128,14 @@ class DetectorTests(unittest.TestCase):
                     self.assertEqual(1, result.returncode)
 
     def test_ai_words_in_both_languages(self) -> None:
-        for text in ("A revolutionary tool", "Elevate your payroll", "Herramientas de vanguardia", "Todo de forma fluida",
-                     "Potencia tus ventas", "Eleva tu negocio", "Ideas revolucionarias", "A gamechanger"):
+        for text in ("Elevate your payroll", "Herramientas de vanguardia", "Potencia tus ventas", "Listo. Potencia tu taller", "Eleva tu negocio", "Ideas revolucionarias", "A gamechanger"):
             with self.subTest(text):
                 self.assertEqual({"hype"}, names("a.html", f"<p>{text}</p>"))
-        for text in ("Potencia contratada: 4,6 kW", "La potencia de tu motor", "Desbloquea tu cuenta",
+        for text in ("A revolutionary tool", "Todo de forma fluida", "The Revolutionary War", "Elevate your store shelves",
+                     "Museo de vanguardia", "El agua sale de forma fluida"):
+            with self.subTest(text):
+                self.assertEqual({"hype-maybe"}, names("a.html", f"<p>{text}</p>"))
+        for text in ("Elige qué potencia tu casa necesita", "Con esta potencia tus placas rinden", "Potencia contratada: 4,6 kW", "La potencia de tu motor", "Desbloquea tu cuenta",
                      "Unlock your account", "Sube la potencia"):
             with self.subTest(text):
                 self.assertEqual(set(), names("a.html", f"<p>{text}</p>"))
@@ -142,10 +145,28 @@ class DetectorTests(unittest.TestCase):
         self.assertIn("date-format", names("a.html", "<td>Jan 4, 2027</td><td>2027-01-06</td>"))
         for label, content in (("one format", "<td>4 ene 2027</td><td>Lun 12 mayo</td><td>7 de enero</td>"),
                                ("machine values", '<time datetime="2027-01-04">4 Jan</time><input type="date" value="2027-01-04">'),
-                               ("not dates", "<p>You may 3 times. Version 1/2. 5 marcas.</p><p>4 Jan</p>")):
+                               ("not dates", "<p>You may 3 times. Version 1/2. 5 marcas.</p><p>4 Jan</p>"),
+                               ("not dates either", "<p>4 Jan 2027</p><p>1/2/34 piezas</p><p>May 5 people join?</p>")):
             with self.subTest(label):
                 self.assertEqual(set(), names("a.html", content))
         self.assertEqual(set(), names("a.ts", "const d = '2027-01-04'; const l = 'Jan 4';"))
+
+    def test_dates_are_compared_within_one_language(self) -> None:
+        self.assertEqual(set(), names("a.ts", "const t = {en:'Due Jan 4, 2027', es:'Vence el 4 ene 2027'};"))
+        self.assertIn("date-format", names("a.ts", "const t = {en:'Due Jan 4, 2027', es:'Vence el 4 ene 2027', more:'Due 5 Jan 2027'};"))
+        self.assertIn("date-format", names("a.ts", "const t = {es:'Vence el 4 ene 2027', x:'Alta 05/01/27'};"))
+
+    def test_one_primary_button_at_a_time(self) -> None:
+        save = '<Button variant="primary">Save</Button>'
+        for label, content in (("ternary", f'const A = () => (editing ? {save} : <Button variant="primary">Create</Button>);'),
+                               ("two components", f"function A() {{ return {save}; }}\nfunction B() {{ return {save}; }}"),
+                               ("React dialog", f'<>{save}<Dialog open><Button variant="primary">Delete</Button></Dialog></>')):
+            with self.subTest(label):
+                self.assertNotIn("primary-buttons", names("a.tsx", content))
+        for label, content in (("cn", "<><button className={cn('btn', 'primary')}>A</button><button className={cn('btn', 'primary')}>B</button></>"),
+                               ("backticks", "<><button className={`btn primary`}>A</button><button className={`btn primary`}>B</button></>")):
+            with self.subTest(label):
+                self.assertIn("primary-buttons", names("a.tsx", content))
 
     def test_more_than_one_primary_button(self) -> None:
         two = '<button class="btn primary">Save</button>\n<button class="btn btn-primary">Send</button>'

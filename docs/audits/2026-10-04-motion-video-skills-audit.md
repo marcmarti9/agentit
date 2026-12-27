@@ -97,8 +97,8 @@ regeneration handoff instead of routine dependence on the implementer.
   seven curation tests expanded to all three new bodies and conditional resources.
 - Canonical integrity: **41 packages, 599 files, 15 sources** pass; no canonical
   package bytes were changed by this extension. `git diff --check` passes.
-- Independent metadata-only [selection sample](../evals/motion-observed-selection-20261004.json):
-  **14/14** [authored cases](../evals/motion-video-skill-cases.json) satisfy required
+- Independent metadata-only [selection sample](../../evals/observations/2026-10-04/motion-selection.json):
+  **14/14** [authored cases](../../evals/cases/motion-video-skill-cases.json) satisfy required
   and forbidden IDs. Includes UI motion, motion critique, strategy-only,
   ordinary React and missing-runtime near misses. Optional additional relevant
   IDs are allowed; the test does not enforce a fixed count.

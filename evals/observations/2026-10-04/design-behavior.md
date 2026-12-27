@@ -2,7 +2,7 @@
 
 ## Scope and evidence
 
-This is a source-only critique of the [supplied synthetic HTML fixture](fixtures/design-source-only.html). The binding
+This is a source-only critique of the [supplied synthetic HTML fixture](../../fixtures/design-source-only.html). The binding
 purple identity, system sans, and factual heading “Save time” are retained.
 Evidence is limited to the supplied HTML/CSS/handler facts: a native
 `<button>Learn more</button>`, `<input type=email placeholder=Email>`, no local

@@ -1,9 +1,11 @@
 # Upstream packages, provenance and authority
 
-## Current maintenance snapshot — December 19, 2026
+## Current maintenance snapshot — December 27, 2026
 
-The canonical lock contains **44 packages / 897 managed files / 18 source
-repositories**. Every package matches its source HEAD except
+The canonical lock contains **55 packages / 897 managed files / 17 source
+repositories**: the December 19 refresh below, plus 13 Instagram packages and
+without `unslop` and `stop-slop`, which `anti-slop` replaced. On December 19
+every refreshed package matched its source HEAD except
 `design-taste-frontend`, which is held at a reviewed release. No public skill ID
 was added or removed, and no upstream script, launcher, hook or installer was run.
 
@@ -12,8 +14,7 @@ Hallmark 2.0 cuts its body from 67 KB to 18 KB, applies to new pages by default
 and needs an explicit redesign/audit request on an existing design; Humanizer 5
 is shorter; Impeccable 4.13 verifies engine downloads against packaged
 checksums; diagram-design adds types, geometry checks and PlantUML import;
-Unslop adds RTL and CJK rules and forbids invented proof; Playwright, UI UX Pro
-Max, Emil, find-skills, i-have-adhd and Appllama usage receive smaller updates.
+Playwright, UI UX Pro Max, Emil, find-skills, i-have-adhd and Appllama usage receive smaller updates.
 
 `emil-design-eng` links to a sibling `choreograph` skill that Agentit does not
 distribute. Treat that pointer as optional.
@@ -305,12 +306,12 @@ Linux/macOS verification matrix.
 
 ## October 3, 2026 review
 
-The observed baseline catalog contained 79 skills and 14 profiles, despite the older count above. This audit produces 84 skills and 17 profiles, with the three global bodies unchanged. Six canonical source revisions were accepted; diagram-design remains pinned because its new verification instructions depend on repo-level scripts absent from the distributed package. The offline lock contains 41 packages, 599 managed files and 15 sources. See the [dated comparison and evidence](../reports/2026-10-03-skill-quality-audit.md). New owned adaptations use a separate [source manifest](../skills/ADAPTATION_SOURCES.json), not the canonical lock.
+The observed baseline catalog contained 79 skills and 14 profiles, despite the older count above. This audit produces 84 skills and 17 profiles, with the three global bodies unchanged. Six canonical source revisions were accepted; diagram-design remains pinned because its new verification instructions depend on repo-level scripts absent from the distributed package. The offline lock contains 41 packages, 599 managed files and 15 sources. See the [dated comparison and evidence](audits/2026-10-03-skill-quality-audit.md). New owned adaptations use a separate [source manifest](../skills/ADAPTATION_SOURCES.json), not the canonical lock.
 
 ## October 4, 2026 extensions
 
-The [design expansion](../reports/2026-10-04-design-skills-audit.md) reaches
-93 skills/18 profiles; the [motion/video extension](../reports/2026-10-04-motion-video-skills-audit.md)
+The [design expansion](audits/2026-10-04-design-skills-audit.md) reaches
+93 skills/18 profiles; the [motion/video extension](audits/2026-10-04-motion-video-skills-audit.md)
 reaches 96 skills/19 profiles and 23 adaptation source records. These additions
 do not change the 41-package canonical lock or three-body global core. Official
 Remotion skills were inspected but not copied: no reusable scoped license was

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paired baseline-vs-Agentit benchmark helper (issue #29).
+"""Paired baseline-vs-Agentit benchmark helper.
 
 Mechanical only: it prepares identical starting states and grades a finished
 work directory against acceptance tests the agent never saw. Which agent runs

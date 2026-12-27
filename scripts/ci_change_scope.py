@@ -33,7 +33,7 @@ def content_only_path(path: str) -> bool:
     """Allowlist safe, non-executable content and catalog metadata."""
     if path in CATALOG_FILES:
         return True
-    if path.startswith(("docs/", "reports/")):
+    if path.startswith("docs/"):
         return Path(path).suffix.lower() in {".md", ".txt"}
     if path.startswith("vendor/licenses/"):
         return Path(path).name in {"LICENSE", "NOTICE"} or Path(path).suffix.lower() in {".md", ".txt"}

@@ -36,7 +36,7 @@ used as leads, never as proof of quality. This is a broad bounded search, not a
 claim that the entire internet or every file in each pack was evaluated.
 
 Pinned paths and exact retained MIT license hashes are in
-[ADAPTATION_SOURCES.json](../skills/ADAPTATION_SOURCES.json). Source bodies were
+[ADAPTATION_SOURCES.json](../../skills/ADAPTATION_SOURCES.json). Source bodies were
 read by the owning researcher/writer before adaptation; code and upstream
 installers were not executed. The original procedures were rewritten for
 Agentit's host-neutral authority, selected delivery and truthful evidence.
@@ -122,8 +122,8 @@ blind selector received candidate metadata without bodies or expected answers.
   the complete intended candidate metadata from five relevant packs (81 entries,
   including repeated IDs across packs). This is one observed selection sample,
   not a causal quality benchmark or proof of general reliability.
-- [Selection outputs](../evals/design-observed-selection-20261004.json) and
-  [source-only critic exercise](../evals/design-observed-behavior-20261004.md)
+- [Selection outputs](../../evals/observations/2026-10-04/design-selection.json) and
+  [source-only critic exercise](../../evals/observations/2026-10-04/design-behavior.md)
   preserve actual outputs rather than merely authored expectations.
 - Documentation drift checked against the affected README/profile table,
   discovery packs, registry, curation policy, notices and exact source manifest.
@@ -132,7 +132,7 @@ blind selector received candidate metadata without bodies or expected answers.
 
 Independent review found that declared inspected-source paths could be emptied or removed without rejection. New path-bearing records now declare that provenance field mandatory; missing/empty/non-list, absolute, traversal, non-canonical, backslash and duplicate paths are rejected by a focused mutation regression. Legacy records retain their earlier contract rather than receiving invented source paths. The reviewer’s source-only exercise is preserved above.
 
-The [synthetic source fixture](../evals/fixtures/design-source-only.html) and source-only exercise deliberately lack captures, runtime measurements and
+The [synthetic source fixture](../../evals/fixtures/design-source-only.html) and source-only exercise deliberately lack captures, runtime measurements and
 callback implementation. It tests evidence honesty, approved-brand preservation
 and retestable repairs. It does **not** establish visual fidelity, keyboard/AT
 behavior, actual duplicate orders, FPS, contrast, WCAG conformance, user-test

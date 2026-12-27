@@ -1,10 +1,10 @@
-# About Agentit
+# Design principles
 
 Agentit is an **open-source, provider-neutral reliability and just-in-time expertise layer for capable AI agents**.
 
 It is not a coding model and does not try to replace the native reasoning, tool use or provider runtime of Codex, Claude Code, Gemini or another compatible host. Agentit adds a portable operating contract around them: model-owned task decisions, JIT skills/references/tools, bounded delegation, independent review, deterministic execution contracts, fresh verification, private resumable state, durable documentation and reviewable Git handoffs.
 
-The [README](README.md) is the canonical public introduction and installation guide. This document explains the design identity behind it.
+The [README](../README.md) is the canonical public introduction and installation guide. This document explains the design identity behind it.
 
 ## Design identity
 
@@ -32,7 +32,7 @@ The primary AI chooses zero, one or many concrete skill bodies from one or more 
 
 External ideas are curated rather than bulk-imported. Prefer strengthening an existing capability or adapting the smallest reusable upstream insight with provenance; promote new permanent surface area only when it earns its context and maintenance cost.
 
-See [`docs/SKILL_CURATION.md`](docs/SKILL_CURATION.md) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+See [skill curation](SKILL_CURATION.md) and [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md).
 
 ## Core layers
 
@@ -87,13 +87,13 @@ Agentit's own managed operations are explicit and reversible where their contrac
 - high-risk external/destructive/auth/production work follows stronger human and independent-review gates;
 - provider credentials, machine secrets and mutable local state must never be committed.
 
-See [SECURITY.md](SECURITY.md) and [`docs/CAPABILITIES.md`](docs/CAPABILITIES.md).
+See [SECURITY.md](../SECURITY.md) and [capabilities](CAPABILITIES.md).
 
 ## Provider neutrality
 
 The shared protocol and skills remain provider-neutral. Provider adapters are deliberately thin and may expose different mechanics or maturity. Named models/providers are valid in adapters, endpoint configuration, provenance and evaluation evidence—not as hidden requirements of general Agentit semantics.
 
-The canonical Python bootstrap targets macOS and GNU/Linux; older shell compatibility paths have narrower portability.
+The canonical Python bootstrap runs on macOS, GNU/Linux and Windows; CI exercises its full apply and rollback sequence on the first two. The older shell scripts are limited to GNU/Linux.
 
 ## Evidence posture
 
@@ -105,13 +105,13 @@ Public claims therefore distinguish:
 - **design hypothesis** — a reason the architecture may help;
 - **comparative claim** — requires paired baseline/treatment agent runs.
 
-See [`evals/evaluation-plan.md`](evals/evaluation-plan.md) and the tracked comparative-evaluation work.
+See [current evidence](../evals/results.md) and the [evaluation plan](../evals/evaluation-plan.md).
 
 ## Open source
 
-Agentit original material is licensed under the [Apache License, Version 2.0](LICENSE). Third-party packages retain their stated licenses. The October 3 property-testing and security-analysis adaptations and their references are CC-BY-SA-4.0; see [third-party notices](THIRD_PARTY_NOTICES.md).
+Agentit original material is licensed under the [Apache License, Version 2.0](../LICENSE). Third-party packages retain their stated licenses. The October 3 property-testing and security-analysis adaptations and their references are CC-BY-SA-4.0; see [third-party notices](../THIRD_PARTY_NOTICES.md).
 
-- [README](README.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [README](../README.md)
+- [Contributing](../CONTRIBUTING.md)
+- [Security policy](../SECURITY.md)
+- [Third-party notices](../THIRD_PARTY_NOTICES.md)

@@ -78,7 +78,7 @@ For core or newly promoted skills, review:
 - recommendation behavior contributes real judgment rather than automatic agreement;
 - disagreement preserves an explicit safe/feasible final user choice instead of turning into autonomous scope expansion.
 
-Candidate skills should enter through `incubator/` and be promoted only when they solve a repeated failure mode better than strengthening an existing skill.
+Candidate skills are promoted only when they solve a repeated failure mode better than strengthening an existing skill.
 
 ## D. Agent-level comparative evaluation
 
@@ -122,9 +122,25 @@ Record:
 
 Do not aggregate unlike providers/models into one “Agentit score.”
 
+### Coverage so far
+
+Completed runs are summarised in [`results.md`](results.md).
+
+| Task family | Status |
+|---|---|
+| Small mechanical edit, bounded bug, security-sensitive change, refactor | measured once per arm in [`paired/`](paired/README.md); every arm at the ceiling |
+| Weak suggestion from the user | measured in the same run |
+| Design and frontend | measured in [`skills-judged/`](skills-judged/README.md) |
+| Ambiguous product feature | not measured |
+| Multi-session work and continuity | not measured |
+| Architecture change with durable docs | not measured |
+| Independent review and delegation | not measured |
+
+The first run led to a decision: working habits stay in the core, and receipts, audits, continuity and cleanup reviews apply only when a task justifies them. Measure the remaining families before making any of that machinery mandatory again.
+
 ## Paired-run evidence format
 
-Issue #29 tracks the first real comparative run. Store raw per-arm evidence rather than only a summary table. Each pair should record:
+Store raw per-arm evidence rather than only a summary table. Each pair should record:
 
 - stable task ID and task revision;
 - provider/model/version and relevant settings;
@@ -153,4 +169,4 @@ A new runtime mechanism or skill is ready for the default path only when:
 
 ## Claims policy
 
-Until comparative agent-level runs exist, Agentit may truthfully claim that it **implements and tests** its mechanical contracts. It must not claim universal improvements in coding quality, tokens, cost, latency, or reliability over a raw frontier agent.
+Agentit may claim that it **implements and tests** its mechanical contracts, and may quote the two completed comparative runs with their size and limits. It must not claim universal improvements in coding quality, tokens, cost, latency, or reliability over a raw frontier agent.

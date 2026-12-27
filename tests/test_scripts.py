@@ -714,7 +714,7 @@ class ScriptRegressionTests(unittest.TestCase):
             hardening_backup = temporary_root / "hardening-backup"
             hardening_backup.mkdir()
             hardening_result = run_script(
-                REPOSITORY / "security" / "harden-local.sh",
+                REPOSITORY / "scripts" / "harden-local.sh",
                 hardening_home,
                 "--apply",
                 "--backup-dir",
@@ -750,7 +750,7 @@ class ScriptRegressionTests(unittest.TestCase):
             backup_parent = home / "backups"
             backup_root = backup_parent / "hardening"
             result = run_script(
-                REPOSITORY / "security" / "harden-local.sh",
+                REPOSITORY / "scripts" / "harden-local.sh",
                 home,
                 "--apply",
                 "--backup-dir",

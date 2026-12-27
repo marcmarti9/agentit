@@ -2,7 +2,7 @@
 
 ## Delivered change and evidence boundary
 
-The baseline at `edd0b15e317ffaad95d09e8158cb49f2ac2a2e80` contains **14 profiles / 79 installable skills**, not the older documented 75. The branch contains **17 profiles / 84 skills**. Every baseline body was inspected for declared responsibility, trigger, competing owner, context cost and retention evidence: [profile/body audit](2026-10-03-profile-skill-audit.md), [hash-bound inventory](2026-10-03-baseline-inventory.json). All 79 baseline body hashes and the profile hash were checked against baseline Git objects; that review is source evidence, not behavior measurement.
+The baseline at `edd0b15e317ffaad95d09e8158cb49f2ac2a2e80` contains **14 profiles / 79 installable skills**, not the older documented 75. The branch contains **17 profiles / 84 skills**. Every baseline body was inspected for declared responsibility, trigger, competing owner, context cost and retention evidence: [profile/body audit](https://github.com/marcmarti9/agentit/blob/7a4b690/reports/2026-10-03-profile-skill-audit.md), [hash-bound inventory](https://github.com/marcmarti9/agentit/blob/7a4b690/reports/2026-10-03-baseline-inventory.json). All 79 baseline body hashes and the profile hash were checked against baseline Git objects; that review is source evidence, not behavior measurement.
 
 Five missing responsibilities now have bounded opt-in owners: generated-domain property tests, analytical claim/data quality, source-security finding investigation, Expo/React Native runtime state/performance, and reusable artifact production. Four existing owners gained conditional references rather than duplicate top-level skills. Six canonical source revisions were refreshed without editing upstream bytes. Core/default/global remain exactly `using-agentit`, `task-router`, `using-agent-skills`.
 
@@ -32,7 +32,7 @@ The baseline audit’s absent-specialist labels are hypotheses, not proof of inc
 
 ## Primary source comparison and licensing
 
-All accepted source records pin immutable revisions and inspected scoped licenses, with exact LICENSE/NOTICE bytes distributed under `vendor/adaptation-licenses`. [Machine-readable manifest](../skills/ADAPTATION_SOURCES.json) and [notices](../THIRD_PARTY_NOTICES.md) identify modified scopes. These are provider-neutral adaptations without upstream runtime/scripts.
+All accepted source records pin immutable revisions and inspected scoped licenses, with exact LICENSE/NOTICE bytes distributed under `vendor/adaptation-licenses`. [Machine-readable manifest](../../skills/ADAPTATION_SOURCES.json) and [notices](../../THIRD_PARTY_NOTICES.md) identify modified scopes. These are provider-neutral adaptations without upstream runtime/scripts.
 
 | Inspected source | Specific useful procedure | Integration decision |
 |---|---|---|
@@ -49,7 +49,7 @@ All accepted source records pin immutable revisions and inspected scoped license
 | [Vercel agent-browser/dogfood](https://github.com/vercel-labs/agent-browser/tree/526157cfd4ec64f45939f9ba0f10d5936aa7ac33) — Apache-2.0 | Evidence-led exploratory browser QA | Retain `browser-testing-with-devtools`; no browser/release-testing duplicate. |
 | [tebakkasus/skills](https://github.com/tebakkasus/skills/tree/a96cc20bb5e0d47ff7fdcee967eebd561c99deb2) — MIT | Broad product/marketing/research catalog | Compared and rejected overlapping top-level expansion. Breadth alone is not better behavior. |
 
-Existing canonical design sources (taste, Impeccable, UIUX, Emil, Appllama, diagram) and engineering packages were compared through the baseline bodies and fresh upstream plans; their pins/licenses remain in [UPSTREAM_SOURCES](../skills/UPSTREAM_SOURCES.md), not duplicated into the adaptation manifest.
+Existing canonical design sources (taste, Impeccable, UIUX, Emil, Appllama, diagram) and engineering packages were compared through the baseline bodies and fresh upstream plans; their pins/licenses remain in [UPSTREAM_SOURCES](../../skills/UPSTREAM_SOURCES.md), not duplicated into the adaptation manifest.
 
 ## GitHub, Reddit, X and web discovery
 
@@ -73,13 +73,13 @@ Diagram candidate `f903933a534ba92cde1c85a28186267b3a317bb2` is deferred: its ne
 
 ## Observed selection and response evidence
 
-Thirty [cases](../evals/skill-curation-cases.json) cover five new owners plus competing procedures and negative triggers. Two isolated workers produced observed selections, not scripted routing. [Raw packets, original rubric and outputs](../evals/observations/2026-10-03/) are retained.
+Thirty [cases](../../evals/cases/skill-curation-cases.json) cover five new owners plus competing procedures and negative triggers. Two isolated workers produced observed selections, not scripted routing. [Raw packets, original rubric and outputs](../../evals/observations/2026-10-03/) are retained.
 
 Exploratory packet: 28/30 matched its authored original rubric. One required owner (design inspiration) was absent from its candidate set; TDD metadata had been overwritten with a narrower data-pack description. These are fixture defects. The corrected fresh-context packet uses complete description metadata and includes the absent owner; it again scored 28/30 against the unchanged original rubric, with two rubric disagreements: ordinary test-only work selected no TDD, and prose editing selected the documented stop-slop alternative.
 
 The rubric was then corrected with source-based reasons, **not silently rescored as a quality win**: canonical TDD owns implementation/behavior changes, so two examples on an unchanged function need no mandatory body; humanizer and stop-slop are explicitly alternatives, so require one valid primary set. Original expected answers and all observed outputs remain available. All positive/negative checks for the five new owners were respected in the corrected observed sample. No universal selection-rate or baseline-improvement claim follows.
 
-Eight [observed response plans](../evals/observations/2026-10-03/behavior-plans.md) were generated after explicit exact-body/reference delivery. Manual inspection found the requested distinguishing controls: independent sort properties, join grain/control counts, observation versus causal explanation, scan coverage versus exit success, ownership versus login/parameterization, retained draft/idempotency under uncertain write, actual PDF render versus extraction, and spreadsheet calculation versus cached values. These are model plans, not executed apps/scans/device/office tests. No paired baseline/treatment application benchmark was run; the paired-eval branch documents how to make such claims later.
+Eight [observed response plans](../../evals/observations/2026-10-03/behavior-plans.md) were generated after explicit exact-body/reference delivery. Manual inspection found the requested distinguishing controls: independent sort properties, join grain/control counts, observation versus causal explanation, scan coverage versus exit success, ownership versus login/parameterization, retained draft/idempotency under uncertain write, actual PDF render versus extraction, and spreadsheet calculation versus cached values. These are model plans, not executed apps/scans/device/office tests. No paired baseline/treatment application benchmark was run; the paired-eval branch documents how to make such claims later.
 
 ## Agentit actually used
 

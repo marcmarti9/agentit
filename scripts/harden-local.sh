@@ -10,7 +10,7 @@ BACKUP_ROOT=""
 
 usage() {
   cat <<'EOF'
-Uso: bash security/harden-local.sh [--apply] [--home DIR] [--backup-dir DIR]
+Uso: bash scripts/harden-local.sh [--apply] [--home DIR] [--backup-dir DIR]
 
 Acciones:
   - comenta aliases conocidos que desactivan permisos/sandbox;
@@ -169,7 +169,7 @@ if grep -Eq '^alias (clauded|agyd|codexd)=' "$USER_HOME/.bashrc"; then
     tmp="$(mktemp "$USER_HOME/.bashrc.agentit.XXXXXX")"
     awk '
       /^alias (clauded|agyd|codexd)=/ {
-        print "# disabled by agentit security/harden-local.sh: " $0
+        print "# disabled by agentit scripts/harden-local.sh: " $0
         next
       }
       { print }

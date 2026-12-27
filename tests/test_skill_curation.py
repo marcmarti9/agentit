@@ -115,7 +115,7 @@ class SkillCurationTests(unittest.TestCase):
     def test_coverage_fixtures_have_negative_boundaries_and_valid_explicit_choices(self):
         data = {"cases": []}
         for filename in ("skill-curation-cases.json", "design-skill-cases.json", "motion-video-skill-cases.json"):
-            data["cases"].extend(json.loads((ROOT / "evals" / filename).read_text())["cases"])
+            data["cases"].extend(json.loads((ROOT / "evals" / "cases" / filename).read_text())["cases"])
         ids = [c["id"] for c in data["cases"]]
         self.assertEqual(len(ids), len(set(ids)))
         known = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}

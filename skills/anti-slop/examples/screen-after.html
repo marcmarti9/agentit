@@ -35,9 +35,11 @@
     .shelf span { display: grid; place-items: center; min-width: 0; padding: 2px 6px; font-size: 12px; line-height: 1.2; text-align: center; background: var(--piece); border-radius: 4px 4px 0 0; }
     .shelf .free { align-self: stretch; background: none; color: var(--muted); }
     .rows { list-style: none; }
-    .rows a { display: grid; grid-template-columns: 96px minmax(0, 1fr) 80px 168px 8px; gap: 16px; align-items: center; min-height: 48px; padding: 8px 20px; border-top: 1px solid var(--line); }
+    .rows a, .cols { display: grid; grid-template-columns: 96px minmax(0, 1fr) 80px 168px 8px; gap: 16px; align-items: center; min-height: 48px; padding: 8px 20px; border-top: 1px solid var(--line); }
+    .cols { padding: 0 20px 8px; font-weight: 500; color: var(--muted); }
     .rows li:last-child a { border-radius: 0 0 11px 11px; }
-    .rows a:hover { background: var(--hover); }
+    @media (hover: hover) { .rows a:hover { background: var(--hover); } }
+    .rows a:active { background: var(--line); }
     .rows a::after { content: ""; width: 7px; height: 7px; rotate: 45deg; border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
     .over { justify-self: start; font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 6px; background: #fbe3dc; color: #86260c; }
     .num { font-variant-numeric: tabular-nums; }
@@ -52,9 +54,13 @@
       main { padding: 20px 16px 40px; }
       .title h1 { flex-basis: 100%; margin-bottom: 4px; }
       .btn { min-height: 44px; }
-      .head, .rows a, .kiln { padding-inline: 16px; }
+      .head, .rows a, .cols, .kiln { padding-inline: 16px; }
       .kiln li { grid-template-columns: 60px minmax(0, 1fr); }
-      .rows a { grid-template-columns: 84px minmax(0, 1fr) 8px; gap: 2px 12px; min-height: 60px; }
+    }
+    /* The columns stay while they fit; only a phone stacks them. */
+    @media (max-width: 640px) {
+      .cols { display: none; }
+      .rows a { grid-template-columns: 96px minmax(0, 1fr) 8px; gap: 2px 12px; min-height: 60px; }
       .rows .kilnname { grid-area: 2 / 1; color: var(--muted); }
       .rows .space { grid-area: 2 / 2; }
       .rows a::after { grid-area: 1 / 3 / 3; }
@@ -89,10 +95,11 @@
 
     <section class="panel" aria-labelledby="next">
       <div class="head"><h2 id="next">Next firings</h2></div>
+      <div class="cols" aria-hidden="true"><span>Date</span><span>Firing</span><span>Kiln</span><span>Space</span></div>
       <ul class="rows">
-        <li><a href="#"><span class="num">Wed 13 May</span><span>Bisque 212, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space num">2 of 4 shelves</span></a></li>
-        <li><a href="#"><span class="num">Fri 15 May</span><span>Glaze 213, 1220 °C</span><span class="kilnname">Kiln A</span><span class="space over">1 shelf over capacity</span></a></li>
-        <li><a href="#"><span class="num">Sat 16 May</span><span>Bisque 214, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space num">1 of 4 shelves</span></a></li>
+        <li><a href="#"><span class="num">13 May 2027</span><span>Bisque 212, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space num">2 of 4 shelves</span></a></li>
+        <li><a href="#"><span class="num">15 May 2027</span><span>Glaze 213, 1220 °C</span><span class="kilnname">Kiln A</span><span class="space over">1 shelf over capacity</span></a></li>
+        <li><a href="#"><span class="num">16 May 2027</span><span>Bisque 214, 1000 °C</span><span class="kilnname">Kiln B</span><span class="space num">1 of 4 shelves</span></a></li>
       </ul>
     </section>
   </main>

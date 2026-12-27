@@ -19,6 +19,7 @@ One background, one raised surface, one hairline, three text tones, one accent, 
 - In a tool used all day, backgrounds are quiet so that states, photos and data are what stands out.
 - White and near-black are fine. Tinting greys is a choice, not a duty.
 - One grey family, warm or cool.
+- A list where each row has an icon of one colour and a label of another, with a single urgent row, has one meaning and many colours. Grey the icons and labels; colour the urgent one (S4, S6).
 - Count the places that use the accent. More than the main action, the selection and one figure is too many.
 - Success, warning and error appear only with that meaning. A zero change is not green.
 - Never by colour alone: add a word, a sign or a shape.
@@ -46,7 +47,7 @@ Keep the project's font. If there is none, the system font is a sound choice for
 
 ## Figures
 
-`font-variant-numeric: tabular-nums` where numbers form a column or change in place. The same decimals and the same currency position through the whole screen. In Spanish: 1.250,50 €.
+`font-variant-numeric: tabular-nums` where numbers form a column or change in place. Formats are D5, in [data.md](data.md).
 
 ## Icons
 

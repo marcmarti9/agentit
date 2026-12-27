@@ -52,6 +52,9 @@ CHECKS = {
     "exclamation": ("T8", WARN, "Exclamation mark. End the sentence plainly."),
     "reassurance": ("T1", ERROR, "Text that only reassures. Delete it, or state the fact."),
     "dash": ("T10", WARN, "Dash used as a connector. Use a full stop, comma or colon."),
+    "hype-maybe": ("T3", WARN, "Often filler. Keep it only where it is meant literally."),
+    "date-format": ("D5", WARN, "Another date format in the same file. Write every date one way."),
+    "primary-buttons": ("B2", WARN, "More than one primary button. Keep one per view, the header included."),
     "italic": ("Y3", WARN, "Italics for emphasis. Use weight, size or position."),
     "font-sizes": ("Y1", WARN, "Too many font sizes."),
     "transition-all": ("M3", ERROR, "Animates every property. Name them."),
@@ -89,12 +92,14 @@ LABELS = {"submit", "ok", "okay", "yes", "click here", "learn more", "read more"
 MORE = re.compile(r"^(?:ver|mostrar|see|show|view)\b", re.I)
 DOCUMENT = re.compile(r"condici|privaci|pol[ií]tica|legal|cookies|t[ée]rmin|terms|privacy|policy|ayuda|help|docs|documenta|gu[ií]a|guide|licen", re.I)
 HYPE = re.compile(
-    r"\b(supercharge\w*|unleash\w*|unlock (?:the|your) (?:\w+ )?(?:power|potential|growth|magic|future|value)|seamless(?:ly)?|effortless(?:ly)?|game[- ]chang\w+|revolutioni[sz]\w+|"
-    r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content)|"
+    r"\b(supercharge\w*|unleash\w*|unlock (?:the|your) (?:\w+ )?(?:power|potential|growth|magic|future|value)|seamless(?:ly)?|effortless(?:ly)?|game[- ]?chang\w+|revolutioni[sz]\w+|"
+    r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content|payroll|sales|marketing)|"
     r"take \w+(?: \w+)? to the next level|the power of|ai[- ]powered|"
-    r"revolucion(?:a|ario|aria)|sin esfuerzo|sin complicaciones|al siguiente nivel|desbloquea (?:\w+ ){0,3}(?:potencial|poder|crecimiento)|todo en uno|todo-en-uno|"
-    r"de última generación|potencia tu|impulsa tu|el poder de|a golpe de clic|solución integral|"
+    r"revolucion(?:a|arios?|arias?)|sin esfuerzo|(?:tecnolog[ií]as?|herramientas?|soluci[oó]n(?:es)?|plataforma|software|funciones) de vanguardia|eleva tu (?:negocio|marca|taller|tienda|empresa|productividad|experiencia)|sin complicaciones|al siguiente nivel|desbloquea (?:\w+ ){0,3}(?:potencial|poder|crecimiento|posibilidades)|todo en uno|todo-en-uno|"
+    r"de última generación|(?<!qué )(?<!la )(?<!de )(?<!su )(?<!una )(?<!esta )(?<!esa )(?<!con )(?<!en )(?<!más )(?<!menos )(?<!mucha )(?<!tanta )(?<!cuánta )(?<!misma )(?<!poca )(?<!alta )(?<!baja )(?<!máxima )(?<!mínima )(?<!nueva )(?<!mayor )(?<!menor )potencia tus?|impulsa tus?|el poder de|a golpe de clic|solución integral|"
     r"experiencia (?:única|inigualable)|vanguardista|potenciad[oa] (?:por|con) ia)\b", re.I)
+# The same words are literal often enough (a war, a museum, running water, a shelf) to be only a warning.
+HYPE_MAYBE = re.compile(r"\b(revolutionary|de vanguardia|de (?:forma|manera) fluida|elevate your (?:\w+ )?(?:store|shop))\b", re.I)
 REASSURE = re.compile(
     r"\b(don['’]?t worry|no worries|rest assured|it['’]?s (?:that|super) (?:easy|simple)|we['’]?ve got you covered|"
     r"sit back|nothing to worry about|"
@@ -107,6 +112,23 @@ SAMPLE_NAME = re.compile(r"\b(acme|john smith|jane smith)\b", re.I)
 CLAIM = re.compile(r"\b\d+(?:[.,]\d+)?x (?:faster|more|better|más)|\b\d+ veces más|\b\d{1,3}(?:[.,]\d{3})+\+|\+\d{1,3}(?:[.,]\d{3})+ "
                    r"(?:clientes|usuarios|empresas)|\b99[.,]9+ ?%|\b(?:trusted|loved) by\b|\bconfían en nosotros\b", re.I)
 
+
+_EN = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?"
+_ES = r"(?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
+# Ways of writing a date. Two of them in one file are reported; a weekday or a year does not count.
+DATES = (("iso", re.compile(r"(?<![\w/-])(?:19|20)\d\d-[01]\d-[0-3]\d(?![\w/-])")),
+         ("numeric", re.compile(r"(?<![\w/.])(?:\d\d/\d\d/\d\d|[0-3]?\d/[0-3]?\d/(?:19|20)\d\d)(?![\w/])")),
+         ("ordinal", re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th) (?:of )?{_EN}\b")),
+         # "May 5 people join?" is a question, not a date.
+         ("month-day", re.compile(rf"\b(?!May \d{{1,2}} [a-z]){_EN}\.? [0-3]?\d(?![\w:])")),
+         ("day-month", re.compile(rf"(?<![\w.,/])[0-3]?\d {_EN}\b")),
+         ("day-month-es", re.compile(rf"(?<![\w.,/])[0-3]?\d (?i:(?:de )?{_ES}\b)")),
+         # Day-month-year with dashes and year.month.day with dots; see REFERENCE for what is left alone.
+         ("dashed", re.compile(r"(?<![\w./-])(?:0[1-9]|[12]\d|3[01])-(?:0[1-9]|1[0-2])-\d\d(?![\w/-]|\.\d)")),
+         ("dotted", re.compile(r"(?<![\w./-])20\d\d\.(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12]\d|3[01])(?![\w/-]|\.\d)")))
+# Words before figures that make them a version or a reference, not a date.
+REFERENCE = re.compile(r"(?:\b(?:ref(?:erencia|erence)?|sku|part|pieza|versi[oó]n|version|build|release|lote|batch|modelo|model|c[oó]digo|code|art)\b|#|n[º°])[\s.:#-]*$", re.I)
+DATE_LANGUAGE = {"ordinal": "en", "month-day": "en", "day-month": "en", "day-month-es": "es"}
 
 NUM = r"-?(?:\d+\.?\d*|\.\d+)"
 
@@ -233,6 +255,8 @@ class File:
         self.found: list[tuple] = []
         self.sizes: list[tuple] = []
         self.motion: list[int] = []
+        self.dates: list[tuple] = []
+        self.primaries: list[tuple] = []
         self.reduced = bool(re.search(r"prefers-reduced-motion|useReducedMotion|motion-reduce:", self.code))
         self.allow_line, self.allow_file, self.off = defaultdict(set), set(), []
         self.directives()
@@ -451,17 +475,22 @@ def scan_text(f: File, code: str):
             f.add("separator", lead, t)
         if re.search(r"[—–]|&mdash;|--", text) and re.search(r"[^\W\d_][\w)%\"”»]*\s+[—–]\s+\S|[^\W\d_]—[^\W\d_]|\w\s*&mdash;\s*\w|[^\W\d_]\s+--\s+[^\W\d_]", text):
             f.add("dash", lead, t)
-        if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t):
+        if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t) and not any(dict(DATES)[s].search(t) for s in ("numeric", "dashed")):
             f.add("numbering", lead, t)
         if " " not in t and not markup:
             continue
-        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM)):
+        for style, pattern in DATES:
             m = pattern.search(text)
-            if m:
+            if m and not (style in ("dashed", "dotted") and REFERENCE.search(text[:m.start()])):
+                f.dates.append((at + m.start(), style, m[0]))
+        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("hype-maybe", HYPE_MAYBE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM)):
+            m = pattern.search(text)
+            if m and not (check == "hype-maybe" and HYPE.search(text)):
                 f.add(check, at + m.start(), t)
         if t.endswith("!") and re.search(r"[^\W_]\s?!+$", t) and (markup or " " in t):
             f.add("exclamation", lead, t)
     if f.ext in SCRIPT | MARKUP:
+        scan_primary(f, code)
         for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b((?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*)>\s*([^<>{}]{1,40}?)\s*</\1>", code):
             if m[3].strip(" .!→>").lower() in LABELS:
                 f.add("button-label", m.start(3), m[3])
@@ -471,6 +500,55 @@ def scan_text(f: File, code: str):
         for m in re.finditer(r"<input\b[^>]*type=\"submit\"[^>]*value=\"([^\"]+)\"", code, re.I):
             if m[1].strip().lower() in LABELS:
                 f.add("button-label", m.start(1), m[1])
+
+
+def scan_primary(f: File, code: str):
+    """Primary buttons, numbered by view. A dialog or a template starts another, as near to "one view" as a file shows."""
+    boundary = r"</?(?:dialog|template|\w*(?:Dialog|Modal|Drawer|Sheet))(?=[\s/>])"
+    if f.ext in SCRIPT:
+        # Each component is a view of its own.
+        boundary += r"|\bfunction\s+[A-Z]\w*|\bconst\s+[A-Z]\w*\s*=\s*(?:\(|async\b|function\b|memo\b|forwardRef\b)"
+    tag = rf"({boundary})|<(?:button|a|input|Button|Link|\w*Button|\w*Boton)\b(?:[^<>{{}}]|=>|\{{(?:[^{{}}]|\{{[^{{}}]*\}})*\}})*>"
+    named = r"(?:(?:btn|button)(?:-|--))?primary"
+    primary = (rf"\b(?:class(?:Name)?=[\"'](?:[^\"']*\s)?{named}(?=[\s\"'])|variant=[\"']primary[\"']"
+               # cn('btn', 'primary') and backticks; a condition inside makes it one button that changes, not a second one.
+               rf"|class(?:Name)?=\{{[^{{}}?&]*[\"'`](?:[^\"'`{{}}?&]*\s)?{named}(?=[\s\"'`]))")
+    view, last = 0, 0
+    for m in re.finditer(tag, code):
+        if m[1]:
+            view += 1
+        elif re.search(primary, m[0]):
+            # The other branch of a ternary is shown instead of the first, never beside it.
+            if not (last and re.search(r"(?:</\w+>|/>)\s*\)?\s*:\s*\(?\s*$", code[last:m.start()])):
+                f.primaries.append((m.start(), view, m[0]))
+            last = m.end()
+
+
+def add_repeats(f: File, honour_ignores: bool):
+    """Checks that compare places in one file, so an exempt place must not count against the rest."""
+    def kept(name, items):
+        return [x for x in items if not honour_ignores or not f.allowed(name, f.line(x[0]))]
+
+    dates = kept("date-format", f.dates)
+    languages = {DATE_LANGUAGE.get(style) for _, style, _ in dates}
+    odd: dict[int, str] = {}
+    # A date in figures belongs to every language of the file.
+    for language in (languages - {None}) or {None}:
+        first: dict[str, tuple] = {}
+        for at, style, written in dates:
+            if DATE_LANGUAGE.get(style) in (language, None):
+                first.setdefault(style, (at, written))
+        if len(first) > 1:
+            (_, other), *rest = sorted(first.values())
+            for at, written in rest:
+                odd.setdefault(at, f"{written}, and also {other}")
+    for at, message in sorted(odd.items()):
+        f.add("date-format", at, message)
+    views = set()
+    for at, view, tag in kept("primary-buttons", f.primaries):
+        if view in views:
+            f.add("primary-buttons", at, tag)
+        views.add(view)
 
 
 def collect(paths):
@@ -581,6 +659,7 @@ def check(paths, max_sizes=7, honour_ignores=True, timeout=10.0):
         f, at = motion[0]
         f.add("reduced-motion", at, f"{len(motion)} animated declarations")
     for f in files:
+        add_repeats(f, honour_ignores)
         for name, line, excerpt in sorted(set(f.found), key=lambda x: (x[1], x[0])):
             if honour_ignores and f.allowed(name, line):
                 continue
@@ -602,7 +681,8 @@ def example(rule: str) -> str:
     for side, body in re.findall(r'data-side="(before|after)"[^>]*>\s*<template[^>]*>(.*?)</template>', m[1], re.S):
         lines = [x for x in body.strip("\n").split("\n")]
         cut = min((len(x) - len(x.lstrip()) for x in lines if x.strip()), default=0)
-        out += ["", side.capitalize(), "\n".join(x[cut:] for x in lines).rstrip()]
+        shown = "\n".join(x[cut:] for x in lines).rstrip()
+        out += ["", side.capitalize(), re.sub(r"(data:image/\w+;base64,)[^\"]+", r"\1…", shown)]
     return "\n".join(out)
 
 

@@ -29,3 +29,6 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 23 | Adverbs, passives, Wh- openings | Remove all | Weak signs alone | Weak signs. Removing them by rule damages meaning and true doubt |
 | 24 | Locked features | Hide what the user cannot use | Show them | Hide what does not apply. Show what can be unlocked, after what already works |
 | 25 | Button text and card text one pixel smaller | Refines the look | Adds sizes | No. It creates near-equal sizes, against Y1 |
+| 26 | A missing picture | A drawn scene or gradient fills the gap nicely | Leave it honest | Neutral gap with an initial, an icon or "No photo". A drawing passes for content and hides that the photo is missing |
+| 27 | Page width | Each page takes the width its content likes | One width | One width, so nothing moves between tabs, but never by squeezing content: a preview, a wide table or an editor uses the full width, and it and a long read are written exceptions |
+| 28 | Colour per category | Helps to tell rows apart | Colour is for meaning | Words tell rows apart. Colour is kept for what needs attention, unless the project has defined category colours that people read |

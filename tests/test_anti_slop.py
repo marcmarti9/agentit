@@ -127,6 +127,64 @@ class DetectorTests(unittest.TestCase):
                     self.assertEqual(expected, {x["check"] for x in json.loads(result.stdout)["findings"]})
                     self.assertEqual(1, result.returncode)
 
+    def test_ai_words_in_both_languages(self) -> None:
+        for text in ("Elevate your repair business", "Ahora potencia tus ventas", "Gestiona y potencia tu negocio", "Una app que potencia tu taller", "Herramientas de vanguardia", "Potencia tus ventas", "Listo. Potencia tu taller", "Eleva tu negocio", "Ideas revolucionarias", "A gamechanger"):
+            with self.subTest(text):
+                self.assertEqual({"hype"}, names("a.html", f"<p>{text}</p>"))
+        for text in ("A revolutionary tool", "Todo de forma fluida", "The Revolutionary War", "Elevate your store shelves",
+                     "Museo de vanguardia", "El agua sale de forma fluida"):
+            with self.subTest(text):
+                self.assertEqual({"hype-maybe"}, names("a.html", f"<p>{text}</p>"))
+        for text in ("Elige qué potencia tu casa necesita", "Con esta potencia tus placas rinden", "Potencia contratada: 4,6 kW", "La potencia de tu motor", "Desbloquea tu cuenta",
+                     "Unlock your account", "Sube la potencia"):
+            with self.subTest(text):
+                self.assertEqual(set(), names("a.html", f"<p>{text}</p>"))
+
+    def test_mixed_date_formats(self) -> None:
+        self.assertEqual([("date-format", 2)], found("a.html", "<td>4 Jan 2027</td>\n<td>05/01/27</td>"))
+        self.assertIn("date-format", names("a.html", "<td>Jan 4, 2027</td><td>2027-01-06</td>"))
+        for label, content in (("one format", "<td>4 ene 2027</td><td>Lun 12 mayo</td><td>7 de enero</td>"),
+                               ("machine values", '<time datetime="2027-01-04">4 Jan</time><input type="date" value="2027-01-04">'),
+                               ("not dates", "<p>You may 3 times. Version 1/2. 5 marcas.</p><p>4 Jan</p>"),
+                               ("not dates either", "<p>4 Jan 2027</p><p>1/2/34 piezas</p><p>May 5 people join?</p>")):
+            with self.subTest(label):
+                self.assertEqual(set(), names("a.html", content))
+        self.assertEqual(set(), names("a.ts", "const d = '2027-01-04'; const l = 'Jan 4';"))
+
+    def test_dates_with_dashes_and_dots(self) -> None:
+        for written in ("11-03-27", "2027.03.12"):
+            with self.subTest(written):
+                self.assertEqual([("date-format", 2)], found("a.html", f"<td>9 Mar 2027</td>\n<td>{written}</td>"))
+        references = ("Version 2027.03.12", "v2027.03.12", "2027.03.12.1", "Ref. 11-03-27", "SKU 10-05-12", "Pieza nº 11-03-27", "#11-03-27")
+        for text in references:
+            with self.subTest(text):
+                self.assertEqual(set(), names("a.html", f"<p>4 Jan 2027</p><p>{text}</p>"))
+
+    def test_dates_are_compared_within_one_language(self) -> None:
+        self.assertEqual(set(), names("a.ts", "const t = {en:'Due Jan 4, 2027', es:'Vence el 4 ene 2027'};"))
+        self.assertIn("date-format", names("a.ts", "const t = {en:'Due Jan 4, 2027', es:'Vence el 4 ene 2027', more:'Due 5 Jan 2027'};"))
+        self.assertIn("date-format", names("a.ts", "const t = {es:'Vence el 4 ene 2027', x:'Alta 05/01/27'};"))
+
+    def test_one_primary_button_at_a_time(self) -> None:
+        save = '<Button variant="primary">Save</Button>'
+        for label, content in (("ternary", f'const A = () => (editing ? {save} : <Button variant="primary">Create</Button>);'),
+                               ("two components", f"function A() {{ return {save}; }}\nfunction B() {{ return {save}; }}"),
+                               ("React dialog", f'<>{save}<Dialog open><Button variant="primary">Delete</Button></Dialog></>')):
+            with self.subTest(label):
+                self.assertNotIn("primary-buttons", names("a.tsx", content))
+        for label, content in (("cn", "<><button className={cn('btn', 'primary')}>A</button><button className={cn('btn', 'primary')}>B</button></>"),
+                               ("backticks", "<><button className={`btn primary`}>A</button><button className={`btn primary`}>B</button></>")):
+            with self.subTest(label):
+                self.assertIn("primary-buttons", names("a.tsx", content))
+
+    def test_more_than_one_primary_button(self) -> None:
+        two = '<button class="btn primary">Save</button>\n<button class="btn btn-primary">Send</button>'
+        self.assertEqual([("primary-buttons", 2)], found("a.html", two))
+        self.assertIn("primary-buttons", names("a.tsx", '<><Button variant="primary">Save</Button><Button variant="primary">Send</Button></>'))
+        apart = '<button class="primary">Save</button><dialog><button class="primary">Delete quote</button></dialog>'
+        self.assertEqual(set(), names("a.html", apart))
+        self.assertEqual(set(), names("a.html", '<button class="primary">Save</button><p class="primary">x</p><button class="not-primary">No</button>'))
+
     def test_a_filler_name_is_only_a_warning(self) -> None:
         self.assertEqual({"sample-name"}, names("a.html", "<p>Acme Corp</p>"))
 
@@ -182,7 +240,7 @@ class SkillTests(unittest.TestCase):
         self.page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
 
     def test_rule_ids_are_unique(self) -> None:
-        self.assertEqual(59, len(self.rules))
+        self.assertEqual(62, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
     def test_references_point_to_real_rules_and_files(self) -> None:
@@ -212,7 +270,7 @@ class SkillTests(unittest.TestCase):
     def test_examples_need_no_network(self) -> None:
         for path in (SKILL / "examples").glob("*.html"):
             text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"https?://|@import|<link|src=", path.name)
+            self.assertNotRegex(text, r"https?://|@import|<link|src=(?![\"']data:)", path.name)
 
     def test_the_skill_passes_its_own_check(self) -> None:
         clean = run("check", str(SKILL / "examples" / "index.html"), "--strict")

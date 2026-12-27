@@ -219,6 +219,7 @@ profiles:
     - motion-graphics-production
     - remotion-video-engineering
     - advertising-video-production
+    - high-end-motion-video
     - frontend-design-direction
     - design-system
     - accessibility
@@ -285,6 +286,7 @@ profiles:
     - delivery-gate
     - canary-watch
     - production-audit
+    - pre-ship-audit
     - github-ops
     purpose: Prepare CI, migrations, security gates, launch and operational readiness.
   research:
@@ -328,6 +330,7 @@ profiles:
     - shipping-and-launch
     - advertising-video-production
     - seo
+    - vibe-coded-seo
     - marketing-campaign
     - lead-intelligence
     - content-engine
@@ -523,6 +526,7 @@ profiles:
     - motion-graphics-production
     - remotion-video-engineering
     - advertising-video-production
+    - high-end-motion-video
     - creative-tool-scout
     - scroll-world
     - brand-identity-design

@@ -193,7 +193,7 @@ A project without a written quality bar can load `constraint-driven-development`
 
 `executive` is a deliberately deep installation/discovery profile for company-level decisions. It exposes JIT expertise for strategy, finance, people, legal, operations, marketing, product, board/governance, chief-of-staff triage and cross-functional executive orchestration.
 
-A finance-only task can load just `executive-finance`. A genuinely cross-functional decision can load `executive-orchestration` plus only the independent specialists whose analysis can change the recommendation. Installing or enabling the profile never activates the whole executive bench, and each new session still starts from the same three-skill core.
+A finance-only task can load just `executive-finance`. A genuinely cross-functional decision goes to the `round-table`, which seats only the independent specialists whose analysis can change the recommendation. Installing or enabling the profile never activates the whole executive bench, and each new session still starts from the same three-skill core.
 
 The executive layer is provider-neutral and materially informed by Sente Labs' OpenExecutive architecture without vendoring its app/runtime or model stack. See [`docs/EXECUTIVE_PROFILE.md`](docs/EXECUTIVE_PROFILE.md).
 
@@ -205,9 +205,9 @@ Security is not a global context tax, but it is part of the development bar when
 - `app-security-gate` is the evidence-driven release gate for substantial application/API work, production-readiness questions, and `RISK_3`/`RISK_4` security changes. It must end `PASS` or `BLOCKED`.
 - Purely presentational edits normally remain in BUILDER and do not pull in a security audit unless they change a real trust boundary.
 
-### Adversarial idea review
+### The Round Table
 
-Non-trivial ideation cannot jump from `idea-refine` to a recommended direction. Serious candidates must pass `adversarial-idea-review` first: attack adoption, incumbents, operations, economics, support, scale, and evidence quality before commitment. The mandate lives in Agentit's owned `using-agent-skills` adapter, outside canonical upstream packages, so refreshes cannot replace it.
+Non-trivial ideation cannot jump from `idea-refine` to a recommended direction. Serious candidates must pass the `round-table` first, where the contrarian seat has to attack adoption, incumbents, operations, economics, support, scale, and evidence quality before commitment. The mandate lives in Agentit's owned `task-router`, outside canonical upstream packages, so refreshes cannot replace it.
 
 ### Design studio
 
@@ -499,9 +499,8 @@ See:
 | `skills/using-agent-skills/` | Agentit-owned JIT navigation and policy adapter (raw upstream source is in `vendor/agent-skills/`) |
 | `skills/UPSTREAM_SOURCES.md` | provenance registry and snapshots for vendored third-party skills |
 | `skills/reference-intelligence/` | curated/live source and provenance workflow |
-| `skills/executive-orchestration/` | cross-functional executive routing, bounded fan-out and single-parent synthesis contract |
+| `skills/round-table/` | The Round Table: the right experts for any decision, independent views, one recommendation and its best objection |
 | `skills/app-security-gate/` | evidence-driven application security release gate |
-| `skills/adversarial-idea-review/` | mandatory red-team for non-trivial ideation |
 | `skills/design-md-workflow/` | optional durable visual-identity contract workflow |
 | `skills/diagram-design/` | vendored diagram package for branded, code-grounded, or project-native visuals |
 | `skills/` | concrete JIT expertise modules, including the `executive-*` specialist skills |

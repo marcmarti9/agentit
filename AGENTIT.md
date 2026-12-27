@@ -106,7 +106,7 @@ Report changes, evidence and limits. No merge, production, destructive, account 
 
 ## Complete core: task-router
 
-Source: `skills/task-router/SKILL.md` · bytes: 4747 · SHA-256: `117ced847587753d1c2293ea7cc698bf57950ebfeac1ff4ba6f6079d3c274b4a`
+Source: `skills/task-router/SKILL.md` · bytes: 4786 · SHA-256: `86f202ec4074b7797829ad38766a94a4a9eae0a5f01b9802826dd3e5c0ed94f3`
 
 <!-- core-body:task-router:start -->
 ---
@@ -148,7 +148,7 @@ Scan the purpose pointers in `using-agentit`, then inspect only matching profile
 
 Use local skills first; `skillfinder-external-scout` only for a genuine gap or explicit ecosystem research, never auto-installing results. Read current sources for changing facts and pass actual content, not unread URLs, to workers. Configured tools and past grants are not current authorization; `mcp-tooling-fit` helps when tool choice itself needs judgement.
 
-Select `adversarial-idea-review` before converging on consequential or materially uncertain proposals, or when requested. A routine fix need not invoke a separate adversarial procedure or worker.
+Select `round-table` for consequential or materially uncertain decisions of any kind, before converging, or when the user asks for the round table ("mesa redonda", council). A routine fix needs no table or separate adversarial worker.
 
 ## Topology
 

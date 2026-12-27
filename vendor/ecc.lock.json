@@ -23441,16 +23441,6 @@
       "description": "Track and report Claude Code token usage, spending, and budgets from the local ECC cost-tracker metrics log. Use when the user asks about costs, spending, usage, tokens, budgets, or cost breakdowns by model, session, or date.",
       "pack": "ecc-agent-systems"
     },
-    "council": {
-      "path": "skills/council/SKILL.md",
-      "description": "Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing.",
-      "pack": "ecc-agent-systems"
-    },
-    "council-multi-model": {
-      "path": "skills/council-multi-model/SKILL.md",
-      "description": "Add one optional external Codex critique after the existing council has produced a decision draft. Use when an ambiguous, high-consequence decision would benefit from a separate model invocation's attempt to break the synthesis. Requires explicit consent before sending the compact draft and disagreement to OpenAI, labels same-provider reviews honestly, and marks the review absent when the adapter is unavailable.",
-      "pack": "ecc-agent-systems"
-    },
     "counterparty-channel-discipline": {
       "path": "skills/counterparty-channel-discipline/SKILL.md",
       "description": "Per-channel strict prompts, mention gating, silent observation, and a communication autonomy policy for agents that sit in shared channels with external counterparties. Use when an agent joins group chats, shared channels, or DMs where outsiders can read every message and you need it to speak only when addressed, never leak internal context, and route risky content to draft-only approval.",
@@ -23540,11 +23530,6 @@
       "path": "skills/design-system/SKILL.md",
       "description": "Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom properties with DESIGN.md rationale and an interactive HTML preview, score the UI across 10 dimensions, and flag AI-slop patterns. Use when starting a design system, auditing visual consistency before a redesign, or reviewing a PR that touches styling.",
       "pack": "ecc-web"
-    },
-    "dev-team": {
-      "path": "skills/dev-team/SKILL.md",
-      "description": "Simulate a collaborative dev team session where multiple role-based personas (PM, Architect, Developer, QA) respond to the same problem together in one session. Use when designing a feature, reviewing a proposal, or onboarding a new initiative and you want multi-role perspective without switching agents manually.",
-      "pack": "ecc-agent-systems"
     },
     "django-celery": {
       "path": "skills/django-celery/SKILL.md",
@@ -24676,8 +24661,8 @@
       "reason": "Agentit already owns availability, explicit selection and full-body JIT. Do not introduce ECC DAILY always-loaded bundles."
     },
     "team-builder": {
-      "canonical": "specialist-agent-routing",
-      "reason": "Keep model-owned, justified specialist selection instead of a second manual team picker with a fixed five-agent cap."
+      "canonical": "round-table",
+      "reason": "The Round Table picks experts by what each one protects; specialist-agent-routing still owns delegated work."
     },
     "conventional-commit-review": {
       "canonical": "git-workflow-and-versioning",
@@ -24686,6 +24671,18 @@
     "docs-governance": {
       "canonical": "documentation-and-adrs",
       "reason": "Keep Agentit documentation ownership and model-owned selection; do not add a second automatic documentation router."
+    },
+    "council": {
+      "canonical": "round-table",
+      "reason": "Its independent voices, anti-anchoring and strongest dissent are merged into the Round Table, which picks seats per decision instead of four fixed roles."
+    },
+    "council-multi-model": {
+      "canonical": "round-table",
+      "reason": "The optional outside voice is a step of the Round Table; the pinned adapter stays available from there."
+    },
+    "dev-team": {
+      "canonical": "round-table",
+      "reason": "PM, architect, developer and QA views are seats of the Round Table, chosen only when they can change the answer."
     }
   },
   "resources": {

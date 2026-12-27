@@ -37,7 +37,7 @@ Scan the purpose pointers in `using-agentit`, then inspect only matching profile
 
 Use local skills first; `skillfinder-external-scout` only for a genuine gap or explicit ecosystem research, never auto-installing results. Read current sources for changing facts and pass actual content, not unread URLs, to workers. Configured tools and past grants are not current authorization; `mcp-tooling-fit` helps when tool choice itself needs judgement.
 
-Select `adversarial-idea-review` before converging on consequential or materially uncertain proposals, or when requested. A routine fix need not invoke a separate adversarial procedure or worker.
+Select `round-table` for consequential or materially uncertain decisions of any kind, before converging, or when the user asks for the round table ("mesa redonda", council). A routine fix needs no table or separate adversarial worker.
 
 ## Topology
 

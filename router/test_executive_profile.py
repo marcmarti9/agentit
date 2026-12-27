@@ -13,7 +13,6 @@ from router.profiles import load_catalog as load_profile_catalog, resolve_profil
 REPOSITORY = Path(__file__).resolve().parents[1]
 
 EXECUTIVE_SKILLS = {
-    "executive-orchestration",
     "executive-strategy",
     "executive-finance",
     "executive-people",
@@ -79,7 +78,7 @@ class ExecutiveProfileTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("## executive", text)
-        self.assertIn("executive-orchestration", text)
+        self.assertIn("round-table", text)
         self.assertIn("profile is deliberately broad", text)
         self.assertIn("does **not** activate", text)
 

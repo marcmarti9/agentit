@@ -64,7 +64,7 @@ The profile exposes these JIT executive skill bodies:
 
 | Skill | Responsibility |
 |---|---|
-| `executive-orchestration` | cross-functional routing, bounded fan-out, conflict resolution and single executive synthesis |
+| `round-table` | cross-functional decisions: seats, independent views, conflict resolution and single synthesis (replaced `executive-orchestration`) |
 | `executive-strategy` | positioning, market choice, moat, strategic options, build/buy/partner and sequencing |
 | `executive-finance` | cash, unit economics, scenarios, capital allocation, pricing economics and ROI |
 | `executive-people` | role design, hiring, compensation, performance, retention and org design |
@@ -98,7 +98,7 @@ The primary AI owns semantic routing. There is no programmatic executive keyword
 
 For a single-domain question, the parent can load one specialist skill and answer directly.
 
-For a genuinely cross-functional decision, `executive-orchestration` may use `specialist-agent-routing` to spawn bounded workers. Workers receive only:
+For a genuinely cross-functional decision, `round-table` may use `specialist-agent-routing` to spawn bounded workers. Workers receive only:
 
 ```text
 role / question

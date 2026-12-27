@@ -268,7 +268,7 @@ Source: [SenteLabsAI/OpenExecutive at `bba990f20dab7559967010e65b65630f1a35c684`
 
 Upstream scope/license: `LICENSE` — Apache-2.0; [unaltered license text](vendor/adaptation-licenses/SenteLabsAI--OpenExecutive/LICENSE). The modified Agentit target material is Apache-2.0; retain the upstream copyright/permission text distributed with it. [Unaltered upstream NOTICE](vendor/adaptation-licenses/SenteLabsAI--OpenExecutive/NOTICE) is distributed alongside the license.
 
-Changed scope: `skills/executive-orchestration/references/quality-playbook.md`, `skills/reference-intelligence/references/research-quality.md`.
+Changed scope: `skills/round-table/references/company-decisions.md`, `skills/reference-intelligence/references/research-quality.md`.
 
 ### coreyhaines31/marketingskills
 
@@ -440,6 +440,7 @@ The independently authored Remotion adapter includes no official Remotion skill 
   are separate; the root Apache-2.0 license does not relicense upstream material.
 - Per-file licenses remain applicable, including
   `vendor/ecc/skills/osint-investigation/LICENSE.txt` (CC-BY-SA-4.0).
+- `skills/round-table` merges and rewords guidance from ECC's `council`, `council-multi-model`, `dev-team` and `team-builder` (MIT). Those bodies stay unchanged in the pinned source and resolve to `round-table` as aliases.
 
 ## October 15 adaptation source review
 

@@ -107,7 +107,7 @@ The agent may proactively surface and prepare work, but execution still follows 
 
 ## Pairing
 
-Use `executive-orchestration` when a queued issue needs cross-functional synthesis. Route deep analysis to the corresponding executive skill only when it can change the decision.
+Use `round-table` when a queued issue needs cross-functional synthesis. Route deep analysis to the corresponding executive skill only when it can change the decision.
 
 ## Failure modes
 

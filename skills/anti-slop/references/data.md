@@ -1,6 +1,6 @@
 # Data
 
-Detail for D1 to D4, T12 and Y5.
+Detail for D1 to D5, T12 and Y5.
 
 ## Figures
 
@@ -16,6 +16,17 @@ A figure is a label, a number with its unit, and a comparison with its period: "
 - A percentage of three things is not a percentage: write "2 of 3".
 - An estimate is called an estimate.
 - Say when it was updated if it can be old.
+
+## One format (D5)
+
+Decide once, format in one function and use it everywhere: lists, detail, totals, exports and messages.
+
+| | English | Spanish |
+| --- | --- | --- |
+| Date | 4 Jan 2027, or Jan 4, 2027: whichever the product already uses | 4 ene 2027 |
+| Money | €1,250.00 | 1.250,00 € |
+
+Not in one column: "Jan 4", "05/01/27", "2027-01-06" and "Friday"; nor "€1,250.00", "980 EUR" and "€1.4k". A short form such as "1.4k" is for a chart axis, not beside exact amounts. A relative date ("today") is fine when the whole column follows the same rule for it. Machine formats (ISO) stay in code and files.
 
 ## Tables
 

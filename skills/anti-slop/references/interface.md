@@ -1,6 +1,6 @@
 # Interface
 
-Detail for S1, S3, S6, S7, S10, B1 to B9, P3 and P4.
+Detail for S1, S3, S6, S7, S10, S11, B1 to B9, P3 and P4.
 
 ## Delete first
 
@@ -31,6 +31,8 @@ Hand it over with the work. A cleaner screen that lost a function is a regressio
 
 Order of tools to separate things: space, alignment, a hairline, a tone step, a box. Use the first one that works. A box inside a box always has a simpler answer: remove the outer one, or turn the inner ones into rows with a hairline between them.
 
+A value on its line does not need a box either: a group with a box per value, inside a box, becomes a heading and rows.
+
 Alerts: an icon, one sentence with what happened, one action. A plain surface or a pale full background with dark text of the same hue. No stripe on the side.
 
 Do not put a border under a wide soft shadow. Shadows are for things that float: menus, dialogs, dragged items.
@@ -45,6 +47,8 @@ A pulsing dot claims "this is happening now". It needs a connection or a running
 
 - The row opens the main thing. One link covers it, so it can be opened in a new tab and reached with Tab once.
 - The cue is always visible, such as a chevron. A pointer cursor is not a cue on a phone.
+- The row highlights under the pointer, with keyboard focus and while pressed. Put the hover style inside `@media (hover: hover)`, or it stays stuck after a tap.
+- A total or a fact that opens nothing has no chevron and no highlight.
 - Checkbox, switch and menu sit above that link and keep their own click.
 - A disabled control has no hover style, says why it is disabled and does not let the click fall through to the row.
 
@@ -66,6 +70,14 @@ A disabled button lets the click pass in some browsers. Keep it in the layer abo
 | A figure people can open | The row or tile that holds it, never the number underlined |
 
 A quiet button is enough: a border, the size of the other buttons, no accent. If a card ends in a line of underlined text, that line is a button or the card itself opens.
+
+## One primary button (B2)
+
+Count every filled button in the view, the header's too. Keep the one for the usual next step and draw the rest quieter.
+
+## Pictures that are missing (S11)
+
+A list of products, people or places shows their photos. Without one, use a neutral surface of the same size with the initial, the icon of the type or "No photo". A drawn landscape or a gradient looks like a picture and says nothing, and nobody notices that the photo is missing.
 
 ## Dialogs
 

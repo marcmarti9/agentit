@@ -2,7 +2,7 @@
 
 Date: 2026-12-25. Skill: `skills/anti-slop`. One row for each rule, or tight group of rules, in each source. The ids are those of `SKILL.md`; file names are in its `references/`; "decision N" is a row of `references/decisions.md`.
 
-- 14 sources, 302 rows. 289 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
+- 14 sources, 301 rows. 288 are in the skill, either kept or settled in the decisions table. 13 are left out with the reason.
 - They become 59 rules. 25 contradictions are resolved.
 - Rules written for this skill, with no direct source: D4, M2.
 - `unslop` and `stop-slop` are retired in the same change, by decision of the owner. What they had and this skill does not is marked below.
@@ -41,6 +41,22 @@ Ten rules shown on screen. Ideas only.
 | Do not invent numbers | T7 |  |
 | Reuse components | B5 |  |
 
+### Video part 3
+
+Added 2026-12-27, after the figures above. Ideas only; the skill then has 62 rules.
+
+| Source rule | Where it is | Note |
+| --- | --- | --- |
+| Do not draw your photos | S11 | New |
+| Dates and numbers one way | D5 | New |
+| Colour only for meaning | S4, S6 | Sharpened |
+| Highlight rows on hover | B1 | Sharpened |
+| One primary button | B2 | Sharpened |
+| Delete AI words | T3, text.md | Sharpened |
+| Fewer borders | S3 | Sharpened |
+| Same width on every page | L9 | New |
+| Align exactly | L3 | Sharpened |
+
 ### deslop-ui (gwevans/skills)
 
 No licence, so ideas only.
@@ -60,7 +76,7 @@ No licence, so ideas only.
 | No left border | S1 |  |
 | Badges for exceptions | S6 |  |
 | Colour for meaning | S4 |  |
-| No glow, gradient, pulse or sparkle | S2, S5, S7 |  |
+| No glow, gradient or pulse | S2, S5, S7 |  |
 | Hide what does not apply; keep the upsell visible | B7 |  |
 | Useful empty state | T11, B6 |  |
 | Related things together, control next to its effect | L2 |  |
@@ -103,7 +119,6 @@ CC BY 4.0. Signs, passes, tokens and visuals.
 | Italics for emphasis | Y3 |  |
 | Emoji as icons or in pills | S5 |  |
 | Icons of many sizes, nudged icons | S5, L3 |  |
-| Sparkle for AI | S5 |  |
 | Arbitrary spacing values | L2, layout.md |  |
 | Rows of different height, uneven padding | L3 |  |
 | Groups closer to neighbours than to their items | L2 |  |

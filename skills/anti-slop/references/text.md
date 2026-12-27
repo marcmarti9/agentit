@@ -17,6 +17,22 @@ Write as if you were standing next to the person and they asked what the button 
 | Are you sure? | Delete the quote for Dana's bike? It cannot be recovered. |
 | +12% | 12 more than last week |
 
+### Words to delete (T3)
+
+They fit any product, so they say nothing about this one. Delete the word; if the sentence is then empty, say what the thing does.
+
+| English | Spanish |
+| --- | --- |
+| seamless, seamlessly | de forma fluida, de manera fluida |
+| effortless, effortlessly | sin esfuerzo |
+| supercharge, unleash, empower | potencia tu, impulsa tu |
+| elevate your, take it to the next level | eleva tu, lleva al siguiente nivel |
+| unlock your potential | desbloquea tu potencial |
+| cutting-edge, next-generation | de vanguardia, de última generación |
+| game-changing, revolutionary | revolucionario |
+
+The literal use stays: electrical power ("potencia contratada"), unlocking an account or a door, raising a ramp.
+
 Rules of thumb:
 
 - Labels name the field and stop. Help appears only where people fail, in one line. Longer help goes behind a (?) that opens on click and on focus.

@@ -13,7 +13,7 @@ Slop is what appears when nobody decided. A decoration, a sentence or an animati
 When two sources disagree, the higher one wins:
 
 1. What the user has asked for or already decided.
-2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. If a project reserves a gradient or a sparkle for one meaning, keep it for that meaning and nowhere else.
+2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. If a project reserves a gradient or a colour for one meaning, keep it for that meaning and nowhere else.
 3. The rules below.
 4. Your taste.
 
@@ -48,7 +48,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 
 - **T1 Delete text nobody acts on.** Help under every field, sentences that describe the screen, and sentences that only reassure. One line of help at most; anything longer goes behind a (?).
 - **T2 Say each fact once per screen.** A title, a badge and a sentence that say the same thing are one title.
-- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, internal names or jargon.
+- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names or jargon.
 - **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
 - **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline.
 - **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
@@ -63,14 +63,15 @@ For a large redesign, sketch three options that differ in structure, not colour,
 
 - **S1 No coloured side borders** on cards, alerts, rows or callouts.
 - **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces.
-- **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A border or a shadow, not both.
-- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. Do not default to violet, to cream with terracotta, or to black with neon.
-- **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. No sparkle for "AI" unless the project defines it so. Real logos for real brands.
-- **S6 Badges are for exceptions.** If every row has one, none of them is news.
+- **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A value never gets its own box inside a group. A border or a shadow, not both.
+- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. Do not default to violet, to cream with terracotta, or to black with neon.
+- **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. Real logos for real brands.
+- **S6 Badges are for exceptions.** If every row has one, none of them is news; the normal value is plain text.
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
+- **S11 Do not draw a photo.** No invented suns, hills or gradients where a product, person or place goes: a real photo, or a neutral gap with an initial, the type's icon or "No photo". Drawings and diagrams that explain something are fine.
 
 ### Type
 
@@ -78,24 +79,25 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **Y2 Hierarchy from size and position,** then colour. Two weights. No 800 or 900 headings.
 - **Y3 No italics for emphasis** and no single word in another style.
 - **Y4 Two families at most.** Monospace only for code, ids and keys.
-- **Y5 Numbers line up.** Tabular figures, right-aligned in columns, one format.
+- **Y5 Numbers line up.** Tabular figures, right-aligned in columns.
 - **Y6 Headings fit in two lines, text in 45 to 75 characters.** Nothing readable under 12px.
 
 ### Layout
 
 - **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
 - **L2 Distance shows belonging.** A control sits next to what it changes. Spacing comes from one scale.
-- **L3 Same things, same size, same line.** One alignment per section.
+- **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye.
 - **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
 - **L7 One part only this product could have,** made from its real content. Taking things away is not enough.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
+- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. A long read or a full-screen editor may differ, with the exception written down.
 
 ### Behaviour
 
-- **B1 The whole row is the target,** with a visible cue such as a chevron. Other controls in the row keep their own clicks, and a disabled one neither reacts nor opens the row.
-- **B2 One primary button per view.**
+- **B1 The whole row is the target,** with a visible cue such as a chevron, and it highlights on hover and focus, and on touch while pressed. A row that cannot be pressed does not. Other controls in the row keep their own clicks, and a disabled one neither reacts nor opens the row.
+- **B2 One primary button per view,** counting the one in the header.
 - **B3 Never a dialog over a dialog.** Prefer doing it in place. Confirm only what cannot be undone; offer Undo for the rest.
 - **B4 One loading state per area,** shaped like the final layout. No chain of skeletons.
 - **B5 Reuse the component that exists.** One kind of switch, one kind of menu, one button family.
@@ -119,6 +121,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
 - **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, straight lines, isolated points shown.
 - **D4 Totals add up. Zero, missing and "not yet" look different.**
+- **D5 Dates, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product.
 
 ### Process
 
@@ -150,11 +153,11 @@ Answer yes or no from the rendered result. One no means it is not finished.
 1. Do the user's decisions and the project's rules still hold?
 2. Can someone new say in five seconds what this screen is for and what to do?
 3. Does every sentence, number, badge, icon and box survive the question "what goes wrong if I delete it"?
-4. Is every fact true, and does every total add up?
+4. Is every fact true, does every total add up, are dates, numbers and money written one way, and is every photo a real one or an honest gap?
 5. Do the buttons say exactly what will happen?
 6. Is there one primary action and one accent, used with meaning?
 7. Is it free of side borders, gradients, glows, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
-8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language?
+8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges aligned and pages the same width from tab to tab?
 9. Does nothing jump while loading, selecting or failing?
 10. Do loading, empty, error and disabled states exist, and did you see them?
 11. Can it be used with only a keyboard, and with only a thumb?

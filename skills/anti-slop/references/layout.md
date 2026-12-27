@@ -1,6 +1,6 @@
 # Layout
 
-Detail for L1 to L8.
+Detail for L1 to L9.
 
 ## App screens
 
@@ -13,6 +13,13 @@ People come back to these every day. Familiar beats original.
 5. Use the width. A table that cuts names while half the screen is empty has the wrong layout.
 
 Neighbours align: titles on one line, columns on one line, actions on one side. Put the padding on the container, not on each child. Equal items have equal size; different items do not have to be forced into equal cards.
+
+## Width and edges
+
+- One container sets the width for every page of the product. Tabs and sections do not set their own.
+- Check by switching tabs and comparing the left and right edges of the content, in pixels. Reserve the scrollbar (`scrollbar-gutter: stable`) so a long page does not shift it.
+- A long read or a full-screen editor may use another width. Write the exception next to the code.
+- In a form, fields share the left edge, width, height and the gap between them, and the button starts on the same edge. Measure with `getBoundingClientRect`; a few pixels are seen but not located by eye.
 
 ## Pages that explain or sell
 

@@ -52,6 +52,8 @@ CHECKS = {
     "exclamation": ("T8", WARN, "Exclamation mark. End the sentence plainly."),
     "reassurance": ("T1", ERROR, "Text that only reassures. Delete it, or state the fact."),
     "dash": ("T10", WARN, "Dash used as a connector. Use a full stop, comma or colon."),
+    "date-format": ("D5", WARN, "Another date format in the same file. Write every date one way."),
+    "primary-buttons": ("B2", WARN, "More than one primary button. Keep one per view, the header included."),
     "italic": ("Y3", WARN, "Italics for emphasis. Use weight, size or position."),
     "font-sizes": ("Y1", WARN, "Too many font sizes."),
     "transition-all": ("M3", ERROR, "Animates every property. Name them."),
@@ -89,11 +91,11 @@ LABELS = {"submit", "ok", "okay", "yes", "click here", "learn more", "read more"
 MORE = re.compile(r"^(?:ver|mostrar|see|show|view)\b", re.I)
 DOCUMENT = re.compile(r"condici|privaci|pol[ií]tica|legal|cookies|t[ée]rmin|terms|privacy|policy|ayuda|help|docs|documenta|gu[ií]a|guide|licen", re.I)
 HYPE = re.compile(
-    r"\b(supercharge\w*|unleash\w*|unlock (?:the|your) (?:\w+ )?(?:power|potential|growth|magic|future|value)|seamless(?:ly)?|effortless(?:ly)?|game[- ]chang\w+|revolutioni[sz]\w+|"
-    r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content)|"
+    r"\b(supercharge\w*|unleash\w*|unlock (?:the|your) (?:\w+ )?(?:power|potential|growth|magic|future|value)|seamless(?:ly)?|effortless(?:ly)?|game[- ]?chang\w+|revolutioni[sz]\w+|revolutionary|"
+    r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content|payroll|sales|store|shop|marketing)|"
     r"take \w+(?: \w+)? to the next level|the power of|ai[- ]powered|"
-    r"revolucion(?:a|ario|aria)|sin esfuerzo|sin complicaciones|al siguiente nivel|desbloquea (?:\w+ ){0,3}(?:potencial|poder|crecimiento)|todo en uno|todo-en-uno|"
-    r"de última generación|potencia tu|impulsa tu|el poder de|a golpe de clic|solución integral|"
+    r"revolucion(?:a|arios?|arias?)|sin esfuerzo|de vanguardia|de (?:forma|manera) fluida|eleva tu (?:negocio|marca|taller|tienda|empresa|productividad|experiencia)|sin complicaciones|al siguiente nivel|desbloquea (?:\w+ ){0,3}(?:potencial|poder|crecimiento|posibilidades)|todo en uno|todo-en-uno|"
+    r"de última generación|(?<!la )(?<!de )(?<!su )potencia tus?|impulsa tus?|el poder de|a golpe de clic|solución integral|"
     r"experiencia (?:única|inigualable)|vanguardista|potenciad[oa] (?:por|con) ia)\b", re.I)
 REASSURE = re.compile(
     r"\b(don['’]?t worry|no worries|rest assured|it['’]?s (?:that|super) (?:easy|simple)|we['’]?ve got you covered|"
@@ -107,6 +109,15 @@ SAMPLE_NAME = re.compile(r"\b(acme|john smith|jane smith)\b", re.I)
 CLAIM = re.compile(r"\b\d+(?:[.,]\d+)?x (?:faster|more|better|más)|\b\d+ veces más|\b\d{1,3}(?:[.,]\d{3})+\+|\+\d{1,3}(?:[.,]\d{3})+ "
                    r"(?:clientes|usuarios|empresas)|\b99[.,]9+ ?%|\b(?:trusted|loved) by\b|\bconfían en nosotros\b", re.I)
 
+
+_EN = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?"
+_ES = r"(?:ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
+# Ways of writing a date. Two of them in one file are reported; a weekday or a year does not count.
+DATES = (("iso", re.compile(r"(?<![\w/-])(?:19|20)\d\d-[01]\d-[0-3]\d(?![\w/-])")),
+         ("numeric", re.compile(r"(?<![\w/.])[0-3]?\d/[0-3]?\d/(?:\d\d){1,2}(?![\w/])")),
+         ("ordinal", re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th) (?:of )?{_EN}\b")),
+         ("month-day", re.compile(rf"\b{_EN}\.? [0-3]?\d(?![\w:])")),
+         ("day-month", re.compile(rf"(?<![\w.,/])[0-3]?\d (?:{_EN}\b|(?i:(?:de )?{_ES}\b))")))
 
 NUM = r"-?(?:\d+\.?\d*|\.\d+)"
 
@@ -233,6 +244,8 @@ class File:
         self.found: list[tuple] = []
         self.sizes: list[tuple] = []
         self.motion: list[int] = []
+        self.dates: list[tuple] = []
+        self.primaries: list[tuple] = []
         self.reduced = bool(re.search(r"prefers-reduced-motion|useReducedMotion|motion-reduce:", self.code))
         self.allow_line, self.allow_file, self.off = defaultdict(set), set(), []
         self.directives()
@@ -451,10 +464,14 @@ def scan_text(f: File, code: str):
             f.add("separator", lead, t)
         if re.search(r"[—–]|&mdash;|--", text) and re.search(r"[^\W\d_][\w)%\"”»]*\s+[—–]\s+\S|[^\W\d_]—[^\W\d_]|\w\s*&mdash;\s*\w|[^\W\d_]\s+--\s+[^\W\d_]", text):
             f.add("dash", lead, t)
-        if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t):
+        if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t) and not DATES[1][1].search(t):
             f.add("numbering", lead, t)
         if " " not in t and not markup:
             continue
+        for style, pattern in DATES:
+            m = pattern.search(text)
+            if m:
+                f.dates.append((at + m.start(), style, m[0]))
         for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM)):
             m = pattern.search(text)
             if m:
@@ -462,6 +479,7 @@ def scan_text(f: File, code: str):
         if t.endswith("!") and re.search(r"[^\W_]\s?!+$", t) and (markup or " " in t):
             f.add("exclamation", lead, t)
     if f.ext in SCRIPT | MARKUP:
+        scan_primary(f, code)
         for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b((?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*)>\s*([^<>{}]{1,40}?)\s*</\1>", code):
             if m[3].strip(" .!→>").lower() in LABELS:
                 f.add("button-label", m.start(3), m[3])
@@ -471,6 +489,37 @@ def scan_text(f: File, code: str):
         for m in re.finditer(r"<input\b[^>]*type=\"submit\"[^>]*value=\"([^\"]+)\"", code, re.I):
             if m[1].strip().lower() in LABELS:
                 f.add("button-label", m.start(1), m[1])
+
+
+def scan_primary(f: File, code: str):
+    """Primary buttons, numbered by view. A dialog or a template starts another, as near to "one view" as a file shows."""
+    tag = r"<(/?(?:dialog|template))\b|<(?:button|a|input|Button|Link|\w*Button|\w*Boton)\b(?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*>"
+    primary = r"\b(?:class(?:Name)?=[\"'](?:[^\"']*\s)?(?:(?:btn|button)(?:-|--))?primary(?=[\s\"'])|variant=[\"']primary[\"'])"
+    view = 0
+    for m in re.finditer(tag, code):
+        if m[1]:
+            view += 1
+        elif re.search(primary, m[0]):
+            f.primaries.append((m.start(), view, m[0]))
+
+
+def add_repeats(f: File, honour_ignores: bool):
+    """Checks that compare places in one file, so an exempt place must not count against the rest."""
+    def kept(name, items):
+        return [x for x in items if not honour_ignores or not f.allowed(name, f.line(x[0]))]
+
+    first: dict[str, tuple] = {}
+    for at, style, written in kept("date-format", f.dates):
+        first.setdefault(style, (at, written))
+    if len(first) > 1:
+        (_, other), *rest = sorted(first.values())
+        for at, written in rest:
+            f.add("date-format", at, f"{written}, and also {other}")
+    views = set()
+    for at, view, tag in kept("primary-buttons", f.primaries):
+        if view in views:
+            f.add("primary-buttons", at, tag)
+        views.add(view)
 
 
 def collect(paths):
@@ -581,6 +630,7 @@ def check(paths, max_sizes=7, honour_ignores=True, timeout=10.0):
         f, at = motion[0]
         f.add("reduced-motion", at, f"{len(motion)} animated declarations")
     for f in files:
+        add_repeats(f, honour_ignores)
         for name, line, excerpt in sorted(set(f.found), key=lambda x: (x[1], x[0])):
             if honour_ignores and f.allowed(name, line):
                 continue
@@ -602,7 +652,8 @@ def example(rule: str) -> str:
     for side, body in re.findall(r'data-side="(before|after)"[^>]*>\s*<template[^>]*>(.*?)</template>', m[1], re.S):
         lines = [x for x in body.strip("\n").split("\n")]
         cut = min((len(x) - len(x.lstrip()) for x in lines if x.strip()), default=0)
-        out += ["", side.capitalize(), "\n".join(x[cut:] for x in lines).rstrip()]
+        shown = "\n".join(x[cut:] for x in lines).rstrip()
+        out += ["", side.capitalize(), re.sub(r"(data:image/\w+;base64,)[^\"]+", r"\1…", shown)]
     return "\n".join(out)
 
 

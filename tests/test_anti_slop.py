@@ -127,6 +127,34 @@ class DetectorTests(unittest.TestCase):
                     self.assertEqual(expected, {x["check"] for x in json.loads(result.stdout)["findings"]})
                     self.assertEqual(1, result.returncode)
 
+    def test_ai_words_in_both_languages(self) -> None:
+        for text in ("A revolutionary tool", "Elevate your payroll", "Herramientas de vanguardia", "Todo de forma fluida",
+                     "Potencia tus ventas", "Eleva tu negocio", "Ideas revolucionarias", "A gamechanger"):
+            with self.subTest(text):
+                self.assertEqual({"hype"}, names("a.html", f"<p>{text}</p>"))
+        for text in ("Potencia contratada: 4,6 kW", "La potencia de tu motor", "Desbloquea tu cuenta",
+                     "Unlock your account", "Sube la potencia"):
+            with self.subTest(text):
+                self.assertEqual(set(), names("a.html", f"<p>{text}</p>"))
+
+    def test_mixed_date_formats(self) -> None:
+        self.assertEqual([("date-format", 2)], found("a.html", "<td>4 Jan 2027</td>\n<td>05/01/27</td>"))
+        self.assertIn("date-format", names("a.html", "<td>Jan 4, 2027</td><td>2027-01-06</td>"))
+        for label, content in (("one format", "<td>4 ene 2027</td><td>Lun 12 mayo</td><td>7 de enero</td>"),
+                               ("machine values", '<time datetime="2027-01-04">4 Jan</time><input type="date" value="2027-01-04">'),
+                               ("not dates", "<p>You may 3 times. Version 1/2. 5 marcas.</p><p>4 Jan</p>")):
+            with self.subTest(label):
+                self.assertEqual(set(), names("a.html", content))
+        self.assertEqual(set(), names("a.ts", "const d = '2027-01-04'; const l = 'Jan 4';"))
+
+    def test_more_than_one_primary_button(self) -> None:
+        two = '<button class="btn primary">Save</button>\n<button class="btn btn-primary">Send</button>'
+        self.assertEqual([("primary-buttons", 2)], found("a.html", two))
+        self.assertIn("primary-buttons", names("a.tsx", '<><Button variant="primary">Save</Button><Button variant="primary">Send</Button></>'))
+        apart = '<button class="primary">Save</button><dialog><button class="primary">Delete quote</button></dialog>'
+        self.assertEqual(set(), names("a.html", apart))
+        self.assertEqual(set(), names("a.html", '<button class="primary">Save</button><p class="primary">x</p><button class="not-primary">No</button>'))
+
     def test_a_filler_name_is_only_a_warning(self) -> None:
         self.assertEqual({"sample-name"}, names("a.html", "<p>Acme Corp</p>"))
 
@@ -182,7 +210,7 @@ class SkillTests(unittest.TestCase):
         self.page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
 
     def test_rule_ids_are_unique(self) -> None:
-        self.assertEqual(59, len(self.rules))
+        self.assertEqual(62, len(self.rules))
         self.assertEqual(len(self.rules), len(set(self.rules)))
 
     def test_references_point_to_real_rules_and_files(self) -> None:
@@ -212,7 +240,7 @@ class SkillTests(unittest.TestCase):
     def test_examples_need_no_network(self) -> None:
         for path in (SKILL / "examples").glob("*.html"):
             text = path.read_text(encoding="utf-8")
-            self.assertNotRegex(text, r"https?://|@import|<link|src=", path.name)
+            self.assertNotRegex(text, r"https?://|@import|<link|src=(?![\"']data:)", path.name)
 
     def test_the_skill_passes_its_own_check(self) -> None:
         clean = run("check", str(SKILL / "examples" / "index.html"), "--strict")

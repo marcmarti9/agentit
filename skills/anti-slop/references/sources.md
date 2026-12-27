@@ -14,7 +14,8 @@ This skill is a synthesis written for Agentit, Apache-2.0. It is adapted from th
 | [appllama-app-design-skill](https://github.com/Appllama/appllama-skills) | Appllama | MIT | Native apps, how often motion is seen |
 | [diagram-design](https://github.com/cathrynlavery/diagram-design) | Cathryn Lavery | MIT | Diagrams |
 | [deslop-ui](https://github.com/gwevans/skills) | gwevans | No licence published | Ideas only, in our own words |
-| Two short videos, "How to unslop your UI", parts 1 and 2 | `@gkurttech` | Not licensed | Ideas only. No frame, card or text is reproduced |
+| Three short videos, "How to unslop your UI", parts 1 to 3 | `@gkurttech` | Not licensed | Ideas only. No frame, card or text is reproduced |
+| Product pictures in `examples/index.html` | Generated for Cerquit, a product of the owner | Their own | Sample data for S11, reduced to 160 px |
 | Decisions taken with the owner in real products | Agentit | - | Ledger, motion that depicts the action, no reassurance, whole rows |
 
 Pinned revisions are in `skills/ADAPTATION_SOURCES.json`. Keep this file in copies of the skill.

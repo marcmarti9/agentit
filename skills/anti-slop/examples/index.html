@@ -65,7 +65,7 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">31 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <p class="intro">38 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
     <nav class="groups" aria-label="Sections"><a href="#text">Text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
     <h2 id="text">Text</h2>
     <section class="pair" id="T1" data-rule="T1">
@@ -105,17 +105,17 @@
     </section>
     <section class="pair" id="T3" data-rule="T3">
       <header><h3>Write literally</h3><code>T3</code>
-        <p>The words describe the screen, so they could not sit on another product.</p></header>
+        <p>Delete the words that could sit on any product. What is left says what you can do here.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <div class="card">
-              <h4>Your workshop, finally effortless</h4>
-              <p class="muted">Unlock the power of seamless
-                repairs, all in one place.</p>
-              <button class="btn primary">Let's go!</button>
+              <h4>Supercharge your workshop</h4>
+              <p class="muted">Seamlessly book repairs and elevate your
+                workflow with cutting-edge, effortless tools.</p>
+              <button class="btn primary">Unlock the magic</button>
             </div>
           </template></div>
         </div>
@@ -365,7 +365,7 @@
     </section>
     <section class="pair" id="T3-ES" data-rule="T3-ES">
       <header><h3>The same in Spanish</h3><code>T3</code>
-        <p>Sin eslóganes, sin mayúsculas en cada palabra y con un botón que dice qué hace.</p></header>
+        <p>Sin palabras de relleno ni mayúsculas en cada palabra, y con un botón que dice qué hace.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
@@ -373,8 +373,9 @@
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <div class="card" lang="es">
               <h4>¡Bienvenido De Nuevo, Marta!</h4>
-              <p class="muted">Gestiona tus reparaciones sin esfuerzo y lleva
-                tu taller al siguiente nivel. No te preocupes por nada.</p>
+              <p class="muted">Potencia tu taller con herramientas de vanguardia.
+                Desbloquea todo su potencial de forma fluida, sin esfuerzo,
+                y llévalo al siguiente nivel. No te preocupes por nada.</p>
               <button class="btn primary">Aceptar</button>
             </div>
           </template></div>
@@ -441,7 +442,7 @@
                 border-radius: 16px; padding: 20px; }
               .plan .btn { background: #fff; color: #5b21b6; }
             </style>
-            <div class="plan"><h4>Yearly service ✨</h4>
+            <div class="plan"><h4>Yearly service</h4>
               <p>85.00 per bike</p><button class="btn">Get started</button></div>
           </template></div>
         </div>
@@ -459,20 +460,26 @@
       </div>
     </section>
     <section class="pair" id="S3" data-rule="S3">
-      <header><h3>No box inside a box</h3><code>S3</code>
-        <p>Space and one hairline separate the same content.</p></header>
+      <header><h3>Fewer borders</h3><code>S3</code>
+        <p>A value does not need its own box. Headings, space and hairlines group the same facts.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.in { border: 1px solid #dfe3e2; border-radius: 8px;
-              padding: 12px; margin-top: 8px; }</style>
+            <style>
+              .in { border: 1px solid #c3cac8; border-radius: 8px; padding: 8px; margin-top: 8px; }
+              .in span.v { border: 1px solid #c3cac8; border-radius: 6px; padding: 0 8px; }
+              .in.line { display: flex; justify-content: space-between; gap: 8px; }
+            </style>
             <div class="card">
-              <h4>Order 318</h4>
-              <div class="in"><b>Parts</b>
-                <div class="in">Chain, 24.00</div>
-                <div class="in">Cable, 6.50</div></div>
+              <div class="in"><b>Plan</b>
+                <div class="in line">Service <span class="v">Yearly</span></div>
+                <div class="in line">Price <span class="v">€85.00</span></div>
+                <div class="in line">Renews <span class="v">1 Mar 2027</span></div></div>
+              <div class="in"><b>Last visit</b>
+                <div class="in line">Paid <span class="v">€48.00</span></div>
+                <div class="in line">Date <span class="v">4 Jan 2027</span></div></div>
             </div>
           </template></div>
         </div>
@@ -481,9 +488,61 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <div class="card list">
-              <h4>Parts for order 318</h4>
-              <div class="row"><span>Chain</span><span class="num">24.00</span></div>
-              <div class="row"><span>Cable</span><span class="num">6.50</span></div>
+              <h4>Plan</h4>
+              <div class="row"><span class="muted">Service</span><span>Yearly</span></div>
+              <div class="row"><span class="muted">Price</span><span class="num">€85.00</span></div>
+              <div class="row"><span class="muted">Renews</span><span class="num">1 Mar 2027</span></div>
+              <h4>Last visit</h4>
+              <div class="row"><span class="muted">Paid</span><span class="num">€48.00</span></div>
+              <div class="row"><span class="muted">Date</span><span class="num">4 Jan 2027</span></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="S4" data-rule="S4">
+      <header><h3>Colour only when it means something</h3><code>S4</code>
+        <p>Five colours compete and the urgent one gets lost. With one, it is the only thing you see.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; }
+              small { display: block; }
+              .t { font-size: 12px; padding: 2px 8px; border-radius: 99px; }
+            </style>
+            <div class="card list">
+              <div class="row"><span class="ic" style="background:#7c3aed;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>City bike<small style="color:#1d4ed8">Dana</small></div><span class="t" style="background:#ecfccb;color:#3f6212">Ready Friday</span></div>
+              <div class="row"><span class="ic" style="background:#0f766e;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>Cargo bike<small style="color:#be185d">Omar</small></div><span class="t" style="background:#fee2e2;color:#991b1b">Due today</span></div>
+              <div class="row"><span class="ic" style="background:#c2410c;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>Road bike<small style="color:#4d7c0f">Ivo</small></div><span class="t" style="background:#f3e8ff;color:#6b21a8">Due 21 May</span></div>
+              <div class="row"><span class="ic" style="background:#1d4ed8;color:#fff"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>Kids bike<small style="color:#a16207">June</small></div><span class="t" style="background:#ccfbf1;color:#115e59">Ready Monday</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              .ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--hover); }
+              small { display: block; }
+              .t { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; }
+            </style>
+            <div class="card list">
+              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>City bike<small>Dana</small></div><span class="muted">Ready Friday</span></div>
+              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>Cargo bike<small>Omar</small></div><span class="t">Due today</span></div>
+              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>Road bike<small>Ivo</small></div><span class="muted">Due 21 May</span></div>
+              <div class="row"><span class="ic"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5 8 8M7.4 5a3.2 3.2 0 0 1 4.3-2.4L9.8 4.5l1.7 1.7 1.9-1.9A3.2 3.2 0 0 1 9 8.6"/></svg></span>
+                <div>Kids bike<small>June</small></div><span class="muted">Ready Monday</span></div>
             </div>
           </template></div>
         </div>
@@ -519,7 +578,7 @@
     </section>
     <section class="pair" id="S6" data-rule="S6">
       <header><h3>Badges are for exceptions</h3><code>S6</code>
-        <p>Four badges hide the late one. One badge finds it.</p></header>
+        <p>The normal state is a plain date. The badge is kept for the one that needs a call.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
@@ -527,10 +586,11 @@
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>.b { font-size: 12px; padding: 2px 8px; border-radius: 99px;
               background: #dcfce7; color: #166534; }
+              .b.s { background: #dbeafe; color: #1e40af; }
               .b.l { background: #fee2e2; color: #991b1b; }</style>
             <div class="card list">
               <div class="row"><span>Dana Whitlock</span><span class="b">On time</span></div>
-              <div class="row"><span>Omar Reyes</span><span class="b">On time</span></div>
+              <div class="row"><span>Omar Reyes</span><span class="b s">Scheduled</span></div>
               <div class="row"><span>Ivo Marsh</span><span class="b l">Late</span></div>
               <div class="row"><span>June Abara</span><span class="b">On time</span></div>
             </div>
@@ -540,13 +600,13 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>.b { font-size: 12px; padding: 2px 8px; border-radius: 99px;
+            <style>.b { font-size: 12px; padding: 2px 8px; border-radius: 6px;
               background: #fee2e2; color: #991b1b; }</style>
             <div class="card list">
-              <div class="row"><span>Dana Whitlock</span></div>
-              <div class="row"><span>Omar Reyes</span></div>
+              <div class="row"><span>Dana Whitlock</span><span class="muted num">16 May</span></div>
+              <div class="row"><span>Omar Reyes</span><span class="muted num">18 May</span></div>
               <div class="row"><span>Ivo Marsh</span><span class="b">2 days late</span></div>
-              <div class="row"><span>June Abara</span></div>
+              <div class="row"><span>June Abara</span><span class="muted num">19 May</span></div>
             </div>
           </template></div>
         </div>
@@ -613,6 +673,58 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="S11" data-rule="S11">
+      <header><h3>Do not draw the photo</h3><code>S11</code>
+        <p>A drawn sunset says nothing about a bottle. Show the product, and where there is no photo, say so.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .art { width: 72px; height: 72px; flex: none; border-radius: 8px; }
+              .a { background: radial-gradient(circle at 68% 34%, #fde047 0 11px, #0000 12px),
+                radial-gradient(ellipse at 30% 108%, #3b0764 0 40%, #0000 41%),
+                linear-gradient(#4c1d95, #db2777); }
+              .b { background: radial-gradient(circle at 30% 34%, #fdba74 0 11px, #0000 12px),
+                radial-gradient(ellipse at 70% 108%, #172554 0 40%, #0000 41%),
+                linear-gradient(#1e3a8a, #818cf8); }
+              .c { background: radial-gradient(circle at 55% 40%, #fef08a 0 11px, #0000 12px),
+                radial-gradient(ellipse at 40% 108%, #4c0519 0 40%, #0000 41%),
+                linear-gradient(#7f1d1d, #fb923c); }
+            </style>
+            <div class="card list">
+              <div class="row"><span class="art a"></span>
+                <div>Water bottle</div><span class="num">€12.00</span></div>
+              <div class="row"><span class="art b"></span>
+                <div>Work gloves</div><span class="num">€18.00</span></div>
+              <div class="row"><span class="art c"></span>
+                <div>Brake pads</div><span class="num">€9.50</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              img, .none { width: 72px; height: 72px; flex: none; border-radius: 8px; }
+              img { display: block; object-fit: cover; }
+              .none { display: grid; place-items: center; text-align: center; font-size: 12px;
+                background: var(--hover); color: var(--muted); }
+            </style>
+            <div class="card list">
+              <div class="row"><img alt="Blue water bottle" width="72" height="72" src="data:image/webp;base64,UklGRrQCAABXRUJQVlA4IKgCAABQFQCdASqgAKAAPpVGm0qno6Yhqbd5YPASiWUA1dn3P5QY/AGRzd5KsVhW0HsgbYAXxXV8ubXKgQdBhBRkDaAOisn89OgKFF8tD9qldSAN5LnOvEe7QZWOHSMWBhL0HXqy95tCmtnFH2CimnjfA5E9x1mzR3RvH8ozhVy2s67z4v4FOo8PUk4lmYug6gfc7qU7kws+9D+Xu7POJWBph7BWtv7vWbw8t9ZSU+cmmz9dCuo6AAD+9Tx6UOxt9jnaMTnrZS8juo2tG8PKc/DdGYqhLRntiPtyvveQzXZQHD6yRZIf12q8mgTBA8R27iTAKKL2hwcIFrkBSdYtk/dOGDFulVuyvgn8iV7NPfQdMRqsvQtFNt8yqHFvbt9tXxGYN8T71fOybQRRr9qYGd1Wv30hODY7pZCbd2NDyCuWSzp3njaAA16KgMDiesqt8z7J6e0z6WBiOxEWpXchjusqIE41YRmGJmilx92xSNcwpM6fRR1YDOTlHcOk0GckU1jArIVyexlS1vQXOWxGz8viEDEbnpyqlQZrB0ugvFVOfXOHFvLpSxdRe1HFj4FM6qyF2Ca0aIz4AUomLXcE57wcwYwMkclKU8h87QqRWWFWZ5ndtRlrciB5+LE9+ThuRsjGg+FHUL1XPyXXUfNfYv33At/QeyjjKHuiM8SO3b2ETottP35ZT9EVZmgjB15XRuAiKB9t0pGifJoejcycqgGy2qfXIlRLQqUF7GqJdPTZLg6eiCVVcGp1B2/F/N0iOb7/AHdIpxbgZKhe4kQ6B+rzcwe0ggfDU4ZN9KLnCSuX+2QpF45fvaDp7wiTSpgrQ188gn9TVYGfLJNVESjkIJUESxezJ80+3k34BNTyBXb7LLzbC448bk/AgfYsALGvXeJrMaJHOAzRbgAAAA==">
+                <div>Water bottle</div><span class="num">€12.00</span></div>
+              <div class="row"><img alt="Pair of work gloves" width="72" height="72" src="data:image/webp;base64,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">
+                <div>Work gloves</div><span class="num">€18.00</span></div>
+              <div class="row"><span class="none">No photo</span>
+                <div>Brake pads</div><span class="num">€9.50</span></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <h2 id="type">Type and numbers</h2>
     <section class="pair" id="Y1" data-rule="Y1">
       <header><h3>Fewer sizes, clearly apart</h3><code>Y1</code>
@@ -671,6 +783,108 @@
               <tr><td>Labour</td><td class="num">112.50</td></tr>
               <tr><td>Total</td><td class="num">136.50</td></tr>
             </table>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="D5" data-rule="D5">
+      <header><h3>Write dates and numbers one way</h3><code>D5</code>
+        <p>One date format, one place for the currency, the same decimals, down the column and across the product.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+              th { font-weight: 500; color: var(--muted); }
+              table { width: 100%; }
+              tr > * + * { padding-left: 8px; }
+            </style>
+            <div class="card">
+              <table>
+                <tr><th>Customer</th><th>Date</th><th>Amount</th></tr>
+                <tr><td>Corner Bakery</td><td>Jan 4, 2027</td><td>€1,250.00</td></tr>
+                <tr><td>Hill School</td><td>05/01/27</td><td>980 EUR</td></tr>
+                <tr><td>Nora Vidal</td><td>2027-01-06</td><td>€1.4k</td></tr>
+                <tr><td>Post Office</td><td>7th of January</td><td>2310€</td></tr>
+                <tr><td>Sam Ortiz</td><td>Friday</td><td>€ 615</td></tr>
+              </table>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+              th { font-weight: 500; color: var(--muted); }
+              table { width: 100%; }
+              tr > * + * { padding-left: 8px; }
+              tr > :last-child { text-align: right; }
+              td { font-variant-numeric: tabular-nums; }
+            </style>
+            <div class="card">
+              <table>
+                <tr><th>Customer</th><th>Date</th><th>Amount</th></tr>
+                <tr><td>Corner Bakery</td><td>4 Jan 2027</td><td>€1,250.00</td></tr>
+                <tr><td>Hill School</td><td>5 Jan 2027</td><td>€980.00</td></tr>
+                <tr><td>Nora Vidal</td><td>6 Jan 2027</td><td>€1,400.00</td></tr>
+                <tr><td>Post Office</td><td>7 Jan 2027</td><td>€2,310.00</td></tr>
+                <tr><td>Sam Ortiz</td><td>8 Jan 2027</td><td>€615.00</td></tr>
+              </table>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="D5-ES" data-rule="D5-ES">
+      <header><h3>In Spanish, the Spanish format</h3><code>D5</code>
+        <p>Día, mes y año; punto de millares, coma decimal y el euro detrás.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+              th { font-weight: 500; color: var(--muted); }
+              table { width: 100%; }
+              tr > * + * { padding-left: 8px; }
+            </style>
+            <div class="card" lang="es">
+              <table>
+                <tr><th>Cliente</th><th>Fecha</th><th>Importe</th></tr>
+                <tr><td>Panadería Sol</td><td>Jan 4, 2027</td><td>€1,250.00</td></tr>
+                <tr><td>Colegio Loma</td><td>05/01/27</td><td>980 EUR</td></tr>
+                <tr><td>Nora Vidal</td><td>2027-01-06</td><td>1,4k €</td></tr>
+                <tr><td>Correos</td><td>7 de Enero</td><td>€ 2310</td></tr>
+              </table>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+              th { font-weight: 500; color: var(--muted); }
+              table { width: 100%; }
+              tr > * + * { padding-left: 8px; }
+              tr > :last-child { text-align: right; }
+              td { font-variant-numeric: tabular-nums; }
+            </style>
+            <div class="card" lang="es">
+              <table>
+                <tr><th>Cliente</th><th>Fecha</th><th>Importe</th></tr>
+                <tr><td>Panadería Sol</td><td>4 ene 2027</td><td>1.250,00 €</td></tr>
+                <tr><td>Colegio Loma</td><td>5 ene 2027</td><td>980,00 €</td></tr>
+                <tr><td>Nora Vidal</td><td>6 ene 2027</td><td>1.400,00 €</td></tr>
+                <tr><td>Correos</td><td>7 ene 2027</td><td>2.310,00 €</td></tr>
+              </table>
+            </div>
           </template></div>
         </div>
       </div>
@@ -742,6 +956,38 @@
       </div>
     </section>
     <h2 id="layout">Layout and behaviour</h2>
+    <section class="pair" id="L3" data-rule="L3">
+      <header><h3>Align everything exactly</h3><code>L3</code>
+        <p>One left edge, one width, one height and one gap. Measure the edges instead of judging them by eye.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="card">
+              <h4 style="margin-left: 11px">New customer</h4>
+              <label style="margin: 8px 24px 0 0">Name <input value="Nadia Brandt" style="height: 34px"></label>
+              <label style="margin: 14px 0 0 14px">Email <input value="nadia@example.com" style="height: 46px"></label>
+              <label style="margin: 5px 9px 0 6px">Phone <input value="555 0186"></label>
+              <button class="btn primary" style="margin: 12px 0 0 -3px">Add customer</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card form">
+              <h4>New customer</h4>
+              <label>Name <input value="Nadia Brandt"></label>
+              <label>Email <input value="nadia@example.com"></label>
+              <label>Phone <input value="555 0186"></label>
+              <button class="btn primary" style="justify-self: start">Add customer</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <section class="pair" id="L4" data-rule="L4">
       <header><h3>Nothing is cut off</h3><code>L4</code>
         <p>The name takes the free width and the fixed columns stay narrow.</p></header>
@@ -805,9 +1051,72 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="L9" data-rule="L9">
+      <header><h3>Every page has the same width</h3><code>L9</code>
+        <p>Changing tab must not move the content. The dashed lines mark its two edges.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+              .tabs b { box-shadow: 0 9px 0 -7px var(--ink); }
+              .tabs span { color: var(--muted); }
+              .view { border-inline: 1px dashed #c0392b; }
+              .view .row { margin: 0; padding-inline: 0; }
+              .card + .card { margin-top: 8px; }
+              .narrow { width: 66%; margin-inline: auto; }
+            </style>
+            <div class="card">
+              <div class="tabs"><b>Today</b><span>Parts</span><span>Settings</span></div>
+              <div class="view">
+                <div class="row"><span>Bikes in</span><span class="num">6</span></div>
+                <div class="row"><span>Ready to collect</span><span class="num">2</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="tabs"><span>Today</span><span>Parts</span><b>Settings</b></div>
+              <div class="view narrow">
+                <div class="row"><span>Opens</span><span class="num">09:00</span></div>
+                <div class="row"><span>Language</span><span class="num">English</span></div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              .tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+              .tabs b { box-shadow: 0 9px 0 -7px var(--ink); }
+              .tabs span { color: var(--muted); }
+              .view { border-inline: 1px dashed #c0392b; }
+              .view .row { margin: 0; padding-inline: 0; }
+              .card + .card { margin-top: 8px; }
+            </style>
+            <div class="card">
+              <div class="tabs"><b>Today</b><span>Parts</span><span>Settings</span></div>
+              <div class="view">
+                <div class="row"><span>Bikes in</span><span class="num">6</span></div>
+                <div class="row"><span>Ready to collect</span><span class="num">2</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="tabs"><span>Today</span><span>Parts</span><b>Settings</b></div>
+              <div class="view">
+                <div class="row"><span>Opens</span><span class="num">09:00</span></div>
+                <div class="row"><span>Language</span><span class="num">English</span></div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <section class="pair" id="B1" data-rule="B1">
-      <header><h3>The whole row opens</h3><code>B1</code>
-        <p>A larger target with a visible cue, and no repeated link.</p></header>
+      <header><h3>The whole row opens, and shows it</h3><code>B1</code>
+        <p>A larger target with a chevron that lights up under the pointer, with the keyboard or while pressed. The total cannot be pressed, so it stays still.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
@@ -817,6 +1126,7 @@
               <div class="row"><span>Dana Whitlock</span><a href="#B1">View</a></div>
               <div class="row"><span>Omar Reyes</span><a href="#B1">View</a></div>
               <div class="row"><span>Ivo Marsh</span><a href="#B1">View</a></div>
+              <div class="row"><span>Booked in</span><span class="num">3</span></div>
             </div>
           </template></div>
         </div>
@@ -824,13 +1134,18 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>a.row:hover { background: var(--hover); }
+            <style>
+              @media (hover: hover) { a.row:hover { background: var(--hover); } }
+              a.row:focus-visible { background: var(--hover); outline-offset: -2px; }
+              a.row:active { background: var(--line); }
               a.row::after { content: ""; width: 7px; height: 7px; rotate: 45deg;
-                border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }</style>
+                border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
+            </style>
             <div class="card list">
               <a class="row" href="#B1"><span>Dana Whitlock</span></a>
               <a class="row" href="#B1"><span>Omar Reyes</span></a>
               <a class="row" href="#B1"><span>Ivo Marsh</span></a>
+              <div class="row"><span>Booked in</span><span class="num">3</span></div>
             </div>
           </template></div>
         </div>
@@ -838,16 +1153,24 @@
     </section>
     <section class="pair" id="B2" data-rule="B2">
       <header><h3>One primary button</h3><code>B2</code>
-        <p>The usual action stands out. The others are there, quieter.</p></header>
+        <p>Four filled buttons ask for four things at once, the one in the header included. One stays filled.</p></header>
       <div class="panes">
         <!-- anti-slop-off: deliberate bad sample -->
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <div class="card"><h4>Order 318</h4>
-              <div class="end start"><button class="btn primary">Mark as ready</button>
-                <button class="btn primary">Print</button>
-                <button class="btn primary">Duplicate</button></div>
+            <style>
+              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+              .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+              .acts .btn { flex: 1 1 auto; }
+            </style>
+            <div class="card">
+              <div class="head"><h4>Invoice 318</h4><button class="btn primary">Edit</button></div>
+              <div class="row"><span>Yearly service</span><span class="num">€85.00</span></div>
+              <div class="row"><span>Brake pads</span><span class="num">€9.50</span></div>
+              <div class="acts"><button class="btn primary">Download</button>
+                <button class="btn primary">Duplicate</button>
+                <button class="btn primary">Send invoice</button></div>
             </div>
           </template></div>
         </div>
@@ -855,10 +1178,18 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <div class="card"><h4>Order 318</h4>
-              <div class="end start"><button class="btn primary">Mark as ready</button>
-                <button class="btn">Print</button>
-                <button class="btn">Duplicate</button></div>
+            <style>
+              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+              .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+              .acts .btn { flex: 1 1 auto; }
+            </style>
+            <div class="card">
+              <div class="head"><h4>Invoice 318</h4><button class="btn">Edit</button></div>
+              <div class="row"><span>Yearly service</span><span class="num">€85.00</span></div>
+              <div class="row"><span>Brake pads</span><span class="num">€9.50</span></div>
+              <div class="acts"><button class="btn">Download</button>
+                <button class="btn">Duplicate</button>
+                <button class="btn primary">Send invoice</button></div>
             </div>
           </template></div>
         </div>
@@ -1122,7 +1453,7 @@
       const cut = Math.min(...source.split('\n').filter((l) => l.trim()).map((l) => l.search(/\S/)));
       const pre = document.createElement('pre');
       pre.tabIndex = 0;
-      pre.textContent = source.split('\n').map((l) => l.slice(cut)).join('\n');
+      pre.textContent = source.split('\n').map((l) => l.slice(cut)).join('\n').replace(/(data:image\/\w+;base64,)[^"]+/g, '$1…');
       demo.after(pre);
       demo.previousElementSibling.querySelector('.play')?.addEventListener('click', () => { root.innerHTML = source; });
       root.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault(); });

@@ -114,12 +114,12 @@ The final-state capture contract is synchronous: `?motion=static`, `<html data-m
 
 PNG and SVG exports are static final-state artifacts unless the user explicitly requests a named step. Before capture, open `?motion=static`, await `document.fonts.ready`, and assert `data-frame="static"`. SVG extraction omits HTML controls and scripts; source-visible semantic markup keeps the result complete.
 
-Run:
+Run, from a **repository checkout** (these checkers ship in the repo's `scripts/`, not in the installed skill):
 
 ```bash
-python3 scripts/verify-motion.py path/to/animated-diagram.html
-python3 scripts/test-verify-motion.py
-python3 scripts/lint-skin.py path/to/animated-diagram.html
+python3 <repo-root>/scripts/verify-motion.py path/to/animated-diagram.html
+python3 <repo-root>/scripts/test-verify-motion.py
+python3 <repo-root>/scripts/lint-skin.py path/to/animated-diagram.html
 ```
 
 The verifier checks mode/state declarations, contiguous steps, motion budgets, complete SVG naming, no-JS source visibility, decorative accessibility, the full control set, live status, reduced-motion/print CSS, keyboard handling, page-hide pause, bounded static/test overrides, immediate final-step stop, and exact canonical-controller identity. Root SVG icons marked `aria-hidden="true"` are exempt from diagram naming checks, while the document still needs an accessible SVG (exactly one for the policy-trace example). Its adversarial tests mutate the canonical template to prove each failure is rejected.
@@ -141,3 +141,6 @@ Then verify in a browser:
 - Pass/fail, queue fullness, or outcome encoded only by hue.
 - Remote scripts, general application logic, runtime geometry, or duplicated semantic text.
 - Capturing at wall-clock delay instead of the explicit static override.
+- Disclosure that hides semantic content behind hover or `:target`. Motion explains an ordered change; on-demand detail belongs in a second diagram (overview + detail, SKILL.md §7), not a hidden panel. The default, no-interaction frame must carry every fact because PNG export, print, and embeds capture only that frame.
+
+One allowance: a nested `<title>` inside a node group — the native tooltip — may carry a short elaboration of something the diagram already labels. It degrades to nothing rather than to missing meaning.

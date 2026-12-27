@@ -141,7 +141,8 @@ def slug_for(path: Path) -> str:
     """Stable ID prefix from the source basename (no extension)."""
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", path.stem).strip("-")
     if not slug:
-        raise ValueError(f"cannot derive an ID slug from {path.name!r}")
+        # Ordinary slugs have no trailing hyphen; keep fallback namespaces distinct.
+        return "u-" + path.stem.encode("utf-8").hex() + "-"
     if slug[0].isdigit():
         slug = f"d-{slug}"
     return slug
@@ -310,7 +311,7 @@ LEGACY_ENTITY_NAMES = tuple(name for name in html_entities.entities.html5 if not
 
 
 def normalize_html_entities(svg: str) -> str:
-    """Convert named HTML references to XML-safe text without decoding markup."""
+    """Convert HTML references to XML-safe text without decoding markup."""
     opaque = re.compile(
         r"<!--.*?-->|<!\[CDATA\[.*?\]\]>|"
         r"(?P<opening><(?P<tag>style|script)\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>)"
@@ -318,8 +319,8 @@ def normalize_html_entities(svg: str) -> str:
     )
     # Terminated names first; then HTML's legacy names, which also decode
     # without a semicolon (longest first, so "&notin" is not read as "&not").
-    named = re.compile(
-        r"&(?:[A-Za-z][A-Za-z0-9]+;|(?P<legacy>"
+    references = re.compile(
+        r"&(?:(?P<numeric>#[xX][0-9A-Fa-f]+;?|#[0-9]+;?)|[A-Za-z][A-Za-z0-9]+;|(?P<legacy>"
         + "|".join(sorted((re.escape(name) for name in LEGACY_ENTITY_NAMES), key=len, reverse=True))
         + r"))"
     )
@@ -329,7 +330,21 @@ def normalize_html_entities(svg: str) -> str:
         original = match.group(0)
         if original in ("&amp;", "&lt;", "&gt;", "&apos;", "&quot;"):
             return original
-        if match.group("legacy") is not None:
+        if match.group("numeric") is not None:
+            number = original[2:].rstrip(";")
+            hexadecimal = number.startswith(("x", "X"))
+            digits = (number[1:] if hexadecimal else number).lstrip("0") or "0"
+            # Avoid Python's integer-string limit for arbitrarily long input.
+            codepoint = int(digits, 16 if hexadecimal else 10) if len(digits) <= 8 else 0x110000
+            if codepoint == 0 or 0xD800 <= codepoint <= 0xDFFF or codepoint > 0x10FFFF:
+                decoded = "\ufffd"
+            elif 0x80 <= codepoint <= 0x9F:
+                decoded = html_entities.unescape(f"&#{codepoint};")
+            else:
+                # unescape() drops some controls/noncharacters that HTML keeps.
+                # XML-inexpressible characters must fail validation, not vanish.
+                decoded = chr(codepoint)
+        elif match.group("legacy") is not None:
             following = match.string[match.end() : match.end() + 1]
             # HTML leaves these undecoded inside attribute values.
             if in_attribute and (following == "=" or following.isalnum()):
@@ -349,10 +364,10 @@ def normalize_html_entities(svg: str) -> str:
         parts: list[str] = []
         cursor = 0
         for token in tag.finditer(region):
-            parts.append(named.sub(replace_entity, region[cursor : token.start()]))
-            parts.append(named.sub(replace_in_attribute, token.group(0)))
+            parts.append(references.sub(replace_entity, region[cursor : token.start()]))
+            parts.append(references.sub(replace_in_attribute, token.group(0)))
             cursor = token.end()
-        parts.append(named.sub(replace_entity, region[cursor:]))
+        parts.append(references.sub(replace_entity, region[cursor:]))
         return "".join(parts)
 
     out: list[str] = []
@@ -361,7 +376,7 @@ def normalize_html_entities(svg: str) -> str:
         out.append(normalize_region(svg[pos:match.start()]))
         opening = match.group("opening")
         if opening is not None:
-            out.append(named.sub(replace_in_attribute, opening) + match.group(0)[len(opening):])
+            out.append(references.sub(replace_in_attribute, opening) + match.group(0)[len(opening):])
         else:
             out.append(match.group(0))
         pos = match.end()
@@ -401,13 +416,13 @@ def ensure_xmlns(svg: str) -> str:
     return re.sub(r"<svg\b", '<svg xmlns="http://www.w3.org/2000/svg"', svg, count=1)
 
 
-def ensure_viewbox(svg: str) -> None:
+def ensure_viewbox(svg: str) -> str:
+    """Validate the viewBox and give unsized standalone SVGs intrinsic dimensions."""
     opening = START_TAG_RE.match(svg)
-    raw = next(
-        (attr.group(4) for attr in TAG_ATTR_RE.finditer(opening.group(2))
-         if attr.group(2) == "viewBox"),
-        None,
-    ) if opening is not None and opening.group(1).lower() == "svg" else None
+    if opening is None or opening.group(1).lower() != "svg":
+        raise ValueError("SVG is missing a viewBox; refuse to guess")
+    attrs = {attr.group(2): attr.group(4) for attr in TAG_ATTR_RE.finditer(opening.group(2))}
+    raw = attrs.get("viewBox")
     if raw is None:
         raise ValueError("SVG is missing a viewBox; refuse to guess")
     value = decode_xml_references(raw[1:-1] if raw[0] in "\"'" else raw).strip(" \t\r\n")
@@ -419,6 +434,13 @@ def ensure_viewbox(svg: str) -> None:
     coordinates = [float(token) for token in parsed.groups()]
     if not all(math.isfinite(token) for token in coordinates) or min(coordinates[2:]) <= 0:
         raise ValueError("SVG viewBox must be finite with positive width and height")
+
+    # Desktop viewers such as Gapplin use intrinsic dimensions for zoom.
+    # A single authored dimension can intentionally leave the other automatic.
+    if "width" in attrs or "height" in attrs:
+        return svg
+    pos = opening.end(1)
+    return svg[:pos] + f' width="{parsed[3]}" height="{parsed[4]}"' + svg[pos:]
 
 
 def set_root_id(svg: str, root_id: str) -> str:
@@ -1527,7 +1549,7 @@ def export_svg_document(html: str, source_path: Path, system_fonts: bool = False
     slug = slug_for(source_path)
     root_id = f"{slug}-root"
     svg = normalize_html_entities(xmlify_attributes(extract_first_svg(html)))
-    ensure_viewbox(svg)
+    svg = ensure_viewbox(svg)
     svg = ensure_xmlns(svg)
     opening = START_TAG_RE.match(svg)
     assert opening is not None

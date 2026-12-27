@@ -1,9 +1,8 @@
----
-name: adversarial-idea-review
-description: Red-teams an early idea, product, feature, business model, strategy, or go-to-market direction before commitment. Use whenever exploring or refining a non-trivial idea and the useful question is not only "could this work?" but "how would customers, competitors, operations, economics, adoption, support, or reality make this fail?" Pair with idea-refine before converging. Do not use as a substitute for code/artifact review after implementation; use doubt-driven-development or code-review-and-quality there.
----
+# Contrarian
 
-# Adversarial Idea Review
+How the contrarian seat works at the [round table](../SKILL.md). It also stands alone when the user only wants an idea attacked: run it in one fresh agent and return its verdict.
+
+At a table, answer in the table's format and keep only the attacks that could change the decision. The full process is for ideas, products, business models and strategy. For a technical choice use the core rule, the evidence tags, the failure timeline (first deploy, first incident, six months of changes, ten times the load), the operations step and the kill gates, and skip the commercial steps.
 
 ## Purpose
 
@@ -30,7 +29,7 @@ Use this skill when any of the following is true:
 
 ### Mandatory pairing with `idea-refine`
 
-If `idea-refine` is running on a non-trivial concept, run `adversarial-idea-review` **before Phase 2 finishes convergence and before a Recommended Direction is allowed to stand**.
+If `idea-refine` is running on a non-trivial concept, run this attack **before Phase 2 finishes convergence and before a Recommended Direction is allowed to stand**.
 
 Do not red-team every raw brainstorm fragment. First reduce the space to the serious candidate directions, then attack those candidates hard enough to change the recommendation if necessary.
 

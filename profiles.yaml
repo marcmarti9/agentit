@@ -69,6 +69,7 @@ profiles:
     extends:
     - core
     skills:
+    - round-table
     - api-and-interface-design
     - mcp-server-development
     - observability-and-instrumentation
@@ -106,7 +107,7 @@ profiles:
     - core
     skills:
     - idea-refine
-    - adversarial-idea-review
+    - round-table
     - interview-me
     - documentation-and-adrs
     - spec-driven-development
@@ -130,7 +131,6 @@ profiles:
     extends:
     - core
     skills:
-    - executive-orchestration
     - executive-strategy
     - executive-finance
     - executive-people
@@ -146,7 +146,7 @@ profiles:
     - source-driven-development
     - reference-intelligence
     - doubt-driven-development
-    - adversarial-idea-review
+    - round-table
     - documentation-and-adrs
     - verification-before-completion
     - interview-me
@@ -180,6 +180,7 @@ profiles:
     extends:
     - core
     skills:
+    - round-table
     - hallmark
     - ui-ux-pro-max
     - design-taste-frontend
@@ -292,7 +293,7 @@ profiles:
     skills:
     - context-engineering
     - source-driven-development
-    - adversarial-idea-review
+    - round-table
     - doubt-driven-development
     - spec-driven-development
     - spec-kit-workflow
@@ -685,6 +686,7 @@ profiles:
     extends:
     - core
     skills:
+    - round-table
     - artifact-retention-and-cleanup
     - ai-first-engineering
     - ai-regression-testing
@@ -751,6 +753,7 @@ profiles:
     extends:
     - core
     skills:
+    - round-table
     - artifact-retention-and-cleanup
     - agent-architecture-audit
     - agent-eval
@@ -769,10 +772,7 @@ profiles:
     - continuous-agent-loop
     - continuous-learning-v2
     - cost-tracking
-    - council
-    - council-multi-model
     - deepseek-harness-setup
-    - dev-team
     - dmux-workflows
     - dynamic-workflow-mode
     - ecc-guide

@@ -196,7 +196,7 @@ specialists:
     mode: probe
     description: Triage company signals, maintain decision/follow-up queues, route ownership and compress operating cadence without executive-notification spam.
     triggers: [chief of staff, triage, executive priorities, blockers, follow up, decision queue, operating cadence]
-    skills: [executive-chief-of-staff, executive-orchestration, planning-and-task-breakdown]
+    skills: [executive-chief-of-staff, round-table, planning-and-task-breakdown]
     capabilities:
       required: [documentation.read]
       preferred: [issue.read, collaboration.read, data.analyze]

@@ -202,6 +202,7 @@ If visual direction is material, inspect the `design` pack too. That does not re
 
 **Skills in this pack:**
 
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Seat architecture, simplicity and whichever of data, security or reliability would hurt most.
 - `property-based-testing` — codecs, validators, numeric rules and state-transition invariants with generators.
 - `security-analysis` — trace a suspected source-code vulnerability to its control and impact.
 - `data-analysis-quality` — metric/query-output grain and reconciliation; not API implementation or database operation.
@@ -258,7 +259,7 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `data-analysis-quality` — validate counts, rates and product evidence before a product decision.
 
 
-- `adversarial-idea-review` — challenge business/product ideas before committing; not a substitute for code review.
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Its contrarian also attacks an idea alone. Not a substitute for code review.
 - `spec-kit-workflow` — only when Spec Kit is present or explicitly requested; opt-in Spec Kit artifact/toolchain specialization; use one spec pipeline, not two.
 
 - `interview-me` — unresolved material user/product decisions after discoverable facts have been inspected.
@@ -293,7 +294,7 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `artifact-production` — usable board/report/deck files when a reusable artifact is requested.
 
 
-- `executive-orchestration` — single accountable executive synthesis, model-owned specialist selection, bounded fan-out, conflict resolution, company context and authority boundaries.
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Company facts and authority limits come first.
 - `executive-strategy` — positioning, market choice, moat, strategic options, partnerships, build/buy/partner and explicit non-goals.
 - `executive-finance` — cash/runway, unit economics, scenarios, pricing economics, ROI and capital allocation.
 - `executive-people` — role design, hiring, compensation, performance, retention and organization structure.
@@ -303,7 +304,6 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `executive-product` — customer problem, PMF evidence, prioritization, sequencing, make/buy and product investment gates.
 - `executive-board` — board/investor narrative, KPI/variance, governance, material risks and explicit asks.
 - `executive-chief-of-staff` — triage, decision queue, ownership, blockers, follow-ups and operating cadence.
-- `adversarial-idea-review` — kill/pivot/gate a company-level idea before commitment.
 - `specialist-agent-routing` — bounded executive specialists only when independent expertise/context isolation/parallelism earns its coordination cost.
 - `reference-intelligence` — source-role/provenance judgment; current markets, competitors, legal/regulatory/compensation evidence and provenance when the decision depends on them.
 - `source-driven-development` — version-specific technical contracts; current authoritative sources for changing domain rules/contracts/platform behavior.
@@ -314,7 +314,7 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `verification-before-completion` — verify factual/action completion claims rather than accepting executive-sounding prose.
 - `marketing-and-growth` — deeper campaign/CRO/content/SEO execution after an executive marketing decision when needed.
 
-The `executive` profile is deliberately broad because profiles are installation/discovery surfaces. Installing or enabling it does **not** activate this pack or any executive skill body. A finance-only task may load only `executive-finance`; a cross-functional decision may load `executive-orchestration` plus whichever independent specialists can genuinely change the recommendation. Never preload the executive bench as a committee.
+The `executive` profile is deliberately broad because profiles are installation/discovery surfaces. Installing or enabling it does **not** activate this pack or any executive skill body. A finance-only task may load only `executive-finance`; a cross-functional decision goes to the `round-table`, which seats only the specialists that can genuinely change the recommendation. Never preload the executive bench as a committee.
 
 Executive skills decide at the business-function level. Pair them with engineering, product, marketing, release or other operational skills only when the decision proceeds into actual implementation.
 
@@ -359,6 +359,7 @@ Executive skills decide at the business-function level. Pair them with engineeri
 
 **Skills in this pack:**
 
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. For direction choices; use `design-critique` to review a finished screen.
 - `motion-graphics-production` — authored rendered-video craft and production; not interactive web motion or a motion audit.
 - `remotion-video-engineering` — selected Remotion project technical adapter; no automatic runtime setup.
 - `advertising-video-production` — timed video-ad creative deliverables with source-backed proof and variants; not generic marketing strategy.
@@ -509,7 +510,7 @@ Appllama is **optional, paid and credit-metered**. Its presence never makes `app
 
 
 - `source-driven-development` — version-specific technical contracts; establish authoritative/canonical source hierarchy and verify current contracts.
-- `adversarial-idea-review` — attack a research/product direction before treating it as decided.
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Use it before treating a research or product direction as decided.
 - `reference-intelligence` — source-role/provenance judgment; decide curated vs live sources, distinguish source roles and preserve provenance.
 - `skillfinder-external-scout` — semantic external skill discovery when Agentit has no strong local owner or the user explicitly asks for the best skill across registries; never auto-installs candidates.
 - `context-engineering` — manage large source/context sets without flooding the synthesis model.
@@ -851,6 +852,7 @@ Profiles and packs deliver metadata only. References are conditional reads; sele
 
 **Skills in this pack:**
 
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Seat architecture, simplicity and whichever of data, security or reliability would hurt most.
 - `artifact-retention-and-cleanup` — scoped artifact/capacity inventory, preservation, exact revalidation and measured reclamation; no automatic machine purge.
 
 - `property-based-testing` — generated-domain invariants, independent properties, generators and shrinking; not ordinary example tests.
@@ -957,10 +959,8 @@ Profiles and packs deliver metadata only. References are conditional reads; sele
 - `continuous-agent-loop` — Patterns for continuous autonomous agent loops with quality gates, evals, and recovery controls. Use when running an agent loop that must self-check, gate on evals, and recover from failures.
 - `continuous-learning-v2` — Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. v2.1 adds project-scoped instincts to prevent cross-project contamination. Use when capturing lessons from a session, managing instincts, or promoting them into skills, commands, or agents.
 - `cost-tracking` — Track and report Claude Code token usage, spending, and budgets from the local ECC cost-tracker metrics log. Use when the user asks about costs, spending, usage, tokens, budgets, or cost breakdowns by model, session, or date.
-- `council` — Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. Use when multiple valid paths exist and you need structured disagreement before choosing.
-- `council-multi-model` — Add one optional external Codex critique after the existing council has produced a decision draft. Use when an ambiguous, high-consequence decision would benefit from a separate model invocation's attempt to break the synthesis. Requires explicit consent before sending the compact draft and disagreement to OpenAI, labels same-provider reviews honestly, and marks the review absent when the adapter is unavailable.
+- `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection.
 - `deepseek-harness-setup` — Install and operate Everything Claude Code (ECC) on the DeepSeek Harness (DSH): native skill roots (~/.dsh/skills, .agents/skills), the @deepseek-ai/dsh-hooks-claude-code bridge for command hooks, bare-insert patch mounting, generator usage, event-support limits, and update workflow. Use when setting up ECC on DeepSeek Harness, wiring ECC hooks into a DSH profile, or debugging why ECC skills or hooks do not appear in a DSH session.
-- `dev-team` — Simulate a collaborative dev team session where multiple role-based personas (PM, Architect, Developer, QA) respond to the same problem together in one session. Use when designing a feature, reviewing a proposal, or onboarding a new initiative and you want multi-role perspective without switching agents manually.
 - `dmux-workflows` — Multi-agent orchestration using dmux (tmux pane manager for AI agents). Patterns for parallel agent workflows across Claude Code, Codex, OpenCode, and other harnesses. Use when running multiple agent sessions in parallel or coordinating multi-agent development workflows.
 - `dynamic-workflow-mode` — Design task-local harnesses, eval gates, and reusable skill extraction for Claude dynamic workflow mode and other adaptive agent harnesses. Use when building a task-local harness, adding eval gates, or extracting a reusable skill from ad-hoc work.
 - `ecc-guide` — Answer questions about ECC by reading the live repo surface — agents, skills, commands, hooks, rules, install profiles, and docs — instead of memory. Use when the user asks what ECC includes, how to install or reset it, which skill or command fits a task, or how project onboarding works.

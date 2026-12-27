@@ -97,7 +97,7 @@ Before opening a PR, run the relevant suites:
 ```bash
 python3 scripts/run_tests.py          # router/ and tests/, same behaviour on Linux, macOS and Windows
 python3 scripts/run_tests.py tests    # one suite, a file or a dotted test name
-bash -n install.sh update.sh security/harden-local.sh
+bash -n install.sh update.sh scripts/harden-local.sh
 ```
 
 Also validate the specific behavior you changed. A broad green suite does not replace a task-specific regression test or repro.

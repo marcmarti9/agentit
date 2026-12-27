@@ -7,7 +7,7 @@ Agentit separates **semantic AI judgment** from **deterministic safety controls*
 ### Managed configuration and filesystem changes
 
 - The canonical `bootstrap.py` / `agentit bootstrap` flow is **plan-first** and requires explicit `--apply` for installation changes.
-- Legacy `install.sh`, `update.sh`, and `security/harden-local.sh` remain plan-first for their managed changes.
+- Legacy `install.sh`, `update.sh`, and `scripts/harden-local.sh` remain plan-first for their managed changes.
 - Profile and MCP enable/disable operations are plan-first and require `--apply` to apply managed configuration.
 - `agentit verify` is plan-first; `verify --apply` executes probes and writes a verification receipt.
 - Continuity commands such as `continuity init` and `continuity checkpoint` are explicit state-writing commands by design and are **not** described as dry-run operations. Remote continuity linking/unlinking and conflict resolution require explicit `--apply`; a linked remote may be read/written during ordinary continuity status/init/checkpoint commands.
@@ -80,7 +80,7 @@ See [`docs/SKILL_CURATION.md`](docs/SKILL_CURATION.md).
 
 ## Supported bootstrap platforms
 
-The canonical Python bootstrap is intended for **macOS and GNU/Linux** and is tested in CI on both platforms before the README may claim support.
+The canonical Python bootstrap runs on **macOS, GNU/Linux and Windows**. CI exercises the full install and rollback on macOS and GNU/Linux; on Windows it runs the tests and skill delivery, not the full install.
 
 The older `install.sh` / `update.sh` implementations remain GNU/Linux/Bash-4+-oriented compatibility paths and must not be used as evidence of macOS shell portability.
 

@@ -1,6 +1,63 @@
 # Upstream packages, provenance and authority
 
-## Current maintenance snapshot — October 22, 2026
+## Current maintenance snapshot — December 27, 2026
+
+The canonical lock contains **55 packages / 897 managed files / 17 source
+repositories**: the December 19 refresh below, plus 13 Instagram packages and
+without `unslop` and `stop-slop`, which `anti-slop` replaced. On December 19
+every refreshed package matched its source HEAD except
+`design-taste-frontend`, which is held at a reviewed release. No public skill ID
+was added or removed, and no upstream script, launcher, hook or installer was run.
+
+Material changes: Addy Osmani's packages now carry their shared references;
+Hallmark 2.0 cuts its body from 67 KB to 18 KB, applies to new pages by default
+and needs an explicit redesign/audit request on an existing design; Humanizer 5
+is shorter; Impeccable 4.13 verifies engine downloads against packaged
+checksums; diagram-design adds types, geometry checks and PlantUML import;
+Playwright, UI UX Pro Max, Emil, find-skills, i-have-adhd and Appllama usage receive smaller updates.
+
+`emil-design-eng` links to a sibling `choreograph` skill that Agentit does not
+distribute. Treat that pointer as optional.
+
+### Held: `design-taste-frontend` 2.5 and later
+
+The package is pinned to `v2.1.5`
+(`12af471f627f866411b4bd785b19646d3672784c`), not to HEAD. Version 2.6 was
+inspected at `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` and not adopted:
+
+- it grows from 39 files / 2.4 MB to about 3,530 files / 117 MB, more than the
+  whole current `skills/` and `vendor/` trees together, copied by every install;
+- its frontmatter registers a `Stop` hook that looks for `gate.mjs` in several
+  home and project folders and runs it whenever the agent stops, for up to ten
+  minutes, and can block the stop. Agentit does not activate hooks implicitly;
+- about 64,000 lines of scripts need their own review. The inspected gate and
+  network module showed no background sending and an explicit host allowlist.
+
+Removing the hook would make the package a modified copy, which the canonical
+lock does not allow. Adopting 2.6 therefore needs an owner decision, for example
+a reference adapter that loads a pinned external checkout on demand.
+
+When refreshing, keep this pin by passing `--heads-file` with that commit. An
+unqualified `--refresh --apply` would import 2.6.
+
+### Held: ECC
+
+`vendor/ecc` stays at `90606c8315ee09cafc303515c5f33024db6b9882`, already newer
+than the latest published release (`v2.2.3`). HEAD
+`794513ac4b188d2bca645a9e44e258c89c8ba92e` changes 58 skills, adds 19 and renames
+`claude-devfleet` to `devfleet`. The import is all-or-nothing, so it needs its own
+review, placement of the new skills and a migration note for the renamed ID.
+
+### Adaptation sources
+
+Twenty-five of the 26 adaptation records were compared with the current HEAD by
+exact Git blob and license hash; six had relevant changes and were preserved, with
+reasons in [`ADAPTATION_SOURCES.json`](../skills/ADAPTATION_SOURCES.json). The
+`ibelick/ui-skills` record keeps its earlier review: `fixing-accessibility` was
+removed from that repository on November 30, 2026. The owned accessibility
+adaptation does not depend on it.
+
+## Historical maintenance snapshot — October 22, 2026
 
 Live source HEAD checks resolved the canonical sources and adaptation origins.
 After the image-to-code origin correction, the canonical lock contains
@@ -139,10 +196,9 @@ tree remains part of the distributed runtime. Source-informed composites,
 license obligations and attribution are documented in `THIRD_PARTY_NOTICES.md`.
 
 The relocated raw packages are archived for provenance rather than loaded
-as executable workflows. Their unchanged relative reference paths describe the
-original source layout; inspect the matching root `references/` files or the
-pinned upstream repository when following them. Regular task packages retain
-their original relationship to Agentit's shared reference directory.
+as executable workflows. Inspect the pinned upstream repository for anything
+outside them. Task packages resolve shared references inside their own
+`references/shared/` directory.
 
 ## Actual loading boundary
 
@@ -250,12 +306,12 @@ Linux/macOS verification matrix.
 
 ## October 3, 2026 review
 
-The observed baseline catalog contained 79 skills and 14 profiles, despite the older count above. This audit produces 84 skills and 17 profiles, with the three global bodies unchanged. Six canonical source revisions were accepted; diagram-design remains pinned because its new verification instructions depend on repo-level scripts absent from the distributed package. The offline lock contains 41 packages, 599 managed files and 15 sources. See the [dated comparison and evidence](../reports/2026-10-03-skill-quality-audit.md). New owned adaptations use a separate [source manifest](../skills/ADAPTATION_SOURCES.json), not the canonical lock.
+The observed baseline catalog contained 79 skills and 14 profiles, despite the older count above. This audit produces 84 skills and 17 profiles, with the three global bodies unchanged. Six canonical source revisions were accepted; diagram-design remains pinned because its new verification instructions depend on repo-level scripts absent from the distributed package. The offline lock contains 41 packages, 599 managed files and 15 sources. See the [dated comparison and evidence](audits/2026-10-03-skill-quality-audit.md). New owned adaptations use a separate [source manifest](../skills/ADAPTATION_SOURCES.json), not the canonical lock.
 
 ## October 4, 2026 extensions
 
-The [design expansion](../reports/2026-10-04-design-skills-audit.md) reaches
-93 skills/18 profiles; the [motion/video extension](../reports/2026-10-04-motion-video-skills-audit.md)
+The [design expansion](audits/2026-10-04-design-skills-audit.md) reaches
+93 skills/18 profiles; the [motion/video extension](audits/2026-10-04-motion-video-skills-audit.md)
 reaches 96 skills/19 profiles and 23 adaptation source records. These additions
 do not change the 41-package canonical lock or three-body global core. Official
 Remotion skills were inspected but not copied: no reusable scoped license was

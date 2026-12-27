@@ -1,6 +1,6 @@
 # Paired baseline-vs-Agentit benchmark
 
-Answers issue #29's question with real agent runs: on the same task and model, is the result better **with** Agentit than without it, and what does it cost?
+Real agent runs that answer one question: on the same task and model, is the result better **with** Agentit than without it, and what does it cost?
 
 ## How it works
 

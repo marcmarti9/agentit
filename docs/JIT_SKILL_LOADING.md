@@ -104,13 +104,12 @@ Upstream refresh requires a clean worktree, retains every copied canonical packa
 ## Reproducible checks and unproven claims
 
 ```sh
-python3 -m unittest discover -s router -p 'test_*.py' -v
-python3 -m unittest discover -s tests -p 'test_*.py' -v
+python3 scripts/run_tests.py
 ```
 
 The tests cover all package metadata/discovery, actual body/resource projection, separate CLI processes, private-cache drift, ancestor instructions, receipt typing, process exit/timeout/source changes, offline upstream refresh and optional hook safety. Portable CI also exercises installed JIT commands before rollback.
 
-Real-host semantic selection, model compliance, latency and task-quality comparisons remain separate evaluations; see `evals/jit-host-cases.json`. No native host/model run is claimed by a passing Python test. The baseline and finding-to-fix evidence are in `reports/jit-adversarial-audit-2026-09-18.md` and `reports/jit-implementation-2026-09-18.md`.
+Real-host semantic selection, model compliance, latency and task-quality comparisons remain separate evaluations; see `evals/cases/jit-host-cases.json`. No native host/model run is claimed by a passing Python test. The September 2026 baseline and fixes are in the [archived audit](https://github.com/marcmarti9/agentit/blob/7a4b690/reports/jit-adversarial-audit-2026-09-18.md).
 
 External references checked 2026-09-18: https://agentskills.io/specification ; https://developers.openai.com/codex/skills/ ; https://code.claude.com/docs/en/skills . They establish platform/spec behavior, not an Agentit certification.
 
@@ -134,7 +133,7 @@ both content and matching metadata. No model-obedience claim follows from them.
 
 ## Curation is separate from runtime activation
 
-The October 3 [quality audit](../reports/2026-10-03-skill-quality-audit.md) adds opt-in profiles and five bounded bodies without changing runtime selection or core delivery. Research manifests, license files, audit inventory and evaluation fixtures are maintenance data, not activated instructions. `check_skill_curation.py` checks explicit inventory/provenance structure only. New body activation and branch-resource delivery are tested byte-for-byte; references still require explicit resource selection.
+The October 3 [quality audit](audits/2026-10-03-skill-quality-audit.md) adds opt-in profiles and five bounded bodies without changing runtime selection or core delivery. Research manifests, license files, audit inventory and evaluation fixtures are maintenance data, not activated instructions. `check_skill_curation.py` checks explicit inventory/provenance structure only. New body activation and branch-resource delivery are tested byte-for-byte; references still require explicit resource selection.
 
 Large canonical upstream bodies remain intact. Lowering their size would require a reviewed owned adaptation rather than silently compressing source bytes. Use pack metadata to select a single appropriate owner; do not activate all profile members to compensate for overlap.
 

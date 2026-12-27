@@ -43,7 +43,7 @@ Those questions need paired runs on harder ground than the first one covered: ta
 
 ## Historical results
 
-Older dated reports under `reports/` describe the architecture that existed when those reports were written. Some refer to the retired deterministic/heuristic semantic router and old skill counts. They are retained as project history and research evidence, **not** as documentation of current runtime behavior.
+Dated audits in [`docs/audits/`](../docs/audits/) describe the repository on their date, not current behaviour. Reports from the retired semantic router were removed from the tree and remain in Git history at `7a4b690`.
 
 ## CI rule
 

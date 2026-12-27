@@ -297,6 +297,9 @@
         <button class="tab" data-type="architecture-containment" data-parent-type="architecture">
           <span class="eyebrow">01d</span>Architecture · containment
         </button>
+        <button class="tab" data-type="explore" data-parent-type="architecture" data-template data-single>
+          <span class="eyebrow">01e</span>Architecture · interactive topology
+        </button>
         <button class="tab" data-type="architecture-delta">
           <span class="eyebrow">02</span>Architecture delta
         </button>
@@ -320,6 +323,9 @@
         </button>
         <button class="tab" data-type="sequence-oauth" data-parent-type="sequence">
           <span class="eyebrow">05a</span>Sequence · OAuth
+        </button>
+        <button class="tab" data-type="import-plantuml" data-parent-type="sequence" data-single>
+          <span class="eyebrow">05b</span>Import · PlantUML
         </button>
         <button class="tab" data-type="state">
           <span class="eyebrow">06</span>State
@@ -465,6 +471,9 @@
         <button class="tab" data-type="beeswarm" data-parent-type="scatter">
           <span class="eyebrow">28b</span>Scatter · beeswarm
         </button>
+        <button class="tab" data-type="box-plot" data-parent-type="scatter">
+          <span class="eyebrow">28c</span>Scatter · box plot
+        </button>
         <button class="tab" data-type="high-level">
           <span class="eyebrow">29</span>High-Level
         </button>
@@ -510,6 +519,12 @@
         <button class="tab" data-type="dependency">
           <span class="eyebrow">41</span>Dependency graph
         </button>
+        <button class="tab" data-type="arc-diagram" data-parent-type="dependency">
+          <span class="eyebrow">41a</span>Dependency · arc diagram
+        </button>
+        <button class="tab" data-type="problem-investigation" data-parent-type="dependency" data-single>
+          <span class="eyebrow">41b</span>Dependency · problem investigation
+        </button>
         <button class="tab" data-type="uml-class">
           <span class="eyebrow">42</span>UML class
         </button>
@@ -521,6 +536,33 @@
         </button>
         <button class="tab" data-type="service-blueprint">
           <span class="eyebrow">45</span>Service blueprint
+        </button>
+        <button class="tab" data-type="sbgn">
+          <span class="eyebrow">46</span>SBGN
+        </button>
+        <button class="tab" data-type="requirement-traceability">
+          <span class="eyebrow">47</span>Requirement traceability
+        </button>
+        <button class="tab" data-type="event-modeling">
+          <span class="eyebrow">48</span>Event modeling
+        </button>
+        <button class="tab" data-type="steps">
+          <span class="eyebrow">49</span>Steps
+        </button>
+        <button class="tab" data-type="unit-grid">
+          <span class="eyebrow">50</span>Unit Grid
+        </button>
+        <button class="tab" data-type="schedule-network">
+          <span class="eyebrow">51</span>Schedule network
+        </button>
+        <button class="tab" data-type="git-graph">
+          <span class="eyebrow">52</span>Git graph
+        </button>
+        <button class="tab" data-type="packet-structure">
+          <span class="eyebrow">53</span>Packet structure
+        </button>
+        <button class="tab" data-type="procedure-chart">
+          <span class="eyebrow">54</span>Procedure chart
         </button>
       </div>
 
@@ -623,7 +665,8 @@
             tab.tabIndex = active ? 0 : -1;
           });
         }
-        const src = `example-${state.type}${state.variant}.html`;
+        const prefix = activeType.hasAttribute("data-template") ? "template" : "example";
+        const src = `${prefix}-${state.type}${state.variant}.html`;
         iframe.src = src;
         openRaw.href = src;
         filterDiagrams();

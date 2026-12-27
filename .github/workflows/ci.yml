@@ -5,10 +5,6 @@ on:
   push:
     branches:
       - main
-      - "feature/**"
-      - "refactor/**"
-      - "fix/**"
-      - "audit/**"
 
 permissions:
   contents: read
@@ -74,7 +70,7 @@ jobs:
 
       - name: Check legacy shell syntax
         if: steps.scope.outputs.run_full == 'true'
-        run: bash -n install.sh update.sh security/harden-local.sh scripts/sync-upstream-design-skills.sh scripts/sync-upstream-skills.sh hooks/precompact-memory.sh
+        run: bash -n install.sh update.sh scripts/harden-local.sh scripts/sync-upstream-skills.sh hooks/precompact-memory.sh
 
       - name: Check portable Python entrypoints
         if: steps.scope.outputs.run_full == 'true'

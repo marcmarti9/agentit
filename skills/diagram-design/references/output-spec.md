@@ -20,6 +20,7 @@ Infer choices that are clear from the request (for example, "for my deck" implie
 | `html` | self-contained `.html` (default) | header, diagram, summary cards, footer, live fonts | nothing |
 | `svg` | `.svg` next to the source | the `<svg>` node, vector text | editorial wrapper; fonts substitute in offline tools |
 | `png` | `.png` at `device_scale_factor` | pixels exactly as the browser renders them | vector editability |
+| `pdf` | `.pdf` vector document (`export_pdf.py`) | crisp vector paths, selectable text, dark/light background | live animation controls |
 | `html+png` | both | — | — |
 
 Always generate the HTML first — `svg` and `png` are produced *from* it via [`export.md`](export.md). Never hand-author an SVG file directly; the HTML is the source of truth and the only artifact the taste gate (SKILL.md §9) is written against.
@@ -97,7 +98,7 @@ because a media query adds no specificity and a later plain rule would win:
 }
 ```
 
-`scripts/lint-render.py --all` renders every template at 390px and fails on
+`python3 <repo-root>/scripts/lint-render.py --all` (repository checkout) renders every template at 390px and fails on
 page overflow, an unreachable clipped SVG, a missing local scroller, or a
 `min-width` that disagrees with the viewBox — including an absent one, which
 lets the SVG shrink into the phone and takes the type ramp with it.
@@ -179,7 +180,7 @@ How much of the source survives. This is a *count* dial — it governs how many 
 | Level | Nodes | Edges | Sublabels | What survives |
 |---|---|---|---|---|
 | `faithful` (詳細) | ≤24, zoned | ≤32 | every port, protocol, version | Every distinct component in the source. Only exact duplicates merge. |
-| `balanced` (default) | ≤12 | ≤16 | technical sublabel on ≤4 nodes | Components that carry the story; leaf clusters collapse to one node each. |
+| `balanced` (default) | ≤9 | ≤12 | technical sublabel on ≤4 nodes | Components that carry the story; leaf clusters collapse to one node each. |
 | `simplified` (簡略) | ≤7 | ≤9 | none | Capabilities and their sequence. Infrastructure disappears. |
 
 `balanced` and `simplified` sit inside the standard complexity budget (SKILL.md §7). **`faithful` deliberately exceeds it** — that's the trade, and it comes with conditions:

@@ -11,7 +11,7 @@ class ArchitecturePolicyTests(unittest.TestCase):
         active_files = [
             ROOT / "AGENTS.md",
             ROOT / "README.md",
-            ROOT / "ABOUT.md",
+            ROOT / "docs" / "DESIGN.md",
             ROOT / "CONTRIBUTING.md",
             ROOT / "references" / "INDEX.md",
             ROOT / "docs" / "AGENTIT_INTERVIEW_AND_PROVIDER_POLICY.md",
@@ -61,7 +61,7 @@ class ArchitecturePolicyTests(unittest.TestCase):
         pack_map = ROOT / "references" / "agentit-skill-packs.md"
         paths = [
             ROOT / "AGENTS.md",
-            ROOT / "ABOUT.md",
+            ROOT / "docs" / "DESIGN.md",
             ROOT / "agents" / "catalog.yaml",
             ROOT / "references" / "INDEX.md",
             ROOT / "docs" / "REFERENCE_INTELLIGENCE.md",

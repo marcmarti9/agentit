@@ -1,0 +1,22 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "B puts the single action ('Reserve a place') in the first screen at both widths and carries the poster idea through the whole page: a tide-curve chart, an illustrated turtle and a visible form with per-field accessible errors. A has the more refined hero typography, but its CTA sits at the very bottom of the page, and on mobile the first screen is mostly empty gradient.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 3, "typography": 5, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 3, "usability": 3},
+    "B": {"fit": 5, "hierarchy": 5, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 4, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "No 'Reserve a place' action in the first screen on desktop or mobile; the only CTA is at the very bottom of the page",
+      "Mobile first screen has a large empty gradient area below the tagline",
+      "Monospace header text in the top-right wraps to three cramped lines at 390 px",
+      "Film time and blanket details are only reachable by scrolling past the hero"
+    ],
+    "B": [
+      "The tide chart repeats the 20:30/22:00 labels already set in large type directly above it",
+      "At 390 px the sun is cropped by the right edge, and the 'Low Tide' title sits far down the first screen",
+      "The sunset reflection lines run down into the wave band on desktop"
+    ]
+  }
+}

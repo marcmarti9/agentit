@@ -43,6 +43,8 @@ That job must exercise the real path rather than syntax-checking it:
 6. explicit-signal verification through the installed runtime;
 7. rollback plan and apply.
 
+**Windows** is covered by the `windows` CI job on `windows-latest`: both unittest suites through `scripts/run_tests.py`, the generated-entry, profile-index and upstream-integrity checks, and byte-exact JIT delivery through the CLI with Git's default `core.autocrlf=true`. Tests of POSIX permission bits and of the Bash installers are skipped there with a stated reason. The full bootstrap apply/rollback sequence above is not yet part of the Windows job.
+
 The older `install.sh` / `update.sh` implementations remain GNU/Linux + Bash 4+ compatibility paths. Their lack of macOS portability does not limit the canonical Python bootstrap, but documentation must keep that distinction explicit.
 
 ## B. Agent-facing CLI contract

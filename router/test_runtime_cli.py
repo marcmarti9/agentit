@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from runtime_cli import main
+from router.runtime_cli import main
 
 
 class RuntimeCLITests(unittest.TestCase):

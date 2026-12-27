@@ -374,11 +374,12 @@ def _atomic_write_text(path: Path, content: str, *, private: bool = False) -> No
         parent.mkdir(parents=True, exist_ok=True)
     if parent.is_symlink():
         raise ContinuityError(f"refusing symlinked continuity directory: {parent}")
-    fd, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.tmp-", dir=parent, text=True)
+    fd, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.tmp-", dir=parent)
     temporary_path = Path(temporary_name)
     try:
-        os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+            os.fchmod(fd, stat.S_IRUSR | stat.S_IWUSR)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())

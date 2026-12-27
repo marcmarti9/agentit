@@ -28,9 +28,9 @@ def main(argv: list[str] | None = None) -> int:
             selected.add_argument("--apply", action="store_true")
             selected.add_argument("--replace-state", action="store_true", help="Explicitly replace differing local state with a private backup.")
     args = parser.parse_args(argv)
+    from router.continuity import ContinuityError
+    from router.handoff import prepare_handoff, resume_handoff
     try:
-        from router.handoff import prepare_handoff, resume_handoff
-        from router.continuity import ContinuityError
         if args.command == "handoff":
             result = prepare_handoff(
                 args.project, args.output, profile_ids=args.profile, skill_ids=args.skill,

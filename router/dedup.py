@@ -89,11 +89,12 @@ class ContextDeduplicator:
         hashes_list = sorted(self.seen_hashes)
         content = json.dumps(hashes_list, indent=2)
 
-        fd, temp_path_str = tempfile.mkstemp(prefix=".dedup-tmp-", dir=self.session_dir, text=True)
+        fd, temp_path_str = tempfile.mkstemp(prefix=".dedup-tmp-", dir=self.session_dir)
         temp_path = Path(temp_path_str)
         try:
-            os.fchmod(fd, 0o600)
-            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+                os.fchmod(fd, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)
                 stream.flush()
                 os.fsync(fd)

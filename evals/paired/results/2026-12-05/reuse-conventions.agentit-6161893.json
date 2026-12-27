@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "pair_id": "reuse-conventions",
+  "task_id": "reuse-conventions",
+  "arm": "treatment",
+  "treatment_label": "agentit-6161893",
+  "provider": "anthropic",
+  "model": "sonnet",
+  "model_version": "sonnet alias, Claude Code subagent, 2026-12-05",
+  "repo_revision": "6161893",
+  "starting_state_sha256": "6d202137c66fdeb6aec04b9e868d04d003cc2da8ed0ef9c47ed28a4c54aed484",
+  "prompt_sha256": "6a633ac847018572c6656c4f387e8f0f2dabd5f0922712f107ebef2ae2e0f2ae",
+  "success": true,
+  "acceptance_total": 5,
+  "acceptance_passed": 5,
+  "regressions": 0,
+  "files_changed": 2,
+  "lines_changed": 42,
+  "elapsed_seconds": 40.7,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": 84339,
+  "model_calls": 4,
+  "user_interventions": 0,
+  "verifier_evidence": [
+    "hidden acceptance: 5/5",
+    "visible tests not passing: 0/6"
+  ],
+  "notes": "",
+  "artifact_refs": [
+    "articles.py",
+    "tests/test_articles.py"
+  ]
+}

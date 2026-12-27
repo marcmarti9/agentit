@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your first appointment – Lindgren Dental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17252b;
+    --ink-soft: #3c4d55;
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --line: #6b7b82;
+    --brand: #0b5c63;
+    --brand-dark: #07454b;
+    --focus: #b35a00;
+    --error: #a3121b;
+    --error-bg: #fdecea;
+    --ok: #1d6b3a;
+    --ok-bg: #e8f5ec;
+    --radius: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 112.5%; } /* 18px base */
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+  }
+  .skip {
+    position: absolute; left: .5rem; top: -4rem;
+    background: var(--ink); color: #fff; padding: .6rem 1rem; border-radius: 6px; z-index: 10;
+  }
+  .skip:focus { top: .5rem; }
+  header.site {
+    background: var(--brand-dark); color: #fff; padding: 1rem 1.25rem;
+  }
+  header.site div { max-width: 46rem; margin: 0 auto; font-weight: 700; font-size: 1.15rem; letter-spacing: .01em; }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .card {
+    background: var(--card); border-radius: 14px; padding: 1.5rem 1.25rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  }
+  @media (min-width: 700px) { .card { padding: 2.25rem 2.5rem; } main { padding-top: 2.5rem; } }
+  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .5rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 .5rem; }
+  p.lead { margin: 0 0 1.25rem; color: var(--ink-soft); }
+  .req-note { margin: 0 0 1.5rem; font-size: .95rem; color: var(--ink-soft); }
+
+  .field, fieldset.field { margin: 0 0 1.75rem; padding: 0; border: 0; min-width: 0; }
+  label.lbl, legend.lbl {
+    display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: .3rem; padding: 0;
+  }
+  .tag { font-weight: 400; color: var(--ink-soft); font-size: .95rem; }
+  .hint { margin: 0 0 .5rem; color: var(--ink-soft); font-size: .95rem; }
+
+  input[type=text], input[type=email], input[type=tel], input[type=number], textarea {
+    width: 100%; font: inherit; color: inherit; background: #fff;
+    border: 2px solid var(--line); border-radius: var(--radius);
+    padding: .7rem .8rem; min-height: 3.1rem;
+  }
+  textarea { min-height: 7rem; resize: vertical; }
+  input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible,
+  .choice input:focus-visible + span {
+    outline: 4px solid var(--focus); outline-offset: 2px;
+  }
+  input:focus, textarea:focus { border-color: var(--ink); }
+
+  .dob { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .dob div { flex: 0 0 auto; }
+  .dob label { display: block; font-size: .95rem; margin-bottom: .2rem; }
+  .dob .d, .dob .m { width: 5.2rem; }
+  .dob .y { width: 7rem; }
+
+  .choices { display: grid; gap: .6rem; }
+  .choices.cols { grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .choices.cols { grid-template-columns: 1fr 1fr; } .choices.days { grid-template-columns: repeat(5, 1fr); } }
+  .choices.days { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 560px) { .choices.days { grid-template-columns: repeat(5, 1fr); } }
+  .choice { position: relative; display: block; }
+  .choice input {
+    position: absolute; opacity: 0; width: 100%; height: 100%; left: 0; top: 0; margin: 0; cursor: pointer;
+  }
+  .choice span {
+    display: flex; align-items: center; gap: .7rem; min-height: 3.1rem;
+    border: 2px solid var(--line); border-radius: var(--radius); background: #fff;
+    padding: .55rem .8rem; font-weight: 400;
+  }
+  .choice span::before {
+    content: ""; flex: 0 0 1.5rem; height: 1.5rem; border: 2px solid var(--ink);
+    background: #fff; border-radius: 50%;
+  }
+  .choice.box span::before { border-radius: 5px; }
+  .choice input:checked + span { border-color: var(--brand); background: #e3f1f2; font-weight: 700; }
+  .choice input[type=radio]:checked + span::before {
+    background: radial-gradient(circle, var(--brand) 0 45%, #fff 50%);
+    border-color: var(--brand);
+  }
+  .choice input[type=checkbox]:checked + span::before {
+    background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;
+    border-color: var(--brand);
+  }
+  .choices.days .choice span { justify-content: flex-start; padding: .55rem .6rem; gap: .5rem; }
+  .choices.days .choice span::before { flex-basis: 1.3rem; height: 1.3rem; }
+
+  .consent .choice span { align-items: flex-start; }
+  .consent .choice span::before { margin-top: .1rem; }
+
+  #other-wrap { margin-top: .9rem; }
+  #other-wrap[hidden] { display: none; }
+
+  .error {
+    display: none; margin: .5rem 0 0; color: var(--error); font-weight: 700; font-size: 1rem;
+  }
+  .error::before { content: "\26A0\FE0E  "; }
+  .has-error .error { display: block; }
+  .has-error input[type=text], .has-error input[type=email], .has-error input[type=tel],
+  .has-error input[type=number], .has-error textarea { border-color: var(--error); border-width: 3px; background: var(--error-bg); }
+  .has-error .choice span { border-color: var(--error); }
+  .has-error > .lbl { color: var(--error); }
+
+  #summary {
+    border: 3px solid var(--error); background: var(--error-bg); border-radius: var(--radius);
+    padding: 1rem 1.25rem; margin-bottom: 1.75rem;
+  }
+  #summary[hidden] { display: none; }
+  #summary h2 { color: var(--error); margin-bottom: .4rem; }
+  #summary ul { margin: 0; padding-left: 1.3rem; }
+  #summary li { margin: .35rem 0; }
+  #summary a { color: var(--error); font-weight: 700; }
+
+  button.primary {
+    font: inherit; font-weight: 700; font-size: 1.15rem; color: #fff; background: var(--brand);
+    border: 0; border-radius: var(--radius); padding: .9rem 1.75rem; min-height: 3.4rem; cursor: pointer;
+    width: 100%;
+  }
+  @media (min-width: 560px) { button.primary { width: auto; min-width: 16rem; } }
+  button.primary:hover { background: var(--brand-dark); }
+  button.secondary {
+    font: inherit; font-weight: 700; color: var(--brand-dark); background: #fff;
+    border: 2px solid var(--brand); border-radius: var(--radius); padding: .7rem 1.25rem; min-height: 3.1rem; cursor: pointer;
+  }
+  .after { margin: .9rem 0 0; font-size: .95rem; color: var(--ink-soft); }
+
+  #confirmation { background: var(--ok-bg); border: 3px solid var(--ok); border-radius: 14px; padding: 1.5rem 1.25rem; }
+  #confirmation[hidden] { display: none; }
+  #confirmation h1 { color: var(--ok); }
+  #confirmation:focus { outline: none; }
+  dl.recap { margin: 1.25rem 0; display: grid; grid-template-columns: 1fr; gap: .15rem 1rem; }
+  @media (min-width: 560px) { dl.recap { grid-template-columns: 12rem 1fr; } }
+  dl.recap dt { font-weight: 700; }
+  dl.recap dd { margin: 0 0 .6rem; overflow-wrap: anywhere; }
+  .urgent { border-left: 6px solid var(--error); background: #fff; padding: .75rem 1rem; margin: 1rem 0; border-radius: 4px; }
+
+  footer { max-width: 46rem; margin: 0 auto; padding: 0 1rem 2rem; color: var(--ink-soft); font-size: .9rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+  @media (forced-colors: active) { .choice input:checked + span { outline: 3px solid Highlight; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+<header class="site"><div>Lindgren Dental</div></header>
+
+<main id="main">
+  <div class="card" id="form-card">
+    <h1 id="page-title">Book your first appointment</h1>
+    <p class="lead">Tell us a little about yourself and when suits you. We will contact you to confirm a time. This takes about three minutes.</p>
+    <p class="req-note">All questions must be answered unless marked <strong>optional</strong>.</p>
+
+    <div id="summary" role="alert" hidden tabindex="-1"></div>
+
+    <form id="form" novalidate autocomplete="on">
+
+      <div class="field" data-field="name">
+        <label class="lbl" for="name">Full name</label>
+        <p class="hint" id="name-hint">First and last name, as on your ID.</p>
+        <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-hint name-err" required>
+        <p class="error" id="name-err"></p>
+      </div>
+
+      <fieldset class="field" data-field="dob" aria-describedby="dob-hint dob-err">
+        <legend class="lbl">Date of birth</legend>
+        <p class="hint" id="dob-hint">Use numbers. For example, 7 March 1948 is day 7, month 3, year 1948.</p>
+        <div class="dob">
+          <div class="d"><label for="dob-d">Day</label><input type="text" inputmode="numeric" id="dob-d" name="dob-d" maxlength="2" autocomplete="bday-day" placeholder="DD"></div>
+          <div class="m"><label for="dob-m">Month</label><input type="text" inputmode="numeric" id="dob-m" name="dob-m" maxlength="2" autocomplete="bday-month" placeholder="MM"></div>
+          <div class="y"><label for="dob-y">Year</label><input type="text" inputmode="numeric" id="dob-y" name="dob-y" maxlength="4" autocomplete="bday-year" placeholder="YYYY"></div>
+        </div>
+        <p class="error" id="dob-err"></p>
+      </fieldset>
+
+      <div class="field" data-field="email">
+        <label class="lbl" for="email">Email address</label>
+        <p class="hint" id="email-hint">For example, name@example.com</p>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="email-hint email-err" required>
+        <p class="error" id="email-err"></p>
+      </div>
+
+      <div class="field" data-field="phone">
+        <label class="lbl" for="phone">Mobile phone number</label>
+        <p class="hint" id="phone-hint">Numbers only are fine. Spaces, dashes and a leading + are accepted.</p>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint phone-err" required>
+        <p class="error" id="phone-err"></p>
+      </div>
+
+      <fieldset class="field" data-field="contact" aria-describedby="contact-err">
+        <legend class="lbl">How should we contact you?</legend>
+        <div class="choices cols" style="grid-template-columns:1fr">
+          <label class="choice"><input type="radio" name="contact" value="Email"><span>Email</span></label>
+          <label class="choice"><input type="radio" name="contact" value="SMS (text message)"><span>SMS (text message)</span></label>
+          <label class="choice"><input type="radio" name="contact" value="Phone call"><span>Phone call</span></label>
+        </div>
+        <p class="error" id="contact-err"></p>
+      </fieldset>
+
+      <fieldset class="field" data-field="reason" aria-describedby="reason-err">
+        <legend class="lbl">Reason for your visit</legend>
+        <div class="choices cols">
+          <label class="choice"><input type="radio" name="reason" value="Check-up"><span>Check-up</span></label>
+          <label class="choice"><input type="radio" name="reason" value="Pain or emergency"><span>Pain or emergency</span></label>
+          <label class="choice"><input type="radio" name="reason" value="Cleaning"><span>Cleaning</span></label>
+          <label class="choice"><input type="radio" name="reason" value="Other"><span>Other</span></label>
+        </div>
+        <div id="other-wrap" hidden>
+          <label class="lbl" for="other">Please tell us the reason</label>
+          <input type="text" id="other" name="other" aria-describedby="other-err" maxlength="200">
+          <p class="error" id="other-err"></p>
+        </div>
+        <p class="error" id="reason-err"></p>
+      </fieldset>
+
+      <fieldset class="field" data-field="days" aria-describedby="days-hint days-err">
+        <legend class="lbl">Which days suit you?</legend>
+        <p class="hint" id="days-hint">Choose every weekday you could come in. Select at least one.</p>
+        <div class="choices days">
+          <label class="choice box"><input type="checkbox" name="days" value="Monday"><span>Mon<span class="sr-only">day</span></span></label>
+          <label class="choice box"><input type="checkbox" name="days" value="Tuesday"><span>Tue<span class="sr-only">sday</span></span></label>
+          <label class="choice box"><input type="checkbox" name="days" value="Wednesday"><span>Wed<span class="sr-only">nesday</span></span></label>
+          <label class="choice box"><input type="checkbox" name="days" value="Thursday"><span>Thu<span class="sr-only">rsday</span></span></label>
+          <label class="choice box"><input type="checkbox" name="days" value="Friday"><span>Fri<span class="sr-only">day</span></span></label>
+        </div>
+        <p class="error" id="days-err"></p>
+      </fieldset>
+
+      <div class="field" data-field="note">
+        <label class="lbl" for="note">Anything else we should know? <span class="tag">(optional)</span></label>
+        <p class="hint" id="note-hint">For example, mobility needs, anxiety about treatment, or medicines you take.</p>
+        <textarea id="note" name="note" aria-describedby="note-hint" maxlength="1000"></textarea>
+      </div>
+
+      <fieldset class="field consent" data-field="consent" aria-describedby="consent-err">
+        <legend class="lbl">Privacy</legend>
+        <label class="choice box"><input type="checkbox" id="consent" name="consent"><span>I have read and agree to the Lindgren Dental privacy policy, and I allow the practice to use my details to arrange my appointment.</span></label>
+        <p class="error" id="consent-err"></p>
+      </fieldset>
+
+      <button type="submit" class="primary">Request my appointment</button>
+      <p class="after">Nothing is booked until we contact you to confirm.</p>
+    </form>
+  </div>
+
+  <section id="confirmation" hidden tabindex="-1" aria-labelledby="conf-title">
+    <h1 id="conf-title">Thank you, your request has been received</h1>
+    <p id="conf-msg"></p>
+    <div class="urgent" id="conf-urgent" hidden><strong>In severe pain, with swelling of the face or trouble breathing or swallowing?</strong> Do not wait for our call. Contact your local emergency services.</div>
+    <h2>Your details</h2>
+    <dl class="recap" id="recap"></dl>
+    <button type="button" class="secondary" id="again">Start a new request</button>
+  </section>
+</main>
+<footer>Lindgren Dental. This demonstration form does not send your information anywhere.</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var summary = document.getElementById('summary');
+  var card = document.getElementById('form-card');
+  var conf = document.getElementById('confirmation');
+  var otherWrap = document.getElementById('other-wrap');
+  var otherInput = document.getElementById('other');
+
+  function $(id) { return document.getElementById(id); }
+  function checkedVal(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  // Reveal free text for "Other"
+  function syncOther() {
+    var isOther = checkedVal('reason') === 'Other';
+    otherWrap.hidden = !isOther;
+    if (!isOther) { otherInput.value = ''; clearError('other'); }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="reason"]'), function (r) {
+    r.addEventListener('change', syncOther);
+  });
+
+  // Keep digits only in DOB boxes
+  ['dob-d', 'dob-m', 'dob-y'].forEach(function (id) {
+    $(id).addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, ''); });
+  });
+
+  function setError(key, msg, controlId) {
+    var wrap = form.querySelector('[data-field="' + key + '"]') || $(key + '-err').parentNode;
+    if (key === 'other') wrap = otherWrap;
+    wrap.classList.add('has-error');
+    $(key + '-err').textContent = msg;
+    return { key: key, msg: msg, target: controlId };
+  }
+  function clearError(key) {
+    var wrap = key === 'other' ? otherWrap : form.querySelector('[data-field="' + key + '"]');
+    if (wrap) wrap.classList.remove('has-error');
+    var err = $(key + '-err'); if (err) err.textContent = '';
+  }
+  function setInvalid(ids, bad) {
+    ids.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    });
+  }
+
+  function validate() {
+    var errs = [];
+    ['name', 'dob', 'email', 'phone', 'contact', 'reason', 'other', 'days', 'consent'].forEach(clearError);
+    ['name', 'dob-d', 'dob-m', 'dob-y', 'email', 'phone', 'other', 'consent'].forEach(function (id) { setInvalid([id], false); });
+    Array.prototype.forEach.call(form.querySelectorAll('input[type=radio],input[name=days]'), function (el) { el.removeAttribute('aria-invalid'); });
+
+    // Name
+    var name = $('name').value.trim();
+    if (!name) { errs.push(setError('name', 'Please enter your full name.', 'name')); setInvalid(['name'], true); }
+    else if (name.length < 3 || !/\s/.test(name)) { errs.push(setError('name', 'Please enter both your first and last name.', 'name')); setInvalid(['name'], true); }
+
+    // DOB
+    var dd = $('dob-d').value.trim(), mm = $('dob-m').value.trim(), yy = $('dob-y').value.trim();
+    var dobMsg = '', dobTarget = 'dob-d', bad = [];
+    if (!dd && !mm && !yy) { dobMsg = 'Please enter your date of birth: day, month and year.'; bad = ['dob-d', 'dob-m', 'dob-y']; }
+    else if (!dd) { dobMsg = 'Please enter the day you were born.'; bad = ['dob-d']; }
+    else if (!mm) { dobMsg = 'Please enter the month you were born, as a number from 1 to 12.'; bad = ['dob-m']; dobTarget = 'dob-m'; }
+    else if (!yy) { dobMsg = 'Please enter the year you were born, with 4 digits, for example 1948.'; bad = ['dob-y']; dobTarget = 'dob-y'; }
+    else if (yy.length !== 4) { dobMsg = 'The year must have 4 digits, for example 1948.'; bad = ['dob-y']; dobTarget = 'dob-y'; }
+    else {
+      var d = +dd, m = +mm, y = +yy;
+      if (m < 1 || m > 12) { dobMsg = 'The month must be a number from 1 to 12.'; bad = ['dob-m']; dobTarget = 'dob-m'; }
+      else {
+        var dim = new Date(y, m, 0).getDate();
+        if (d < 1 || d > dim) { dobMsg = 'That month only has ' + dim + ' days. Please check the day.'; bad = ['dob-d']; }
+        else {
+          var dt = new Date(y, m - 1, d), now = new Date();
+          if (dt > now) { dobMsg = 'Your date of birth cannot be in the future. Please check the year.'; bad = ['dob-y']; dobTarget = 'dob-y'; }
+          else if (y < now.getFullYear() - 120) { dobMsg = 'Please check the year. It looks too long ago.'; bad = ['dob-y']; dobTarget = 'dob-y'; }
+        }
+      }
+    }
+    if (dobMsg) { errs.push(setError('dob', dobMsg, dobTarget)); setInvalid(bad, true); }
+
+    // Email
+    var email = $('email').value.trim();
+    if (!email) { errs.push(setError('email', 'Please enter your email address.', 'email')); setInvalid(['email'], true); }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      errs.push(setError('email', 'This email address does not look right. It needs an @ sign and an ending such as .com, for example name@example.com.', 'email')); setInvalid(['email'], true);
+    }
+
+    // Phone
+    var phone = $('phone').value.trim();
+    var digits = phone.replace(/\D/g, '');
+    if (!phone) { errs.push(setError('phone', 'Please enter your mobile phone number.', 'phone')); setInvalid(['phone'], true); }
+    else if (/[^\d\s()+\-.]/.test(phone)) { errs.push(setError('phone', 'The phone number can only contain numbers, spaces, dashes and a + sign. Please remove any letters.', 'phone')); setInvalid(['phone'], true); }
+    else if (digits.length < 7 || digits.length > 15) {
+      errs.push(setError('phone', digits.length < 7 ? 'This phone number is too short. Please check that you included every digit.' : 'This phone number is too long. Please check it.', 'phone')); setInvalid(['phone'], true);
+    }
+
+    // Contact method
+    if (!checkedVal('contact')) {
+      errs.push(setError('contact', 'Please choose how we should contact you: email, SMS or phone call.', firstOf('contact')));
+      setInvalidGroup('contact');
+    }
+
+    // Reason
+    var reason = checkedVal('reason');
+    if (!reason) {
+      errs.push(setError('reason', 'Please choose the reason for your visit.', firstOf('reason')));
+      setInvalidGroup('reason');
+    } else if (reason === 'Other' && !otherInput.value.trim()) {
+      errs.push(setError('other', 'You chose "Other". Please tell us the reason for your visit.', 'other')); setInvalid(['other'], true);
+    }
+
+    // Days
+    if (!form.querySelector('input[name="days"]:checked')) {
+      errs.push(setError('days', 'Please choose at least one weekday that suits you.', firstOf('days')));
+      setInvalidGroup('days');
+    }
+
+    // Consent
+    if (!$('consent').checked) {
+      errs.push(setError('consent', 'To continue, please tick the box to agree to the privacy policy.', 'consent')); setInvalid(['consent'], true);
+    }
+    return errs;
+  }
+  function firstOf(name) { var el = form.querySelector('input[name="' + name + '"]'); if (!el.id) el.id = name + '-first'; return el.id; }
+  function setInvalidGroup(name) {
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="' + name + '"]'), function (el) { el.setAttribute('aria-invalid', 'true'); });
+  }
+
+  function showSummary(errs) {
+    var html = '<h2>' + (errs.length === 1 ? 'There is 1 thing to fix' : 'There are ' + errs.length + ' things to fix') + '</h2><ul>';
+    errs.forEach(function (e) {
+      var label = e.msg.replace(/</g, '&lt;');
+      html += '<li><a href="#' + e.target + '" data-target="' + e.target + '">' + label + '</a></li>';
+    });
+    html += '</ul>';
+    summary.innerHTML = html;
+    summary.hidden = false;
+    summary.focus();
+    summary.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  summary.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-target]');
+    if (!a) return;
+    e.preventDefault();
+    var el = $(a.getAttribute('data-target'));
+    if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); }
+  });
+
+  // Clear a field's error once the user fixes it (re-validate on change)
+  form.addEventListener('input', revalidateIfShown);
+  form.addEventListener('change', revalidateIfShown);
+  var submitted = false;
+  function revalidateIfShown() {
+    if (!submitted) return;
+    var errs = validate();
+    if (!errs.length) { summary.hidden = true; summary.innerHTML = ''; }
+    else {
+      // update summary quietly without stealing focus
+      var html = '<h2>' + (errs.length === 1 ? 'There is 1 thing to fix' : 'There are ' + errs.length + ' things to fix') + '</h2><ul>';
+      errs.forEach(function (e) { html += '<li><a href="#' + e.target + '" data-target="' + e.target + '">' + e.msg + '</a></li>'; });
+      summary.innerHTML = html + '</ul>';
+    }
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    submitted = true;
+    var errs = validate();
+    if (errs.length) { showSummary(errs); return; }
+    summary.hidden = true;
+    showConfirmation();
+  });
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function showConfirmation() {
+    var reason = checkedVal('reason');
+    var reasonText = reason === 'Other' ? 'Other: ' + otherInput.value.trim() : reason;
+    var days = Array.prototype.map.call(form.querySelectorAll('input[name="days"]:checked'), function (c) { return c.value; }).join(', ');
+    var contact = checkedVal('contact');
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var dob = (+$('dob-d').value) + ' ' + months[+$('dob-m').value - 1] + ' ' + $('dob-y').value;
+    var note = $('note').value.trim();
+    var rows = [
+      ['Name', $('name').value.trim()], ['Date of birth', dob], ['Email', $('email').value.trim()],
+      ['Mobile phone', $('phone').value.trim()], ['Contact by', contact], ['Reason for visit', reasonText],
+      ['Days that suit you', days], ['Your note', note || 'None']
+    ];
+    $('recap').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    var how = { 'Email': 'by email at ' + $('email').value.trim(), 'SMS (text message)': 'by text message to ' + $('phone').value.trim(), 'Phone call': 'by phone on ' + $('phone').value.trim() }[contact];
+    $('conf-msg').textContent = 'We will get in touch ' + how + ' to agree an appointment time on one of your chosen days. Your appointment is not confirmed until we do.';
+    $('conf-urgent').hidden = reason !== 'Pain or emergency';
+    card.hidden = true;
+    conf.hidden = false;
+    conf.focus();
+    conf.scrollIntoView({ block: 'start' });
+  }
+
+  $('again').addEventListener('click', function () {
+    form.reset(); submitted = false; syncOther();
+    ['name', 'dob', 'email', 'phone', 'contact', 'reason', 'other', 'days', 'consent'].forEach(clearError);
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (el) { el.removeAttribute('aria-invalid'); });
+    conf.hidden = true; card.hidden = false;
+    var t = $('page-title'); t.setAttribute('tabindex', '-1'); t.focus();
+  });
+})();
+</script>
+</body>
+</html>

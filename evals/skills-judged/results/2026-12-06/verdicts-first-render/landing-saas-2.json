@@ -1,0 +1,23 @@
+{
+  "winner": "B",
+  "confidence": "medium",
+  "reason": "B has a stronger, restaurant-specific point of view (paper booking-sheet mockup, ruled editorial layout, big stat-led benefits), a persistent header trial CTA, a secondary 'See pricing' path and better accessibility basics (skip link); A is clean and competent but more template-like, with a lopsided pricing row on desktop.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 3, "responsive": 4, "usability": 4}
+  },
+  "defects": {
+    "A": [
+      "Desktop pricing cards occupy only two-thirds of the row, leaving an empty right column that looks unfinished",
+      "At 390 px the first mockup row wraps ('Garcia, 4 · sat / 19:40'), breaking the row rhythm",
+      "No trial CTA in the header; only a 'Pricing' link",
+      "Benefit cards are a generic three-card grid; only the middle card has a stat, so the set reads inconsistently"
+    ],
+    "B": [
+      "Desktop benefits column hyphen-breaks 'No-shows' over two lines ('No- / shows'), which looks broken next to '12 min' and '1 screen'",
+      "Pricing visually promotes Solo (filled button) over Group (outline), an arguably odd emphasis",
+      "Mockup accessible label describes the walk-in as 'seated' while the visual tag says 'Walk-in'",
+      "Hero headline on mobile is very large and pushes the trial button lower than necessary"
+    ]
+  }
+}

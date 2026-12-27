@@ -10,33 +10,33 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 
 | Profile | Use for | Skills incl. inherited | Body bytes | Estimated tokens |
 | --- | --- | ---: | ---: | ---: |
-| [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 15993 | ~3999 |
-| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 507981 | ~127010 |
-| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 239152 | ~59795 |
-| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 242383 | ~60603 |
-| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 157395 | ~39357 |
-| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 214441 | ~53622 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 99881 | ~24974 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 657014 | ~164276 |
-| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 281026 | ~70263 |
-| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 169238 | ~42315 |
-| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 243440 | ~60872 |
-| [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 30 | 221921 | ~55492 |
-| [social](#social) | Social posts, Reels and stories. | 47 | 338838 | ~84725 |
-| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 273733 | ~68448 |
-| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 258213 | ~64564 |
-| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250781 | ~62702 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 128406 | ~32107 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 419 | 3993025 | ~998411 |
-| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121183 | ~30301 |
-| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155324 | ~38836 |
-| [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 809366 | ~202363 |
-| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 564215 | ~141075 |
-| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 466730 | ~116711 |
-| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 203871 | ~50974 |
-| [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 304010 | ~76013 |
-| [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 49433 | ~12362 |
-| [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 64666 | ~16169 |
+| [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 14480 | ~3621 |
+| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 510859 | ~127730 |
+| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 240391 | ~60106 |
+| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 243686 | ~60930 |
+| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 158472 | ~39625 |
+| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 216962 | ~54252 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 110825 | ~27712 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 647401 | ~161874 |
+| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 282426 | ~70615 |
+| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 170098 | ~42531 |
+| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 244608 | ~61164 |
+| [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 30 | 223448 | ~55873 |
+| [social](#social) | Social posts, Reels and stories. | 47 | 342333 | ~85601 |
+| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 276017 | ~69018 |
+| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 257598 | ~64412 |
+| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250584 | ~62655 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 139585 | ~34904 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 418 | 3992864 | ~998376 |
+| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121361 | ~30346 |
+| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155086 | ~38780 |
+| [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 807853 | ~201985 |
+| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 566175 | ~141565 |
+| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 466660 | ~116692 |
+| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 203276 | ~50826 |
+| [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 302497 | ~75635 |
+| [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 47920 | ~11984 |
+| [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 63153 | ~15791 |
 
 ## Profile contents
 
@@ -48,7 +48,7 @@ Enter Agentit, make the task decision, discover and activate selected skills.
 
 Inspect metadata: `agentit skills candidates --profile core`. Use `--direct` to omit inherited skills.
 
-- [using-agentit](../skills/using-agentit/SKILL.md) — Use Agentit for material work or explicit requests; read core, discover profiles, read selected skills completely and apply them.
+- [using-agentit](../skills/using-agentit/SKILL.md) — Use Agentit for material work or explicit requests; work from project evidence, pull in only the expertise the task needs and prove the result.
 - [task-router](../skills/task-router/SKILL.md) — Model-owned scope, JIT expertise, BUILDER/REVIEW cadence, risk and bounded verification; no semantic classifier.
 - [using-agent-skills](../skills/using-agent-skills/SKILL.md) — Agentit-owned JIT discovery, complete selected-body delivery and application records.
 
@@ -215,8 +215,8 @@ Inspect metadata: `agentit skills candidates --profile writing`. Use `--direct` 
 
 - [documentation-and-adrs](../skills/documentation-and-adrs/SKILL.md) — Records decisions and documentation. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, or when you need to record context that future engineers and agents will need to understand the codebase.
 - [skill-authoring-and-evals](../skills/skill-authoring-and-evals/SKILL.md) — Creates, edits and evaluates agent-facing skills and instruction documents with discriminative triggers, progressive disclosure and activation tests. Use when adding or changing SKILL.md files, AGENTS.md/CLAUDE.md guidance, skill descriptions, trigger behavior, or skill evals. Do not use merely because a task happens to consume an existing skill.
+- [anti-slop](../skills/anti-slop/SKILL.md) — Marc's anti-slop. Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
 - [humanizer](../skills/humanizer/SKILL.md) — Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's "Signs of AI writing."
-- [stop-slop](../skills/stop-slop/SKILL.md) — Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.
 - [i-have-adhd](../skills/i-have-adhd/SKILL.md) — Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-adhd; stays on until "stop adhd mode".
 - [artifact-production](../skills/artifact-production/SKILL.md) — Produce or review a reusable PDF, editable document, spreadsheet or slide deck whose rendering, structure and data correctness matter. Own file delivery and visual/semantic verification. Not for ordinary chat prose, code documentation, image/video generation, or an analytical method without a file deliverable.
 - [reference-intelligence](../skills/reference-intelligence/SKILL.md) — Decide whether a task materially benefits from external references, then use the smallest domain-appropriate curated/live set. Distinguish authority, actually read material sources, distill useful knowledge into existing skills, and record durable provenance without making the user re-paste references.
@@ -236,7 +236,7 @@ Inspect metadata: `agentit skills candidates --profile design`. Use `--direct` t
 - [ui-ux-pro-max](../skills/ui-ux-pro-max/SKILL.md) — UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 79 searchable styles (50 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.
 - [design-taste-frontend](../skills/design-taste-frontend/SKILL.md) — tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions (idea, composition, type, palette, photographs, section blueprints) from a library, enforces a strict no-slop house style with a real-browser inspector, and runs a look-and-fix loop on screenshots. Use this whenever you build, design, redesign, restyle, polish or review a landing page, marketing site, portfolio, product page, one-pager, hero or any public-facing web page, in any stack (HTML/CSS, React, Next.js, Vue, Svelte, Astro, Tailwind) — also when the user says a page looks generic, templated, "AI-made", sloppy, or asks to make it look designed, premium, award-level or less like every other site. Also for app screens: dashboards, admin and analytics views, settings, inboxes and other screens people work in, with their own run and rules.
 - [impeccable](../skills/impeccable/SKILL.md) — Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.
-- [unslop](../skills/unslop/SKILL.md) — Turns vibecoded, AI-looking UI into a designed interface with its own character. Finds a direction from the product itself, then fixes spacing, color, icons, copy, type, layout, details, visuals and motion in that order, and can generate a real hero visual with an image tool when one is available. Use when the user asks to unslop, polish, clean up or redesign a screen so it stops looking AI-generated, or when a UI shows the usual tells like purple gradients, glows, gradient text, emoji labels, "New ✨" badges, glossy blobs, uppercase tracked labels, pulsing elements or uneven spacing. Works on React, Tailwind, HTML and CSS, for dashboards, apps and landing pages.
+- [anti-slop](../skills/anti-slop/SKILL.md) — Marc's anti-slop. Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
 - [emil-design-eng](../skills/emil-design-eng/SKILL.md) — This skill encodes Emil Kowalski's philosophy on UI polish, component design, animation decisions, and the invisible details that make software feel great.
 - [design-inspiration-research](../skills/design-inspiration-research/SKILL.md) — Research current visual and interaction references before public greenfield or total-redesign art direction; extract design DNA, synthesize original directions, and keep provenance traceable.
 - [design-md-workflow](../skills/design-md-workflow/SKILL.md) — Read, create, maintain and verify a project's durable DESIGN.md visual-identity contract when persistent design tokens and rationale would materially improve multi-session frontend/design consistency.
@@ -522,7 +522,7 @@ Inspect metadata: `agentit skills candidates --profile artifacts`. Use `--direct
 - [artifact-production](../skills/artifact-production/SKILL.md) — Produce or review a reusable PDF, editable document, spreadsheet or slide deck whose rendering, structure and data correctness matter. Own file delivery and visual/semantic verification. Not for ordinary chat prose, code documentation, image/video generation, or an analytical method without a file deliverable.
 - [reference-intelligence](../skills/reference-intelligence/SKILL.md) — Decide whether a task materially benefits from external references, then use the smallest domain-appropriate curated/live set. Distinguish authority, actually read material sources, distill useful knowledge into existing skills, and record durable provenance without making the user re-paste references.
 - [humanizer](../skills/humanizer/SKILL.md) — Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's "Signs of AI writing."
-- [stop-slop](../skills/stop-slop/SKILL.md) — Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.
+- [anti-slop](../skills/anti-slop/SKILL.md) — Marc's anti-slop. Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
 - [brand-voice](../vendor/ecc/skills/brand-voice/SKILL.md) — Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes.
 
 ## all

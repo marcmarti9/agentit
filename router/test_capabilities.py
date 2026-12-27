@@ -5,6 +5,7 @@ from __future__ import annotations
 import tempfile
 import json
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -174,6 +175,7 @@ class CapabilityCliTests(unittest.TestCase):
     def test_cli_resolves_specialist_with_explicit_inventory(self):
         proc = subprocess.run(
             [
+                sys.executable,
                 str(REPOSITORY / "agentit"),
                 "capabilities",
                 "resolve",

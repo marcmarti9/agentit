@@ -54,11 +54,12 @@ def verify_artifact_integrity(artifact_file: Path, expected_hash_check: str | No
         }
         meta_content = json.dumps(metadata, indent=2)
 
-        fd_m, temp_meta_str = tempfile.mkstemp(prefix=".meta-tmp-", dir=artifact_file.parent, text=True)
+        fd_m, temp_meta_str = tempfile.mkstemp(prefix=".meta-tmp-", dir=artifact_file.parent)
         temp_meta = Path(temp_meta_str)
         try:
-            os.fchmod(fd_m, 0o600)
-            with os.fdopen(fd_m, "w", encoding="utf-8") as stream:
+            if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+                os.fchmod(fd_m, 0o600)
+            with os.fdopen(fd_m, "w", encoding="utf-8", newline="\n") as stream:
                 stream.write(meta_content)
                 stream.flush()
                 os.fsync(fd_m)
@@ -148,11 +149,12 @@ def create_artifact_reference(
         verify_artifact_integrity(artifact_file, expected_hash_check=sha256_hash)
     else:
         # Write .txt file atomically
-        fd, temp_path_str = tempfile.mkstemp(prefix=".artifact-tmp-", dir=artifact_dir, text=True)
+        fd, temp_path_str = tempfile.mkstemp(prefix=".artifact-tmp-", dir=artifact_dir)
         temp_path = Path(temp_path_str)
         try:
-            os.fchmod(fd, 0o600)
-            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+                os.fchmod(fd, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)
                 stream.flush()
                 os.fsync(fd)
@@ -172,11 +174,12 @@ def create_artifact_reference(
         }
         meta_content = json.dumps(metadata, indent=2)
 
-        fd_m, temp_meta_str = tempfile.mkstemp(prefix=".meta-tmp-", dir=artifact_dir, text=True)
+        fd_m, temp_meta_str = tempfile.mkstemp(prefix=".meta-tmp-", dir=artifact_dir)
         temp_meta = Path(temp_meta_str)
         try:
-            os.fchmod(fd_m, 0o600)
-            with os.fdopen(fd_m, "w", encoding="utf-8") as stream:
+            if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+                os.fchmod(fd_m, 0o600)
+            with os.fdopen(fd_m, "w", encoding="utf-8", newline="\n") as stream:
                 stream.write(meta_content)
                 stream.flush()
                 os.fsync(fd_m)

@@ -1,0 +1,17 @@
+run	task	total_tokens	seconds	agentit_skills_read
+base-1	landing-saas	78262	48.3	
+base-2	landing-saas	77165	45.1	
+base-1	event-poster	78423	55.0	
+base-2	event-poster	77622	49.0	
+base-1	signup-form	82481	73.0	
+base-2	signup-form	83553	77.2	
+base-1	dashboard-ui	84581	95.4	
+base-2	dashboard-ui	81776	76.3	
+agentit-1	signup-form	105618	75.3	frontend-ui-engineering, accessibility
+agentit-2	signup-form	114064	86.1	frontend-ui-engineering, accessibility, reliable-coding
+agentit-1	landing-saas	138556	103.9	hallmark, marketing-and-growth
+agentit-2	landing-saas	145186	112.3	hallmark, frontend-ui-engineering
+agentit-2	dashboard-ui	135159	131.6	frontend-ui-engineering, hallmark
+agentit-1	event-poster	150309	171.0	hallmark, typography-and-layout
+agentit-2	event-poster	157096	184.7	hallmark, typography-and-layout
+agentit-1	dashboard-ui	162970	203.6	hallmark, frontend-ui-engineering

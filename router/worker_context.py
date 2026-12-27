@@ -42,8 +42,10 @@ except ImportError:
 
 try:
     from router.skill_authority import SKILL_AUTHORITY
+    from router.stdio import force_portable_stdio
 except ImportError:
     from skill_authority import SKILL_AUTHORITY
+    from stdio import force_portable_stdio
 
 INSTRUCTION_BASENAMES: tuple[str, ...] = (
     "AGENTS.md",
@@ -178,7 +180,7 @@ def discover_project_instructions(
             content = path.read_text(encoding="utf-8")
             found.append(
                 InstructionFile(
-                    path=str(path.relative_to(root)),
+                    path=path.relative_to(root).as_posix(),
                     basename=basename,
                     scope=scope,
                     content=content,
@@ -812,6 +814,7 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
     import sys
 
+    force_portable_stdio()
     parser = argparse.ArgumentParser(description="Build an auditable bounded Worker Context Contract.")
     parser.add_argument("command", nargs="?", default="build", choices=("build", "render", "validate"))
     parser.add_argument("--project", type=Path, default=Path.cwd())

@@ -58,6 +58,7 @@ def copy_codex_profiles(destination):
         )
 
 
+@unittest.skipIf(os.name == "nt", "install.sh/update.sh are the legacy GNU/Linux Bash path; Windows uses bootstrap.py")
 class ScriptRegressionTests(unittest.TestCase):
     def test_codex_profile_plan_does_not_write_install_or_update(self):
         with tempfile.TemporaryDirectory() as temporary_directory:

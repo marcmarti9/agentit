@@ -1,0 +1,21 @@
+{
+  "winner": "B",
+  "confidence": "low",
+  "reason": "Both cover the brief well, but B flags late and unassigned work without shouting: only one solid alarm tile, plus status notes in each row. It also has more character (monospace time windows, warm palette) and an undo toast. A uses two saturated solid tiles and a heavier header, which shouts more, though its inline 'Other technician' picker is a slightly richer assign flow.",
+  "scores": {
+    "A": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 3, "polish": 4, "responsive": 4, "usability": 4},
+    "B": {"fit": 5, "hierarchy": 4, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 4, "responsive": 4, "usability": 5}
+  },
+  "defects": {
+    "A": [
+      "Two saturated solid KPI tiles (red and orange) plus the orange alert band make the top of the screen shout",
+      "At 390 px the 'Needs attention (5)' filter chip wraps onto three lines inside its pill",
+      "No prefers-reduced-motion handling"
+    ],
+    "B": [
+      "At 390 px the Greenway Cafe row breaks badly: the time window wraps ('12:30-' / '13:30') and 'Grease trap clear' stacks one word per line",
+      "On the desktop table the late notes under each status pill make those rows tall and the Status column crowded",
+      "Unassigned rows in the table only link to 'Assign above' instead of letting you assign in the row"
+    ]
+  }
+}

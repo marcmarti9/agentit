@@ -55,8 +55,8 @@ def generate(repo: Path, source: Path, reported_revision: str | None = None) -> 
     if source.is_symlink() or not source.is_dir():
         raise ECCError('source must be a regular directory')
     if (source / '.git').exists():
-        revision = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True).strip()
-        dirty = subprocess.check_output(['git', '-C', str(source), 'status', '--porcelain'], text=True).strip()
+        revision = subprocess.check_output(['git', '-C', str(source), 'rev-parse', 'HEAD'], text=True, encoding='utf-8').strip()
+        dirty = subprocess.check_output(['git', '-C', str(source), 'status', '--porcelain'], text=True, encoding='utf-8').strip()
         if dirty:
             raise ECCError('source checkout has uncommitted changes')
     else:
@@ -107,9 +107,9 @@ def generate(repo: Path, source: Path, reported_revision: str | None = None) -> 
                          'contexts':'contexts/', 'workflows':'workflows/', 'mcp':'mcp-configs/'}.items():
         resources[kind] = [f for f in files if f.startswith(prefix)]
     lock = {'schema_version': 1, 'repository': p['repository'], 'revision': p['revision'],
-            'version': json.loads((target/'package.json').read_text())['version'],
+            'version': json.loads((target/'package.json').read_text(encoding='utf-8'))['version'],
             'files': files, 'skills': skills, 'aliases': aliases, 'resources': resources}
-    (repo/LOCK).write_text(json.dumps(lock, indent=2, ensure_ascii=False)+'\n')
+    (repo/LOCK).write_text(json.dumps(lock, indent=2, ensure_ascii=False)+'\n', encoding='utf-8', newline='\n')
     return verify(repo)
 
 

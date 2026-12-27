@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from datetime import datetime, timezone
@@ -63,11 +64,13 @@ def capacity_result(*, available_bytes: int, total_bytes: int,
 
 def local_capacity(path: Path, *, planned_peak_bytes: int, reserve_bytes: int,
                    shared_production: bool = False) -> dict[str, Any]:
-    if not hasattr(os, "statvfs"):
-        raise CleanupError("this host lacks statvfs; obtain capacity on a supported host")
-    fs = os.statvfs(path)
-    return capacity_result(available_bytes=fs.f_bavail * fs.f_frsize,
-                           total_bytes=fs.f_blocks * fs.f_frsize,
+    if hasattr(os, "statvfs"):
+        fs = os.statvfs(path)
+        available_bytes, total_bytes = fs.f_bavail * fs.f_frsize, fs.f_blocks * fs.f_frsize
+    else:  # Windows has no statvfs; disk_usage reports the space available to the caller.
+        usage = shutil.disk_usage(path)
+        available_bytes, total_bytes = usage.free, usage.total
+    return capacity_result(available_bytes=available_bytes, total_bytes=total_bytes,
                            planned_peak_bytes=planned_peak_bytes, reserve_bytes=reserve_bytes,
                            shared_production=shared_production)
 
@@ -125,7 +128,7 @@ def _private(project: Path, path: Path) -> Path:
         raise CleanupError("private artifact must be below .agentit")
     if _git(project, "ls-files", "--", ".agentit"):
         raise CleanupError("tracked .agentit state is not private")
-    if not _git(project, "check-ignore", "--", str(result.relative_to(project))):
+    if not _git(project, "check-ignore", "--", result.relative_to(project).as_posix()):
         raise CleanupError(".agentit must be Git-ignored before cleanup review")
     return result
 
@@ -149,8 +152,9 @@ def _write(project: Path, payload: dict[str, Any], destination: Path = RECEIPT) 
     os.chmod(path.parent, 0o700)
     fd, name = tempfile.mkstemp(prefix=".cleanup-", dir=path.parent)
     try:
-        os.fchmod(fd, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+        if hasattr(os, "fchmod"):  # absent on Windows before Python 3.13
+            os.fchmod(fd, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as stream:
             json.dump(payload, stream, indent=2, sort_keys=True)
             stream.write("\n")
         os.replace(name, path)

@@ -1,0 +1,22 @@
+{
+  "winner": "B",
+  "confidence": "low",
+  "reason": "B reads as one finished poster: confident italic display type, a cohesive night-to-sand palette and a clean 'tide table' that covers every fact, with no visible breakage. A's hero is strong and puts the CTA above the fold, but its reservation section shows as a large empty band (content stays invisible until scroll-reveal JS fires) and on mobile the sun's reflection lines collide with the 'Doors 20:30' headline.",
+  "scores": {
+    "A": {"fit": 4, "hierarchy": 3, "typography": 4, "colour": 4, "distinctiveness": 4, "polish": 2, "responsive": 3, "usability": 3},
+    "B": {"fit": 4, "hierarchy": 4, "typography": 5, "colour": 5, "distinctiveness": 4, "polish": 4, "responsive": 4, "usability": 3}
+  },
+  "defects": {
+    "A": [
+      "Reservation section renders as a large empty dark band in full-page captures at both widths: the form depends on IntersectionObserver fade-in and is invisible otherwise",
+      "Mobile: the sun's reflection lines overlap the 'Doors 20:30 · Film 22:00' headline",
+      "'Tide' is cropped by the water band; reads as intentional but costs legibility of the title",
+      "Hero tagline wraps leaving an orphan word ('sand.') at 1440 px"
+    ],
+    "B": [
+      "No 'Reserve a place' action anywhere above the fold at either width; the only CTA is at the bottom of the page",
+      "Mobile fold is mostly empty gradient below the tagline, with no date, time or action visible",
+      "Mobile header metadata wraps to three lines and feels cramped"
+    ]
+  }
+}

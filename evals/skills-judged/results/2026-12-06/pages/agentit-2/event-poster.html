@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Tide · Open-air film on the beach · Saturday 19 July</title>
+<meta name="description" content="Low Tide: one night, one film, one beach. The Red Turtle at Platja del Trabucador, Delta de l'Ebre. Free entry, 300 places, registration required.">
+<meta name="theme-color" content="#0b1424">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1424'/%3E%3Ccircle cx='16' cy='20' r='9' fill='%23e8553d'/%3E%3Cpath d='M0 22q8-5 16 0t16 0v10H0z' fill='%231f6f78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · macrostructure: Poster Sheet (custom, single vertical tide) · tone: atmospheric, hushed · anchor hue: turtle red 28
+ * theme: custom (vibe: "night beach, wet sand, one red thing") · paper oklch(17% 0.04 255) · accent oklch(66% 0.19 32) turtle-red
+ * fonts: Fraunces (display, roman) + DM Sans (body) · axes: dark / high-contrast-serif / warm
+ * enrichment: Tier B hand-built SVG (tide curve, turtle, waves) · nav: none · footer: statement line
+ * pre-emit critique: P4 H5 E4 S5 R4 V4
+ */
+:root {
+  --color-night: oklch(17% 0.04 255);
+  --color-night-2: oklch(22% 0.05 245);
+  --color-deep: oklch(33% 0.07 215);
+  --color-sea: oklch(46% 0.08 200);
+  --color-sand: oklch(90% 0.035 85);
+  --color-sand-2: oklch(80% 0.05 80);
+  --color-wet: oklch(30% 0.03 70);
+  --color-ink: oklch(22% 0.03 60);
+  --color-accent: oklch(66% 0.19 32);
+  --color-accent-hi: oklch(72% 0.18 38);
+  --color-accent-lo: oklch(58% 0.19 30);
+  --color-muted: oklch(76% 0.03 230);
+  --color-focus: oklch(88% 0.14 95);
+  --color-error: oklch(80% 0.14 40);
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 7rem;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.75rem, 1.2rem + 2.4vw, 3rem);
+  --text-title: clamp(5.25rem, 3rem + 24vw, 17rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --rule: 1px solid color-mix(in oklch, var(--color-sand) 28%, transparent);
+  --radius: 4px;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-night);
+  color: var(--color-sand);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+h1, h2, h3, p, dl, dd, dt, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-style: normal; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.wrap { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Sky ---------- */
+.sky {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-top: var(--space-md);
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1px 1px at 27% 8%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 41% 24%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1px 1px at 58% 12%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 73% 30%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 10%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1px 1px at 6% 42%, var(--color-sand) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 94% 46%, var(--color-sand) 50%, transparent 52%),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-night-2) 55%, var(--color-deep) 100%);
+}
+.sky__top {
+  display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;
+  font-size: var(--text-sm); letter-spacing: 0.04em; color: var(--color-muted);
+}
+.sky__top b { font-weight: 700; color: var(--color-sand); }
+
+.moon {
+  position: absolute; z-index: -1;
+  right: clamp(-6rem, -4vw, -1rem); top: clamp(5rem, 9vh, 8rem);
+  width: clamp(14rem, 34vw, 31rem); aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, var(--color-accent-hi), var(--color-accent) 48%, var(--color-accent-lo) 100%);
+  box-shadow: 0 0 9rem 1rem color-mix(in oklch, var(--color-accent) 26%, transparent);
+}
+/* reflection column on the water */
+.moon::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 62%; height: 62vh; translate: -50% 0;
+  background: repeating-linear-gradient(180deg, color-mix(in oklch, var(--color-accent) 70%, transparent) 0 3px, transparent 3px 14px);
+  mask-image: linear-gradient(180deg, #000, transparent 90%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 90%);
+  opacity: 0.55;
+}
+
+.hero { align-self: center; padding-block: var(--space-lg) var(--space-2xl); }
+.hero__kicker { font-size: var(--text-lg); max-width: 22ch; color: var(--color-sand); text-wrap: balance; }
+h1 {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+  margin: var(--space-md) 0 var(--space-md);
+  font-variation-settings: "opsz" 144;
+  text-wrap: balance;
+}
+h1 span { display: block; }
+h1 span + span { margin-left: clamp(1.5rem, 12vw, 11rem); color: var(--color-sand-2); }
+.hero__line { max-width: 32ch; font-size: var(--text-lg); color: var(--color-sand); }
+.hero__line strong { font-weight: 700; }
+
+/* ---------- Button ---------- */
+.btn {
+  --_bg: var(--color-accent);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+  min-height: 3.5rem; padding: 0.75rem 1.75rem;
+  border: 0; border-radius: var(--radius);
+  background: var(--_bg); color: var(--color-night);
+  font: 700 1.125rem/1 var(--font-body); letter-spacing: 0.01em; text-decoration: none;
+  white-space: nowrap; cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.btn svg { width: 1.25rem; height: 1.25rem; transition: transform var(--dur-base) var(--ease-out); }
+.btn:hover { --_bg: var(--color-accent-hi); }
+.btn:hover svg { transform: translateY(3px); }
+.btn:active { transform: translateY(1px); --_bg: var(--color-accent-lo); }
+.btn:disabled { --_bg: var(--color-sea); color: var(--color-sand); cursor: progress; }
+.btn--cta { margin-top: var(--space-lg); }
+
+/* ---------- Water ---------- */
+.water { position: relative; height: clamp(7rem, 16vw, 12rem); margin-top: auto; }
+.water svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; }
+.water .w1 { fill: var(--color-sea); opacity: 0.55; animation: drift 26s linear infinite; }
+.water .w2 { fill: var(--color-deep); opacity: 0.9; animation: drift 38s linear infinite reverse; }
+.water .w3 { fill: var(--color-sand-2); animation: drift 52s linear infinite; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+/* ---------- Sand ---------- */
+.sand {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  padding-block: var(--space-xl) var(--space-2xl);
+  position: relative;
+}
+.sand::before { /* wet line left by the water */
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2.25rem;
+  background: linear-gradient(180deg, var(--color-sand-2), var(--color-sand));
+}
+.sand .wrap { position: relative; }
+
+.tide { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.tide h2 { font-size: var(--text-xl); line-height: 1.05; font-weight: 800; max-width: 16ch; }
+.tide__chart { width: 100%; height: auto; display: block; overflow: visible; }
+.tide__chart .curve { fill: none; stroke: var(--color-deep); stroke-width: 3; }
+.tide__chart .floor { stroke: var(--color-ink); stroke-width: 1; stroke-dasharray: 2 6; opacity: 0.5; }
+.tide__chart .dot-door { fill: var(--color-sand); stroke: var(--color-deep); stroke-width: 3; }
+.tide__chart .dot-film { fill: var(--color-accent-lo); }
+.tide__chart text { font-family: var(--font-body); fill: var(--color-ink); }
+.tide__chart .t-time { font-family: var(--font-display); font-weight: 800; font-size: 40px; }
+.tide__chart .t-lab { font-size: 18px; font-weight: 500; }
+
+.times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-md); }
+.times div { border-top: 2px solid var(--color-ink); padding-top: var(--space-xs); }
+.times dt { font-size: var(--text-sm); font-weight: 500; }
+.times dd { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 1.4rem + 4vw, 3.75rem); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.facts > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; padding-block: var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-ink) 35%, transparent); }
+.facts dt { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.03em; color: var(--color-wet); }
+.facts dd { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.2; overflow-wrap: anywhere; }
+.facts dd small { display: block; font-family: var(--font-body); font-weight: 400; font-size: var(--text-base); margin-top: 0.2rem; color: var(--color-wet); }
+
+/* ---------- Film ---------- */
+.film {
+  background: var(--color-night);
+  padding-block: var(--space-2xl);
+  position: relative; overflow: clip;
+}
+.film__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: center; }
+.film h2 { font-size: clamp(2.6rem, 1.4rem + 7vw, 7rem); line-height: 0.92; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+.film h2 em { font-style: normal; color: var(--color-accent); }
+.film p { max-width: 38ch; font-size: var(--text-lg); margin-top: var(--space-md); color: var(--color-sand); }
+.film .meta { margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: var(--text-sm); letter-spacing: 0.05em; color: var(--color-muted); }
+.film .meta span + span::before { content: ""; display: inline-block; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--color-accent); margin-right: var(--space-md); vertical-align: middle; }
+.turtle { width: min(100%, 30rem); height: auto; justify-self: center; }
+.turtle .shell { fill: var(--color-accent); }
+.turtle .scute { fill: none; stroke: var(--color-night); stroke-width: 3; stroke-linecap: round; opacity: 0.55; }
+.turtle .skin { fill: var(--color-accent-lo); }
+.turtle .eye { fill: var(--color-night); }
+.turtle .ripple { fill: none; stroke: var(--color-sea); stroke-width: 3; stroke-linecap: round; }
+.turtle .swim { animation: bob 7s var(--ease-in-out) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+
+/* ---------- Reserve ---------- */
+.reserve { background: var(--color-deep); padding-block: var(--space-2xl); scroll-margin-top: 0; }
+.reserve__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.reserve h2 { font-size: var(--text-xl); line-height: 1.05; font-weight: 800; max-width: 14ch; }
+.reserve__note { margin-top: var(--space-sm); max-width: 36ch; color: var(--color-sand); }
+.reserve__note b { color: var(--color-accent-hi); }
+form { display: grid; gap: var(--space-md); }
+.field { display: grid; gap: 0.4rem; }
+label { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.03em; }
+input {
+  width: 100%; min-height: 3.5rem; padding: 0.75rem 1rem;
+  background: var(--color-night); color: var(--color-sand);
+  border: 2px solid var(--color-sea); border-radius: var(--radius);
+  font: 500 1.0625rem/1.3 var(--font-body);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+input:hover { border-color: var(--color-muted); }
+input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-color: var(--color-sand); }
+input[aria-invalid="true"] { border-color: var(--color-error); }
+.err { min-height: 1.25rem; font-size: var(--text-sm); color: var(--color-error); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+.status { padding: var(--space-md); border: 2px solid var(--color-accent); border-radius: var(--radius); font-family: var(--font-display); font-size: var(--text-lg); }
+.status[hidden] { display: none; }
+form[hidden] { display: none; }
+
+footer { background: var(--color-night); padding-block: var(--space-xl); }
+footer .wrap { display: grid; gap: var(--space-sm); }
+footer p { max-width: 52ch; color: var(--color-muted); font-size: var(--text-sm); }
+footer .sign { font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--color-sand); }
+
+/* ---------- Wide ---------- */
+@media (min-width: 62rem) {
+  .tide { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl); align-items: start; }
+  .film__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); }
+  .reserve__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-xl); align-items: start; }
+  .row { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-lg); }
+  .facts > div.wide { grid-column: 1 / -1; }
+}
+@media (max-width: 30rem) {
+  .btn--cta, form .btn { width: 100%; }
+  .moon { top: 5rem; right: -2.5rem; width: 12rem; }
+  .moon::after { display: none; }
+  .hero { padding-top: 12.5rem; }
+}
+
+/* ---------- Entrance (opacity + transform only) ---------- */
+.rise { animation: rise 900ms var(--ease-out) both; }
+.rise.d2 { animation-delay: 140ms; }
+.rise.d3 { animation-delay: 280ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .water svg, .turtle .swim { animation: none; }
+  .rise { animation: opacity-in 150ms linear both; }
+  .btn svg, .btn { transition: none; }
+  .btn:hover svg { transform: none; }
+  @keyframes opacity-in { from { opacity: 0; } }
+}
+</style>
+</head>
+<body>
+
+<header class="sky">
+  <div class="moon" aria-hidden="true"></div>
+
+  <div class="wrap sky__top">
+    <span><b>Cineclub Amposta</b> presents</span>
+    <span>Saturday 19 July &middot; Delta de l'Ebre</span>
+  </div>
+
+  <div class="wrap hero">
+    <p class="hero__kicker rise">One night. One film. One beach, once the water steps back.</p>
+    <h1 class="rise d2" aria-label="Low Tide"><span>Low</span><span>Tide</span></h1>
+    <p class="hero__line rise d3">Open-air cinema at <strong>Platja del Trabucador</strong>. Free entry, 300 places. Bring a blanket.</p>
+    <a class="btn btn--cta rise d3" href="#reserve">
+      Reserve a place
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4 11l6 6 6-6"/></svg>
+    </a>
+  </div>
+
+  <div class="water" aria-hidden="true">
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none">
+      <path class="w1" d="M0 80 C150 30 300 30 450 80 S750 130 900 80 S1200 30 1200 80 C1350 30 1500 30 1650 80 S1950 130 2100 80 S2400 30 2400 80 V200 H0Z"/>
+      <path class="w2" d="M0 110 C200 70 400 70 600 110 S1000 150 1200 110 C1400 70 1600 70 1800 110 S2200 150 2400 110 V200 H0Z"/>
+      <path class="w3" d="M0 150 C300 125 600 125 900 150 S1200 160 1200 150 C1500 125 1800 125 2100 150 S2400 160 2400 150 V200 H0Z"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="sand" aria-labelledby="when">
+    <div class="wrap tide">
+      <div>
+        <h2 id="when">The water goes out. The film comes on.</h2>
+        <dl class="times">
+          <div><dt>Doors</dt><dd><time datetime="20:30">20:30</time></dd></div>
+          <div><dt>Film</dt><dd><time datetime="22:00">22:00</time></dd></div>
+        </dl>
+        <figure style="margin-top: var(--space-lg)">
+          <svg class="tide__chart" viewBox="0 0 640 230" role="img" aria-label="A tide curve falling from doors at 20:30 to its lowest point at 22:00, when the film starts.">
+            <line class="floor" x1="0" y1="190" x2="640" y2="190"/>
+            <path class="curve" d="M0 40 C140 40 200 60 250 100 S400 190 460 190 S580 120 640 70"/>
+            <circle class="dot-door" cx="158" cy="56" r="11"/>
+            <circle class="dot-film" cx="440" cy="190" r="15"/>
+            <text class="t-time" x="104" y="26">20:30</text>
+            <text class="t-lab" x="104" y="96" dx="-10" text-anchor="start">doors</text>
+            <text class="t-time" x="388" y="150">22:00</text>
+            <text class="t-lab" x="388" y="222">film starts</text>
+          </svg>
+        </figure>
+      </div>
+
+      <dl class="facts">
+        <div class="wide"><dt>When</dt><dd>Saturday 19 July<small>Doors 20:30, film at 22:00</small></dd></div>
+        <div class="wide"><dt>Where</dt><dd>Platja del Trabucador<small>Delta de l'Ebre</small></dd></div>
+        <div><dt>Entry</dt><dd>Free<small>300 places, registration required</small></dd></div>
+        <div><dt>Bring</dt><dd>Your own blanket<small>The sand is the seating.</small></dd></div>
+        <div class="wide"><dt>Organised by</dt><dd>Cineclub Amposta</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="film" aria-labelledby="film">
+    <div class="wrap film__grid">
+      <div>
+        <h2 id="film">The Red <em>Turtle</em></h2>
+        <p>A man washes up on an empty island. Something red waits in the shallows. Nobody speaks, and nobody needs to.</p>
+        <p class="meta" style="margin-top: var(--space-md)"><span>2016</span><span>80 min</span><span>No dialogue</span></p>
+      </div>
+      <svg class="turtle" viewBox="0 0 400 300" role="img" aria-label="Illustration of a red sea turtle swimming under rippling water">
+        <path class="ripple" d="M20 70q25-14 50 0t50 0t50 0t50 0t50 0t50 0t50 0"/>
+        <path class="ripple" d="M60 40q20-10 40 0t40 0t40 0t40 0t40 0" opacity=".6"/>
+        <g class="swim">
+          <path class="skin" d="M118 168 C92 190 72 214 60 230 C92 226 122 204 142 186Z"/>
+          <path class="skin" d="M282 168 C308 190 328 214 340 230 C308 226 278 204 258 186Z"/>
+          <path class="skin" d="M138 120 C108 108 78 98 54 100 C70 126 108 140 142 138Z"/>
+          <path class="skin" d="M262 120 C292 108 322 98 346 100 C330 126 292 140 258 138Z"/>
+          <path class="skin" d="M184 234 C190 258 200 270 200 270 C200 270 210 258 216 234Z"/>
+          <ellipse class="skin" cx="200" cy="64" rx="28" ry="34"/>
+          <ellipse class="shell" cx="200" cy="164" rx="86" ry="82"/>
+          <path class="scute" d="M200 84v160M128 124l144 80M272 124l-144 80M124 164h152"/>
+          <circle class="eye" cx="189" cy="58" r="4"/>
+          <circle class="eye" cx="211" cy="58" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="reserve-h">
+    <div class="wrap reserve__grid">
+      <div>
+        <h2 id="reserve-h">Save your spot on the sand.</h2>
+        <p class="reserve__note">Entry is free, but <b>registration is required</b>. There are 300 places and one beach.</p>
+      </div>
+
+      <div>
+        <form id="rsvp" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+              <p class="err" id="name-err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="places">Places</label>
+              <input id="places" name="places" type="number" inputmode="numeric" min="1" value="1" required aria-describedby="places-err">
+              <p class="err" id="places-err" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+            <p class="err" id="email-err" aria-live="polite"></p>
+          </div>
+          <div><button class="btn" type="submit" id="send">Reserve a place</button></div>
+        </form>
+        <p class="status" id="done" role="status" tabindex="-1" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="sign">Low Tide &middot; Saturday 19 July &middot; Platja del Trabucador</p>
+    <p>An open-air screening organised by the Cineclub Amposta. Free entry, 300 places, registration required. Bring your own blanket.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('rsvp');
+  var done = document.getElementById('done');
+  var send = document.getElementById('send');
+  var fields = {
+    name: { el: document.getElementById('name'), err: document.getElementById('name-err'), test: function (v) { return v.trim().length > 1 || 'Tell us who to expect.'; } },
+    email: { el: document.getElementById('email'), err: document.getElementById('email-err'), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Enter an email we can confirm to.'; } },
+    places: { el: document.getElementById('places'), err: document.getElementById('places-err'), test: function (v) { return (parseInt(v, 10) >= 1) || 'At least one place.'; } }
+  };
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = null;
+    Object.keys(fields).forEach(function (k) {
+      var f = fields[k], r = f.test(f.el.value);
+      if (r === true) { f.err.textContent = ''; f.el.removeAttribute('aria-invalid'); }
+      else { f.err.textContent = r; f.el.setAttribute('aria-invalid', 'true'); if (!first) first = f.el; }
+    });
+    if (first) { first.focus(); return; }
+
+    /* TODO (organiser): post { name, email, places } to the Cineclub Amposta registration
+       endpoint here. No endpoint was supplied, so nothing leaves the browser yet. */
+    send.disabled = true;
+    var n = parseInt(fields.places.el.value, 10);
+    done.textContent = 'Request noted for ' + n + (n === 1 ? ' place' : ' places') + ', ' + fields.name.el.value.trim() + '. See you on the sand.';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -252,3 +252,39 @@ jobs:
           result = json.loads(Path(os.environ['RUNNER_TEMP'], 'rollback-repeat.json').read_text())
           assert result['changed_files'] == 0
           PY
+
+  windows:
+    needs: test
+    if: needs.test.outputs.run_full == 'true'
+    runs-on: windows-latest
+    steps:
+      # The runner's Git has core.autocrlf=true; .gitattributes must keep
+      # hash-verified files byte-identical anyway.
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YAML dependency
+        run: python -m pip install PyYAML
+
+      - name: Run runtime and script tests
+        run: python scripts/run_tests.py
+
+      - name: Verify generated entry, profile index and upstream integrity
+        run: |
+          python scripts/build_profile_index.py --check
+          python scripts/build_chat_entry.py --check
+          python scripts/sync_upstream_skills.py
+          python scripts/check_skill_curation.py
+
+      - name: Exercise JIT discovery and delivery through the CLI
+        shell: bash  # byte-preserving redirection
+        run: |
+          python agentit skills profiles --format json > "$RUNNER_TEMP/profiles.json"
+          python agentit skills candidates --profile engineering --format json > "$RUNNER_TEMP/candidates.json"
+          python agentit skills activate reliable-coding --format json > "$RUNNER_TEMP/body.json"
+          python -c "import hashlib, json, os, pathlib; t = pathlib.Path(os.environ['RUNNER_TEMP']); body = json.loads((t / 'body.json').read_text(encoding='utf-8-sig'))['skills'][0]; expected = pathlib.Path('skills/reliable-coding/SKILL.md').read_bytes(); assert body['content'].encode('utf-8') == expected, 'delivered body differs from source bytes'; assert body['sha256'] == hashlib.sha256(expected).hexdigest(); assert json.loads((t / 'candidates.json').read_text(encoding='utf-8-sig'))['candidates']"

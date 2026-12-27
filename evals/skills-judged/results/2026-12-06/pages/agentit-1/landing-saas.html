@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tally Room: tonight's bookings, walk-ins and table turns on one screen</title>
+<meta name="description" content="Tally Room shows independent restaurants tonight's bookings, walk-ins and table turn times on one screen. Solo €39/month, Group €89/month. Start a free 14-day trial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8421f'/%3E%3Cpath d='M9 8v16M14 8v16M19 8v16M6 21L23 11' stroke='%23f6efe3' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: editorial · macrostructure: Narrative Workflow (service-sheet variant) · theme: custom (vibe: warm paper, chalk-board ink, terracotta pencil) · enrichment: Tier A CSS art (booking sheet) · nav: N9 edge-aligned · footer: Ft1 mast-headed
+ * audience: owner-operators of independent restaurants (20-80 covers), on a phone between services · use: start a free 14-day trial · tone: utilitarian, plain-spoken
+ * pre-emit critique: P4 H5 E4 S5 R5 V4 */
+:root {
+  --color-paper:   oklch(96% 0.014 80);
+  --color-paper-2: oklch(92.5% 0.02 78);
+  --color-rule:    oklch(80% 0.02 75);
+  --color-muted:   oklch(42% 0.02 60);
+  --color-ink:     oklch(21% 0.02 50);
+  --color-ink-2:   oklch(25% 0.022 50);
+  --color-accent:  oklch(48% 0.16 38);
+  --color-accent-lt: oklch(72% 0.14 48);
+  --color-ok:      oklch(45% 0.1 150);
+  --color-focus:   oklch(52% 0.19 40);
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem;
+  --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: 6rem;
+
+  --text-sm: 0.875rem; --text-base: 1.0625rem; --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
+  --text-2xl: clamp(1.875rem, 1.2rem + 2.8vw, 3.25rem);
+  --text-display: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --rule-thin: 1px;
+  --rule-thick: 3px;
+  --radius-sm: 4px;
+  --measure: 62ch;
+  --wrap: 76rem;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.skip { position: absolute; left: var(--space-md); top: -4rem; background: var(--color-ink); color: var(--color-paper); padding: var(--space-sm) var(--space-md); z-index: 10; }
+.skip:focus { top: var(--space-sm); }
+
+/* Buttons: single line, 48px touch target */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.7rem 1.4rem;
+  font: 600 1rem/1 var(--font-body);
+  text-decoration: none; white-space: nowrap;
+  border: 2px solid var(--color-accent);
+  background: var(--color-accent); color: var(--color-paper);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.btn:hover { background: var(--color-ink); border-color: var(--color-ink); }
+.btn:active { transform: translateY(1px); }
+.btn--line { background: transparent; color: var(--color-ink); border-color: var(--color-ink); }
+.btn--line:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn--lt { background: var(--color-accent-lt); border-color: var(--color-accent-lt); color: var(--color-ink); }
+.btn--lt:hover { background: var(--color-paper); border-color: var(--color-paper); color: var(--color-ink); }
+.btn--block { width: 100%; }
+
+/* Header */
+.top { border-bottom: var(--rule-thin) solid var(--color-rule); }
+.top__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 4rem; }
+.mark { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; white-space: nowrap; }
+.mark svg { width: 1.6rem; height: 1.6rem; }
+.top__nav { display: flex; align-items: center; gap: var(--space-lg); }
+.top__link { text-decoration: none; font-weight: 500; white-space: nowrap; padding-block: 0.75rem; }
+.top__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.top .btn { min-height: 2.75rem; padding-inline: 1rem; font-size: 0.9375rem; }
+@media (max-width: 29.99rem) { .top__link { display: none; } }
+
+/* Hero */
+.hero { padding-block: var(--space-xl) var(--space-2xl); }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+.hero h1 { font-size: var(--text-display); max-width: 11ch; }
+.hero h1 span { box-shadow: inset 0 -0.18em 0 var(--color-accent-lt); }
+.hero__lede { margin-top: var(--space-lg); font-size: var(--text-lg); max-width: 34rem; color: var(--color-ink-2); }
+.hero__cta { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); }
+.hero__cta .btn { min-height: 3.5rem; padding-inline: 1.75rem; font-size: 1.0625rem; }
+.textlink { font-weight: 600; white-space: nowrap; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.hero__note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* The booking sheet (CSS illustration, example data) */
+.sheet { background: var(--color-paper-2); border: var(--rule-thin) solid var(--color-rule); border-top: var(--rule-thick) solid var(--color-ink); padding: var(--space-md) var(--space-md) var(--space-sm); }
+.sheet__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--rule-thin) solid var(--color-ink); }
+.sheet__title { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.sheet__meta { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; }
+.row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) 2.2rem 4.4rem; gap: var(--space-sm); align-items: center; padding-block: 0.7rem; border-bottom: var(--rule-thin) dashed var(--color-rule); font-size: 0.9375rem; }
+.row:last-of-type { border-bottom: 0; }
+.row time { font-variant-numeric: tabular-nums; font-weight: 600; }
+.row .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .who small { color: var(--color-muted); font-size: 0.8125rem; margin-left: 0.35rem; }
+.row .cov { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.tag { font-size: 0.75rem; font-weight: 600; text-align: center; padding: 0.2rem 0.35rem; border: 1.5px solid var(--color-ink); border-radius: var(--radius-sm); white-space: nowrap; }
+.tag--seated { background: var(--color-ink); color: var(--color-paper); }
+.tag--walk { border-style: dashed; }
+.tag--due { border-color: var(--color-accent); color: var(--color-accent); }
+.sheet__foot { margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: var(--rule-thin) solid var(--color-ink); display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.hero figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (min-width: 60rem) {
+  .hero { padding-block: var(--space-2xl) var(--space-3xl); }
+  .hero__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: var(--space-2xl); }
+  .sheet { transform: rotate(1.2deg); }
+}
+
+/* Section heads: stacked, no hanging labels */
+.sec { padding-block: var(--space-2xl); border-top: var(--rule-thick) solid var(--color-ink); }
+.sec__head { max-width: 40rem; margin-bottom: var(--space-xl); }
+.sec h2 { font-size: var(--text-2xl); }
+.sec__sub { margin-top: var(--space-md); color: var(--color-ink-2); font-size: var(--text-lg); }
+@media (min-width: 60rem) { .sec { padding-block: var(--space-3xl); } }
+
+/* Benefits: ruled rows, big figure left, text right */
+.ben { border-top: var(--rule-thin) solid var(--color-ink); }
+.ben__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm) var(--space-xl); padding-block: var(--space-lg); border-bottom: var(--rule-thin) solid var(--color-rule); }
+.ben__fig { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); line-height: 1; color: var(--color-accent); letter-spacing: -0.02em; }
+.ben__fig small { display: block; margin-top: 0.4rem; font: 600 var(--text-sm)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+.ben h3 { font-size: var(--text-xl); }
+.ben p { margin-top: var(--space-sm); max-width: var(--measure); color: var(--color-ink-2); }
+@media (min-width: 48rem) {
+  .ben__item { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); padding-block: var(--space-xl); }
+}
+
+/* How it works: three stages along a thick rule */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); counter-reset: s; }
+.step { counter-increment: s; border-top: var(--rule-thick) solid var(--color-ink); padding-top: var(--space-md); }
+.step::before { content: counter(s) ". "; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--color-accent); }
+.step h3 { display: inline; font-size: var(--text-xl); }
+.step p { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 28rem; }
+@media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); } }
+
+/* Quote */
+.quote { background: var(--color-paper-2); padding-block: var(--space-2xl); border-top: var(--rule-thick) solid var(--color-ink); }
+.quote blockquote { max-width: 52rem; }
+.quote p { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 1rem + 3.4vw, 3.5rem); line-height: 1.15; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.quote footer { margin-top: var(--space-lg); font-size: var(--text-base); color: var(--color-ink-2); }
+.quote footer strong { color: var(--color-ink); }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: minmax(0, 1fr); border-top: var(--rule-thin) solid var(--color-ink); }
+.plan { padding-block: var(--space-xl); border-bottom: var(--rule-thin) solid var(--color-rule); display: flex; flex-direction: column; gap: var(--space-md); }
+.plan h3 { font-size: var(--text-xl); }
+.plan__for { color: var(--color-muted); }
+.price { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; }
+.price small { font: 500 1rem/1 var(--font-body); letter-spacing: 0; color: var(--color-muted); margin-left: 0.25rem; }
+.plan ul { display: grid; gap: 0.55rem; margin-block: var(--space-sm); }
+.plan li { padding-left: 1.6rem; position: relative; }
+.plan li::before { content: ""; position: absolute; left: 0.1rem; top: 0.5em; width: 0.75rem; height: 0.4rem; border-left: 2.5px solid var(--color-ok); border-bottom: 2.5px solid var(--color-ok); transform: rotate(-45deg) translateY(-30%); }
+.plan .btn { margin-top: auto; }
+.plans__note { margin-top: var(--space-lg); color: var(--color-muted); max-width: var(--measure); }
+@media (min-width: 48rem) {
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plan { padding: var(--space-xl) var(--space-xl) var(--space-xl) 0; border-bottom: 1px solid var(--color-ink); }
+  .plan + .plan { padding-left: var(--space-xl); padding-right: 0; border-left: var(--rule-thin) solid var(--color-rule); }
+}
+
+/* Closing CTA */
+.close { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-2xl); }
+.close__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: end; }
+.close h2 { font-size: var(--text-2xl); max-width: 16ch; }
+.close p { margin-top: var(--space-md); color: var(--color-paper-2); max-width: 34rem; }
+.close .btn { min-height: 3.5rem; padding-inline: 1.75rem; font-size: 1.0625rem; justify-self: start; }
+@media (min-width: 60rem) {
+  .close { padding-block: var(--space-3xl); }
+  .close__in { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xl); }
+}
+
+/* Footer */
+.foot { padding-block: var(--space-xl) calc(var(--space-xl) + env(safe-area-inset-bottom)); border-top: var(--rule-thin) solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
+.foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md) var(--space-xl); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+.foot a { text-decoration: none; white-space: nowrap; padding-block: 0.6rem; display: inline-block; }
+.foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Phone: drop the covers column on very narrow screens */
+@media (max-width: 24rem) { .row { grid-template-columns: 2.9rem minmax(0, 1fr) 4.2rem; } .row .cov { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="mark" href="#top" aria-label="Tally Room, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--color-accent)"/><path d="M9 8v16M14 8v16M19 8v16M6 21L23 11" stroke="var(--color-paper)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      Tally Room
+    </a>
+    <nav class="top__nav" aria-label="Main">
+      <a class="top__link" href="#pricing">Pricing</a>
+      <a class="btn" href="#start">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <h1>Tonight’s tables, <span>on one screen.</span></h1>
+        <p class="hero__lede">Bookings, walk-ins and table turn times in one place. Built for independent restaurants with 20 to 80 covers.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#start">Start a free 14-day trial</a>
+          <a class="textlink" href="#pricing">See pricing</a>
+        </div>
+        <p class="hero__note">Every feature is included for the whole 14 days.</p>
+      </div>
+
+      <figure aria-label="Illustration of a Tally Room booking sheet with example bookings">
+        <div class="sheet" role="img" aria-label="Example booking sheet for Friday evening. 19:00 Okafor, 4 covers, seated. 19:15 Lindqvist, 2 covers, deposit due. 19:30 walk-in, 2 covers, seated. 20:00 Ferrer, 6 covers, confirmed. 20:30 Castillo, 3 covers, confirmed.">
+          <div class="sheet__head"><span class="sheet__title">Tonight</span><span class="sheet__meta">34 of 48 covers</span></div>
+          <div class="row" aria-hidden="true"><time>19:00</time><span class="who">Okafor <small>T4</small></span><span class="cov">4</span><span class="tag tag--seated">Seated</span></div>
+          <div class="row" aria-hidden="true"><time>19:15</time><span class="who">Lindqvist <small>T7</small></span><span class="cov">2</span><span class="tag tag--due">Deposit</span></div>
+          <div class="row" aria-hidden="true"><time>19:30</time><span class="who">Walk-in <small>T2</small></span><span class="cov">2</span><span class="tag tag--walk">Walk-in</span></div>
+          <div class="row" aria-hidden="true"><time>20:00</time><span class="who">Ferrer <small>T9</small></span><span class="cov">6</span><span class="tag">Booked</span></div>
+          <div class="row" aria-hidden="true"><time>20:30</time><span class="who">Castillo <small>T5</small></span><span class="cov">3</span><span class="tag">Booked</span></div>
+          <div class="sheet__foot" aria-hidden="true"><span>T4 seated 38 min</span><span>Next free: T2</span></div>
+        </div>
+        <figcaption>Example data, shown for illustration.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-benefits">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-benefits">Less chasing. Faster turns. One book.</h2>
+      </div>
+      <ul class="ben">
+        <li class="ben__item">
+          <div class="ben__fig">No-shows<small>Deposit reminders</small></div>
+          <div>
+            <h3>Fewer no-shows</h3>
+            <p>Guests get a deposit reminder before service and either confirm or release the table. You stop holding a six-top for people who are not coming.</p>
+          </div>
+        </li>
+        <li class="ben__item">
+          <div class="ben__fig">12 min<small>Faster table turns, on average</small></div>
+          <div>
+            <h3>Turn tables 12 minutes faster</h3>
+            <p>See every table’s time at a glance: who has just sat, who is on dessert, who is next. Seat the next party the moment a table clears.</p>
+          </div>
+        </li>
+        <li class="ben__item">
+          <div class="ben__fig">1 screen<small>Phone, web, walk-in</small></div>
+          <div>
+            <h3>One screen for every booking</h3>
+            <p>Phone calls, web bookings and walk-ins land on the same sheet. No paper book beside a tablet beside a second tablet, and no double-booked Friday.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-how">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-how">Ready before Friday service</h2>
+        <p class="sec__sub">Three steps, no training day.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Add your tables</h3>
+          <p>Enter your tables, seats and opening hours once.</p>
+        </li>
+        <li class="step">
+          <h3>Take bookings anywhere</h3>
+          <p>Phone, web or walk-in, every booking goes onto the same sheet.</p>
+        </li>
+        <li class="step">
+          <h3>Run service from one screen</h3>
+          <p>Reminders go out on their own. Table times update as you seat and clear.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="quote" aria-label="Customer quote">
+    <div class="wrap">
+      <blockquote>
+        <p>“We stopped double-booking Friday nights in the first week.”</p>
+        <footer><strong>Marta Vidal</strong>, Bar Celeste, Valencia</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing" aria-labelledby="h-price" style="border-top:0">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="h-price">Two plans. Every feature in both.</h2>
+        <p class="sec__sub">Pick by how many venues you run.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" aria-labelledby="p-solo">
+          <h3 id="p-solo">Solo</h3>
+          <p class="plan__for">For one venue.</p>
+          <p class="price">€39<small>/ month</small></p>
+          <ul>
+            <li>1 venue</li>
+            <li>Bookings, walk-ins and table timing</li>
+            <li>Deposit reminders</li>
+            <li>Every feature included</li>
+          </ul>
+          <a class="btn btn--block" href="#start">Start free trial</a>
+        </article>
+        <article class="plan" aria-labelledby="p-group">
+          <h3 id="p-group">Group</h3>
+          <p class="plan__for">For up to 5 venues.</p>
+          <p class="price">€89<small>/ month</small></p>
+          <ul>
+            <li>Up to 5 venues</li>
+            <li>Bookings, walk-ins and table timing</li>
+            <li>Deposit reminders</li>
+            <li>Every feature included</li>
+          </ul>
+          <a class="btn btn--line btn--block" href="#start">Start free trial</a>
+        </article>
+      </div>
+      <p class="plans__note">Both plans start with the same free 14-day trial. Prices are per month, in euros.</p>
+    </div>
+  </section>
+
+  <section class="close" id="start" aria-labelledby="h-close">
+    <div class="wrap close__in">
+      <div>
+        <h2 id="h-close">See tonight’s tables before the doors open.</h2>
+        <p>Try Tally Room free for 14 days, with every feature, and run a real service on it.</p>
+      </div>
+      <a class="btn btn--lt" href="#start">Start a free 14-day trial</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a class="mark" href="#top" aria-label="Tally Room, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="var(--color-accent)"/><path d="M9 8v16M14 8v16M19 8v16M6 21L23 11" stroke="var(--color-paper)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+      Tally Room
+    </a>
+    <nav aria-label="Footer">
+      <a href="#pricing">Pricing</a>
+      <a href="#start">Start free trial</a>
+      <a href="#top">Back to top</a>
+    </nav>
+    <p>© 2026 Tally Room. Made for independent restaurants.</p>
+  </div>
+</footer>
+</body>
+</html>

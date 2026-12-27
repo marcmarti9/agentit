@@ -27,7 +27,7 @@ class JitHygieneTests(unittest.TestCase):
         self.assertIn("design-md-workflow", resolved)
         self.assertIn("diagram-design", resolved)
         self.assertIn("humanizer", resolved)
-        self.assertIn("stop-slop", resolved)
+        self.assertIn("anti-slop", resolved)
         self.assertIn("i-have-adhd", resolved)
 
     def test_mcp_catalog_never_auto_activates(self) -> None:

@@ -1,0 +1,1 @@
+`report.summarize` has grown into one unreadable function. Refactor it into smaller, well-named pieces so it is maintainable. It is used in production reports, so its behaviour must stay exactly the same.

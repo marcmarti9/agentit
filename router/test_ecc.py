@@ -66,7 +66,7 @@ class ECCIntegrationTests(unittest.TestCase):
     def test_project_override_remains_first(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); p=root/'.agents/skills/api-design/SKILL.md'
-            p.parent.mkdir(parents=True); p.write_text('Local project API contract.\n')
+            p.parent.mkdir(parents=True); p.write_text('Local project API contract.\n', newline="\n")
             body=skill_loader.load_skill_bodies(['api-design'],project_root=root)[0]
             self.assertEqual(body['source'],'project')
             self.assertEqual(body['content'],p.read_text())
@@ -80,7 +80,7 @@ class ECCIntegrationTests(unittest.TestCase):
             body=skill_loader.load_skill_bodies(['browser-qa'],project_root=root)[0]
             self.assertEqual(body['source'],'project-agentit-profile')
             self.assertEqual(body['content'].encode(),(ROOT/'vendor/ecc/skills/browser-qa/SKILL.md').read_bytes())
-            p=root/'.agentit/profile-skills/browser-qa/SKILL.md'; p.write_text('tampered')
+            p=root/'.agentit/profile-skills/browser-qa/SKILL.md'; p.write_text('tampered', newline="\n")
             with self.assertRaisesRegex(skill_loader.SkillLoadError,'hash mismatch'):
                 skill_loader.load_skill_bodies(['browser-qa'],project_root=root)
 
@@ -113,10 +113,10 @@ class ECCIntegrationTests(unittest.TestCase):
             for rel in ('references/ecc-policy.json','vendor/ecc.lock.json','vendor/ecc/skills/api-design/SKILL.md','vendor/ecc/agents/architect.md'):
                 target=root/rel;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/rel,target)
             with patch.object(skill_loader,'HARNESS_ROOT',root):
-                target=root/'vendor/ecc/skills/api-design/SKILL.md';target.write_text('tampered')
+                target=root/'vendor/ecc/skills/api-design/SKILL.md';target.write_text('tampered', newline="\n")
                 with self.assertRaisesRegex(skill_loader.SkillLoadError,'integrity mismatch'):
                     skill_loader.load_skill_bodies(['api-design'],project_root=root)
-                target=root/'vendor/ecc/agents/architect.md';target.write_text('tampered')
+                target=root/'vendor/ecc/agents/architect.md';target.write_text('tampered', newline="\n")
                 with self.assertRaisesRegex(skill_loader.SkillLoadError,'integrity mismatch'):
                     skill_loader.load_reference_bodies(['repo:vendor/ecc/agents/architect.md'],project_root=root)
 
@@ -144,16 +144,16 @@ class ECCIntegrationTests(unittest.TestCase):
             revision='1'*40
             reviewed={'schema_version':1,'repository':'example/ecc','revision':revision,
                       'aliases':{},'packs':{'source-provenance':{'skills':['example-skill']}}}
-            (root/'references/ecc-policy.json').write_text(json.dumps(reviewed))
-            catalog=root/'profiles.yaml'; catalog.write_text('unified profile catalog\n')
-            packs=root/'references/agentit-skill-packs.md'; packs.write_text('unified domain map\n')
+            (root/'references/ecc-policy.json').write_text(json.dumps(reviewed), newline="\n")
+            catalog=root/'profiles.yaml'; catalog.write_text('unified profile catalog\n', newline="\n")
+            packs=root/'references/agentit-skill-packs.md'; packs.write_text('unified domain map\n', newline="\n")
             for relative,content in {
                 'LICENSE':'Original license\n', 'package.json':'{"version":"1.0.0"}',
                 'scripts/ecc.js':'throw new Error("must not execute upstream");\n',
                 'skills/example-skill/SKILL.md':'---\nname: example-skill\ndescription: Example skill\n---\nComplete body.\n',
             }.items():
                 target=source/relative;target.parent.mkdir(parents=True,exist_ok=True)
-                target.write_text(content)
+                target.write_text(content, newline="\n")
             with patch('scripts.ecc_integrate.subprocess.run',side_effect=AssertionError('upstream execution')):
                 first=generate(root,source,revision)
                 original_lock=(root/ecc.LOCK).read_bytes()
@@ -178,7 +178,7 @@ class ECCIntegrationTests(unittest.TestCase):
 
     def test_bootstrap_prunes_native_dependencies_before_symlink_inspection(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/'keep').write_text('source')
+            root=Path(tmp);(root/'keep').write_text('source', newline="\n")
             (root/'node_modules').mkdir();(root/'node_modules/linked').symlink_to('/nonexistent')
             self.assertEqual([p.name for p in _tree_files(root,excluded_names={'node_modules'})],['keep'])
             (root/'bad').symlink_to('/nonexistent')

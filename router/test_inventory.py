@@ -55,7 +55,8 @@ class LocalInventoryTests(unittest.TestCase):
             self.assertEqual(path_observation["path"], str(skill))
             self.assertTrue(path_observation["exists"])
             self.assertEqual(len(path_observation["sha256"]), 64)
-            self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
             self.assertEqual(list(output.parent.glob(".*.tmp-*")), [])
 
     def test_inventory_write_does_not_follow_predictable_temporary_symlink(self):
@@ -71,7 +72,8 @@ class LocalInventoryTests(unittest.TestCase):
 
             self.assertEqual("do not change\n", victim.read_text(encoding="utf-8"))
             self.assertEqual({"fixture": True}, yaml.safe_load(output.read_text()))
-            self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
+            if os.name != "nt":  # NTFS has no POSIX permission bits
+                self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o600)
 
 
 if __name__ == "__main__":

@@ -1,1 +1,5 @@
+# Agentit verifies skill bodies, vendored sources and installed files by exact
+# byte hashes. Never let Git rewrite line endings on checkout (for example
+# core.autocrlf=true on Windows): working-tree bytes must equal committed bytes.
+* -text
 *.sh text eol=lf

@@ -1,8 +1,10 @@
 """Unit tests for private project-local Agentit Scout state."""
 
 import json
+import os
 import stat
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,8 +27,9 @@ class ScoutPipelineTestCase(unittest.TestCase):
         item = add_candidate("https://example.com/tool", project_root=self.project_dir)
         state = self.project_dir / ".agentit" / "scout" / "candidates.yaml"
         self.assertTrue(state.is_file())
-        self.assertEqual(stat.S_IMODE(state.stat().st_mode), 0o600)
-        self.assertEqual(stat.S_IMODE(state.parent.stat().st_mode), 0o700)
+        if os.name != "nt":  # NTFS has no POSIX permission bits
+            self.assertEqual(stat.S_IMODE(state.stat().st_mode), 0o600)
+            self.assertEqual(stat.S_IMODE(state.parent.stat().st_mode), 0o700)
         self.assertEqual(item["source"], "https://example.com/tool")
         self.assertEqual(1, len(load_candidates(self.project_dir)["candidates"]))
 
@@ -40,7 +43,7 @@ class ScoutPipelineTestCase(unittest.TestCase):
 
     def test_scout_status_cli(self) -> None:
         proc = subprocess.run(
-            [str(AGENTIT_CLI), "scout", "status", "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "scout", "status", "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,
@@ -51,7 +54,7 @@ class ScoutPipelineTestCase(unittest.TestCase):
 
     def test_scout_add_and_inspect_cli_uses_project_argument(self) -> None:
         add_proc = subprocess.run(
-            [str(AGENTIT_CLI), "scout", "add", "https://x.com/test_idea", "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "scout", "add", "https://x.com/test_idea", "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,
@@ -62,7 +65,7 @@ class ScoutPipelineTestCase(unittest.TestCase):
         self.assertTrue((self.project_dir / ".agentit" / "scout" / "candidates.yaml").is_file())
 
         inspect_proc = subprocess.run(
-            [str(AGENTIT_CLI), "scout", "inspect", cand_id, "--project", str(self.project_dir)],
+            [sys.executable, str(AGENTIT_CLI), "scout", "inspect", cand_id, "--project", str(self.project_dir)],
             capture_output=True,
             text=True,
             check=True,

@@ -83,6 +83,14 @@ License: MIT. Copyright (c) 2025 Siqi Chen.
 
 Agentit vendors the canonical Humanizer package, including its upstream skill body, agent metadata, and scripts, instead of maintaining the former compressed writing synthesis.
 
+### Jake Schincariol / Instagram Agent Skill
+
+Source: https://github.com/Jakeschincariol/instagram-agent-skill
+
+License: MIT. Copyright (c) 2026 Jake Schincariol. The exact original license is retained at `vendor/licenses/Jakeschincariol--instagram-agent-skill/LICENSE` and hash-locked.
+
+Agentit vendors the thirteen `ig-*` skills unchanged (skill bodies, `hooks.json`, `rubric.json`, `slop.json` and their local stdlib-only Python tools) at commit `d03c56bb598be770c60b201f94237e5d1a4268a6`, pinned in `skills/UPSTREAM_LOCK.json`. Review at adoption: no network calls, subprocesses or credential access in the scripts; the skills draft only and explicitly forbid auto-posting, automated outreach, logging in on the user's behalf and scraping. The upstream plugin manifest, README and `templates/voice.md` are not vendored.
+
 ### Hardik Pandya / Stop Slop
 
 Source: https://github.com/hardikpandya/stop-slop

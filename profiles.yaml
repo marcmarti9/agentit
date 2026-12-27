@@ -333,7 +333,34 @@ profiles:
     - investor-outreach
     - social-publisher
     - x-api
-    purpose: Plan marketing, SEO, campaigns, publishing, lead intelligence and commercial outreach.
+    purpose: Plan marketing, SEO, campaigns, lead intelligence and outreach.
+  social:
+    description: 'Social media operations (Instagram first, plus TikTok, YouTube Shorts and short-form
+      video): content calendar, Reel scripts and hooks, captions, carousels, stories, profile, comments,
+      replies, DMs, repurposing, performance audits and pre-publication checks. Drafts only: no skill
+      here publishes, sends, logs in or scrapes; publishing goes through reviewed official integrations
+      with human approval.'
+    extends:
+    - growth
+    skills:
+    - ig-plan
+    - ig-reel
+    - ig-caption
+    - ig-carousel
+    - ig-story
+    - ig-profile
+    - ig-comment
+    - ig-reply
+    - ig-dm
+    - ig-repurpose
+    - ig-audit
+    - ig-viral
+    - ig-human
+    - brand-voice
+    - humanizer
+    - santa-method
+    - remotion-video-engineering
+    purpose: Social posts, Reels and stories.
   agency:
     description: 'Agency operating profile: product and growth delivery plus incremental implementation
       and disciplined Git handoffs. Pair with the relevant coding profile for implementation.'
@@ -446,6 +473,7 @@ profiles:
     - release
     - research
     - growth
+    - social
     - agency
     - data
     - security

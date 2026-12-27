@@ -11,29 +11,29 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 | Profile | Use for | Skills incl. inherited | Body bytes | Estimated tokens |
 | --- | --- | ---: | ---: | ---: |
 | [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 14480 | ~3621 |
-| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 510859 | ~127730 |
-| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 240391 | ~60106 |
-| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 243686 | ~60930 |
-| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 158472 | ~39625 |
-| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 216962 | ~54252 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 110825 | ~27712 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 647401 | ~161874 |
-| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 282426 | ~70615 |
-| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 170098 | ~42531 |
-| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 244608 | ~61164 |
-| [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 30 | 223448 | ~55873 |
-| [social](#social) | Social posts, Reels and stories. | 47 | 342333 | ~85601 |
-| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 276017 | ~69018 |
-| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 257598 | ~64412 |
-| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250584 | ~62655 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 139585 | ~34904 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 418 | 3992864 | ~998376 |
-| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 121361 | ~30346 |
-| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 155086 | ~38780 |
+| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 43 | 506468 | ~126632 |
+| [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 24 | 237639 | ~59417 |
+| [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 25 | 240870 | ~60225 |
+| [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 155882 | ~38979 |
+| [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 30 | 212928 | ~53244 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 13 | 109528 | ~27386 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 59 | 638067 | ~159540 |
+| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 279513 | ~69885 |
+| [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 18 | 167725 | ~41937 |
+| [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 241927 | ~60494 |
+| [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 30 | 220408 | ~55114 |
+| [social](#social) | Social posts, Reels and stories. | 47 | 337325 | ~84347 |
+| [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 37 | 272220 | ~68070 |
+| [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 256700 | ~64186 |
+| [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 249268 | ~62324 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 18 | 138053 | ~34519 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 418 | 3971449 | ~993017 |
+| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 119670 | ~29923 |
+| [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 20 | 153811 | ~38458 |
 | [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 807853 | ~201985 |
-| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 566175 | ~141565 |
-| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 466660 | ~116692 |
-| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 203276 | ~50826 |
+| [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 63 | 562702 | ~140697 |
+| [agent-systems](#agent-systems) | Build agents, tools, orchestration, memory, evals and explicit host integrations. | 74 | 465217 | ~116333 |
+| [infrastructure](#infrastructure) | Operate containers, environments, networks, rollout monitoring and infrastructure. | 22 | 202358 | ~50596 |
 | [operations](#operations) | Handle business workflows, logistics, billing, procurement and workspace integrations. | 25 | 302497 | ~75635 |
 | [healthcare](#healthcare) | Work on clinical systems, sensitive health data and healthcare compliance. | 8 | 47920 | ~11984 |
 | [financial-protocols](#financial-protocols) | Work on blockchain, payment protocols, trading agents and prediction-market risk. | 10 | 63153 | ~15791 |

@@ -1133,8 +1133,8 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
-              .head p { margin: 0; }
+              .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+              .head p { margin: 0; } .head .btn { flex: none; }
               .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
               .card { container-type: inline-size; }
               @container (max-width: 420px) { .acts { grid-template-columns: minmax(0, 1fr); } }
@@ -1154,8 +1154,8 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <style>
-              .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
-              .head p { margin: 0; }
+              .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
+              .head p { margin: 0; } .head .btn { flex: none; }
               .acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
               .card { container-type: inline-size; }
               @container (max-width: 420px) { .acts { grid-template-columns: minmax(0, 1fr); } }

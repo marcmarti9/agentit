@@ -357,7 +357,7 @@
       "id": "executive-decision",
       "prompt": "Should our company fund a new product with limited runway and uncertain channel adoption?",
       "required": [
-        "executive-orchestration"
+        "round-table"
       ],
       "forbidden": [],
       "quality_assertions": [

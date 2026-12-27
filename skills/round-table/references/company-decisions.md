@@ -1,6 +1,6 @@
-# Executive decision quality playbook
+# Company decisions
 
-Read this only when an executive decision crosses functions, has a material budget or irreversible consequence, or needs an evidence-backed recommendation rather than a single-domain answer. It supplements `executive-orchestration`; it does not activate specialists or authorize action.
+Read this only when an executive decision crosses functions, has a material budget or irreversible consequence, or needs an evidence-backed recommendation rather than a single-domain answer. It supplements the [round table](../SKILL.md); it does not activate specialists or authorize action.
 
 ## Produce a decision packet before convening specialists
 
@@ -24,6 +24,12 @@ critical uncertainty that could reverse the choice:
 ```
 
 Mark every statement as a company fact, current external fact with source/date, estimate, heuristic, or specialist judgment. A decision packet without a decision owner or a reversal condition is not ready for executive synthesis.
+
+## Company facts come first
+
+Before the table, read what the company already has on record: business model and customer, stage and cash limits, current priorities, product and channel results, who decides what, earlier decisions and how they turned out. Never invent a missing fact. If it would change the decision and cannot be found, state the assumption or ask.
+
+Advice is not authorization. Spending, hiring, legal positions, publishing and production changes keep their normal approvals. Binding legal, tax, securities or employment decisions go to a qualified professional.
 
 ## Select questions, not titles
 

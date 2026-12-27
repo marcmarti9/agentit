@@ -37,8 +37,8 @@
       "reason": "Agentit already owns availability, explicit selection and full-body JIT. Do not introduce ECC DAILY always-loaded bundles."
     },
     "team-builder": {
-      "canonical": "specialist-agent-routing",
-      "reason": "Keep model-owned, justified specialist selection instead of a second manual team picker with a fixed five-agent cap."
+      "canonical": "round-table",
+      "reason": "The Round Table picks experts by what each one protects; specialist-agent-routing still owns delegated work."
     },
     "conventional-commit-review": {
       "canonical": "git-workflow-and-versioning",
@@ -47,6 +47,18 @@
     "docs-governance": {
       "canonical": "documentation-and-adrs",
       "reason": "Keep Agentit documentation ownership and model-owned selection; do not add a second automatic documentation router."
+    },
+    "council": {
+      "canonical": "round-table",
+      "reason": "Its independent voices, anti-anchoring and strongest dissent are merged into the Round Table, which picks seats per decision instead of four fixed roles."
+    },
+    "council-multi-model": {
+      "canonical": "round-table",
+      "reason": "The optional outside voice is a step of the Round Table; the pinned adapter stays available from there."
+    },
+    "dev-team": {
+      "canonical": "round-table",
+      "reason": "PM, architect, developer and QA views are seats of the Round Table, chosen only when they can change the answer."
     }
   },
   "packs": {
@@ -211,10 +223,7 @@
         "continuous-agent-loop",
         "continuous-learning-v2",
         "cost-tracking",
-        "council",
-        "council-multi-model",
         "deepseek-harness-setup",
-        "dev-team",
         "dmux-workflows",
         "dynamic-workflow-mode",
         "ecc-guide",

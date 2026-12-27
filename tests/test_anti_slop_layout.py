@@ -77,6 +77,27 @@ class LayoutTests(unittest.TestCase):
                 found = measure(self.browser, (EXAMPLES / name).read_text(encoding="utf-8"))
                 self.assertEqual([], found, "\n" + "\n".join(found))
 
+    def test_the_check_catches_what_it_promises(self) -> None:
+        page = (EXAMPLES / "index.html").read_text(encoding="utf-8")
+        supplier = '<label>Supplier <input value="Spoke &amp; Hub"'
+        cases = (
+            ("field moved", "L3", supplier, supplier + ' style="margin-left:3px"', "fields do not share their left edge"),
+            ("field narrower", "L3", supplier, supplier + ' style="width:90%"', "fields differ in width"),
+            ("uneven gap", "L3", supplier, supplier + ' style="margin-top:6px"', "gaps between fields differ"),
+            ("number on the wrong side", "L4", '<td class="num">12</td>', "<td>12</td>", "column 2 is not aligned"),
+            ("header on the wrong side", "L4", '<th class="num">Price</th>', "<th>Price</th>", "column last is not aligned"),
+            ("bold selection", "S5", '<nav class="nav"', '<style>.nav a.on { font-weight: 500; }</style><nav class="nav"',
+             "selected item changes weight or size"),
+        )
+        for label, rule, old, new, message in cases:
+            with self.subTest(label):
+                # Only the "after" of that one example is touched.
+                start = page.index('data-side="after"', page.index(f'data-rule="{rule}"'))
+                end = page.index("</template>", start)
+                self.assertIn(old, page[start:end])
+                found = measure(self.browser, page[:start] + page[start:end].replace(old, new, 1) + page[end:])
+                self.assertTrue(any(x.startswith(rule + "@") and message in x for x in found), found)
+
     def test_the_check_catches_a_column_that_wanders(self) -> None:
         page = (EXAMPLES / "index.html").read_text(encoding="utf-8")
         page, swapped = re.subn(r'(data-rule="L4".*?data-side="after"><template shadowrootmode="open">).*?(</template>)',

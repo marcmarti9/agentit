@@ -45,7 +45,11 @@ function measure(frame) {
       if (!visible(row)) continue;
       const cells = [...row.childNodes].filter((n) => (n.nodeType === 1 && visible(n)) || (n.nodeType === 3 && n.textContent.trim()))
         .map((n) => ({ text: n.textContent.trim().replace(/\s+/g, ' '), ink: union(textRects(n)),
-          box: n.nodeType === 1 ? n.getBoundingClientRect() : union(textRects(n)) }));
+          box: n.nodeType === 1 ? n.getBoundingClientRect() : union(textRects(n)),
+          // Something drawn with its own background (a badge) is seen by its box; bare words, by the words.
+          drawn: n.nodeType === 1 && (!union(textRects(n)) || style(n).backgroundColor !== 'rgba(0, 0, 0, 0)') }));
+      // In a table or a grid the cell always lines up, so what has to line up is what is written in it.
+      if (row.matches('tr, .rows a, .cols')) for (const c of cells) c.box = c.ink = c.drawn ? c.box : c.ink;
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(cells);
     }
@@ -89,6 +93,28 @@ function measure(frame) {
     if (heights.length > 1 && spread(heights) >= 1) say(`fields and buttons differ in height: ${heights.map(Math.round).join(', ')}`);
     const primary = controls.filter((e) => e.matches('.primary'));
     if (primary.length > 1) say(`${primary.length} primary buttons`);
+
+    // Fields stacked in one card: one left edge, one width, one gap.
+    const stacks = new Map();
+    for (const field of controls.filter((e) => e.matches('input'))) {
+      const key = field.closest('.card, form') || root;
+      if (!stacks.has(key)) stacks.set(key, []);
+      stacks.get(key).push(field.getBoundingClientRect());
+    }
+    for (const fields of stacks.values()) {
+      if (fields.length < 2 || fields.some((f, i) => i && f.top < fields[i - 1].bottom)) continue;
+      if (spread(fields.map((f) => f.left)) >= 1) say('fields do not share their left edge');
+      if (spread(fields.map((f) => f.width)) >= 1) say('fields differ in width');
+      const gaps = fields.slice(1).map((f, i) => f.top - fields[i].bottom);
+      if (gaps.length > 1 && spread(gaps) >= 1) say(`gaps between fields differ: ${gaps.map(Math.round).join(', ')}`);
+    }
+
+    // Selecting never changes weight or size.
+    for (const chosen of all.filter((e) => e.matches('[aria-current], .on') && visible(e))) {
+      const other = [...chosen.parentNode.children].find((e) => e !== chosen && e.tagName === chosen.tagName && !e.matches('[aria-current], .on'));
+      if (other && ['fontWeight', 'fontSize'].some((k) => style(chosen)[k] !== style(other)[k]))
+        say(`the selected item changes weight or size: ${chosen.textContent.trim()}`);
+    }
 
     // 4. Nothing cut off or outside its sample.
     const host = box.getBoundingClientRect();

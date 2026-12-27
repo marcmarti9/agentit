@@ -128,7 +128,7 @@ class DetectorTests(unittest.TestCase):
                     self.assertEqual(1, result.returncode)
 
     def test_ai_words_in_both_languages(self) -> None:
-        for text in ("Elevate your payroll", "Herramientas de vanguardia", "Potencia tus ventas", "Listo. Potencia tu taller", "Eleva tu negocio", "Ideas revolucionarias", "A gamechanger"):
+        for text in ("Elevate your repair business", "Ahora potencia tus ventas", "Gestiona y potencia tu negocio", "Una app que potencia tu taller", "Herramientas de vanguardia", "Potencia tus ventas", "Listo. Potencia tu taller", "Eleva tu negocio", "Ideas revolucionarias", "A gamechanger"):
             with self.subTest(text):
                 self.assertEqual({"hype"}, names("a.html", f"<p>{text}</p>"))
         for text in ("A revolutionary tool", "Todo de forma fluida", "The Revolutionary War", "Elevate your store shelves",
@@ -150,6 +150,15 @@ class DetectorTests(unittest.TestCase):
             with self.subTest(label):
                 self.assertEqual(set(), names("a.html", content))
         self.assertEqual(set(), names("a.ts", "const d = '2027-01-04'; const l = 'Jan 4';"))
+
+    def test_dates_with_dashes_and_dots(self) -> None:
+        for written in ("11-03-27", "2027.03.12"):
+            with self.subTest(written):
+                self.assertEqual([("date-format", 2)], found("a.html", f"<td>9 Mar 2027</td>\n<td>{written}</td>"))
+        references = ("Version 2027.03.12", "v2027.03.12", "2027.03.12.1", "Ref. 11-03-27", "SKU 10-05-12", "Pieza nº 11-03-27", "#11-03-27")
+        for text in references:
+            with self.subTest(text):
+                self.assertEqual(set(), names("a.html", f"<p>4 Jan 2027</p><p>{text}</p>"))
 
     def test_dates_are_compared_within_one_language(self) -> None:
         self.assertEqual(set(), names("a.ts", "const t = {en:'Due Jan 4, 2027', es:'Vence el 4 ene 2027'};"))

@@ -96,7 +96,7 @@ HYPE = re.compile(
     r"next[- ]gen(?:eration)?|cutting[- ]edge|world[- ]class|blazing(?:ly)?[- ]fast|all[- ]in[- ]one|empower\w*|elevate your (?:\w+ )?(?:business|brand|work|workflow|team|game|experience|style|life|productivity|content|payroll|sales|marketing)|"
     r"take \w+(?: \w+)? to the next level|the power of|ai[- ]powered|"
     r"revolucion(?:a|arios?|arias?)|sin esfuerzo|(?:tecnolog[ií]as?|herramientas?|soluci[oó]n(?:es)?|plataforma|software|funciones) de vanguardia|eleva tu (?:negocio|marca|taller|tienda|empresa|productividad|experiencia)|sin complicaciones|al siguiente nivel|desbloquea (?:\w+ ){0,3}(?:potencial|poder|crecimiento|posibilidades)|todo en uno|todo-en-uno|"
-    r"de última generación|(?<![^\W\d_] )potencia tus?|impulsa tus?|el poder de|a golpe de clic|solución integral|"
+    r"de última generación|(?<!qué )(?<!la )(?<!de )(?<!su )(?<!una )(?<!esta )(?<!esa )(?<!con )(?<!en )(?<!más )(?<!menos )(?<!mucha )(?<!tanta )(?<!cuánta )(?<!misma )(?<!poca )(?<!alta )(?<!baja )(?<!máxima )(?<!mínima )(?<!nueva )(?<!mayor )(?<!menor )potencia tus?|impulsa tus?|el poder de|a golpe de clic|solución integral|"
     r"experiencia (?:única|inigualable)|vanguardista|potenciad[oa] (?:por|con) ia)\b", re.I)
 # The same words are literal often enough (a war, a museum, running water, a shelf) to be only a warning.
 HYPE_MAYBE = re.compile(r"\b(revolutionary|de vanguardia|de (?:forma|manera) fluida|elevate your (?:\w+ )?(?:store|shop))\b", re.I)
@@ -122,7 +122,12 @@ DATES = (("iso", re.compile(r"(?<![\w/-])(?:19|20)\d\d-[01]\d-[0-3]\d(?![\w/-])"
          # "May 5 people join?" is a question, not a date.
          ("month-day", re.compile(rf"\b(?!May \d{{1,2}} [a-z]){_EN}\.? [0-3]?\d(?![\w:])")),
          ("day-month", re.compile(rf"(?<![\w.,/])[0-3]?\d {_EN}\b")),
-         ("day-month-es", re.compile(rf"(?<![\w.,/])[0-3]?\d (?i:(?:de )?{_ES}\b)")))
+         ("day-month-es", re.compile(rf"(?<![\w.,/])[0-3]?\d (?i:(?:de )?{_ES}\b)")),
+         # Day-month-year with dashes and year.month.day with dots; see REFERENCE for what is left alone.
+         ("dashed", re.compile(r"(?<![\w./-])(?:0[1-9]|[12]\d|3[01])-(?:0[1-9]|1[0-2])-\d\d(?![\w/-]|\.\d)")),
+         ("dotted", re.compile(r"(?<![\w./-])20\d\d\.(?:0[1-9]|1[0-2])\.(?:0[1-9]|[12]\d|3[01])(?![\w/-]|\.\d)")))
+# Words before figures that make them a version or a reference, not a date.
+REFERENCE = re.compile(r"(?:\b(?:ref(?:erencia|erence)?|sku|part|pieza|versi[oó]n|version|build|release|lote|batch|modelo|model|c[oó]digo|code|art)\b|#|n[º°])[\s.:#-]*$", re.I)
 DATE_LANGUAGE = {"ordinal": "en", "month-day": "en", "day-month": "en", "day-month-es": "es"}
 
 NUM = r"-?(?:\d+\.?\d*|\.\d+)"
@@ -470,13 +475,13 @@ def scan_text(f: File, code: str):
             f.add("separator", lead, t)
         if re.search(r"[—–]|&mdash;|--", text) and re.search(r"[^\W\d_][\w)%\"”»]*\s+[—–]\s+\S|[^\W\d_]—[^\W\d_]|\w\s*&mdash;\s*\w|[^\W\d_]\s+--\s+[^\W\d_]", text):
             f.add("dash", lead, t)
-        if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t) and not DATES[1][1].search(t):
+        if markup and re.match(r"^\(?0\d\)?(?:\s*[/.·—-].*)?$", t) and not any(dict(DATES)[s].search(t) for s in ("numeric", "dashed")):
             f.add("numbering", lead, t)
         if " " not in t and not markup:
             continue
         for style, pattern in DATES:
             m = pattern.search(text)
-            if m:
+            if m and not (style in ("dashed", "dotted") and REFERENCE.search(text[:m.start()])):
                 f.dates.append((at + m.start(), style, m[0]))
         for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("hype-maybe", HYPE_MAYBE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM)):
             m = pattern.search(text)

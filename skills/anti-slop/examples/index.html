@@ -1414,7 +1414,7 @@
       .switch:checked::after { transform: translateX(16px); }
       .nav { display: grid; gap: 2px; max-width: 220px; }
       .nav a { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px; border-radius: 8px; }
-      .nav a.on { background: var(--hover); font-weight: 500; }
+      .nav a.on { background: var(--hover); }
       .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
       table { width: 100%; border-collapse: collapse; }
       th, td { text-align: left; vertical-align: top; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -1424,7 +1424,7 @@
       th.num, td.num { text-align: right; }
       td b { display: block; }
       a.row > :first-child { flex: 1; min-width: 0; }
-      a.row::after { content: ""; flex: none; width: 7px; height: 7px; rotate: 45deg;
+      a.row::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 3.5px; rotate: 45deg;
         border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
       @media (hover: hover) { a.row:hover { background: var(--hover); } }
       a.row:active { background: var(--line); }

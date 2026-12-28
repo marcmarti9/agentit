@@ -254,18 +254,16 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>.row { justify-content: flex-start; } ol { margin: 0; padding-left: 20px; } li + li { margin-top: 8px; }</style>
+            <style>.n { flex: none; width: 24px; color: var(--muted); } .row { justify-content: flex-start; }</style>
             <div class="card list">
               <h4>Why us</h4>
               <div class="row">Parts in stock</div>
               <div class="row">Loan bike for the day</div>
               <div class="row">Open on Saturdays</div>
               <h4>How it works</h4>
-              <ol>
-                <li>Book a day</li>
-                <li>Leave the bike before ten</li>
-                <li>Collect it from five</li>
-              </ol>
+              <div class="row"><span class="n">1</span><span>Book a day</span></div>
+              <div class="row"><span class="n">2</span><span>Leave the bike before ten</span></div>
+              <div class="row"><span class="n">3</span><span>Collect it from five</span></div>
             </div>
           </template></div>
         </div>
@@ -421,10 +419,10 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <style>.pay { border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 12px; } .oops { color: #a3231a; }</style>
+            <style>.oops { color: #a3231a; }</style>
             <div class="card form">
               <h4>Deposit, €20.00</h4>
-              <div class="pay"><b>Card ending 2086</b><p class="muted">Expires 03/27</p></div>
+              <label>Card <input value="Ending 2086, expires 03/27" readonly></label>
               <p class="oops">Something went wrong. Please try again later.</p>
               <button class="btn primary">Try again</button>
             </div>
@@ -434,10 +432,9 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>.pay { border: 1px solid #a3231a; border-radius: 8px; padding: 8px 12px; }</style>
             <div class="card form">
               <h4>Deposit, €20.00</h4>
-              <div class="pay"><b>Card ending 2086</b><p class="error">Expired 03/27</p></div>
+              <label>Card <input value="Ending 2086, expired 03/27" aria-invalid="true" readonly></label>
               <p class="error" role="alert">Your card expired in March. Pay with another card.</p>
               <button class="btn primary">Change card</button>
             </div>
@@ -618,7 +615,7 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .card { padding: 32px 16px; text-align: center; background-color: var(--surface);
+              .card { padding: 32px 16px; background-color: var(--surface);
                 background-image: linear-gradient(#dfe3e2 1px, transparent 1px), linear-gradient(90deg, #dfe3e2 1px, transparent 1px);
                 background-size: 24px 24px; }
             </style>
@@ -633,7 +630,7 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <style>.card { padding: 32px 16px; text-align: center; }</style>
+            <style>.card { padding: 32px 16px; }</style>
             <div class="card">
               <h4>Bike repairs on Fennel Street</h4>
               <p class="muted">Leave it before ten, ride home at five.</p>
@@ -833,12 +830,11 @@
             <style>
               .card { border-radius: 20px; padding: 8px; }
               .photo { height: 120px; display: grid; place-items: center; background: var(--hover); border-radius: 2px; color: var(--muted); }
-              .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+              .two { display: flex; flex-wrap: wrap; gap: 8px; } .two .btn { flex: 1 1 140px; }
               .two .btn:first-child { border-radius: 2px; } .two .btn:last-child { border-radius: 99px; }
-              h4, .card > p { padding-inline: 8px; }
             </style>
             <div class="card">
-              <div class="photo">No photo</div>
+              <div class="photo none">No photo</div>
               <h4>Loan bike</h4>
               <p class="muted">Free while yours is in the shop.</p>
               <div class="two"><button class="btn">Ask a question</button><button class="btn primary">Reserve it</button></div>
@@ -852,12 +848,11 @@
             <style>
               .card { border-radius: 20px; padding: 8px; }
               .photo { height: 120px; display: grid; place-items: center; background: var(--hover); border-radius: 12px; color: var(--muted); }
-              .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+              .two { display: flex; flex-wrap: wrap; gap: 8px; } .two .btn { flex: 1 1 140px; }
               .two .btn { border-radius: 12px; }
-              h4, .card > p { padding-inline: 8px; }
             </style>
             <div class="card">
-              <div class="photo">No photo</div>
+              <div class="photo none">No photo</div>
               <h4>Loan bike</h4>
               <p class="muted">Free while yours is in the shop.</p>
               <div class="two"><button class="btn">Ask a question</button><button class="btn primary">Reserve it</button></div>
@@ -1152,7 +1147,7 @@
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
             <style>
-              .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+              .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: start; }
               .card { padding: 12px; } .row { margin-inline: -12px; padding-inline: 12px; }
               .b h4 { font-size: 16px; text-align: center; } .b .row { flex-direction: column; align-items: flex-start; gap: 0; }
               .b .btn { border-radius: 99px; min-height: 32px; display: block; margin: 8px auto 0; }
@@ -1162,10 +1157,10 @@
                 <h4>Repairs</h4>
                 <div class="row"><span>Rear wheel</span><span class="num">11:30</span></div>
                 <div class="row"><span>Brake cable</span><span class="num">17:00</span></div>
-                <button class="btn primary wide">Book Repair</button>
+                <button class="btn wide">Book Repair</button>
               </div>
               <div class="card list b">
-                <h4>My Collections</h4>
+                <h4>My Pickups</h4>
                 <div class="row"><b>Dana</b><span class="muted">5:00 PM</span></div>
                 <div class="row"><b>Omar</b><span class="muted">6:00 PM</span></div>
                 <button class="btn">Add</button>
@@ -1178,7 +1173,7 @@
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
             <style>
-              .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+              .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
               .card { padding: 12px; } .row { margin-inline: -12px; padding-inline: 12px; }
             </style>
             <div class="screens">
@@ -1186,14 +1181,13 @@
                 <h4>Repairs</h4>
                 <div class="row"><span>Rear wheel</span><span class="num">11:30</span></div>
                 <div class="row"><span>Brake cable</span><span class="num">17:00</span></div>
-                <button class="btn primary wide">Book repair</button>
+                <button class="btn wide">Book repair</button>
               </div>
               <div class="card list">
-                <h4>Collections</h4>
+                <h4>Pickups</h4>
                 <div class="row"><span>Dana</span><span class="num">17:00</span></div>
                 <div class="row"><span>Omar</span><span class="num">18:00</span></div>
-                <!-- anti-slop-ignore primary-buttons: two screens side by side, one primary each -->
-                <button class="btn primary wide">Add collection</button>
+                <button class="btn wide">Add pickup</button>
               </div>
             </div>
           </template></div>

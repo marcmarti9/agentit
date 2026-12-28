@@ -62,8 +62,9 @@ This matters more than any other layout rule. Every gap can be right and the scr
 
 1. Count what competes for the eye without scrolling: blocks, filters, buttons, and facts in each row.
 2. Keep what answers the screen's question and what is used on most visits.
-3. Move the rest one step away: filters behind one "Filter" button that says how many are on, a row's actions and extra facts inside the row's own screen, rare actions in a menu or in settings. Two or three facts per row are usually enough.
-4. Then share out the space with the scale above.
+3. Organise the rest so that only one part is on view: today and the other days one press away, one project, one step, one question. Group what is left under names people use. Two or three facts per row are usually enough, and a row opens with everything else.
+4. Put away only what is rare: import, export, print. A "Ver más" button, a menu or a "Filter" that hides the same pile is not air. Opened, it is as crowded as before, and closed, nobody knows what is there.
+5. Then share out the space with the scale above.
 
 Spreading the same pile wider only makes it longer. Deleting functions is not air either: the ledger says where each one went (P4). A tool for experts who compare many values, such as a parts table, may be dense on purpose. Then the density is in the table, and what surrounds it stays quiet.
 

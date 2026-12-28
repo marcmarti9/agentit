@@ -9,7 +9,6 @@ Go element by element and ask what goes wrong if it disappears. This is for deco
 - the sentence under the title that repeats the title;
 - the card around a group that already has space around it;
 - the tile that counts something nobody acts on, once the user confirms it;
-- the icon that repeats the word next to it;
 - the "View" link on every row, once the whole row opens the same thing;
 - the badge that every item carries.
 
@@ -29,20 +28,21 @@ Hand it over with the work. A cleaner screen that lost a function is a regressio
 
 ## Boxes
 
-Start without cards (S12). A settings group, a form, a summary, statistics or a page section gets a title, space and hairlines. A list of customers, bookings or repairs is rows, even if each one opens. When everything is in a card, no card says anything, and the edges of the page get lost in the edges of the boxes. One giant card around a whole section is the same mistake: remove it.
+Cards are not bad; too many are (S12). When everything is in a card, no card says anything.
 
-A card earns its box when:
+| Card | Title, space and hairlines |
+| --- | --- |
+| A thing that stands on its own: a contact, a product, a plan, a booking | A whole section: settings, a form, a summary |
+| Figures that have nothing to do with each other | Figures that add up or are compared |
+| One thing with its own controls, such as an exercise with its sets | The section that holds several of them |
+| Something that floats or is dragged: a dialog, a menu, a board | A long list people run down: movements, history, messages |
+| An alert that must stand out (S1), or a proposal in a chat that can be kept | A box around another box |
 
-- people choose by picture or by comparing side by side: products, plans, rooms;
-- it floats over something or is dragged: a dialog, a menu, a board;
-- it is an alert that must stand out from the rest (S1);
-- it is one loose thing inside a flow that can be kept, such as a proposal in a chat;
-- it is one thing with its own controls, such as an exercise with its sets. The section that holds several of them gets none;
-- the product has already approved it. Its design rules win.
+Ask what the reader would understand without the box. Two unrelated figures on the same line, with one hairline under both, look like a pair: give them back their cards. One giant card around everything says nothing: remove it. If the owner likes the cards a screen has, they stay.
 
-Then all the cards of a group have the same size, and the whole card opens if it opens at all.
+All the cards of a group have the same size, and the whole card opens if it opens at all.
 
-Removing the box moves its job to the title. If sections are now hard to tell apart, do not bring the boxes back. Make the difference clear between title and content in size, weight or colour, and leave about twice as much space above a title as below it. Use the same few sizes on every screen of the product (Y1).
+Where there is no box, the title separates. Make the difference clear between title and content in size, weight or colour, and leave about twice as much space above a title as below it. Use the same few sizes on every screen of the product (Y1).
 
 Hairlines go only between rows of the same section. A loose action with a line above and another below reads as one more row: give it space and draw it as a button.
 

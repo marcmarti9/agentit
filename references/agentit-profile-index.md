@@ -16,18 +16,18 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 | [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 26 | 251416 | ~62863 |
 | [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 149997 | ~37508 |
 | [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 29 | 196625 | ~49169 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 12 | 83440 | ~20864 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 62 | 630073 | ~157542 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 12 | 83546 | ~20890 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 62 | 630179 | ~157568 |
 | [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 22 | 231581 | ~57902 |
 | [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 19 | 174157 | ~43547 |
 | [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 237719 | ~59444 |
 | [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 31 | 218005 | ~54514 |
-| [social](#social) | Social posts, Reels and stories. | 48 | 318031 | ~79525 |
+| [social](#social) | Social posts, Reels and stories. | 48 | 318137 | ~79551 |
 | [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 38 | 269818 | ~67470 |
 | [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 257048 | ~64273 |
 | [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250241 | ~62568 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 17 | 111965 | ~27997 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 417 | 3895830 | ~974115 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 17 | 112071 | ~28023 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 417 | 3895936 | ~974141 |
 | [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 118165 | ~29547 |
 | [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 21 | 159830 | ~39963 |
 | [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 808004 | ~202023 |

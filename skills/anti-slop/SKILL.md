@@ -6,7 +6,7 @@ license: Apache-2.0
 
 # Marc's anti-slop
 
-Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
+Slop is what appears when nobody decided: a decoration, a sentence or an animation you could move to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
 
 ## Before you start
 
@@ -22,7 +22,7 @@ Every time, before the first change or finding:
 When two sources disagree, the higher one wins:
 
 1. What the user has asked for or already decided.
-2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. If a project reserves a gradient or a colour for one meaning, keep it for that meaning and nowhere else.
+2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. A gradient or colour reserved for one meaning keeps only that meaning.
 3. The rules below.
 4. Your taste.
 
@@ -45,9 +45,9 @@ If the screen already passes the final check, say so and stop.
 3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: one thing first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
-6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove decoration or text that still fails check 3. Repeat on sibling screens.
+6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and check that its character is still there (L7).
 
-For a large redesign, sketch three options that differ in structure, not colour, and let the user choose.
+For a large redesign, let the user choose between three sketches with different structures.
 
 ## The rules
 
@@ -56,13 +56,13 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 ### Text
 
 - **T1 Delete text nobody acts on.** Help under every field, sentences that describe the screen, and sentences that only reassure. One line of help at most; anything longer goes behind a (?).
-- **T2 Say each fact once per screen.** A title, a badge and a sentence that say the same thing are one title. A change the screen already shows, such as a switch now on, gets no success message.
-- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names, codes or jargon. Time left is said as people say it: "5 minutes", not "04:58".
+- **T2 Say each fact once per screen.** A change the screen already shows, such as a switch now on, gets no success message.
+- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names, codes or jargon. Time left as people say it: "5 minutes", not "04:58".
 - **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
 - **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline. Number only steps that happen in that order.
 - **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
 - **T7 Invent nothing.** No made-up numbers, customers, quotes or uptime. Ask if an existing one is real before deleting it. Sample data is plausible and declared.
-- **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks, none of it in errors above all.
+- **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks. Least of all in errors.
 - **T9 No formula sentences.** Not "not X but Y", no groups of three by habit, no closing one-liner, no run-up before the point.
 - **T10 Plain punctuation.** No dashes as connectors, no decorative symbols. Quotes and ellipses follow the project's language and existing style.
 - **T11 Errors say what happened and what to do. Empty states say what will appear here.** Mark the field at fault. Add a button only if the person can act, and name the fix ("Change card"), not a retry that will fail again.
@@ -73,14 +73,14 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **S1 No coloured side borders** on cards, alerts, rows or callouts.
 - **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces, with no grid pattern behind the content.
 - **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A value never gets its own box inside a group. A border or a shadow, not both.
-- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. Do not default to violet, to cream with terracotta, or to black with neon.
+- **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. No violet, purple or indigo, and no terracotta, orange or rust, unless it suits this project especially well and you can say why: every model reaches for them. Nor cream paper or black with neon.
 - **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. Real logos for real brands.
-- **S6 Badges are for exceptions.** If every row has one, none of them is news; the normal value is plain text.
+- **S6 Badges are for exceptions.** If every row has one, none is news; the normal value is plain text.
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
-- **S11 Do not draw a photo.** No invented suns, hills or gradients where a product, person or place goes: a real photo, or a neutral gap with an initial, the type's icon or "No photo". Drawings and diagrams that explain something are fine.
+- **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks flat and crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
 - **S12 A card is for a thing of its own,** one that is opened, moved, compared or bought: a product, a booking, a screen, a dialog. A section, a setting or a list of facts gets space, a title and hairlines. Cards are fine; a page made of them is not. Never a card inside a card.
 
 ### Type
@@ -95,12 +95,12 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 ### Layout
 
 - **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
-- **L2 Distance shows belonging.** A control sits next to what it changes without touching it: 8px at least to a neighbour, 12 or 16 between a header line and what follows. Touching is a rare exception with a reason, and a huge gap is not the cure. Spacing comes from one scale.
+- **L2 Distance shows belonging.** A control sits next to what it changes without touching it: 8px at least to a neighbour, 12 or 16 between a header line and what follows. A huge gap is not the cure. Spacing comes from one scale.
 - **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
 - **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
-- **L7 One part only this product could have,** made from its real content. Taking things away is not enough.
+- **L7 One part only this product could have,** made from its real content, drawn with colour and size. A clean grey screen with no character fails too.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
 - **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. Content that needs the space keeps it: a preview, a wide table or an editor uses the full width, as a written exception. So may a long read.
 
@@ -177,4 +177,4 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 11. Does the script finish with no errors, or with a written reason for each exception?
 12. Did you go through the rules and this list again after the last change?
 
-Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.
+Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better only if you measured it.

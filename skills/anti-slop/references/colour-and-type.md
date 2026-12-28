@@ -4,13 +4,18 @@ Detail for S2, S4, S5, S8, S9 and Y1 to Y6.
 
 ## Where the palette comes from
 
-In this order: the project's tokens, the brand, the product's own world (its material, its place, its objects). Not from what is in fashion. Three looks give a generated page away because models fall into them when nobody chooses:
+In this order: the project's tokens, the brand, the product's own world (its material, its place, its objects). Not from what is in fashion, and not from the first colour that comes to mind: that one is the same for every model.
 
-- violet or indigo with a gradient;
-- cream background, serif title and terracotta accent, which became common as the cure for the first;
-- near-black with one neon colour and a glow.
+Two families are off by default, with all their neighbours:
 
-A brand that really is violet stays violet. A paper-coloured page needs a reason in the product.
+- **violet**: purple, indigo, lilac, magenta, and the blue to violet gradient;
+- **terracotta**: orange, rust, burnt sienna, clay, copper and amber as the accent, often on cream with a serif title. It became common as the cure for the first.
+
+Near-black with one neon colour and a glow is the third habit.
+
+Use one only if it suits this project especially well, and write why in one line: "the brand has been orange since 1998", "a saffron importer". "Warm", "modern", "creative" or "it is about clay" are not reasons: they would fit a hundred other products. A brand that really is violet stays violet. Leaving them out does not mean grey, or everyone's blue: look at the product for a colour. A pottery studio has its glazes, a port its buoys, a clinic the colour on its door. Warning and error colours keep their usual amber and red.
+
+Say the choice before painting: "accent: the green of the house glaze, #0f5c4c".
 
 ## Roles
 

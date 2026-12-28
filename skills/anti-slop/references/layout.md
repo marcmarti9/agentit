@@ -48,6 +48,8 @@ Removing every sign leaves a tidy page that could belong to anyone. Fill it with
 - the shape its data has: a tide table, a seating plan, a route;
 - one detail repeated with sense, such as the way it writes job numbers.
 
+Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-after.html` does it with the kiln shelf by shelf, every piece shown in its own glaze, and the heat curve that says when it can be opened.
+
 Test: put the closest competitor's name on the page. If nothing else has to change, L7 is still missing. One such part is enough. The rest of the screen stays quiet.
 
 ## Spacing

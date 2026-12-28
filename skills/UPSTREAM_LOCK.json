@@ -6,23 +6,23 @@
       "skill": "anti-slop",
       "repo": "marcmarti9/anti-slop",
       "path": "skills/anti-slop",
-      "snapshot": "dd0d4280f96d22fed4fed86fa133d5f1ad046ab9",
+      "snapshot": "cea911de8ae498382f83c16982282319fdf19cde",
       "kind": "canonical-vendored",
       "files": {
         "SKILL.md": {
-          "sha256": "26d51a5553281fbfb2caacdce5e45ab188465b18526660cdbaeb088df628c931",
+          "sha256": "7838216a5bb055ae68ea89864d10de2d726f714ba5f276921990813af6f366dc",
           "mode": 420
         },
         "examples/index.html": {
-          "sha256": "724441df0abc6414f746d317d985eec9bcf74e1cc95925cb1bb8f2a6cde440c3",
+          "sha256": "a2f909a3f5da39ef4f7cf21cfb659167b738dc01d519a218911a6e71bdc8bcee",
           "mode": 420
         },
         "examples/ledger.md": {
-          "sha256": "8bef4e216ea10d3af6e60f74d1fa9986eb5cfdcf9ea68878a7ce6c48989b4b88",
+          "sha256": "871cca05ae15d55e1e22d87f9fe3064cc4da49f5fd69b8b0c1cd61c48871d499",
           "mode": 420
         },
         "examples/screen-after.html": {
-          "sha256": "ebbf634f413616279e26ec31ebb291e299d8e78ffbdbf12f6d94dcdc38e4052a",
+          "sha256": "7bdca51bd350c9b705887fc42cb2884d64bb3c43b6625e9dd9f4d6c3427c2b73",
           "mode": 420
         },
         "examples/screen-before.html": {
@@ -30,7 +30,7 @@
           "mode": 420
         },
         "references/colour-and-type.md": {
-          "sha256": "5cb7ad535f98537d66bf384f69ee9f320191d280a4394b2f1b0686ac194beffb",
+          "sha256": "978138bda9914fb1edde734d9792aedfdd558e8fa52f9beebf8918f264f577ed",
           "mode": 420
         },
         "references/data.md": {
@@ -38,15 +38,15 @@
           "mode": 420
         },
         "references/decisions.md": {
-          "sha256": "2c4028b1ca4b7d3f2d3764873c4e7f5ee202fe631ad2fc10605487d54241fc74",
+          "sha256": "5ac82ee64f88a852dc91da92fe4b0bae89f08da3350eb0e9b8b8e85879da8c39",
           "mode": 420
         },
         "references/interface.md": {
-          "sha256": "76821f0e16fb14220aaf7f4ea33423ab5abf15ef28d7424e2dbeb5dda1f12ee0",
+          "sha256": "7bb03bb65d3ac7b1fe038478c24c53f3a90ed9af9997e309cda032c4d99044f7",
           "mode": 420
         },
         "references/layout.md": {
-          "sha256": "48961f0c7f3575b5cdc37ab598d17554b84c94c1cb9e3b48dc12be21088c4742",
+          "sha256": "1a369a7dac16c84e4a585b79119bf4f87992a803fa0d59f2545bb493a19d64b6",
           "mode": 420
         },
         "references/mobile.md": {
@@ -58,7 +58,7 @@
           "mode": 420
         },
         "references/sources.md": {
-          "sha256": "2d3737b4819778e44095d9e863bc3b9039fde7e83dbd00dc06b6ed9ac550579b",
+          "sha256": "26ea1274383e542fbb57ad377f597299872ab1194b98d059803b958d6d50447f",
           "mode": 420
         },
         "references/text.md": {
@@ -66,7 +66,7 @@
           "mode": 420
         },
         "scripts/antislop.py": {
-          "sha256": "9f534075a16fb0e7ffc1477954071c7dc60d8e7c4c1c0dc204d129ddeeb1c910",
+          "sha256": "59de1f22b076012055dde3c5f9f7219bceb2fb7ae6b13f7925b069cde2d0db96",
           "mode": 420
         }
       }
@@ -4190,7 +4190,7 @@
     },
     {
       "repo": "marcmarti9/anti-slop",
-      "snapshot": "dd0d4280f96d22fed4fed86fa133d5f1ad046ab9",
+      "snapshot": "cea911de8ae498382f83c16982282319fdf19cde",
       "source": "LICENSE",
       "destination": "vendor/licenses/marcmarti9--anti-slop/LICENSE",
       "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",

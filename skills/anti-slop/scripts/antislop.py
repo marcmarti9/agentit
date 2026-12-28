@@ -8,7 +8,8 @@
 
 Needs only the Python standard library. `start` draws the pictures with an installed Chrome, Chromium or Edge, without
 opening a window (CHROME_BIN overrides), into a temporary folder, and asks GitHub which files main has. It ends with 1
-if a picture is missing or the copy is not the one in main. The rest reads files and writes nothing. A file that takes longer than
+if a picture is missing or the copy is not the one in main. `check` reads .md and .txt files
+too when they are named one by one. The rest reads files and writes nothing. A file that takes longer than
 --timeout seconds, or that is not text, is reported as `unread` and the rest goes on.
 Exit code: 0 clean, 1 findings (errors; with --strict warnings too), 2 bad usage.
 
@@ -71,6 +72,12 @@ CHECKS = {
     "reassurance": ("T1", ERROR, "Text that only reassures. Delete it, or state the fact."),
     "dash": ("T10", WARN, "Dash used as a connector. Use a full stop, comma or colon."),
     "hype-maybe": ("T3", WARN, "Often filler. Keep it only where it is meant literally."),
+    "invisible": ("W8", ERROR, "Invisible character inside the text. Delete it."),
+    "leftover": ("W8", WARN, "Usually left over from a chat with an assistant. Delete it."),
+    "run-up": ("W3", WARN, "A run-up before the point. Start with the point."),
+    "contrast": ("T9", WARN, "Not X but Y. Say what it is, unless it corrects a real mistake."),
+    "bait": ("W9", WARN, "Bait for reactions. Ask for one thing, plainly."),
+    "stock-words": ("W5", WARN, "Several stock words together. Say what happened instead."),
     "date-format": ("D5", WARN, "Another date format in the same file. Write every date one way."),
     "primary-buttons": ("B2", WARN, "More than one primary button. Keep one per view, the header included."),
     "italic": ("Y3", WARN, "Italics for emphasis. Use weight, size or position."),
@@ -87,6 +94,7 @@ CHECKS = {
 CSS = {".css", ".scss", ".less", ".pcss"}
 SCRIPT = {".js", ".jsx", ".ts", ".tsx", ".mjs"}
 MARKUP = {".html", ".htm", ".vue", ".svelte", ".astro", ".php"}
+TEXT = {".md", ".mdx", ".txt"}  # read only when named, not when a folder is checked
 SKIP_DIR = {"node_modules", "dist", "build", "out", "vendor", "coverage", ".git", ".next", "__pycache__"}
 SKIP_FILE = re.compile(r"\.(test|spec|stories|min|d)\.[a-z]+$", re.I)
 
@@ -130,6 +138,21 @@ VAGUE = re.compile(r"\b(something went wrong|an (?:unexpected )?error (?:has )?o
 # The same words in a log or a thrown error are not read by the person.
 LOGGED = re.compile(r"(?:\b(?:console|log|logger)\.\w+|\b\w*Error)\(\s*[\"'`]?$")
 ARROWS = "\u2192\u2794\u279c\u279d\u27f6\u2197"
+# Joiners and direction marks belong to some languages, and a flag emoji ends in tag characters, so those stay.
+INVISIBLE = re.compile("[\u200B\u2060\u2063\u180E]|(?<!^)\uFEFF|(?<![\U0001F3F4\U000E0020-\U000E007F])[\U000E0000-\U000E007F]")
+LEFTOVER = re.compile(r"\b(?:great question[!.]|i hope this helps|let me know if you(?:['\u2019]d like| would like| want) (?:me to|a |any)|as an ai (?:language )?model|"
+                      r"here(?:['\u2019]s| is) (?:the|a|your) (?:revised|rewritten|polished|improved) version|would you like me to (?:expand|go deeper|adjust)|"
+                      r"(?:buena|gran|excelente) pregunta!|espero que (?:esto )?te (?:sirva|ayude|sea útil)|como modelo de lenguaje|aquí tienes (?:el|la|una?) (?:texto|versión)|"
+                      r"¿quieres que (?:lo |la )?(?:amplíe|profundice|adapte|ajuste))", re.I)
+RUN_UP = re.compile(r"\b(?:here['\u2019]?s the thing|let['\u2019]?s (?:dive in|face it)|in today['\u2019]?s (?:fast[- ]paced|digital|ever[- ])|it(?:['\u2019]s| is) worth noting that|"
+                    r"when it comes to|in this (?:article|post|section),? (?:we|i|you)(?:['\u2019]ll| will)|cabe (?:destacar|señalar|mencionar) que|en el mundo actual|"
+                    r"en la era digital|vale la pena (?:destacar|mencionar)|la verdad es que|en este (?:artículo|post|apartado),? (?:te |vamos|vas|veremos|hablaremos))", re.I)
+CONTRAST = re.compile(r"\b(?:(?:it|this|that)(?:['\u2019]s| is) not (?:just|only|about)|(?:it|this|that) isn['\u2019]?t (?:just|only|about)|not just an? \w+[,.;] (?:but|it)|"
+                      r"no (?:es|se trata) (?:solo|sólo|únicamente|simplemente)|más que (?:una?|un simple) \w+, (?:es|somos))", re.I)
+BAIT = re.compile(r"\b(?:follow (?:me |us )?for more|tag (?:someone|a friend) who|double tap if|stop scrolling|comment ['\"\u201c]?yes|"
+                  r"s[ií]gu(?:e|enos|eme) para más|etiqueta a (?:alguien|un amigo|una amiga|quien)|deja de hacer scroll|dale a me gusta si|doble toque si)", re.I)
+STOCK = re.compile(r"\b(crucial|robust|delv(?:e|es|ing)|tapestry|testament|vibrant|underscor(?:e|es|ing)|foster(?:s|ing)?|showcas(?:e|es|ing)|pivotal|leverag(?:e|es|ing)|"
+                   r"meticulous(?:ly)?|multifaceted|holistic|intricate|robust[oa]s?|potenciar|fomentar|panorama|abordar|integral|holístic[oa]|ecosistema|sinergias?)\b", re.I)
 PLACEHOLDER = re.compile(r"\b(lorem ipsum|john doe|jane doe|user ?1|foo ?bar)\b", re.I)
 SAMPLE_NAME = re.compile(r"\b(acme|john smith|jane smith)\b", re.I)
 CLAIM = re.compile(r"\b\d+(?:[.,]\d+)?x (?:faster|more|better|más)|\b\d+ veces más|\b\d{1,3}(?:[.,]\d{3})+\+|\+\d{1,3}(?:[.,]\d{3})+ "
@@ -233,6 +256,12 @@ def ui_text(code: str, ext: str):
             yield m.start(1), m[1], True
         for m in re.finditer(r"\b(?:placeholder|aria-label|title|alt)=\"([^\"]+)\"", body):
             yield m.start(1), m[1], False
+    elif ext in TEXT:
+        # Quotations, code, addresses and front matter are not the writer's prose.
+        body = re.sub(r"\A---\n.*?\n---\n|^(```|~~~).*?^\1[^\n]*$|<!--.*?-->|^[ \t]*>[^\n]*$|`[^`\n]*`|\]\([^)\n]*\)|https?://\S+|^[ \t]*\|?[ \t:|-]+$",
+                      lambda m: blank(m[0]), code, flags=re.S | re.M)
+        for m in re.finditer(r"[^\n]+", body):
+            yield m.start(), m[0], True
     elif ext in SCRIPT:
         for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\]|\\.)*)`", code):
             g = m.lastindex
@@ -517,7 +546,8 @@ def scan_text(f: File, code: str):
             m = pattern.search(text)
             if m and not (style in ("dashed", "dotted") and REFERENCE.search(text[:m.start()])):
                 f.dates.append((at + m.start(), style, m[0]))
-        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("hype-maybe", HYPE_MAYBE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM), ("vague-error", VAGUE)):
+        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("hype-maybe", HYPE_MAYBE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM), ("vague-error", VAGUE),
+                               ("invisible", INVISIBLE), ("leftover", LEFTOVER), ("run-up", RUN_UP), ("contrast", CONTRAST), ("bait", BAIT)):
             m = pattern.search(text)
             if m and check == "vague-error" and LOGGED.search(code[max(0, at - 40):at]):
                 continue
@@ -525,6 +555,13 @@ def scan_text(f: File, code: str):
                 f.add(check, at + m.start(), t)
         if t.endswith("!") and re.search(r"[^\W_]\s?!+$", t) and (markup or " " in t):
             f.add("exclamation", lead, t)
+    if f.ext in TEXT:
+        used: dict[str, int] = {}
+        for at, text, _ in ui_text(code, f.ext):
+            for m in STOCK.finditer(text):
+                used.setdefault(m[0].lower(), at + m.start())
+        if len(used) > 2:
+            f.add("stock-words", min(used.values()), ", ".join(used))
     if f.ext in SCRIPT | MARKUP:
         scan_primary(f, code)
         for m in re.finditer(r"<(button|a|Button|Link|\w*Button|\w*Boton)\b((?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*)>\s*([^<>{}]{1,40}?)\s*</\1>", code):
@@ -626,7 +663,8 @@ def scan(path: Path, shown: str) -> File:
     for base, css in css_blocks(f.code, f.ext):
         scan_css(f, base, css)
     if f.ext not in CSS:
-        scan_classes(f, f.code)
+        if f.ext not in TEXT:
+            scan_classes(f, f.code)
         scan_text(f, f.code)
     return f
 

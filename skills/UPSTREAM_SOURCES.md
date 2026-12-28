@@ -4,7 +4,7 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 
 | Skill source | Distributed path | Upstream snapshot |
 | --- | --- | --- |
-| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@858a05a86e77](https://github.com/marcmarti9/anti-slop/tree/858a05a86e777cf4a256243c6a83ce60d851eb74/skills/anti-slop) |
+| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@d8eea302875a](https://github.com/marcmarti9/anti-slop/tree/d8eea302875a4589a4d8248be3a79bd36df41ff9/skills/anti-slop) |
 | `api-and-interface-design` | `skills/api-and-interface-design` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design) |
 | `appllama-app-design-skill` | `skills/appllama-app-design-skill` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-app-design-skill) |
 | `appllama-usage` | `skills/appllama-usage` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-usage) |
@@ -27,7 +27,6 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 | `gsap-performance` | `skills/gsap-performance` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance) |
 | `gsap-scrolltrigger` | `skills/gsap-scrolltrigger` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger) |
 | `hallmark` | `skills/hallmark` | [Nutlope/hallmark@04977e15f3df](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark) |
-| `humanizer` | `skills/humanizer` | [blader/humanizer@a7d8ee075f06](https://github.com/blader/humanizer/tree/a7d8ee075f06e624024beac0d4485b179a5e16ab/.) |
 | `i-have-adhd` | `skills/i-have-adhd` | [ayghri/i-have-adhd@658a9d0ff51e](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997/skills/i-have-adhd) |
 | `idea-refine` | `skills/idea-refine` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/idea-refine) |
 | `ig-audit` | `skills/ig-audit` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit) |
@@ -35,7 +34,6 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 | `ig-carousel` | `skills/ig-carousel` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-carousel) |
 | `ig-comment` | `skills/ig-comment` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-comment) |
 | `ig-dm` | `skills/ig-dm` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-dm) |
-| `ig-human` | `skills/ig-human` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-human) |
 | `ig-plan` | `skills/ig-plan` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-plan) |
 | `ig-profile` | `skills/ig-profile` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-profile) |
 | `ig-reel` | `skills/ig-reel` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-reel) |

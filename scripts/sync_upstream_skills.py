@@ -25,9 +25,7 @@ from datetime import date
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = "skills/UPSTREAM_LOCK.json"
 SOURCES = "skills/UPSTREAM_SOURCES.md"
-ROOT_PACKAGES = {
-    "humanizer": ["SKILL.md", "agents", "scripts"],
-}
+ROOT_PACKAGES = {}  # skill -> paths to take, for a repository whose root is the package
 
 
 class SyncError(RuntimeError):

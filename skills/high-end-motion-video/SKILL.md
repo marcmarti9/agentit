@@ -122,4 +122,4 @@ Judged: a critic would put it beside the references without it looking weaker.
 
 - Prefer this skill over `advertising-video-production` when the quality bar and critic loop are required.
 - Compose with existing GSAP / Three.js skills for implementation details.
-- Use `humanizer` only on spoken or on-screen copy if the brief demands it; facts stay untouched.
+- Use `anti-slop` (Part 2, Copy) only on spoken or on-screen copy if the brief demands it; facts stay untouched.

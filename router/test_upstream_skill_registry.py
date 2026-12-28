@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class UpstreamSkillRegistryTests(unittest.TestCase):
     def test_every_canonical_mapping_exists_as_complete_skill_package(self):
         lock = json.loads((ROOT / "skills" / "UPSTREAM_LOCK.json").read_text(encoding="utf-8"))
-        # 44 until unslop and stop-slop were retired in favour of anti-slop.
-        self.assertGreaterEqual(len(lock["mappings"]), 42)
+        # 44 until unslop, stop-slop, humanizer and ig-human were merged into anti-slop.
+        self.assertGreaterEqual(len(lock["mappings"]), 40)
         self.assertTrue({"image-to-code", "playwright-cli"}.issubset({item["skill"] for item in lock["mappings"]}))
         meta = next(item for item in lock["mappings"] if item["skill"] == "using-agent-skills")
         self.assertEqual(meta["destination"], "vendor/agent-skills/using-agent-skills")
@@ -33,6 +33,7 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
             "diagram-and-architecture-visuals",
             "unslop",
             "stop-slop",
+            "humanizer",
         ):
             self.assertFalse((ROOT / "skills" / skill_id).exists(), skill_id)
 
@@ -42,7 +43,7 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
         self.assertIn('exec python3 "$ROOT/scripts/sync_upstream_skills.py" "$@"', wrapper)
         self.assertNotIn("rm -rf", wrapper)
         lock = json.loads((ROOT / "skills/UPSTREAM_LOCK.json").read_text())
-        for skill in ("hallmark", "humanizer", "ui-ux-pro-max", "appllama-app-design-skill", "diagram-design"):
+        for skill in ("hallmark", "ui-ux-pro-max", "appllama-app-design-skill", "diagram-design"):
             item = next(i for i in lock["mappings"] if i["skill"] == skill)
             self.assertTrue((ROOT / item.get("destination", "skills/" + skill) / "SKILL.md").is_file())
 
@@ -72,7 +73,6 @@ class UpstreamSkillRegistryTests(unittest.TestCase):
         catalog = load_catalog(ROOT / "profiles.yaml")
         resolved = resolve_profile("all", catalog, repo_root=ROOT)
         for skill_id in (
-            "humanizer",
             "anti-slop",
             "i-have-adhd",
             "constraint-driven-development",

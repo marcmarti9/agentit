@@ -1044,16 +1044,36 @@
     },
     {
       "repo": "blader/humanizer",
-      "revision": "8c307f367c91bd974002f10f2be2965d642c13df",
-      "inspected_on": "2026-12-25",
+      "revision": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "inspected_on": "2026-12-28",
       "relationship": "source-informed-adaptation",
       "source_license": "MIT",
       "license_source_path": "LICENSE",
-      "license_path": "vendor/licenses/blader--humanizer/LICENSE",
+      "license_path": "vendor/adaptation-licenses/blader--humanizer/LICENSE",
       "license_sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
       "source_paths_required": true,
       "source_paths": [
         "SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "Jakeschincariol/instagram-agent-skill",
+      "revision": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+      "inspected_on": "2026-12-28",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/licenses/Jakeschincariol--instagram-agent-skill/LICENSE",
+      "license_sha256": "857c8d5276809c8196b3cd7cb3300324768bfc562b2b6281b06d6865058e186c",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/ig-human/SKILL.md",
+        "skills/ig-human/slop.json"
       ],
       "targets": [
         "skills/anti-slop/SKILL.md",

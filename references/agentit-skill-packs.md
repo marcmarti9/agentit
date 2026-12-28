@@ -18,11 +18,11 @@ A new execution session starts semantically cold: installed profiles and skill f
 
 For an actionable visual/copy second opinion choose `design-critique` or the Impeccable critique procedure as the primary method. Their overlapping generic judgment is an explicit alternative, not a reason to load both. Task-flow, accessibility and motion critics have distinct evidence scopes; choose only the lenses that change this review. Creation, system engineering, chart encoding and editorial composition have separate deliverables.
 
-For an existing AI-generic screen requiring implementation changes, choose `anti-slop` as the primary remediation workflow instead of stacking other broad taste workflows. It is the single entry for anti-slop work: building without the usual marks, reviewing and cleaning interfaces, interface text and motion. New UI without a direction still needs a greenfield design owner; native iOS/Android needs platform-aware design; long-form prose uses `humanizer`. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Its optional detector script does not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
+For an existing AI-generic screen requiring implementation changes, choose `anti-slop` as the primary remediation workflow instead of stacking other broad taste workflows. It is the single entry for anti-slop work: building without the usual marks, reviewing and cleaning interfaces, motion and every kind of copy. New UI without a direction still needs a greenfield design owner; native iOS/Android needs platform-aware design. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Its optional detector script does not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
 
-For text that must not sound machine-written choose one primary pass: `ig-human` for Instagram drafts (its scripts measure typography and slop words), `humanizer` for long-form prose or `anti-slop` for interface text and short prose. Do not run two of them over the same text by default.
+For text that must not sound machine-written use `anti-slop`, Part 2 (Copy): interface text, web copy, emails, posts, captions and long-form prose. `ig-human` only points there for the ig-* skills.
 
-Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `humanizer` (long-form) or `anti-slop` (interface text, short prose) as alternative editorial passes, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
+Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `anti-slop` for the editorial pass, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
 
 ## Worker projection contract
 
@@ -62,7 +62,7 @@ The same canonical skill library is grouped by purpose below and in [the profile
 
 - `marketing-and-growth` — main marketing operating skill. Its references contain the distilled large marketing-prompt corpus, SEO/growth loop and launch/content system.
 - `shipping-and-launch` — launch/distribution readiness and operational launch checks.
-- `humanizer` — preserve claims and brand voice while removing generic/robotic wording, structural AI tells and unsupported hype.
+- `anti-slop` — preserve claims and brand voice while removing generic wording, structural AI tells and unsupported hype.
 - `reference-intelligence` — source-role/provenance judgment; current competitor/market/launch evidence and source provenance.
 - `source-driven-development` — version-specific technical contracts; current platform/API/policy behavior when it affects execution.
 - `doubt-driven-development` — challenge high-impact strategy, claims or unsupported assumptions.
@@ -336,9 +336,8 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `artifact-production` — reusable PDF/document/spreadsheet/deck production and verification; not ordinary chat prose.
 
 
-- `anti-slop` — the single anti-slop owner: interface text in English and Spanish, short prose, and UI; before/after examples and a sign detector. Not for long-form editing.
+- `anti-slop` — the single owner for text that must not sound machine-made: interface text, web copy, emails, posts and long-form prose in English and Spanish, preserving meaning and voice; before/after examples and a sign detector.
 
-- `humanizer` — primary editorial rewrite preserving meaning/voice; choose it for long-form text and `anti-slop` for interface text and short prose, not both by default.
 - `i-have-adhd` — reshape output for an ADHD reader: next action first, numbered steps, restated state, no tangents.
 - `documentation-and-adrs` — durable technical/project documentation and decision records.
 - `skill-authoring-and-evals` — create/edit agent-facing skills and instruction docs, tune triggers, progressive disclosure and selection/delivery evals.
@@ -584,11 +583,11 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 - `ig-repurpose` — turn one long asset (video, podcast, newsletter, call) into a week of Reels and carousels.
 - `ig-audit` — post-mortem on published content and insights: what worked, why, what to stop.
 - `ig-viral` — human-speed research of what works in the niche, ranked by outlier multiple, into a swipe file (`swipe.py`).
-- `ig-human` — strip the machine fingerprint (dashes, slop words, invisible characters) and score the draft (`humanize.py`, `detect.py`).
+- `ig-human` — pointer to the copy part of `anti-slop`, for the ig-* skills that call it by name.
 - `content-engine` — platform-native systems across TikTok, YouTube, LinkedIn, X and newsletters when the work is multi-platform.
 - `crosspost` — adapt one piece across X, LinkedIn, Threads and Bluesky without identical posts.
 - `brand-voice` — source-derived voice profile reused across posts, captions and replies.
-- `humanizer` — preserve claims and voice while removing generic AI wording; alternative to `ig-human`.
+- `anti-slop` — preserve claims and voice while removing generic AI wording, in captions, scripts and replies.
 - `santa-method` — two independent reviewers gate compliance- or brand-sensitive content before it ships.
 - `advertising-video-production` — paid or conversion-goal short videos with proof and controlled variants.
 - `remotion-video-engineering` — programmatic Reel/Short rendering when the account generates video from code.
@@ -725,8 +724,7 @@ If no existing data skill fits the actual engine/domain, discover a better skill
 - `documentation-and-adrs` — Records decisions and documentation. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, or when you need to record context that future engineers and agents will need to understand the codebase.
 - `artifact-production` — Produce or review a reusable PDF, editable document, spreadsheet or slide deck whose rendering, structure and data correctness matter. Own file delivery and visual/semantic verification. Not for ordinary chat prose, code documentation, image/video generation, or an analytical method without a file deliverable.
 - `reference-intelligence` — Decide whether a task materially benefits from external references, then use the smallest domain-appropriate curated/live set. Distinguish authority, actually read material sources, distill useful knowledge into existing skills, and record durable provenance without making the user re-paste references.
-- `humanizer` — Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's "Signs of AI writing."
-- `anti-slop` — Build, review or clean up interface text, short prose, UI and motion that must not read as machine-made, in English and Spanish. Not for long-form editing.
+- `anti-slop` — Build, review or clean up copy (interface text, web, email, posts, long-form), UI and motion that must not read as machine-made, in English and Spanish.
 - `brand-voice` — Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. Use when the user wants voice consistency without generic AI writing tropes.
 
 ---

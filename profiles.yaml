@@ -167,7 +167,6 @@ profiles:
     - documentation-and-adrs
     - skill-authoring-and-evals
     - anti-slop
-    - humanizer
     - i-have-adhd
     - artifact-production
     - reference-intelligence
@@ -363,7 +362,7 @@ profiles:
     - ig-viral
     - ig-human
     - brand-voice
-    - humanizer
+    - anti-slop
     - santa-method
     - remotion-video-engineering
     purpose: Social posts, Reels and stories.
@@ -459,7 +458,6 @@ profiles:
     - documentation-and-adrs
     - artifact-production
     - reference-intelligence
-    - humanizer
     - anti-slop
     - brand-voice
     purpose: Produce editable documents, spreadsheets, slide decks, reports and translations.

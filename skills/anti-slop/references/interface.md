@@ -29,7 +29,19 @@ Hand it over with the work. A cleaner screen that lost a function is a regressio
 
 ## Boxes
 
-A card (S12) says "this is one thing": you open it, move it, compare it with its neighbour or buy it. A settings group, a form, a summary or a page section is not one: give it a title, space and hairlines. When everything is in a card, no card says anything, and the edges of the page get lost in the edges of the boxes.
+Start without cards (S12). A settings group, a form, a summary, statistics or a page section gets a title, space and hairlines. A list of customers, bookings or repairs is rows, even if each one opens. When everything is in a card, no card says anything, and the edges of the page get lost in the edges of the boxes. One giant card around a whole section is the same mistake: remove it.
+
+A card earns its box when:
+
+- people choose by picture or by comparing side by side: products, plans, rooms;
+- it floats over something or is dragged: a dialog, a menu, a board;
+- it is an alert that must stand out from the rest (S1);
+- it is one loose thing inside a flow that can be kept, such as a proposal in a chat;
+- the product has already approved it. Its design rules win.
+
+Then all the cards of a group have the same size, and the whole card opens if it opens at all.
+
+Removing the box moves its job to the title. If sections are now hard to tell apart, do not bring the boxes back. Make the difference clear between title and content in size, weight or colour, and leave about twice as much space above a title as below it. Use the same few sizes on every screen of the product (Y1).
 
 Order of tools to separate things: space, alignment, a hairline, a tone step, a box. Use the first one that works. A box inside a box always has a simpler answer: remove the outer one, or turn the inner ones into rows with a hairline between them.
 

@@ -80,7 +80,7 @@ Source: https://github.com/blader/humanizer
 
 License: MIT. Copyright (c) 2025 Siqi Chen.
 
-Agentit vendors the canonical Humanizer package, including its upstream skill body, agent metadata, and scripts, instead of maintaining the former compressed writing synthesis.
+The original package is no longer distributed here (retired 2026-12-28). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `a7d8ee075f06e624024beac0d4485b179a5e16ab`. Original license preserved at `vendor/adaptation-licenses/blader--humanizer/LICENSE`.
 
 ### Jake Schincariol / Instagram Agent Skill
 
@@ -88,7 +88,7 @@ Source: https://github.com/Jakeschincariol/instagram-agent-skill
 
 License: MIT. Copyright (c) 2026 Jake Schincariol. The exact original license is retained at `vendor/licenses/Jakeschincariol--instagram-agent-skill/LICENSE` and hash-locked.
 
-Agentit vendors the thirteen `ig-*` skills unchanged (skill bodies, `hooks.json`, `rubric.json`, `slop.json` and their local stdlib-only Python tools) at commit `d03c56bb598be770c60b201f94237e5d1a4268a6`, pinned in `skills/UPSTREAM_LOCK.json`. Review at adoption: no network calls, subprocesses or credential access in the scripts; the skills draft only and explicitly forbid auto-posting, automated outreach, logging in on the user's behalf and scraping. The upstream plugin manifest, README and `templates/voice.md` are not vendored.
+Agentit vendors twelve `ig-*` skills unchanged (skill bodies, `hooks.json`, `rubric.json` and their local stdlib-only Python tools) at commit `d03c56bb598be770c60b201f94237e5d1a4268a6`, pinned in `skills/UPSTREAM_LOCK.json`. Review at adoption: no network calls, subprocesses or credential access in the scripts; the skills draft only and explicitly forbid auto-posting, automated outreach, logging in on the user's behalf and scraping. The upstream plugin manifest, README and `templates/voice.md` are not vendored. `ig-human` was merged, reworded, into `skills/anti-slop` on 2026-12-28; `skills/ig-human` is now an Agentit pointer to it.
 
 ### Hardik Pandya / Stop Slop
 
@@ -496,6 +496,6 @@ License: Apache-2.0 (upstream). Agentit includes an original `modern-web-guidanc
 
 Source: https://github.com/marcmarti9/anti-slop
 
-License: Apache-2.0. Same owner as Agentit. `skills/anti-slop` is an exact copy of a pinned commit, recorded in `skills/UPSTREAM_LOCK.json`; rules, examples and their tests are changed in that repository first. It is original text, code and examples informed by these packages: heydamir/unslop (CC BY 4.0, Damir Sokolovsky; adapted, with changes), hardikpandya/stop-slop, blader/humanizer, Nutlope/hallmark, Leonxlnx/taste-skill, Leonxlnx/imagegen-skills, nextlevelbuilder/ui-ux-pro-max-skill, Appllama/appllama-skills, cathrynlavery/diagram-design and gwevans/skills (MIT), and pbakaus/impeccable (Apache-2.0, notice retained). Pinned revisions, inspected paths and license hashes are in `skills/ADAPTATION_SOURCES.json`. `unslop` and `stop-slop` were retired in its favour; the other original packages remain vendored and unchanged.
+License: Apache-2.0. Same owner as Agentit. `skills/anti-slop` is an exact copy of a pinned commit, recorded in `skills/UPSTREAM_LOCK.json`; rules, examples and their tests are changed in that repository first. It is original text, code and examples informed by these packages: heydamir/unslop (CC BY 4.0, Damir Sokolovsky; adapted, with changes), hardikpandya/stop-slop, blader/humanizer, Jakeschincariol/instagram-agent-skill, Nutlope/hallmark, Leonxlnx/taste-skill, Leonxlnx/imagegen-skills, nextlevelbuilder/ui-ux-pro-max-skill, Appllama/appllama-skills, cathrynlavery/diagram-design and gwevans/skills (MIT), and pbakaus/impeccable (Apache-2.0, notice retained). Pinned revisions, inspected paths and license hashes are in `skills/ADAPTATION_SOURCES.json`. `unslop`, `stop-slop`, `humanizer` and `ig-human` were retired in its favour; the other original packages remain vendored and unchanged.
 
 `deslop-ui` (https://github.com/gwevans/skills, Copyright (c) 2026 Grant Evans) published its MIT license on 2026-12-26; it is preserved at `vendor/adaptation-licenses/gwevans--skills/LICENSE`. One further source publishes no license, so only general ideas were used, in new words, and nothing was copied: the videos "How to unslop your UI" by `@gkurttech`. Credits travel with the skill in `skills/anti-slop/references/sources.md`.

@@ -92,7 +92,7 @@ MIT since 26 December 2026; it had no licence when first read. Read again whole 
 | Tabs in the URL | B8 |  |
 | Reuse; simple is not bland | B5, L7 |  |
 | Real logos | S5 |  |
-| Monospace only for machine text | Y4 |  |
+| Monospace only for machine text | None | Removed by Marc on 28 December 2026 |
 | Straight charts, visible isolated points | D3 |  |
 | Three options for a large redesign | Order of work |  |
 | Critique, delete again, clean dead code | step 6, P3 |  |
@@ -400,7 +400,7 @@ MIT. Universal anti-patterns.
 | Source rule | Where it is | Note |
 | --- | --- | --- |
 | Dark with cyan or purple glow | S2 |  |
-| Monospace as the technical font | Y4 |  |
+| Monospace as the technical font | None | Removed by Marc on 28 December 2026 |
 | Identical boxes for every node | data.md |  |
 | Legend over the drawing | data.md |  |
 | Labels crossed by lines | data.md |  |

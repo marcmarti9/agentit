@@ -42,3 +42,5 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 36 | Tone of product text | As if you stood next to the person | Professional | Professional and as short as the full information allows, asked for by the owner. Warmth belongs to texts signed by a person |
 | 37 | Score a text with an AI detector | Aim for a pass | Read it aloud | No score. Detectors guess, and a text can pass and say nothing. The script only points at signs |
 | 38 | Replace stock words automatically | Fast, from a list | Case by case | Case by case. A swapped word leaves the empty sentence in place, and quotes and literal uses must not change |
+| 39 | Decoration on a brand page | None without a function | It can be the point | Kept when it is a style with one idea behind it, asked for by the owner after a review stripped the shapes and colour from a company site. The strict reading is for tools |
+| 40 | How much to report | Every rule that touches the work | Only what matters | Few findings, the ones you would defend. The full list is the agent's own check |

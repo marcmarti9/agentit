@@ -1199,6 +1199,25 @@
         "skills/anti-slop/references/sources.md"
       ],
       "adaptation_license": "Apache-2.0"
+    },
+    {
+      "repo": "gwevans/skills",
+      "revision": "0215c2b578d84263fdcf993e3200d635beeb04e6",
+      "inspected_on": "2026-12-28",
+      "relationship": "source-informed-adaptation",
+      "source_license": "MIT",
+      "license_source_path": "LICENSE",
+      "license_path": "vendor/adaptation-licenses/gwevans--skills/LICENSE",
+      "license_sha256": "185f79c302d9d777ed3378f2ac7bd0b3ac3113a7e1b132de8d072300cd469712",
+      "source_paths_required": true,
+      "source_paths": [
+        "skills/deslop-ui/SKILL.md"
+      ],
+      "targets": [
+        "skills/anti-slop/SKILL.md",
+        "skills/anti-slop/references/sources.md"
+      ],
+      "adaptation_license": "Apache-2.0"
     }
   ]
 }

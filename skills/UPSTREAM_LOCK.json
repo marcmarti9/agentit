@@ -3,6 +3,75 @@
   "generated_by": "scripts/sync_upstream_skills.py",
   "mappings": [
     {
+      "skill": "anti-slop",
+      "repo": "marcmarti9/anti-slop",
+      "path": "skills/anti-slop",
+      "snapshot": "dd0d4280f96d22fed4fed86fa133d5f1ad046ab9",
+      "kind": "canonical-vendored",
+      "files": {
+        "SKILL.md": {
+          "sha256": "26d51a5553281fbfb2caacdce5e45ab188465b18526660cdbaeb088df628c931",
+          "mode": 420
+        },
+        "examples/index.html": {
+          "sha256": "724441df0abc6414f746d317d985eec9bcf74e1cc95925cb1bb8f2a6cde440c3",
+          "mode": 420
+        },
+        "examples/ledger.md": {
+          "sha256": "8bef4e216ea10d3af6e60f74d1fa9986eb5cfdcf9ea68878a7ce6c48989b4b88",
+          "mode": 420
+        },
+        "examples/screen-after.html": {
+          "sha256": "ebbf634f413616279e26ec31ebb291e299d8e78ffbdbf12f6d94dcdc38e4052a",
+          "mode": 420
+        },
+        "examples/screen-before.html": {
+          "sha256": "44d990f832a63c86849ca10198a61c28735b3ee1ebd75d74c82f63f23278e8e2",
+          "mode": 420
+        },
+        "references/colour-and-type.md": {
+          "sha256": "5cb7ad535f98537d66bf384f69ee9f320191d280a4394b2f1b0686ac194beffb",
+          "mode": 420
+        },
+        "references/data.md": {
+          "sha256": "74709f8803d242772b866e6788136e846f7a5405c234853939567ea1af7d1c98",
+          "mode": 420
+        },
+        "references/decisions.md": {
+          "sha256": "2c4028b1ca4b7d3f2d3764873c4e7f5ee202fe631ad2fc10605487d54241fc74",
+          "mode": 420
+        },
+        "references/interface.md": {
+          "sha256": "76821f0e16fb14220aaf7f4ea33423ab5abf15ef28d7424e2dbeb5dda1f12ee0",
+          "mode": 420
+        },
+        "references/layout.md": {
+          "sha256": "48961f0c7f3575b5cdc37ab598d17554b84c94c1cb9e3b48dc12be21088c4742",
+          "mode": 420
+        },
+        "references/mobile.md": {
+          "sha256": "a0dd5833190e30742d2ad4c48b9e2be983d48789a9f8d5002e76a5afc4c72eaf",
+          "mode": 420
+        },
+        "references/motion.md": {
+          "sha256": "933eda7ef3d68c1793c10fc218164cf21e0f601b95c104b6b8b4428cac37b345",
+          "mode": 420
+        },
+        "references/sources.md": {
+          "sha256": "2d3737b4819778e44095d9e863bc3b9039fde7e83dbd00dc06b6ed9ac550579b",
+          "mode": 420
+        },
+        "references/text.md": {
+          "sha256": "92a09493f620b604ef5175557043261fe19023fdccd57cd5bd08eed8acb026d9",
+          "mode": 420
+        },
+        "scripts/antislop.py": {
+          "sha256": "9f534075a16fb0e7ffc1477954071c7dc60d8e7c4c1c0dc204d129ddeeb1c910",
+          "mode": 420
+        }
+      }
+    },
+    {
       "skill": "api-and-interface-design",
       "repo": "addyosmani/agent-skills",
       "path": "skills/api-and-interface-design",
@@ -4117,6 +4186,14 @@
       "source": "LICENSE",
       "destination": "vendor/licenses/greensock--gsap-skills/LICENSE",
       "sha256": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90",
+      "mode": 420
+    },
+    {
+      "repo": "marcmarti9/anti-slop",
+      "snapshot": "dd0d4280f96d22fed4fed86fa133d5f1ad046ab9",
+      "source": "LICENSE",
+      "destination": "vendor/licenses/marcmarti9--anti-slop/LICENSE",
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
       "mode": 420
     },
     {

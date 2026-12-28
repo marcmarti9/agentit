@@ -59,7 +59,7 @@ Added 2026-12-27, after the figures above. Ideas only; the skill then has 62 rul
 
 ### deslop-ui (gwevans/skills)
 
-No licence, so ideas only.
+MIT since 26 December 2026; it had no licence when first read. Read again whole on 28 December 2026.
 
 | Source rule | Where it is | Note |
 | --- | --- | --- |
@@ -96,6 +96,14 @@ No licence, so ideas only.
 | Straight charts, visible isolated points | D3 |  |
 | Three options for a large redesign | Order of work |  |
 | Critique, delete again, clean dead code | step 6, P3 |  |
+| Never flash an empty state while loading | B4, interface.md | Added 28 December |
+| Cap long lists with "Show more" | B7, interface.md | Added 28 December |
+| Offers may use colour and repeat their button | B7, interface.md | Added 28 December, with limits set by the owner |
+| An empty state says what the user gets | interface.md | Added 28 December |
+| Sparkle icons | - | Left out by the owner |
+| Straight chart lines and square marks | D3 | The owner prefers smooth lines |
+| No extra max width on text | - | Not taken: Y6 asks for 45 to 75 characters |
+| Design tools and research connectors | - | Not taken: the skill does not depend on installed tools |
 
 ### unslop
 

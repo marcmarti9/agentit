@@ -99,12 +99,13 @@ Reversible action: do it, then show "Job archived. Undo". Irreversible action: c
 
 - Under about 150ms show nothing.
 - When the shape is known, one skeleton for the whole area with the final sizes. It must not appear, turn into another skeleton, and then into content.
+- Loading, empty and failed are three different answers. "No repairs yet" appears only when the server has said there are none. A list that starts as `[]` and is drawn before the answer says something false for a moment.
 - When only part refreshes, keep the old content and mark the part that is refreshing.
 - For long work, say what is running and how much is left if you know it.
 
 ## States worth designing
 
-Empty for the first time, empty because of a filter, one item, a thousand items, a name with 80 characters, no permission, no connection, saved, not saved, expired. Each is a sentence and an action, not an illustration.
+Empty for the first time, empty because of a filter, one item, a thousand items, a name with 80 characters, no permission, no connection, saved, not saved, expired. Each is a sentence and an action, not an illustration. The first empty state says what the person will get here: "Repairs you book appear here, with the day they are due", not "No data".
 
 Inputs keep the same border width and the same height in every state. Reserve the line for the error so the form does not move. Validate when the person leaves the field, not on each key.
 
@@ -114,6 +115,17 @@ Inputs keep the same border width and the same height in every state. Reserve th
 - Available options first, in the order people use them. Locked ones after, visible, with what unlocks them. Hiding them looks like a missing feature.
 - A section that does not apply to this account is not shown at all.
 - Long settings: a summary line per group and the detail behind it.
+- A long list on a summary screen: the few rows that matter most now, usually three to five, and a button that says how many are left, "Ver 24 más". It opens in place and the rows already read do not move. If only one or two are left, show them all. A screen whose job is the full list has a search and pages instead.
+
+## Offers (B7)
+
+Selling a plan or an extra is the one part of a product allowed to call attention. It may use the accent as a background, repeat its button and appear before the person can use what it sells. The limits:
+
+- One offer per screen. Its button may appear again next to the locked feature it unlocks, with the same words.
+- It covers nothing the person is doing and does not interrupt a step. No dialog on arrival.
+- It says what they get and what it costs, with real figures. No countdowns, no invented scarcity.
+- The filled button stays with the task when there is one (B2).
+- Closed means closed: it does not come back on the next visit. The locked feature stays visible in its place.
 
 ## Browser surfaces
 

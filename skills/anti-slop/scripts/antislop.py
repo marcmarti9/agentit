@@ -40,7 +40,7 @@ from pathlib import Path
 
 ERROR, WARN = "error", "warn"
 SKILL = Path(__file__).resolve().parent.parent
-MAIN = "https://api.github.com/repos/marcmarti9/agentit/git/trees/main:skills/anti-slop?recursive=1"
+MAIN = "https://api.github.com/repos/marcmarti9/anti-slop/git/trees/main:skills/anti-slop?recursive=1"
 SHEET_WIDTH, SHEET_HEIGHT = 1600, 1500
 
 # check -> (rule in SKILL.md, level, what to do)

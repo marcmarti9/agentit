@@ -1563,6 +1563,34 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="B4-EMPTY" data-rule="B4-EMPTY">
+      <header><h3>"Nothing here" only when it is true</h3><code>B4-EMPTY</code>
+        <p>The shop has three repairs. Before, the screen says there are none while it is still asking.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.t { display: grid; gap: 24px; }
+              .t p { margin: 0 0 4px; } .ghost span { height: 12px; width: 60%; margin: 4px 0; background: #e3e7e6; border-radius: 4px; }
+              .none { padding: 12px 0; }</style>
+            <div class="block t"><div><p class="muted">While loading</p><div class="none"><strong>No repairs yet</strong><p>Book your first one.</p></div></div>
+              <div><p class="muted">Half a second later</p><div class="list"><div class="row">Dana Whitlock</div><div class="row">Omar Reyes</div><div class="row">Ivo Marsh</div></div></div></div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.t { display: grid; gap: 24px; }
+              .t p { margin: 0 0 4px; } .ghost span { height: 12px; width: 60%; margin: 4px 0; background: #e3e7e6; border-radius: 4px; }
+              .none { padding: 12px 0; }</style>
+            <div class="block t"><div><p class="muted">While loading</p><div class="list ghost" aria-busy="true"><div class="row"><span></span></div><div class="row"><span></span></div><div class="row"><span></span></div></div></div>
+              <div><p class="muted">Half a second later</p><div class="list"><div class="row">Dana Whitlock</div><div class="row">Omar Reyes</div><div class="row">Ivo Marsh</div></div></div></div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <section class="pair" id="B5" data-rule="B5">
       <header><h3>One kind of switch</h3><code>B5</code>
         <p>The same decision looks the same every time.</p></header>
@@ -1587,6 +1615,87 @@
               <label class="row">Email the customer <input type="checkbox" class="switch" checked></label>
               <label class="row">Print a label <input type="checkbox" class="switch" checked></label>
             </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="B7" data-rule="B7">
+      <header><h3>The next few, and a button for the rest</h3><code>B7</code>
+        <p>This is the home screen. The three repairs due first are what the shop needs today, and the button says how many are left.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Repairs due</h4>
+              <div class="list">
+              <div class="row"><span>Dana Whitlock</span><span class="num">16 May 2027</span></div>
+              <div class="row"><span>Omar Reyes</span><span class="num">16 May 2027</span></div>
+              <div class="row"><span>Ivo Marsh</span><span class="num">16 May 2027</span></div>
+              <div class="row"><span>June Abara</span><span class="num">17 May 2027</span></div>
+              <div class="row"><span>Theo Lindqvist</span><span class="num">17 May 2027</span></div>
+              <div class="row"><span>Priya Nair</span><span class="num">17 May 2027</span></div>
+              <div class="row"><span>Sam Okafor</span><span class="num">18 May 2027</span></div>
+              <div class="row"><span>Lena Fischer</span><span class="num">18 May 2027</span></div>
+              <div class="row"><span>Hugo Prat</span><span class="num">18 May 2027</span></div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Repairs due</h4>
+              <div class="list">
+              <div class="row"><span>Dana Whitlock</span><span class="num">16 May 2027</span></div>
+              <div class="row"><span>Omar Reyes</span><span class="num">16 May 2027</span></div>
+              <div class="row"><span>Ivo Marsh</span><span class="num">16 May 2027</span></div>
+              </div>
+              <button class="btn wide">Show 6 more</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="B7-OFFER" data-rule="B7-OFFER">
+      <header><h3>An offer can stand out, but not in the way</h3><code>B7-OFFER</code>
+        <p>It keeps its colour, and its button appears again beside the feature it unlocks. There is one offer, and the repair can still be booked.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.offer { background: #e6f2ef; border-radius: 8px; padding: 16px; margin-top: 16px; }
+              .offer h4, .offer p { margin: 0 0 8px; } .stage { position: relative; }
+              .cover { position: absolute; inset: 36px 16px auto; background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 8px 24px #0006; }
+              .form .row { padding-inline: 0; } .row .btn { flex: none; }</style>
+            <div class="stage form">
+              <label>Customer <input value="June Abara"></label>
+              <label>Bike <input value="Blue city bike"></label>
+              <div class="end"><button class="btn primary">Book repair</button></div>
+              <div class="cover"><h4>Only today: unlock text reminders</h4><p>Do not miss out.</p><button class="btn primary">Upgrade now</button> <button class="btn">Later</button></div>
+            </div>
+            <div class="offer"><h4>Go further with Team</h4><button class="btn primary">Discover plans</button></div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.offer { background: #e6f2ef; border-radius: 8px; padding: 16px; margin-top: 16px; }
+              .offer h4, .offer p { margin: 0 0 8px; } .stage { position: relative; }
+              .cover { position: absolute; inset: 36px 16px auto; background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 8px 24px #0006; }
+              .form .row { padding-inline: 0; } .row .btn { flex: none; }</style>
+            <div class="form">
+              <label>Customer <input value="June Abara"></label>
+              <label>Bike <input value="Blue city bike"></label>
+              <div class="row"><span>Text June when it is ready<br><span class="muted">In the Team plan</span></span><button class="btn">See the Team plan</button></div>
+              <div class="end"><button class="btn primary">Book repair</button></div>
+            </div>
+            <div class="offer"><h4>Team plan, €12 a month</h4><p>Customers get a text when their bike is ready.</p><button class="btn">See the Team plan</button></div>
           </template></div>
         </div>
       </div>

@@ -92,3 +92,16 @@ Long words in large titles need `overflow-wrap: break-word`. Titles in capitals,
 - Video starts muted, or when someone presses play. It has a poster and controls.
 - An animation library or a 3D scene is worth its weight only if people can handle what it shows. A photograph or a few lines of SVG usually do.
 - Do not use as decoration symbols that carry a political, religious or military meaning.
+
+## Brand pages
+
+A page that presents a company, a person or a product may be loud. Floating shapes, a different colour per section, letters that fill the screen and movement on touch are fine when they repeat with one idea behind them: the same family of shapes, the same few colours, the same way of moving. That is a style. Slop is the same decoration dropped in with no link to anything else on the page.
+
+Improve it from inside its style:
+
+- Keep the shapes and the colour. Move the one that crosses a word, fix the contrast that fails, drop the size that is nearly another size.
+- Loops are slow, use transform, stop with reduced motion and never sit behind text being read.
+- If a block looks empty without its shapes, the shapes were doing a job.
+- Its forms, prices, checkout and legal pages are tools: there the rules apply as written.
+
+Findings worth reporting here are usually small: capitals set by CSS, an arrow too many, two sizes that look alike, a button that does not say what it sends.

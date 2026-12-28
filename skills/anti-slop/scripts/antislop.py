@@ -2,7 +2,8 @@
 """Start with the drawn examples in front of you, then find the slop a machine can find.
 
     python antislop.py start [--out <folder>]     which copy this is, what to read, and pictures of the examples
-    python antislop.py check <file or folder>... [--strict] [--json] [--only a,b] [--skip a,b] [--timeout 10]
+    python antislop.py check <file or folder>... [--strict] [--json] [--only a,b] [--skip a,b] [--brand]
+                                          [--timeout 10]
     python antislop.py example <rule id>          e.g. S1
     python antislop.py list
 
@@ -90,6 +91,9 @@ CHECKS = {
     "unread": ("P1", ERROR, "File not read, so nothing is known about it. Check it by eye."),
     "ignore": ("P1", ERROR, "An exception needs a known check and a reason: `anti-slop-ignore <check>: <why>`."),
 }
+
+# On a brand page these can be the style itself, so `check --brand` leaves them to the eye.
+BRAND = {"gradient", "gradient-text", "glow", "glass", "palette", "live-dot", "grid-background", "italic", "bounce", "hover-scale"}
 
 CSS = {".css", ".scss", ".less", ".pcss"}
 SCRIPT = {".js", ".jsx", ".ts", ".tsx", ".mjs"}
@@ -933,6 +937,7 @@ def main(argv=None) -> int:
     c.add_argument("--json", action="store_true")
     c.add_argument("--only", default="", help="comma-separated checks")
     c.add_argument("--skip", default="", help="comma-separated checks")
+    c.add_argument("--brand", action="store_true", help="a brand page: leave its decoration to the eye")
     c.add_argument("--max-sizes", type=int, default=7, help="font sizes allowed in the scanned files (default 7)")
     c.add_argument("--timeout", type=float, default=10.0, help="seconds allowed for one file (default 10)")
     c.add_argument("--all", action="store_true", help="also show what an ignore comment covers")
@@ -954,6 +959,8 @@ def main(argv=None) -> int:
             return 2
         return 0
     only, skip = ({x.strip() for x in s.split(",") if x.strip()} for s in (a.only, a.skip))
+    if a.brand:
+        skip |= BRAND - only
     if (only | skip) - set(CHECKS):
         print("unknown check: " + ", ".join(sorted((only | skip) - set(CHECKS))), file=sys.stderr)
         return 2

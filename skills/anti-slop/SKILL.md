@@ -17,6 +17,18 @@ Every time, before the first change or finding:
 3. **Open and look at every picture.** Reading the HTML of `examples/index.html` does not count. If the script cannot draw them, go through that page in a browser.
 4. Write down the version, the files read and, for each picture, the pair that matters most for this job. If anything could not be read, seen or checked, say it now, before starting.
 
+## Judge before you apply
+
+These rules are general, and most come from screens people work in. They describe what goes wrong when nobody decided. They are not a list of forbidden things, and following them all can ruin a good design. Think first:
+
+1. **What is it?** In a tool (an app, a dashboard, a checkout) the work comes first and the rules apply as written. In a brand page (a company site, a landing page, a portfolio, a campaign, a game) shapes, blocks of colour, huge type and movement can be the point. There S2, S3, S7, S12, L6, L10, M1 and M4 are questions, not faults.
+2. **What makes it itself?** Write it in one line. That stays, and gets better, never quieter.
+3. **What is lost without it?** Before proposing to remove something, imagine the screen without it. If it ends up emptier, greyer or like any other, keep it. The "after" has to be better, not only cleaner.
+
+Always a fault, everywhere: text that cannot be read or is cut off, broken layout or states, invented facts, a lost function, motion that ignores M5.
+
+Tell the user only what you would defend to the person who designed it: few findings, the most important first, small ones together in one line. A rule's number is not a reason. What was chosen on purpose is not a finding.
+
 ## Who decides
 
 When two sources disagree, the higher one wins:
@@ -40,12 +52,12 @@ If the screen already passes the final check, say so and stop.
 
 ## Order of work
 
-1. **Read the project.** Rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what.
-2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>`, then walk the rules by eye: the script only sees mechanical signs.
-3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
+1. **Read the project.** Rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what, and what makes it itself.
+2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>` (`--brand` for a brand page), then walk the rules by eye: the script only sees mechanical signs.
+3. **Delete** what nobody would miss. Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: few things with air (L10), one first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
-6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and check that its character is still there (L7).
+6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and put it next to the original: is it better, and is its character still there (L7)?
 
 Text with no screen: read [references/writing.md](references/writing.md), then find, delete, rewrite and read it aloud, and answer only the checks that apply.
 
@@ -202,4 +214,4 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 12. Does the script finish with no errors, or with a written reason for each exception?
 13. Did you go through the rules and this list again after the last change?
 
-Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better only if you measured it.
+The rule list is your own check: show it only if asked. Report what changed, the ledger, the exceptions and what you could not check. Claim it converts better only if you measured it.

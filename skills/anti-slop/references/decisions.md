@@ -10,7 +10,7 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 4 | Hairlines | Quiet structure | Banned, use space and tone | Space first. In tools a hairline between rows is allowed, one layer deep |
 | 5 | KPI tiles | A row of three or four compact figures | Delete them | Each one has to justify itself (D1). No row by default |
 | 6 | Live dot | A good signature detail | Fake liveness | Only bound to real state, and it stops |
-| 7 | Chart lines | Smooth, drawn with care | Straight | Straight. A curve shows values nobody measured |
+| 7 | Chart lines | Smooth, drawn with care | Straight | Smooth and monotone. It reads better, and it never passes a measured value or bends between two equal ones. A curve that overshoots is still banned |
 | 8 | Amount of motion | A page needs many moving parts, or some patterns look broken without it | Delete almost everything | Motion has to depict something (M1). A page made to be watched may have one authored moment. No quota |
 | 9 | Pure white, pure grey | Flat and synthetic, tint every neutral | Neutral is right for tools | Neutral is fine. Tint with a reason in the product, since tinting by habit leads to the cream look |
 | 10 | Warm paper palette | One of the ready ramps | A sign by itself with terracotta | Not a default. Needs a reason |

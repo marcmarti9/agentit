@@ -6,7 +6,7 @@ Detail for D1 to D5, T12 and Y5.
 
 Before drawing a tile, finish this sentence: "If this number changes, the person will...". No ending, no tile. Four tiles on top of a screen are usually there because the template had four.
 
-A figure is a label, a number with its unit, and a comparison with its period: "18 repairs, 3 more than last Tuesday". Leave the comparison out when there is nothing fair to compare with. No icon in a circle, no miniature chart, no arrow without words. Green and red mean good and bad, not up and down.
+A figure is a label, a number with its unit, and a comparison with its period: "18 repairs, +20% on last week", with the difference too if it helps: "3 more". The percentage is the preferred comparison and always names what it is against. Leave the comparison out when there is nothing fair to compare with; over zero there is no percentage, and over a handful write the difference. No icon in a circle, no miniature chart, no arrow without words. Green and red mean good and bad, not up and down.
 
 ## Truth
 
@@ -52,7 +52,8 @@ First ask if a number, a sentence or a short sorted table answers better.
 
 - One series by default. For another measure, a control changes it.
 - One hue for the subject, greys for the context. No colour per bar.
-- Straight segments. Smoothing draws values that never existed.
+- A smooth line, drawn with a monotone cubic (d3's `curveMonotoneX`, `type="monotone"` in Recharts). It passes through every value, never goes above or below the two it joins and is flat between equal ones. A spline with tension, or a plain Catmull-Rom, invents a hump between two equal days: do not use it.
+- No dot on every value. Show the point and its figure on hover, focus and touch.
 - Square corners on bars, and bars start at zero.
 - A point with no neighbours needs a visible mark, or it vanishes. A gap in the data is a gap in the line.
 - A scale people can read: 3 to 5 faint lines with round values.

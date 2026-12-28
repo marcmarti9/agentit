@@ -59,7 +59,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **T9 No formula sentences.** Not "not X but Y", no groups of three by habit, no closing one-liner, no run-up before the point.
 - **T10 Plain punctuation.** No dashes as connectors, no decorative symbols. Quotes and ellipses follow the project's language and existing style.
 - **T11 Errors say what happened and what to do. Empty states say what will appear here.** Mark the field at fault. Add a button only if the person can act, and name the fix ("Change card"), not a retry that will fail again.
-- **T12 Every figure has its unit and its comparison.** "12 more than last week", not "+12%".
+- **T12 Every figure has its unit and its comparison.** Compare with a percentage that says against what, "+20% on last week", and add the difference if it helps: "18, +20% on last week, 3 more". No bare "+20%", and no percentage of zero or of a handful.
 
 ### Surface
 
@@ -74,6 +74,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
 - **S11 Do not draw a photo.** No invented suns, hills or gradients where a product, person or place goes: a real photo, or a neutral gap with an initial, the type's icon or "No photo". Drawings and diagrams that explain something are fine.
+- **S12 A card is for a thing of its own,** one that is opened, moved, compared or bought: a product, a booking, a screen, a dialog. A section, a setting or a list of facts gets space, a title and hairlines. Cards are fine; a page made of them is not. Never a card inside a card.
 
 ### Type
 
@@ -87,7 +88,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 ### Layout
 
 - **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
-- **L2 Distance shows belonging.** A control sits next to what it changes. Spacing comes from one scale.
+- **L2 Distance shows belonging.** A control sits next to what it changes without touching it: 8px at least to a neighbour, 12 or 16 between a header line and what follows. Touching is a rare exception with a reason, and a huge gap is not the cure. Spacing comes from one scale.
 - **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
 - **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
@@ -99,14 +100,14 @@ For a large redesign, sketch three options that differ in structure, not colour,
 ### Behaviour
 
 - **B1 The whole row is the target,** with a visible cue such as a chevron, and it highlights on hover and focus, and on touch while pressed. A row that cannot be pressed does not. Other controls in the row keep their own clicks, and a disabled one neither reacts nor opens the row.
-- **B2 One primary button per view,** counting the one in the header.
+- **B2 One primary button per view,** counting the one in the header. It is the action that matters most now, never just whichever came last. In a row of actions put that one last, so the filled button is in the last position.
 - **B3 Never a dialog over a dialog.** Prefer doing it in place. Confirm only what cannot be undone; offer Undo for the rest.
 - **B4 One loading state per area,** shaped like the final layout. No chain of skeletons.
 - **B5 Reuse the component that exists.** One kind of switch, one kind of menu, one button family.
 - **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
 - **B7 Hide what does not apply, summarise the rest.** Show available things first. Locked features stay visible, after them.
 - **B8 Nothing important only on hover.** Filters, tabs and searches survive a reload and the back button.
-- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button: a row that opens a screen keeps its chevron, and a link that leaves the site is underlined text with ↗.
+- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button; a row that opens a screen keeps its chevron. A link that leaves the site still looks like a link and shows where it goes: the destination's logo or icon, its domain, a thumbnail, an underline of its own or ↗, not always the same one.
 
 ### Motion
 
@@ -121,7 +122,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 
 - **D1 A number is on screen because someone acts on it.** Otherwise move it (P4).
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
-- **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, straight lines, isolated points shown.
+- **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, a smooth monotone line through every value, flat between equal ones, isolated points shown.
 - **D4 Totals add up. Zero, missing and "not yet" look different.**
 - **D5 Dates, times, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product. "Today" or "yesterday" may replace a date only where the whole column follows that same rule.
 
@@ -159,7 +160,7 @@ Answer yes or no from the rendered result. One no means it is not finished.
 5. Do the buttons say exactly what will happen?
 6. Is there one primary action and one accent, used with meaning?
 7. Is it free of side borders, gradients, glows, background grids, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
-8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges aligned and pages the same width from tab to tab?
+8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges aligned, no control touching its neighbour and pages the same width from tab to tab?
 9. Does nothing jump while loading, selecting or failing?
 10. Do loading, empty, error and disabled states exist, and did you see them?
 11. Can it be used with only a keyboard, and with only a thumb?

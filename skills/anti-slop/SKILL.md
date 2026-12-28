@@ -80,7 +80,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **Y1 Few sizes, clearly apart.** Five to seven in a product, fewer on a page.
 - **Y2 Hierarchy from size and position,** then colour. Two weights. No 800 or 900 headings.
 - **Y3 No italics for emphasis** and no single word in another style.
-- **Y4 Two families at most.** Monospace only for code, ids and keys.
+- **Y4 Two families at most.**
 - **Y5 Numbers line up.** Tabular figures, right-aligned in columns.
 - **Y6 Headings fit in two lines, text in 45 to 75 characters.** Nothing readable under 12px.
 

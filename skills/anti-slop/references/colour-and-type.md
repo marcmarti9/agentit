@@ -45,7 +45,7 @@ A working scale for a product: 12, 14, 16, 20, 24, 32. For a landing page: 16, 2
 
 ## Families
 
-Keep the project's font. If there is none, the system font is a sound choice for a tool. One family is normal. A second one needs a job, such as large titles. Monospace is for things a machine reads: code, ids, keys, addresses. It does not make a product "technical".
+Keep the project's font. If there is none, the system font is a sound choice for a tool. One family is normal. A second one needs a job, such as large titles.
 
 ## Figures
 

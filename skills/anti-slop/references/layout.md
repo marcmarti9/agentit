@@ -14,6 +14,8 @@ People come back to these every day. Familiar beats original.
 
 Neighbours align: titles on one line, columns on one line, actions on one side. Put the padding on the container, not on each child. Equal items have equal size; different items do not have to be forced into equal cards.
 
+Screens of one product are neighbours too (L3). Open them one after another and compare: title size and alignment, row shape, the way a time is written, and the main button's height, shape, words and place. Fix the shared component, not each screen (P3).
+
 ## Width and edges
 
 - One container sets the width for every page of the product. Tabs and sections do not set their own.

@@ -25,6 +25,7 @@ Decide once, format in one function and use it everywhere: lists, detail, totals
 | --- | --- | --- |
 | Date | 9 Mar 2027, or Mar 9, 2027: whichever the product already uses | 4 ene 2027 |
 | Money | €2,000.00 | 2.000,00 € |
+| Time | 17:00, or 5:00 PM: whichever the product already uses | 17:00 |
 
 Not in one column: "Mar 9", "11-03-27", "2027.03.12" and "next Tuesday"; nor "€312.40", "EUR 89" and "€2k". A short form such as "2k" is for a chart axis, not beside exact amounts. A relative date ("today") is fine when the whole column follows the same rule for it. Machine formats (ISO) stay in code and files.
 

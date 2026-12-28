@@ -13,6 +13,8 @@ Write as if you were standing next to the person and they asked what the button 
 | Get started | Add a bike |
 | Submit | Send quote |
 | Oops! Something went wrong | The photo is larger than 10 MB. Choose a smaller one. |
+| Something went wrong. Try again | Your card expired in March. Pay with another card. (button: Change card) |
+| JOB-0412, AWAITING_PART, 00:45:00 | Dana's rear wheel, waiting for a spoke, 45 minutes |
 | No data yet! | Repairs appear here when a customer books one. |
 | Are you sure? | Delete the quote for Dana's bike? It cannot be recovered. |
 | +12% | 12 more than last week |
@@ -38,7 +40,8 @@ Rules of thumb:
 - Labels name the field and stop. Help appears only where people fail, in one line. Longer help goes behind a (?) that opens on click and on focus.
 - Do not describe the interface: "Use the form below", "Here you can see".
 - Do not calm people down. "Don't worry, your data is safe" raises the doubt it wants to remove. If there is a fact, give the fact: "Nothing is charged until you confirm."
-- Do not explain how the thing was built or name internal parts.
+- Do not explain how the thing was built or name internal parts. A thing goes by the name the person gave it or would say, not by its code. A reference they must quote on the phone stays, after the name.
+- Time left is "5 minutes", not "04:58". A running clock is for timing something to the second.
 - Put the difference first in a list of similar names, because the end gets cut on small screens.
 - Short strings have no full stop. Sentences do.
 - Quote a deadline as a date, not as "soon".

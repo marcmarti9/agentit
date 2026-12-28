@@ -1,6 +1,10 @@
 """The anti-slop skill: detector behaviour, examples and internal references."""
 from __future__ import annotations
 
+import contextlib
+import http.client
+import importlib.util
+import io
 import json
 import re
 import subprocess
@@ -9,6 +13,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "anti-slop"
@@ -303,6 +308,54 @@ class SkillTests(unittest.TestCase):
         clean = run("check", str(SKILL / "examples" / "index.html"), "--strict")
         self.assertEqual(0, clean.returncode, clean.stdout)
         self.assertEqual(1, run("check", str(SKILL / "examples" / "index.html"), "--all").returncode)
+
+    def test_the_reader_starts_by_reading_it_whole_and_looking_at_the_examples(self) -> None:
+        sections = re.split(r"^## ", self.text, flags=re.M)
+        self.assertTrue(sections[1].startswith("Before you start\n"), "it comes before everything else")
+        for part in ("scripts/antislop.py start", "Read this file to the end", "every reference that fits the job",
+                     "Open and look at every picture", "for each picture, the pair", "does not count", "the latest", "say it now, before starting"):
+            with self.subTest(part):
+                self.assertIn(part, sections[1])
+        description = re.search(r"^description: (.*)$", self.text, re.M)[1]
+        self.assertLess(description.index("look at its drawn examples before starting"), 120, "a cut description still says it")
+        self.assertLessEqual(len(description), 1024)
+
+    def test_it_ends_with_a_proof_for_each_rule(self) -> None:
+        final = self.text.split("## Final check\n")[1]
+        self.assertLess(final.index("one line for every rule that touches the work, with its proof"), final.index("\n1. "))
+        self.assertIn("a rule without proof is not finished", final)
+
+    def test_it_stays_short(self) -> None:
+        self.assertLess(len(self.text), 16_000)
+
+    def test_start_says_what_is_missing(self) -> None:
+        spec = importlib.util.spec_from_file_location("antislop_start", SCRIPT)
+        tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(tool)
+        self.assertEqual({p.relative_to(SKILL).as_posix() for p in SKILL.rglob("*") if p.is_file() and "__pycache__" not in p.parts},
+                         set(tool.own_files()))
+
+        def start(other, pictures) -> tuple[int, str]:
+            out = io.StringIO()
+            with mock.patch.object(tool, "not_in_main", side_effect=other), mock.patch.object(tool, "browser", return_value="x"), \
+                    mock.patch.object(tool, "draw", side_effect=pictures), contextlib.redirect_stdout(out), \
+                    tempfile.TemporaryDirectory() as folder:
+                return tool.start(folder), out.getvalue()
+
+        code, text = start([[]], [{"examples-1.png": ["T1"]}])
+        self.assertEqual(0, code)
+        self.assertNotIn("Say this before you start", text)
+        for path in (SKILL / "references").glob("*.md"):
+            self.assertIn(f"references/{path.name}", text)
+        for label, other, pictures, expected in (
+                ("old copy", [["SKILL.md"]], [{}], "this copy is not the latest"),
+                ("no network", OSError("offline"), [{}], "whether this copy is the latest"),
+                ("cut reply", http.client.IncompleteRead(b""), [{}], "whether this copy is the latest"),
+                ("no pictures", [[]], RuntimeError("no browser"), "the pictures of the examples")):
+            with self.subTest(label):
+                code, text = start(other, pictures)
+                self.assertEqual(1, code)
+                self.assertIn(expected, text.split("Say this before you start")[1])
 
     def test_every_source_is_recorded(self) -> None:
         records = json.loads((ROOT / "skills" / "ADAPTATION_SOURCES.json").read_text(encoding="utf-8"))["sources"]

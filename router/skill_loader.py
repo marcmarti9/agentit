@@ -127,6 +127,13 @@ def _body(identifier: str, source: str, path: Path, root: Path, content: str) ->
             'resource_root': str(root), 'skill_root': str(path.parent),
             'sha256': _digest(content), 'bytes': len(content.encode('utf-8')), 'content': content}
 
+LISTED_FILES = 20
+
+def _other_files(skill_root: Path) -> list[str]:
+    """Names only: what the skill has besides the delivered body, so nobody takes the body for the whole skill."""
+    return sorted(p.relative_to(skill_root).as_posix() for p in skill_root.rglob('*')
+                  if p.name != 'SKILL.md' and '__pycache__' not in p.parts and not p.is_symlink() and p.is_file())
+
 def load_skill_bodies(skill_ids: Iterable[str], *, project_root: Path) -> list[dict[str, Any]]:
     project = _project(project_root)
     loaded = []
@@ -150,6 +157,8 @@ def load_skill_bodies(skill_ids: Iterable[str], *, project_root: Path) -> list[d
             if source != 'project' and 'vendor/ecc/skills/' in _harness_path(skill_id).as_posix()+'/':
                 item['upstream_root'] = str(HARNESS_ROOT/'vendor/ecc')
                 item['upstream_source'] = 'ECC; shared resources require explicit repo:vendor/ecc/... delivery'
+            # The files its text names come first: a shortened list must not hide them.
+            item['files'] = sorted(_other_files(path.parent), key=lambda name: name not in content)
             loaded.append(item)
             break
         else:
@@ -246,7 +255,12 @@ def render_prompt(skills: list[dict[str, Any]]) -> str:
     for skill in skills:
         lines.extend(['',f"## Skill: {skill['id']}",f"Source: {skill['source']}:{skill['path']}",
                       f"Resource root: {skill['resource_root']}", f"Skill root: {skill['skill_root']}",
-                      f"SHA256: {skill['sha256']}",'',skill['content']])
+                      f"SHA256: {skill['sha256']}"])
+        files = skill.get('files') or []
+        if files:
+            more = f' and {len(files)-LISTED_FILES} more' if len(files) > LISTED_FILES else ''
+            lines.append(f"Not delivered here, in the skill root: {', '.join(files[:LISTED_FILES])}{more}")
+        lines.extend(['',skill['content']])
     lines.extend(['','# Skill Load Receipt'])
     lines.extend(f"- {s['id']} {s['sha256']} ({s['bytes']} bytes)" for s in skills)
     return '\n'.join(lines)+'\n'

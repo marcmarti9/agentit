@@ -1,12 +1,21 @@
 ---
 name: anti-slop
-description: Marc's anti-slop. Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One merged rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a yes/no final check. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
+description: Marc's anti-slop. Read it whole and look at its drawn examples before starting (`scripts/antislop.py start` makes the pictures). Build, review or clean up interfaces, interface text and motion so they stop looking machine-made. One rule set with before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a final check with proof for each rule. Use for any anti-slop, "looks AI-generated", "too generic" or "simplify this screen" request, and when writing new screens, copy or animations that must not read as a template. Not for choosing a brand direction from nothing, long-form article editing or an accessibility audit.
 license: Apache-2.0
 ---
 
 # Marc's anti-slop
 
 Slop is what appears when nobody decided. A decoration, a sentence or an animation is slop when you could move it to another product and nobody would notice. The fix is a decision, most often to delete decoration or words, never a function.
+
+## Before you start
+
+Every time, before the first change or finding:
+
+1. Run `python <this skill>/scripts/antislop.py start`. It says if this copy is the latest, which files to read, and draws every example as a picture.
+2. Read this file to the end, and every reference that fits the job.
+3. **Open and look at every picture.** Reading the HTML of `examples/index.html` does not count. If the script cannot draw them, go through that page in a browser.
+4. Write down the version, the files read and, for each picture, the pair that matters most for this job. If anything could not be read, seen or checked, say it now, before starting.
 
 ## Who decides
 
@@ -27,24 +36,22 @@ A rule broken on purpose is not slop. Leave a comment with the reason: `anti-slo
 | Review | Steps 1 and 2, then render and answer the final check. Change nothing | You have located findings: place, rule, fix, what gets worse if it stays |
 | Clean up | Steps 1 to 6, plus the ledger in P4 | The final check is all yes and every function still works |
 
-If the screen is already good, say so and stop.
+If the screen already passes the final check, say so and stop.
 
 ## Order of work
 
-1. **Read before touching.** Project rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what.
+1. **Read the project.** Rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what.
 2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>`, then walk the rules by eye: the script only sees mechanical signs.
 3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: one thing first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
 6. **Critique and delete again.** Render it with real, long, empty and failing data, on a phone and on a laptop. Remove decoration or text that still fails check 3. Repeat on sibling screens.
 
-Applying one rule must not break another: after every change, run the whole final check again, on the example that teaches a rule as much as on the product.
-
 For a large redesign, sketch three options that differ in structure, not colour, and let the user choose.
 
 ## The rules
 
-`python <this skill>/scripts/antislop.py example S1` prints a before and after; `examples/index.html` shows them all.
+An id in the pictures is its rule here. `antislop.py example S1` prints the code of a pair.
 
 ### Text
 
@@ -133,7 +140,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **P3 Fix the pattern, not the instance.** Change the shared component and check every place that uses it. Remove the styles and code it leaves behind.
 - **P4 Simplifying never removes a function.** Keep a ledger: each control or fact taken off a screen, and where it lives now. "Deleted" needs the user's yes when someone could have been using it.
 
-## Load only what you need
+## References
 
 | File | When |
 | --- | --- |
@@ -147,27 +154,27 @@ For a large redesign, sketch three options that differ in structure, not colour,
 | [references/decisions.md](references/decisions.md) | Where the merged sources disagreed, which rule won and why |
 | [references/sources.md](references/sources.md) | Credits and licences |
 
-`examples/screen-before.html` and `screen-after.html` show the whole method.
-
 ## Final check
 
-Answer yes or no from the rendered result. One no means it is not finished.
+First, rule by rule. Write one line for every rule that touches the work, with its proof: a measure, a capture, the words on screen or the place in the code. Compare with its picture again.
+
+- L3: 4 fields, left edge 24 and width 320 in all, measured at 390 and 1440.
+- B9: "Ver más" and "Ver tu plan" are buttons; no underlined action left on the 3 screens.
+- No motion here: M1 to M6.
+
+"Done" is not proof, and a rule without proof is not finished. Then answer yes or no from the rendered result; one no means it is not finished.
 
 1. Do the user's decisions and the project's rules still hold?
 2. Can someone new say in five seconds what this screen is for and what to do?
 3. Does every sentence, number, badge, icon and box survive the question "what goes wrong if I delete it"?
 4. Is every fact true, does every total add up, are dates, numbers and money written one way, and is every photo a real one or an honest gap?
-5. Do the buttons say exactly what will happen?
-6. Is there one primary action and one accent, used with meaning?
-7. Is it free of side borders, gradients, glows, background grids, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
-8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges aligned, no control touching its neighbour and pages the same width from tab to tab?
-9. Does nothing jump while loading, selecting or failing?
-10. Do loading, empty, error and disabled states exist, and did you see them?
-11. Can it be used with only a keyboard, and with only a thumb?
-12. Does each animation show something that really happened, and is it still with reduced motion?
-13. Does every function from before still exist, with its place in the ledger?
-14. Is there something here that only this product could have?
-15. Does the script finish with no errors, or with a written reason for each exception?
-16. Did you run this whole list again after the last change, so that applying one rule broke no other? In every list and table, does each column keep the same edge in all rows, measured in the browser?
+5. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges and columns aligned as measured in the browser, no control touching its neighbour and pages the same width from tab to tab?
+6. Does nothing jump while loading, selecting or failing?
+7. Do loading, empty, error and disabled states exist, and did you see them?
+8. Can it be used with only a keyboard, and with only a thumb?
+9. Does every function from before still exist, with its place in the ledger?
+10. Is there something here that only this product could have?
+11. Does the script finish with no errors, or with a written reason for each exception?
+12. Did you go through the rules and this list again after the last change, so that applying one rule broke no other?
 
-Report what changed, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.
+Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.

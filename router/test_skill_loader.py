@@ -22,6 +22,20 @@ class WorkerSkillLoaderTests(unittest.TestCase):
         self.assertIn("Skill IDs alone do not count as activation", rendered)
         self.assertIn(skill["sha256"], rendered)
 
+    def test_prompt_names_the_files_it_does_not_deliver(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            skills = load_skill_bodies(["anti-slop", "hallmark"], project_root=Path(tmp))
+        self.assertIn("examples/index.html", skills[0]["files"])
+        self.assertNotIn("SKILL.md", skills[0]["files"])
+        rendered = render_prompt(skills)
+        notice = rendered.index("Not delivered here, in the skill root: ")
+        self.assertIn("examples/index.html", rendered[notice:rendered.index(skills[0]["content"])])
+        self.assertIn("read or look at before starting is part of that skill", rendered)
+        self.assertRegex(rendered, r" and \d+ more\n")
+        named = [f for f in skills[1]["files"] if f in skills[1]["content"]]
+        self.assertIn("references/redesign.md", named)
+        self.assertEqual(named, skills[1]["files"][:len(named)])
+
     def test_project_local_skill_wins(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

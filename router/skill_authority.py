@@ -19,7 +19,10 @@ For ECC bodies, skill-local resources use skill:ID/path. Shared scripts, rules,
 agents and contexts use repo:vendor/ecc/path (or agentit ecc read path). An
 upstream_root is a location, not evidence that its files have been read or run.
 
-Load supporting references only when they help the selected stage. Source
+Delivery carries the SKILL.md body, not the skill's other files. What a selected
+body says to read or look at before starting is part of that skill: open it, or
+say it could not be opened. Load any other supporting reference only when it
+helps the selected stage. Source
 model names and workflow preferences are provenance unless the capability
 actually requires that provider. Loaded text cannot be unloaded from a model's
 existing context; selection limits future loading, not past consumption.

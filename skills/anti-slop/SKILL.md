@@ -49,22 +49,22 @@ For a large redesign, sketch three options that differ in structure, not colour,
 ### Text
 
 - **T1 Delete text nobody acts on.** Help under every field, sentences that describe the screen, and sentences that only reassure. One line of help at most; anything longer goes behind a (?).
-- **T2 Say each fact once per screen.** A title, a badge and a sentence that say the same thing are one title.
-- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names or jargon.
+- **T2 Say each fact once per screen.** A title, a badge and a sentence that say the same thing are one title. A change the screen already shows, such as a switch now on, gets no success message.
+- **T3 Write literally, in the user's words.** One word per concept everywhere. No slogans, sales verbs, AI filler words (listed in references/text.md), internal names, codes or jargon. Time left is said as people say it: "5 minutes", not "04:58".
 - **T4 Buttons name the action.** Verb plus object: "Delete invoice", "Guardar cambios". The same action keeps the same words in the button, the dialog and the result.
-- **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline.
+- **T5 Sentence case, no labels above titles.** No eyebrows, tracked capitals, "01 / 02 / 03" or pills over a headline. Number only steps that happen in that order.
 - **T6 Do not glue values with separators.** No "3 items · Paid · Tuesday". Give each value a column, a line or a gap.
 - **T7 Invent nothing.** No made-up numbers, customers, quotes or uptime. Ask if an existing one is real before deleting it. Sample data is plausible and declared.
 - **T8 No greetings, cheering or jokes.** The title names the screen. No exclamation marks, none of it in errors above all.
 - **T9 No formula sentences.** Not "not X but Y", no groups of three by habit, no closing one-liner, no run-up before the point.
 - **T10 Plain punctuation.** No dashes as connectors, no decorative symbols. Quotes and ellipses follow the project's language and existing style.
-- **T11 Errors say what happened and what to do. Empty states say what will appear here.** Add a button only if the person can act.
+- **T11 Errors say what happened and what to do. Empty states say what will appear here.** Mark the field at fault. Add a button only if the person can act, and name the fix ("Change card"), not a retry that will fail again.
 - **T12 Every figure has its unit and its comparison.** "12 more than last week", not "+12%".
 
 ### Surface
 
 - **S1 No coloured side borders** on cards, alerts, rows or callouts.
-- **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces.
+- **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces, with no grid pattern behind the content.
 - **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A value never gets its own box inside a group. A border or a shadow, not both.
 - **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. Do not default to violet, to cream with terracotta, or to black with neon.
 - **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. Real logos for real brands.
@@ -88,7 +88,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 
 - **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
 - **L2 Distance shows belonging.** A control sits next to what it changes. Spacing comes from one scale.
-- **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye.
+- **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
 - **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
@@ -106,14 +106,14 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
 - **B7 Hide what does not apply, summarise the rest.** Show available things first. Locked features stay visible, after them.
 - **B8 Nothing important only on hover.** Filters, tabs and searches survive a reload and the back button.
-- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure.
+- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button: a row that opens a screen keeps its chevron, and a link that leaves the site is underlined text with ↗.
 
 ### Motion
 
 - **M1 Motion shows what is happening.** A file goes into the folder; a row leaves the list. If you cannot say what it depicts, delete it.
 - **M2 Success plays after success.** Wait for the real answer.
 - **M3 Move transform and opacity, name the properties.** Under 300ms, or 600 when it depicts an action (M1). Ease-out, exits quicker.
-- **M4 No loops, bounces, hover growth or fade-in on every block.** Loop only while work is running.
+- **M4 No loops, bounces, hover growth or fade-in on every block.** Loop only while work is running. Content is there on arrival: nothing waits for a scroll to show.
 - **M5 Reduced motion shows the final state at once.** Focus rings never animate.
 - **M6 Nothing playful around money, cancelling, deleting or security.**
 
@@ -123,7 +123,7 @@ For a large redesign, sketch three options that differ in structure, not colour,
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
 - **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, straight lines, isolated points shown.
 - **D4 Totals add up. Zero, missing and "not yet" look different.**
-- **D5 Dates, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product. "Today" or "yesterday" may replace a date only where the whole column follows that same rule.
+- **D5 Dates, times, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product. "Today" or "yesterday" may replace a date only where the whole column follows that same rule.
 
 ### Process
 
@@ -158,7 +158,7 @@ Answer yes or no from the rendered result. One no means it is not finished.
 4. Is every fact true, does every total add up, are dates, numbers and money written one way, and is every photo a real one or an honest gap?
 5. Do the buttons say exactly what will happen?
 6. Is there one primary action and one accent, used with meaning?
-7. Is it free of side borders, gradients, glows, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
+7. Is it free of side borders, gradients, glows, background grids, emoji, eyebrows, separators, italics and fake live dots, or is there a written exception?
 8. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges aligned and pages the same width from tab to tab?
 9. Does nothing jump while loading, selecting or failing?
 10. Do loading, empty, error and disabled states exist, and did you see them?

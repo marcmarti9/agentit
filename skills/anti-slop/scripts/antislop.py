@@ -44,6 +44,9 @@ CHECKS = {
     "separator": ("T6", ERROR, "Values joined with a separator. Give each its own place in the layout."),
     "button-label": ("T4", ERROR, "The label does not name the action. Say what happens."),
     "text-action": ("B9", WARN, "Action drawn as underlined text. Use a button, or a row that can be pressed."),
+    "arrow-button": ("B9", WARN, "Arrow inside a button. Remove it; a link that leaves the site is underlined text."),
+    "grid-background": ("S2", WARN, "Grid pattern behind the content. Remove it unless it measures something."),
+    "vague-error": ("T11", WARN, "Error that names no cause. Say what failed and what to do."),
     "hype": ("T3", ERROR, "Sales language. Say what it does."),
     "claim": ("T7", WARN, "Unsupported-looking claim. Confirm the source or remove it."),
     "placeholder": ("T7", ERROR, "Placeholder content. Use plausible data from this product."),
@@ -107,6 +110,11 @@ REASSURE = re.compile(
     r"es muy (?:fácil|sencillo)|nosotros nos encargamos|estás en buenas manos)", re.I)
 GREETING = re.compile(r"^[\s¡]*(welcome back|good (?:morning|afternoon|evening)|hey there|bienvenid[oa] de nuevo|hola de nuevo|"
                       r"buen(?:os días|as tardes|as noches))\b", re.I)
+VAGUE = re.compile(r"\b(something went wrong|an (?:unexpected )?error (?:has )?occurred|algo (?:ha ido|ha salido|sali[oó]|fue) mal|"
+                   r"(?:ha ocurrido|se ha producido|ocurri[oó]) un error(?: inesperado)?)\b", re.I)
+# The same words in a log or a thrown error are not read by the person.
+LOGGED = re.compile(r"(?:\b(?:console|log|logger)\.\w+|\b\w*Error)\(\s*[\"'`]?$")
+ARROWS = "\u2192\u2794\u279c\u279d\u27f6\u2197"
 PLACEHOLDER = re.compile(r"\b(lorem ipsum|john doe|jane doe|user ?1|foo ?bar)\b", re.I)
 SAMPLE_NAME = re.compile(r"\b(acme|john smith|jane smith)\b", re.I)
 CLAIM = re.compile(r"\b\d+(?:[.,]\d+)?x (?:faster|more|better|más)|\b\d+ veces más|\b\d{1,3}(?:[.,]\d{3})+\+|\+\d{1,3}(?:[.,]\d{3})+ "
@@ -334,6 +342,14 @@ def scan_css(f: File, base: int, css: str):
         apart = any(min(abs(a - b), 360 - abs(a - b)) > 25 for a in known for b in known)
         if apart or any(235 <= h <= 330 for h in known) or len(names) > 1 or (names and known):
             f.add("gradient", base + m.start(), m[0])
+    for m in re.finditer(r"(?<![\w-])background(?:-?image)?\s*:\s*([^;{}]+)", css, re.I):
+        # Two sets of one-pixel lines, one of them turned a quarter.
+        if len(re.findall(r"linear-gradient\(", m[1])) > 1 and "transparent" in m[1] \
+                and re.search(r"(?<![\d.])1px", m[1]) and re.search(r"(?<!\d)(?:90|270)deg|to (?:right|left)", m[1]):
+            f.add("grid-background", base + m.start(), m[0])
+    for m in re.finditer(r"(?<![\w-])content\s*:\s*['\"](?:\s|\\a0 ?)*(?:[" + ARROWS + r"]|\\(?:2192|2794|279c|279d|27f6|2197))", css, re.I):
+        if re.search(r"(?<![a-z])(?:button|btn|boton|cta)", rule_at(css, m.start())[0], re.I):
+            f.add("arrow-button", base + m.start(), m[0])
     for m in re.finditer(r"background-clip\s*:\s*text|(?<=[\s{;'\"])backgroundClip\s*:\s*['\"]text", css, re.I):
         f.add("gradient-text", base + m.start(), m[0])
     for m in re.finditer(r"(?:box-?shadow|text-?shadow|filter)\s*:\s*([^;{}]+)", css, re.I):
@@ -483,8 +499,10 @@ def scan_text(f: File, code: str):
             m = pattern.search(text)
             if m and not (style in ("dashed", "dotted") and REFERENCE.search(text[:m.start()])):
                 f.dates.append((at + m.start(), style, m[0]))
-        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("hype-maybe", HYPE_MAYBE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM)):
+        for check, pattern in (("hype", HYPE), ("reassurance", REASSURE), ("hype-maybe", HYPE_MAYBE), ("placeholder", PLACEHOLDER), ("sample-name", SAMPLE_NAME), ("greeting", GREETING), ("claim", CLAIM), ("vague-error", VAGUE)):
             m = pattern.search(text)
+            if m and check == "vague-error" and LOGGED.search(code[max(0, at - 40):at]):
+                continue
             if m and not (check == "hype-maybe" and HYPE.search(text)):
                 f.add(check, at + m.start(), t)
         if t.endswith("!") and re.search(r"[^\W_]\s?!+$", t) and (markup or " " in t):
@@ -497,9 +515,28 @@ def scan_text(f: File, code: str):
             drawn = re.search(r"(?<![\w:-])underline(?![\w-])", m[2])
             if drawn and (m[1].lower() not in ("a", "link") or MORE.match(m[3])) and not DOCUMENT.search(m[3]):
                 f.add("text-action", m.start(3), m[3])
+        scan_arrows(f, code)
         for m in re.finditer(r"<input\b[^>]*type=\"submit\"[^>]*value=\"([^\"]+)\"", code, re.I):
             if m[1].strip().lower() in LABELS:
                 f.add("button-label", m.start(1), m[1])
+
+
+def scan_arrows(f: File, code: str):
+    """Words followed by an arrow inside a button, or a link dressed as one. Rows and icon-only buttons keep theirs."""
+    tag = r"<(button|a|Button|Link|\w*Button|\w*Boton)\b((?:[^<>{}]|=>|\{(?:[^{}]|\{[^{}]*\})*\})*)>"
+    for m in re.finditer(tag, code):
+        name, attrs = m[1], m[2]
+        if attrs.endswith("/") or re.search(r"(?<![\w])row(?![\w])", attrs, re.I):
+            continue
+        if name in ("a", "Link") and not re.search(r"class(?:Name)?=[^>]*(?<![a-z])(?:btn|button)", attrs, re.I):
+            continue
+        end = code.find(f"</{name}>", m.end(), m.end() + 300)
+        if end < 0:
+            continue
+        inner = re.sub(r"<(?:ArrowRight|ArrowUpRight|MoveRight)(?:Icon)?\b[^<>]*/>", "\u2192", code[m.end():end])
+        words = re.sub(r"<[^<>]*>", " ", inner).replace("&rarr;", "\u2192").strip()
+        if re.search(r"[^\W\d_]", words.replace("&nbsp;", " ")) and words[-1] in ARROWS:
+            f.add("arrow-button", m.start(), words)
 
 
 def scan_primary(f: File, code: str):

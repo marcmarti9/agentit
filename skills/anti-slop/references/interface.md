@@ -75,6 +75,14 @@ A quiet button is enough: a border, the size of the other buttons, no accent. If
 
 Count every filled button in the view, the header's too. Keep the one for the usual next step and draw the rest quieter.
 
+## Success messages (T2)
+
+A switch that is now on, a row that left the list and a name that changed in place are their own confirmation. A message is for what happens out of view or takes time: an email sent, an export being prepared, a change that could not be saved.
+
+## Arrows (B9)
+
+An arrow beside the words of a button adds nothing: the button already says it can be pressed. Remove it. A row that opens another screen keeps its chevron (B1). What leaves the site is not a button: underlined text with ↗. An icon-only button, such as previous and next, keeps its arrow and has a name.
+
 ## Pictures that are missing (S11)
 
 A list of products, people or places shows their photos. Without one, use a neutral surface of the same size with the initial, the icon of the type or "No photo". A drawn landscape or a gradient looks like a picture and says nothing, and nobody notices that the photo is missing.

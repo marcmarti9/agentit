@@ -65,7 +65,7 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">38 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <p class="intro">47 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
     <nav class="groups" aria-label="Sections"><a href="#text">Text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
     <h2 id="text">Text</h2>
     <section class="pair" id="T1" data-rule="T1">
@@ -98,6 +98,42 @@
               <label>Customer <input value="Dana Whitlock"></label>
               <label>Phone <input value="555 0142"></label>
               <label>Collection date <input value="14 May 2027"></label>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="T2" data-rule="T2">
+      <header><h3>A switch that is on needs no success message</h3><code>T2</code>
+        <p>The switch already says it. A message is for what happens out of sight.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .toasts { display: grid; gap: 4px; justify-items: end; }
+              .toast { background: #e7f6ec; color: #14532d; border: 1px solid #b7e0c4; border-radius: 8px; padding: 6px 12px; box-shadow: 0 6px 16px rgb(0 0 0 / .12); }
+            </style>
+            <div class="card list">
+              <h4>Messages to customers</h4>
+              <label class="row">Text when the bike is ready <input class="switch" type="checkbox" role="switch" checked></label>
+              <label class="row">Reminder the day before <input class="switch" type="checkbox" role="switch" checked></label>
+              <div class="toasts">
+                <div class="toast"><b>Success!</b> Setting updated successfully.</div>
+                <div class="toast"><b>Success!</b> Setting updated successfully.</div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card list">
+              <h4>Messages to customers</h4>
+              <label class="row">Text when the bike is ready <input class="switch" type="checkbox" role="switch" checked></label>
+              <label class="row">Reminder the day before <input class="switch" type="checkbox" role="switch" checked></label>
             </div>
           </template></div>
         </div>
@@ -188,6 +224,46 @@
             <div class="card">
               <h4>Leave the bike before ten</h4>
               <p class="muted">We call you with a price the same morning.</p>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="T5-STEPS" data-rule="T5-STEPS">
+      <header><h3>Number only what happens in order</h3><code>T5</code>
+        <p>Three reasons have no first and no third. Booking a repair does.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.n { flex: none; width: 24px; color: var(--muted); font-size: 20px; } .row { justify-content: flex-start; }</style>
+            <div class="card list">
+              <h4>Why us</h4>
+              <div class="row"><span class="n">01</span><span>Parts in stock</span></div>
+              <div class="row"><span class="n">02</span><span>Loan bike for the day</span></div>
+              <div class="row"><span class="n">03</span><span>Open on Saturdays</span></div>
+              <h4>How it works</h4>
+              <div class="row"><span class="n">01</span><span>Book a day</span></div>
+              <div class="row"><span class="n">02</span><span>Leave the bike before ten</span></div>
+              <div class="row"><span class="n">03</span><span>Collect it from five</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.n { flex: none; width: 24px; color: var(--muted); } .row { justify-content: flex-start; }</style>
+            <div class="card list">
+              <h4>Why us</h4>
+              <div class="row">Parts in stock</div>
+              <div class="row">Loan bike for the day</div>
+              <div class="row">Open on Saturdays</div>
+              <h4>How it works</h4>
+              <div class="row"><span class="n">1</span><span>Book a day</span></div>
+              <div class="row"><span class="n">2</span><span>Leave the bike before ten</span></div>
+              <div class="row"><span class="n">3</span><span>Collect it from five</span></div>
             </div>
           </template></div>
         </div>
@@ -335,6 +411,37 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="T11-CARD" data-rule="T11-CARD">
+      <header><h3>Name the cause and offer the fix</h3><code>T11</code>
+        <p>Trying again would fail again. The card at fault is marked and the button changes it.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.oops { color: #a3231a; }</style>
+            <div class="card form">
+              <h4>Deposit, €20.00</h4>
+              <label>Card <input value="Ending 2086, expires 03/27" readonly></label>
+              <p class="oops">Something went wrong. Please try again later.</p>
+              <button class="btn primary">Try again</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card form">
+              <h4>Deposit, €20.00</h4>
+              <label>Card <input value="Ending 2086, expired 03/27" aria-invalid="true" readonly></label>
+              <p class="error" role="alert">Your card expired in March. Pay with another card.</p>
+              <button class="btn primary">Change card</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <section class="pair" id="T12" data-rule="T12">
       <header><h3>Compare in words</h3><code>T12</code>
         <p>The number, its unit and what it is measured against.</p></header>
@@ -387,6 +494,38 @@
               <h4>Reparaciones</h4>
               <p class="muted">2 para entregar hoy, 1 con retraso.</p>
               <button class="btn primary">Añadir reparación</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="T3-NAMES" data-rule="T3-NAMES">
+      <header><h3>Words the customer knows</h3><code>T3</code>
+        <p>The job goes by what it is, the wait is in minutes and the button says what it sends.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.card { padding-bottom: 16px; }</style>
+            <div class="card list">
+              <h4>JOB-0412</h4>
+              <div class="row"><span>Asset state</span><b>AWAITING_PART</b></div>
+              <div class="row"><span>ETA</span><b class="num">00:45:00</b></div>
+              <button class="btn primary wide">Execute notification</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.card { padding-bottom: 16px; }</style>
+            <div class="card list">
+              <h4>Dana's rear wheel</h4>
+              <div class="row"><span>Waiting for</span><b>A spoke</b></div>
+              <div class="row"><span>Ready in</span><b class="num">45 minutes</b></div>
+              <button class="btn primary wide">Text Dana</button>
             </div>
           </template></div>
         </div>
@@ -462,6 +601,40 @@
               <h4>Yearly service</h4>
               <p>€85.00 per bike, parts not included</p>
               <button class="btn primary">Book a service</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="S2-GRID" data-rule="S2-GRID">
+      <header><h3>No grid behind the content</h3><code>S2</code>
+        <p>The lines measure nothing and cross the words.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .card { padding: 32px 16px; background-color: var(--surface);
+                background-image: linear-gradient(#dfe3e2 1px, transparent 1px), linear-gradient(90deg, #dfe3e2 1px, transparent 1px);
+                background-size: 24px 24px; }
+            </style>
+            <div class="card">
+              <h4>Bike repairs on Fennel Street</h4>
+              <p class="muted">Leave it before ten, ride home at five.</p>
+              <button class="btn primary">Book a repair</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.card { padding: 32px 16px; }</style>
+            <div class="card">
+              <h4>Bike repairs on Fennel Street</h4>
+              <p class="muted">Leave it before ten, ride home at five.</p>
+              <button class="btn primary">Book a repair</button>
             </div>
           </template></div>
         </div>
@@ -641,6 +814,48 @@
             <div class="card list">
               <div class="row"><span>Open until 18:00</span></div>
               <div class="row"><span>Stock</span><span class="muted">Updated at 14:20</span></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="S8" data-rule="S8">
+      <header><h3>Corners that share a centre</h3><code>S8</code>
+        <p>Inner radius is outer radius minus the gap: 20 minus 8 is 12, for the photo and the buttons.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .card { border-radius: 20px; padding: 8px; }
+              .photo { height: 120px; display: grid; place-items: center; background: var(--hover); border-radius: 2px; color: var(--muted); }
+              .two { display: flex; flex-wrap: wrap; gap: 8px; } .two .btn { flex: 1 1 140px; }
+              .two .btn:first-child { border-radius: 2px; } .two .btn:last-child { border-radius: 99px; }
+            </style>
+            <div class="card">
+              <div class="photo none">No photo</div>
+              <h4>Loan bike</h4>
+              <p class="muted">Free while yours is in the shop.</p>
+              <div class="two"><button class="btn">Ask a question</button><button class="btn primary">Reserve it</button></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              .card { border-radius: 20px; padding: 8px; }
+              .photo { height: 120px; display: grid; place-items: center; background: var(--hover); border-radius: 12px; color: var(--muted); }
+              .two { display: flex; flex-wrap: wrap; gap: 8px; } .two .btn { flex: 1 1 140px; }
+              .two .btn { border-radius: 12px; }
+            </style>
+            <div class="card">
+              <div class="photo none">No photo</div>
+              <h4>Loan bike</h4>
+              <p class="muted">Free while yours is in the shop.</p>
+              <div class="two"><button class="btn">Ask a question</button><button class="btn primary">Reserve it</button></div>
             </div>
           </template></div>
         </div>
@@ -923,6 +1138,62 @@
       </div>
     </section>
     <h2 id="layout">Layout and behaviour</h2>
+    <section class="pair" id="L3-APPS" data-rule="L3-APPS">
+      <header><h3>Every screen looks like the same app</h3><code>L3</code>
+        <p>Title, rows, hours and button keep their size, format and place from one screen to the next.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: start; }
+              .card { padding: 12px; } .row { margin-inline: -12px; padding-inline: 12px; }
+              .b h4 { font-size: 16px; text-align: center; } .b .row { flex-direction: column; align-items: flex-start; gap: 0; }
+              .b .btn { border-radius: 99px; min-height: 32px; display: block; margin: 8px auto 0; }
+            </style>
+            <div class="screens">
+              <div class="card list">
+                <h4>Repairs</h4>
+                <div class="row"><span>Rear wheel</span><span class="num">11:30</span></div>
+                <div class="row"><span>Brake cable</span><span class="num">17:00</span></div>
+                <button class="btn wide">Book Repair</button>
+              </div>
+              <div class="card list b">
+                <h4>My Pickups</h4>
+                <div class="row"><b>Dana</b><span class="muted">5:00 PM</span></div>
+                <div class="row"><b>Omar</b><span class="muted">6:00 PM</span></div>
+                <button class="btn">Add</button>
+              </div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+              .card { padding: 12px; } .row { margin-inline: -12px; padding-inline: 12px; }
+            </style>
+            <div class="screens">
+              <div class="card list">
+                <h4>Repairs</h4>
+                <div class="row"><span>Rear wheel</span><span class="num">11:30</span></div>
+                <div class="row"><span>Brake cable</span><span class="num">17:00</span></div>
+                <button class="btn wide">Book repair</button>
+              </div>
+              <div class="card list">
+                <h4>Pickups</h4>
+                <div class="row"><span>Dana</span><span class="num">17:00</span></div>
+                <div class="row"><span>Omar</span><span class="num">18:00</span></div>
+                <button class="btn wide">Add pickup</button>
+              </div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <section class="pair" id="L3" data-rule="L3">
       <header><h3>Fields share their edges</h3><code>L3</code>
         <p>One left edge, one width, one height and one gap. Measure the edges instead of judging them by eye.</p></header>
@@ -1303,6 +1574,43 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="B9-ARROW" data-rule="B9-ARROW">
+      <header><h3>No arrows on buttons</h3><code>B9</code>
+        <p>The button needs no arrow. The row keeps its chevron, and what leaves the site is a link with ↗.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.list > .end { margin-top: 12px; } .card { padding-bottom: 16px; }</style>
+            <div class="card list">
+              <h4>Servicing</h4>
+              <a class="row" href="#B9-ARROW"><span>Yearly service</span></a>
+              <a class="row" href="#B9-ARROW"><span>Wheel building</span></a>
+              <div class="end start"><button class="btn primary">Book a repair →</button>
+                <button class="btn">Parts at Alder →</button></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.list > .end { margin-top: 12px; }</style>
+            <style>.out { display: inline-flex; align-items: center; min-height: 40px; color: inherit; }
+              .card { padding-bottom: 16px; }
+              @media (max-width: 720px) { .out { min-height: 44px; } }</style>
+            <div class="card list">
+              <h4>Servicing</h4>
+              <a class="row" href="#B9-ARROW"><span>Yearly service</span></a>
+              <a class="row" href="#B9-ARROW"><span>Wheel building</span></a>
+              <div class="end start"><button class="btn primary">Book a repair</button>
+                <a class="out" href="#B9-ARROW">Parts at Alder ↗</a></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <h2 id="motion">Motion</h2>
     <section class="pair" id="M1" data-rule="M1">
       <header><h3>Motion shows what happened</h3><code>M1</code>
@@ -1336,6 +1644,41 @@
               <div class="row job">Rear wheel, Dana Whitlock</div>
               <div class="row">Brake cable, Ivo Marsh</div>
               <div class="row"><span>Archived</span><span class="n num"><b>12</b><b>13</b></span></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="M4" data-rule="M4">
+      <header><h3>The page is there when you arrive</h3><code>M4</code>
+        <p>Before, every block waits for its own fade and the card starts blank. After, there is nothing to wait for.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span> <button class="play" type="button">Play again</button></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .f { animation: up .6s ease-out both; } .f:nth-child(2) { animation-delay: .8s; }
+              .f:nth-child(3) { animation-delay: 1.6s; } .f:nth-child(4) { animation-delay: 2.4s; }
+              @keyframes up { from { opacity: 0; transform: translateY(16px); } }
+            </style>
+            <div class="card list">
+              <h4 class="f">Prices</h4>
+              <div class="row f"><span>Yearly service</span><span class="num">€65.00</span></div>
+              <div class="row f"><span>Puncture</span><span class="num">€12.00</span></div>
+              <div class="row f"><span>New chain</span><span class="num">€36.50</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span> <button class="play" type="button">Play again</button></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card list">
+              <h4>Prices</h4>
+              <div class="row"><span>Yearly service</span><span class="num">€65.00</span></div>
+              <div class="row"><span>Puncture</span><span class="num">€12.00</span></div>
+              <div class="row"><span>New chain</span><span class="num">€36.50</span></div>
             </div>
           </template></div>
         </div>

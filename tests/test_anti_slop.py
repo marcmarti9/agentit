@@ -50,6 +50,9 @@ class DetectorTests(unittest.TestCase):
         "transition-all": ("a.css", ".x { transition: all .2s; }"),
         "hover-scale": ("a.css", ".x:hover { transform: scale(1.05); }"),
         "bounce": ("a.css", ".x { transition: transform .2s cubic-bezier(.34, 1.56, .64, 1); }"),
+        "arrow-button": ("a.html", "<button>Book now \u2192</button>"),
+        "grid-background": ("a.css", ".hero { background-image: linear-gradient(#ddd 1px, transparent 1px), linear-gradient(90deg, #ddd 1px, transparent 1px); }"),
+        "vague-error": ("a.html", "<p>Something went wrong.</p>"),
     }
     NEGATIVE = {
         "a full hairline": ("a.css", ".alert { border: 1px solid #ddd; }"),
@@ -81,6 +84,30 @@ class DetectorTests(unittest.TestCase):
         for label, (name, content) in self.NEGATIVE.items():
             with self.subTest(label):
                 self.assertEqual(set(), names(name, content))
+
+    def test_arrows_on_buttons_only(self) -> None:
+        for name, content in (("a.html", '<a class="btn" href="/q">Get a quote &rarr;</a>'),
+                              ("a.html", '<button><span>Book now</span> <span aria-hidden="true">\u2192</span></button>'),
+                              ("a.tsx", "<Button onClick={() => go()}>Book now <ArrowRight size={16} /></Button>"),
+                              ("a.css", '.btn-next::after { content: " \\2192"; }')):
+            with self.subTest(content):
+                self.assertIn("arrow-button", names(name, content))
+        for name, content in (("a.html", '<button aria-label="Next">\u2192</button>'),
+                              ("a.html", '<button class="row">Yearly service \u2192</button>'),
+                              ("a.html", '<a href="https-site">Parts at Alder \u2197</a>'),
+                              ("a.html", "<button>Madrid \u2192 Lyon</button>"),
+                              ("a.tsx", '<><Button aria-label="Next"><ArrowRight /></Button><Button>Save</Button></>'),
+                              ("a.css", '.crumb::after { content: "\u2192"; }')):
+            with self.subTest(content):
+                self.assertNotIn("arrow-button", names(name, content))
+
+    def test_grid_and_vague_error_leave_the_rest_alone(self) -> None:
+        for css in (".rule { background: linear-gradient(#ddd 1px, transparent 1px); }",
+                    ".fade { background: linear-gradient(90deg, #fff, transparent), linear-gradient(#fff, transparent); }"):
+            with self.subTest(css):
+                self.assertNotIn("grid-background", names("a.css", css))
+        self.assertIn("vague-error", names("a.tsx", "toast('Algo ha ido mal')"))
+        self.assertEqual(set(), names("a.ts", "console.error('Something went wrong', err); throw new Error('An error occurred');"))
 
     def test_spanish_wording(self) -> None:
         self.assertIn("button-label", names("a.html", "<button>Aceptar</button>"))

@@ -31,6 +31,8 @@ One background, one raised surface, one hairline, three text tones, one accent, 
 
 A mask that fades content at a scroll edge, a skeleton shimmer, a scrim that keeps text readable over a photo, a pattern that means something in a chart, and any gradient the brand has reserved for a purpose. None of them is decoration.
 
+A grid of lines behind a headline is decoration drawn with gradients: remove it (S2). A grid stays where it measures something, such as a chart, a plan or a drawing canvas.
+
 ## Sizes
 
 A working scale for a product: 12, 14, 16, 20, 24, 32. For a landing page: 16, 20, 32 and one large size. Adjust to the typeface, then stop adding. If two neighbouring sizes are hard to tell apart, one of them is extra.
@@ -59,4 +61,4 @@ For a real company use its real logo, with its own proportions, or write its nam
 
 ## Radius
 
-State the scale in one line, such as "controls 8, cards 12, switches full". Inside a rounded box, inner radius = outer radius - padding. Not everything is a pill.
+State the scale in one line, such as "controls 8, cards 12, switches full". Inside a rounded box, inner radius = outer radius - padding: a 20px card with 8px of padding holds a 12px photo and 12px buttons. It applies to what sits in the corner; when the padding is as large as the radius the corners do not meet, and the inner one keeps the scale's value. Not everything is a pill.

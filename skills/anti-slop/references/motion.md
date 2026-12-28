@@ -42,6 +42,7 @@ Rules: one per screen, short, interruptible, never in front of the next step, an
 - Write the properties: `transition: background-color .15s, color .15s`. Never `all`.
 - Tooltips wait on hover and appear at once on focus.
 - Nothing animates because it scrolled into view, except one authored moment on a page made to be watched.
+- Content is there on arrival (M4). No section starts invisible and waits for a scroll observer: a fast scroll, a script that fails or a printed page would show a blank.
 
 ## Remove on sight
 

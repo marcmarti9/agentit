@@ -7,10 +7,11 @@ cut off, money and dates are written one way, one primary button, readable contr
 from __future__ import annotations
 
 import html
+import importlib.util
 import json
 import os
 import re
-import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "skills" / "anti-slop" / "examples"
 SCRIPT = ROOT / "tests" / "anti_slop_layout.js"
+_spec = importlib.util.spec_from_file_location("antislop_layout", EXAMPLES.parent / "scripts" / "antislop.py")
+tool = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(tool)
 WIDTHS = (320, 390, 768, 1366)
 
 # What the L4 "after" was before this check existed: every row placed its own middle column.
@@ -31,17 +35,6 @@ OLD_L4 = """
   <div class="row"><span>Front derailleur cable, coated, 1.7 m</span><span>In stock</span><span class="num">€18.00</span></div>
 </div>
 """
-
-
-def browser() -> str | None:
-    names = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge")
-    paths = [os.environ.get("CHROME_BIN"), *map(shutil.which, names),
-             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
-    for base in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
-        if os.environ.get(base):
-            paths += [os.path.join(os.environ[base], p) for p in
-                      (r"Google\Chrome\Application\chrome.exe", r"Microsoft\Edge\Application\msedge.exe")]
-    return next((p for p in paths if p and os.path.isfile(p)), None)
 
 
 def measure(binary: str, page: str) -> list[str]:
@@ -65,7 +58,7 @@ def measure(binary: str, page: str) -> list[str]:
 
 class LayoutTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.browser = browser()
+        self.browser = tool.browser()
         if not self.browser:
             if os.environ.get("CI"):
                 self.fail("no Chrome, Chromium or Edge to measure the examples with")
@@ -76,6 +69,19 @@ class LayoutTests(unittest.TestCase):
             with self.subTest(name):
                 found = measure(self.browser, (EXAMPLES / name).read_text(encoding="utf-8"))
                 self.assertEqual([], found, "\n" + "\n".join(found))
+
+    def test_start_draws_every_example(self) -> None:
+        page = (EXAMPLES / "index.html").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+            pictures = tool.draw(self.browser, Path(folder))
+            drawn = [rule for name, rules in pictures.items() if name.startswith("examples-") for rule in rules]
+            self.assertEqual(re.findall(r'data-rule="([^"]+)"', page), drawn)
+            self.assertLessEqual({"screen-before.png", "screen-after.png"}, set(pictures))
+            for name in pictures:
+                data = (Path(folder) / name).read_bytes()
+                width, height = struct.unpack(">II", data[16:24])
+                self.assertGreater(len(data), 15_000, f"{name} looks blank")
+                self.assertLessEqual(max(width, height), 2000, f"{name} would be shrunk until it cannot be read")
 
     def test_the_check_catches_what_it_promises(self) -> None:
         page = (EXAMPLES / "index.html").read_text(encoding="utf-8")

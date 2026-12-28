@@ -6,7 +6,7 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | --- | --- | --- | --- | --- |
 | 1 | Curly quotes, ellipsis, long dash | Correct typography, always use them | A mark of generated text, never use them | No dash as a connector in any case. Quotes and ellipsis follow the language and what the project already does, because mixing styles is worse than either |
 | 2 | Italics | Fine in body text, or to stress a word | Never for emphasis | Never for emphasis in an interface. The styled word in a title is one of the clearest signs. Prose may keep them for titles of works |
-| 3 | Monospace | Good for counts and meta | Banned outside code | Only for what a machine reads. Alignment is solved by tabular figures |
+| 3 | Monospace | Good for counts and meta | Banned outside code | Allowed, chosen by the owner. It is a typeface like any other and counts as one of the two families |
 | 4 | Hairlines | Quiet structure | Banned, use space and tone | Space first. In tools a hairline between rows is allowed, one layer deep |
 | 5 | KPI tiles | A row of three or four compact figures | Delete them | Each one has to justify itself (D1). No row by default |
 | 6 | Live dot | A good signature detail | Fake liveness | Only bound to real state, and it stops |
@@ -37,3 +37,4 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 31 | Sparkle icons | Name them as a sign of their own | Leave them out | Left out by the owner. S5 already asks what an icon is for |
 | 32 | Violet and terracotta accents | Two safe, pleasant families | Signs by themselves | Off by default with all their neighbours, chosen by the owner: only when one suits the project especially well, with the reason written down |
 | 33 | Objects drawn with code | Quick, light and always at hand | Flat and crude | Not by default, chosen by the owner: photo, generated picture or 3D render. Allowed in a concept demo, or where the whole product looks that way |
+| 34 | How much fits on a screen | Dense, so nothing is a click away | Few things, with room | Few things with air, asked for by the owner. The rest goes one step away and into the ledger. A table for comparing values may be dense |

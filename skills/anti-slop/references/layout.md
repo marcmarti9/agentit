@@ -1,6 +1,6 @@
 # Layout
 
-Detail for L1 to L9.
+Detail for L1 to L10.
 
 ## App screens
 
@@ -55,6 +55,19 @@ Test: put the closest competitor's name on the page. If nothing else has to chan
 ## Spacing
 
 One scale, such as 4, 8, 12, 16, 24, 32, 48, 64. Give everything room (L2): 8 between a control and its neighbour, 12 or 16 under a header line before the content, 24 to 48 between blocks. A button squeezed into a header line and resting on the card below needs a taller line, not a smaller button. More than the next step up is a hole. Less space inside a group than between groups, and more above a heading than below it. Odd values such as 13px are allowed when they correct an optical error, not by accident.
+
+## Air (L10)
+
+This matters more than any other layout rule. Every gap can be right and the screen still be too full. Gaps are about two neighbours; air is about how much is on view at once. In this order:
+
+1. Count what competes for the eye without scrolling: blocks, filters, buttons, and facts in each row.
+2. Keep what answers the screen's question and what is used on most visits.
+3. Move the rest one step away: filters behind one "Filter" button that says how many are on, a row's actions and extra facts inside the row's own screen, rare actions in a menu or in settings. Two or three facts per row are usually enough.
+4. Then share out the space with the scale above.
+
+Spreading the same pile wider only makes it longer. Deleting functions is not air either: the ledger says where each one went (P4). A tool for experts who compare many values, such as a parts table, may be dense on purpose. Then the density is in the table, and what surrounds it stays quiet.
+
+Look at it at 1440 and at 375. If you cannot say which part you saw first, it is still too full.
 
 ## Jumps
 

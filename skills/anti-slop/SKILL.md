@@ -43,7 +43,7 @@ If the screen already passes the final check, say so and stop.
 1. **Read the project.** Rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what.
 2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>`, then walk the rules by eye: the script only sees mechanical signs.
 3. **Delete.** Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
-4. **Arrange.** What is left: one thing first, related things together, one alignment.
+4. **Arrange.** What is left: few things with air (L10), one first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
 6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and check that its character is still there (L7).
 
@@ -88,7 +88,7 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **Y1 Few sizes, clearly apart.** Five to seven in a product, fewer on a page.
 - **Y2 Hierarchy from size and position,** then colour. Two weights. No 800 or 900 headings.
 - **Y3 No italics for emphasis** and no single word in another style.
-- **Y4 Two families at most.** Monospace only for code, ids and keys.
+- **Y4 Two families at most.**
 - **Y5 Numbers line up.** Tabular figures, right-aligned in columns.
 - **Y6 Headings fit in two lines, text in 45 to 75 characters.** Nothing readable under 12px.
 
@@ -96,25 +96,26 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 
 - **L1 One thing first.** The main content or task is visible without scrolling on a laptop.
 - **L2 Distance shows belonging.** A control sits next to what it changes without touching it: 8px at least to a neighbour, 12 or 16 between a header line and what follows. A huge gap is not the cure. Spacing comes from one scale.
-- **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure the edges, do not judge by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
-- **L4 Nothing is cut off.** Use the free width before truncating. If a value must be shortened, the full one stays reachable.
+- **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure edges, not by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
+- **L4 Nothing is cut off.** Use the free width before truncating. A shortened value stays reachable in full.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
 - **L7 One part only this product could have,** made from its real content, drawn with colour and size. A clean grey screen with no character fails too.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
-- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. Content that needs the space keeps it: a preview, a wide table or an editor uses the full width, as a written exception. So may a long read.
+- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. A preview, a wide table, an editor or a long read may differ, as a written exception.
+- **L10 A screen has air.** The layout rule that matters most: correct gaps do not save a crowded screen. Show fewer blocks, filters, buttons and facts per row at once, the rest one step away (P4), and only then share out the space.
 
 ### Behaviour
 
-- **B1 The whole row is the target,** with a visible cue such as a chevron, and it highlights on hover and focus, and on touch while pressed. A row that cannot be pressed does not. Other controls in the row keep their own clicks, and a disabled one neither reacts nor opens the row.
-- **B2 One primary button per view,** counting the one in the header. It is the action that matters most now, and for that reason it goes last in a row of actions.
+- **B1 The whole row is the target,** with a visible cue such as a chevron, and it highlights on hover and focus, and on touch while pressed. A row that cannot be pressed does not. Other controls in it keep their own clicks; a disabled one does nothing.
+- **B2 One primary button per view,** counting the one in the header. The action that matters most now, so it goes last in its row.
 - **B3 Never a dialog over a dialog.** Prefer doing it in place. Confirm only what cannot be undone; offer Undo for the rest.
 - **B4 One loading state per area,** shaped like the final layout. No chain of skeletons, and no "nothing here" until the answer has arrived.
 - **B5 Reuse the component that exists.** One kind of switch, one kind of menu, one button family.
 - **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
 - **B7 Hide what does not apply, summarise the rest.** Show available things first. A long list shows a few rows and a "Ver más" button that says how many are left. Locked features stay visible, after them. An offer may use colour and repeat its button: one per screen, covering nothing the person is doing.
 - **B8 Nothing important only on hover.** Filters, tabs and searches survive a reload and the back button.
-- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button; a row that opens a screen keeps its chevron. A link that leaves the site looks like a link and shows where it goes: the destination's logo, its domain, a thumbnail, its own underline or ↗, not always the same.
+- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button; a row that opens a screen keeps its chevron. A link that leaves the site shows where it goes: a logo, its domain, a thumbnail, an underline or ↗, not always the same.
 
 ### Motion
 
@@ -145,13 +146,13 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 | File | When |
 | --- | --- |
 | [references/interface.md](references/interface.md) | Boxes, badges, rows, dialogs, states, the ledger |
-| [references/text.md](references/text.md) | Interface wording and prose, English and Spanish signs |
+| [references/text.md](references/text.md) | Wording and prose, English and Spanish |
 | [references/colour-and-type.md](references/colour-and-type.md) | Palette, contrast, sizes, weights, icons |
-| [references/layout.md](references/layout.md) | App screens, landing pages, what to put in place of the template |
-| [references/motion.md](references/motion.md) | Deciding whether to animate, timings, storytelling motion |
+| [references/layout.md](references/layout.md) | App screens, air, landing pages, instead of the template |
+| [references/motion.md](references/motion.md) | Whether to animate, timings, storytelling |
 | [references/data.md](references/data.md) | Figures, tables, charts, diagrams |
 | [references/mobile.md](references/mobile.md) | Phone layouts, touch, native apps |
-| [references/decisions.md](references/decisions.md) | Where the merged sources disagreed, which rule won and why |
+| [references/decisions.md](references/decisions.md) | Where sources disagreed and which rule won |
 | [references/sources.md](references/sources.md) | Credits and licences |
 
 ## Final check
@@ -162,10 +163,10 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 - B9: "Ver más" and "Ver tu plan" are buttons; no underlined action left on the 3 screens.
 - No motion here: M1 to M6.
 
-"Done" is not proof, and a rule without proof is not finished. Then answer yes or no from the rendered result; one no means it is not finished.
+"Done" is not proof, and a rule without proof is not finished. Then answer from the rendered result; one no means not finished.
 
 1. Do the user's decisions and the project's rules still hold?
-2. Can someone new say in five seconds what this screen is for and what to do?
+2. Can someone new say in five seconds what this screen is for and what to do? Does it have air at 1440 and 375 (L10)?
 3. Does every sentence, number, badge, icon and box survive the question "what goes wrong if I delete it"?
 4. Is every fact true, does every total add up, are dates, numbers and money written one way, and is every photo a real one or an honest gap?
 5. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges and columns aligned as measured in the browser, no control touching its neighbour and pages the same width from tab to tab?

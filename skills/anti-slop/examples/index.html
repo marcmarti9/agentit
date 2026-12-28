@@ -66,7 +66,7 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">48 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <p class="intro">53 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
     <nav class="groups" aria-label="Sections"><a href="#text">Text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
     <h2 id="text">Text</h2>
     <section class="pair" id="T1" data-rule="T1">
@@ -1440,6 +1440,63 @@
               <div class="view">
                   <div class="row"><span>Tuesday</span><span class="num">09:00 to 18:00</span></div>
                   <div class="row"><span>Saturday</span><span class="num">10:00 to 14:00</span></div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="L10" data-rule="L10">
+      <header><h3>A screen has air</h3><code>L10</code>
+        <p>Before, every gap is right and it is still too full. After, there is less at once and nothing is lost: status, mechanic and the other filters open from Filter, each repair opens with its phone, price and actions, and Import and Export are in Settings.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>
+              .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+              .rep { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+              .block > * + * { margin-top: 12px; }
+            </style>
+            <div class="block">
+              <h4>Repairs</h4>
+              <div class="tools"><button class="btn">Import</button><button class="btn">Export</button><button class="btn primary">New repair</button></div>
+              <div class="tools"><button class="btn">Status</button><button class="btn">Mechanic</button><button class="btn">Brand</button><button class="btn">Due</button><button class="btn">Paid</button><button class="btn">Sort</button></div>
+              <div class="rep">
+                <p><b>Dana Whitlock</b> Gravel bike, new chain <span class="muted">Waiting for parts</span></p>
+                <p class="muted">Ines, 555 0142, €64.00, due 16 May 2027</p>
+                <div class="tools"><button class="btn">Call</button><button class="btn">Edit</button><button class="btn">Print</button><button class="btn">Mark paid</button></div>
+              </div>
+              <div class="rep">
+                <p><b>Omar Reyes</b> City bike, brakes <span class="muted">In progress</span></p>
+                <p class="muted">Tom, 555 0177, €38.00, due 16 May 2027</p>
+                <div class="tools"><button class="btn">Call</button><button class="btn">Edit</button><button class="btn">Print</button><button class="btn">Mark paid</button></div>
+              </div>
+              <div class="rep">
+                <p><b>Ivo Marsh</b> Cargo bike, rear wheel <span class="muted">Ready</span></p>
+                <p class="muted">Ines, 555 0119, €112.00, due 17 May 2027</p>
+                <div class="tools"><button class="btn">Call</button><button class="btn">Edit</button><button class="btn">Print</button><button class="btn">Mark paid</button></div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>
+              .head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; }
+              .head h4 { flex: 1; }
+              .block > .list { margin-top: 24px; }
+              .row { padding-block: 16px; }
+            </style>
+            <div class="block">
+              <div class="head"><h4>Repairs</h4><button class="btn">Filter</button><button class="btn primary">New repair</button></div>
+              <div class="list">
+                <a class="row" href="#"><span><b>Dana Whitlock</b><br><span class="muted">Gravel bike, new chain</span></span><span class="num">16 May 2027</span></a>
+                <a class="row" href="#"><span><b>Omar Reyes</b><br><span class="muted">City bike, brakes</span></span><span class="num">16 May 2027</span></a>
+                <a class="row" href="#"><span><b>Ivo Marsh</b><br><span class="muted">Cargo bike, rear wheel</span></span><span class="num">17 May 2027</span></a>
               </div>
             </div>
           </template></div>

@@ -29,6 +29,8 @@ Hand it over with the work. A cleaner screen that lost a function is a regressio
 
 ## Boxes
 
+A card (S12) says "this is one thing": you open it, move it, compare it with its neighbour or buy it. A settings group, a form, a summary or a page section is not one: give it a title, space and hairlines. When everything is in a card, no card says anything, and the edges of the page get lost in the edges of the boxes.
+
 Order of tools to separate things: space, alignment, a hairline, a tone step, a box. Use the first one that works. A box inside a box always has a simpler answer: remove the outer one, or turn the inner ones into rows with a hairline between them.
 
 A value on its line does not need a box either: a group with a box per value, inside a box, becomes a heading and rows.
@@ -81,7 +83,7 @@ A switch that is now on, a row that left the list and a name that changed in pla
 
 ## Arrows (B9)
 
-An arrow beside the words of a button adds nothing: the button already says it can be pressed. Remove it. A row that opens another screen keeps its chevron (B1). What leaves the site is not a button: underlined text with ↗. An icon-only button, such as previous and next, keeps its arrow and has a name.
+An arrow beside the words of a button adds nothing: the button already says it can be pressed. Remove it. A row that opens another screen keeps its chevron (B1). What leaves the site is not a button but a link, and it shows that it leaves. Choose what tells the most: the logo or icon of the destination, its domain, a small picture of what is there, an underline of its own, or ↗. One page does not need the same mark everywhere. An icon-only button, such as previous and next, keeps its arrow and has a name.
 
 ## Pictures that are missing (S11)
 

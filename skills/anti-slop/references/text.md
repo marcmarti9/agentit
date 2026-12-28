@@ -17,7 +17,7 @@ Write as if you were standing next to the person and they asked what the button 
 | JOB-0412, AWAITING_PART, 00:45:00 | Dana's rear wheel, waiting for a spoke, 45 minutes |
 | No data yet! | Repairs appear here when a customer books one. |
 | Are you sure? | Delete the quote for Dana's bike? It cannot be recovered. |
-| +12% | 12 more than last week |
+| +20% | +20% on last week, 3 more |
 
 ### Words to delete (T3)
 

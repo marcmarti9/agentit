@@ -52,7 +52,7 @@ Test: put the closest competitor's name on the page. If nothing else has to chan
 
 ## Spacing
 
-One scale, such as 4, 8, 12, 16, 24, 32, 48, 64. Less space inside a group than between groups, and more above a heading than below it. Odd values such as 13px are allowed when they correct an optical error, not by accident.
+One scale, such as 4, 8, 12, 16, 24, 32, 48, 64. Give everything room (L2): 8 between a control and its neighbour, 12 or 16 under a header line before the content, 24 to 48 between blocks. A button squeezed into a header line and resting on the card below needs a taller line, not a smaller button. More than the next step up is a hole. Less space inside a group than between groups, and more above a heading than below it. Odd values such as 13px are allowed when they correct an optical error, not by accident.
 
 ## Jumps
 

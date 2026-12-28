@@ -13,6 +13,13 @@ function measure(frame) {
     : [{ name: 'screen', root: doc.body, box: doc.body }];
   if (doc.documentElement.scrollWidth > width) found.push(`page@${width}: sideways scrolling`);
 
+  // A button in a header line keeps its distance from what is under it.
+  for (const play of doc.querySelectorAll('.bar button')) {
+    const demo = play.closest('.pane').querySelector('.demo');
+    const gap = demo.getBoundingClientRect().top - play.getBoundingClientRect().bottom;
+    if (gap < 8) found.push(`${play.closest('section').id}@${width}: the header button is ${Math.round(gap)}px from its sample`);
+  }
+
   for (const { name, root, box } of samples) {
     const say = (what) => found.push(`${name}@${width}: ${what}`);
     const style = (e) => win.getComputedStyle(e);
@@ -97,7 +104,7 @@ function measure(frame) {
     // Fields stacked in one card: one left edge, one width, one gap.
     const stacks = new Map();
     for (const field of controls.filter((e) => e.matches('input'))) {
-      const key = field.closest('.card, form') || root;
+      const key = field.closest('.card, .block, form') || root;
       if (!stacks.has(key)) stacks.set(key, []);
       stacks.get(key).push(field.getBoundingClientRect());
     }
@@ -157,14 +164,14 @@ function measure(frame) {
     }
 
     // 7. What a card holds starts on its left edge, or ends on its right one.
-    for (const card of all.filter((e) => e.matches('.card') && !e.matches('table, svg') && style(e).display !== 'flex')) {
+    for (const card of all.filter((e) => e.matches('.card, .block') && !e.matches('table, svg') && style(e).display !== 'flex')) {
       const r = card.getBoundingClientRect(), s = style(card);
       const left = r.left + parseFloat(s.borderLeftWidth) + parseFloat(s.paddingLeft);
       const right = r.right - parseFloat(s.borderRightWidth) - parseFloat(s.paddingRight);
       for (const child of card.children) {
         if (child.tagName === 'STYLE' || child.tagName === 'svg' || !visible(child)) continue;
-        const parts = textRects(child).concat([child, ...child.querySelectorAll('input, button, img, .btn, .ic, .none')]
-          .filter((x) => x.matches('input, button, img, .btn, .ic, .none')).map((x) => x.getBoundingClientRect()));
+        const parts = textRects(child).concat([child, ...child.querySelectorAll('input, button, img, .btn, .ic, .none, .card')]
+          .filter((x) => x.matches('input, button, img, .btn, .ic, .none, .card')).map((x) => x.getBoundingClientRect()));
         const ink = union(parts);
         if (ink && Math.abs(ink.left - left) >= 1 && Math.abs(ink.right - right) >= 1)
           say(`off the card's edges by ${Math.round(ink.left - left)}px: ${child.textContent.trim().slice(0, 30)}`);

@@ -81,7 +81,7 @@ class LayoutTests(unittest.TestCase):
             for name in pictures:
                 data = (Path(folder) / name).read_bytes()
                 width, height = struct.unpack(">II", data[16:24])
-                self.assertGreater(len(data), 15_000, f"{name} looks blank")
+                self.assertGreater(len(data), 20 * height, f"{name} looks blank")  # an empty one takes about 7 bytes a line
                 self.assertLessEqual(max(width, height), 2000, f"{name} would be shrunk until it cannot be read")
 
     def test_the_check_catches_what_it_promises(self) -> None:

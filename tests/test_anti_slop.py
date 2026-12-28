@@ -361,7 +361,7 @@ class SkillTests(unittest.TestCase):
         records = json.loads((ROOT / "skills" / "ADAPTATION_SOURCES.json").read_text(encoding="utf-8"))["sources"]
         repos = {r["repo"] for r in records if "skills/anti-slop/SKILL.md" in r["targets"]}
         credits = (SKILL / "references" / "sources.md").read_text(encoding="utf-8")
-        self.assertEqual(10, len(repos))
+        self.assertEqual(11, len(repos))
         for repo in repos:
             self.assertIn(repo.split("/")[1], credits)
 

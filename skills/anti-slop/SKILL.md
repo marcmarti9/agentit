@@ -102,19 +102,19 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
 - **L7 One part only this product could have,** made from its real content. Taking things away is not enough.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
-- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. Making widths equal never takes space from content that needs it: a screen with a preview, a wide table or an editor uses the full width, with the exception written down. So may a long read.
+- **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. Content that needs the space keeps it: a preview, a wide table or an editor uses the full width, as a written exception. So may a long read.
 
 ### Behaviour
 
 - **B1 The whole row is the target,** with a visible cue such as a chevron, and it highlights on hover and focus, and on touch while pressed. A row that cannot be pressed does not. Other controls in the row keep their own clicks, and a disabled one neither reacts nor opens the row.
-- **B2 One primary button per view,** counting the one in the header. It is the action that matters most now, never just whichever came last. In a row of actions put that one last, so the filled button is in the last position.
+- **B2 One primary button per view,** counting the one in the header. It is the action that matters most now, and for that reason it goes last in a row of actions.
 - **B3 Never a dialog over a dialog.** Prefer doing it in place. Confirm only what cannot be undone; offer Undo for the rest.
-- **B4 One loading state per area,** shaped like the final layout. No chain of skeletons.
+- **B4 One loading state per area,** shaped like the final layout. No chain of skeletons, and no "nothing here" until the answer has arrived.
 - **B5 Reuse the component that exists.** One kind of switch, one kind of menu, one button family.
 - **B6 Every state is designed:** hover, focus, pressed, disabled, loading, empty, error, too much data.
-- **B7 Hide what does not apply, summarise the rest.** Show available things first. Locked features stay visible, after them.
+- **B7 Hide what does not apply, summarise the rest.** Show available things first. A long list shows a few rows and a "Ver más" button that says how many are left. Locked features stay visible, after them. An offer may use colour and repeat its button: one per screen, covering nothing the person is doing.
 - **B8 Nothing important only on hover.** Filters, tabs and searches survive a reload and the back button.
-- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button; a row that opens a screen keeps its chevron. A link that leaves the site still looks like a link and shows where it goes: the destination's logo or icon, its domain, a thumbnail, an underline of its own or ↗, not always the same one.
+- **B9 An action is a button or a pressable row, never loose underlined text.** "Ver más", "Ver tu plan". Underline documents, external sites and links inside a sentence; never a figure. No arrow inside a button; a row that opens a screen keeps its chevron. A link that leaves the site looks like a link and shows where it goes: the destination's logo, its domain, a thumbnail, its own underline or ↗, not always the same.
 
 ### Motion
 
@@ -131,7 +131,7 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
 - **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, a smooth monotone line through every value, flat between equal ones, isolated points shown.
 - **D4 Totals add up. Zero, missing and "not yet" look different.**
-- **D5 Dates, times, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product. "Today" or "yesterday" may replace a date only where the whole column follows that same rule.
+- **D5 Dates, times, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product. "Today" may replace a date only if the whole column follows that rule.
 
 ### Process
 
@@ -175,6 +175,6 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 9. Does every function from before still exist, with its place in the ledger?
 10. Is there something here that only this product could have?
 11. Does the script finish with no errors, or with a written reason for each exception?
-12. Did you go through the rules and this list again after the last change, so that applying one rule broke no other?
+12. Did you go through the rules and this list again after the last change?
 
 Report what changed, the rule list, the ledger, the exceptions and what you could not check. Claim it converts better or feels faster only if you measured it.

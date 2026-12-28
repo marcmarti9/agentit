@@ -85,6 +85,21 @@ A switch that is now on, a row that left the list and a name that changed in pla
 
 An arrow beside the words of a button adds nothing: the button already says it can be pressed. Remove it. A row that opens another screen keeps its chevron (B1). What leaves the site is not a button but a link, and it shows that it leaves. Choose what tells the most: the logo or icon of the destination, its domain, a small picture of what is there, an underline of its own, or ↗. One page does not need the same mark everywhere. An icon-only button, such as previous and next, keeps its arrow and has a name.
 
+## Drawings made with code (S11)
+
+A coding model cannot paint, so when a screen asks for a backpack it builds one from rectangles and curves. It nearly always looks like a toy, and it is one of the clearest signs of a generated page. In this order:
+
+1. The real photo: the user's, the product's, or a free one whose licence you have read.
+2. A picture from an image model, if there is one to use. Say what it costs first, and say that it is generated.
+3. A 3D render with materials and light, for example with Blender if it is installed.
+4. None: the neutral gap below, and say which picture is missing.
+
+Not by default, but a flat drawing can work in a quick demo of a concept, or in a product whose whole look is flat drawing, if it matches the rest in line, colour and detail. Look at it at its real size next to the interface: if it looks worse than an empty gap, remove it.
+
+A chart, a floor plan, a seat map, a diagram and an icon from the set are not pictures of things, and code draws them well.
+
+`examples/screen-after.html` shows its pottery as 3D renders, all at one scale.
+
 ## Pictures that are missing (S11)
 
 A list of products, people or places shows their photos. Without one, use a neutral surface of the same size with the initial, the icon of the type or "No photo". A drawn landscape or a gradient looks like a picture and says nothing, and nobody notices that the photo is missing.

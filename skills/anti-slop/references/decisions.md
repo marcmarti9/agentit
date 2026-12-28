@@ -35,3 +35,5 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 29 | Offers inside the product | An exception to the quiet rules: colour, a repeated button, shown early | Same rules as the rest | An exception with limits, chosen by the owner: one per screen, covering nothing the person is doing |
 | 30 | Width of text | Use all the width, no extra limit | 45 to 75 characters | 45 to 75 for text that is read. Rows, tables and forms use the width there is |
 | 31 | Sparkle icons | Name them as a sign of their own | Leave them out | Left out by the owner. S5 already asks what an icon is for |
+| 32 | Violet and terracotta accents | Two safe, pleasant families | Signs by themselves | Off by default with all their neighbours, chosen by the owner: only when one suits the project especially well, with the reason written down |
+| 33 | Objects drawn with code | Quick, light and always at hand | Flat and crude | Not by default, chosen by the owner: photo, generated picture or 3D render. Allowed in a concept demo, or where the whole product looks that way |

@@ -50,7 +50,7 @@ CHECKS = {
     "gradient-text": ("S2", ERROR, "Gradient text. Use one solid colour."),
     "glow": ("S2", ERROR, "Coloured glow. Remove it or use a small neutral shadow."),
     "glass": ("S2", WARN, "Backdrop blur. Keep it only where content really scrolls underneath."),
-    "palette": ("S4", WARN, "Default generated palette. Take the colour from the product."),
+    "palette": ("S4", WARN, "A colour every model reaches for. Take it from the product, or write why it suits this one."),
     "emoji": ("S5", ERROR, "Emoji in the interface. Use an icon from the project's set, or words."),
     "live-dot": ("S7", WARN, "Endless pulse. Keep it only while something is really happening."),
     "caps": ("T5", ERROR, "Tracked capitals. Use sentence case."),
@@ -386,8 +386,11 @@ def scan_css(f: File, base: int, css: str):
             f.add("palette", base + m.start(1), "cream page background " + m[1])
     for m in re.finditer(r"--[\w-]*(?:accent|primary|brand|acento|marca)[\w-]*\s*:\s*(#[0-9a-f]{3,6})\b", css, re.I):
         h = hue(m[1])
-        if h is not None and 238 <= h <= 285:
-            f.add("palette", base + m.start(1), "indigo or violet accent " + m[1])
+        if not isinstance(h, int):
+            continue
+        family = "indigo or violet" if 238 <= h <= 320 else "terracotta or orange" if 8 <= h <= 38 else None
+        if family:
+            f.add("palette", base + m.start(1), f"{family} accent {m[1]}")
 
     for m in re.finditer(r"\{([^{}]*)\}", css):
         up = re.search(r"text-transform\s*:\s*uppercase", m[1], re.I)

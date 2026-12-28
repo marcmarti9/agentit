@@ -24,6 +24,7 @@ import bisect
 import colorsys
 import hashlib
 import html
+import http.client
 import json
 import multiprocessing
 import os
@@ -741,14 +742,14 @@ def own_files() -> dict[str, str]:
     """Each file of this copy with the hash Git gives it."""
     out = {}
     for path in sorted(SKILL.rglob("*")):
-        if path.is_file() and "__pycache__" not in path.parts:
+        if path.is_file() and "__pycache__" not in path.parts and not path.name.startswith("."):
             data = path.read_bytes().replace(b"\r\n", b"\n")
             out[path.relative_to(SKILL).as_posix()] = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
     return out
 
 
 def not_in_main(mine: dict[str, str]) -> list[str]:
-    """Files that differ from main on GitHub. Raises OSError or ValueError if it cannot be known."""
+    """Files that differ from main on GitHub. Raises OSError, ValueError or HTTPException if it cannot be known."""
     with urllib.request.urlopen(MAIN, timeout=8) as answer:
         tree = json.load(answer)["tree"]
     theirs = {x["path"]: x["sha"] for x in tree if x["type"] == "blob"}
@@ -756,9 +757,9 @@ def not_in_main(mine: dict[str, str]) -> list[str]:
 
 
 def browser() -> str | None:
-    names = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge")
+    names = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge", "microsoft-edge", "microsoft-edge-stable")
     paths = [os.environ.get("CHROME_BIN"), *map(shutil.which, names),
-             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+             *(f"/Applications/{x}.app/Contents/MacOS/{x}" for x in ("Google Chrome", "Chromium", "Microsoft Edge"))]
     for base in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
         if os.environ.get(base):
             paths += [os.path.join(os.environ[base], p) for p in
@@ -770,7 +771,7 @@ def headless(binary: str, page: Path, *args: str) -> str:
     """Run the browser without a window. The profile is its own and is thrown away."""
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         command = [binary, "--headless=new", "--disable-gpu", "--no-first-run",
-                   "--force-prefers-reduced-motion", "--virtual-time-budget=5000", f"--user-data-dir={profile}", *args]
+                   "--virtual-time-budget=5000", f"--user-data-dir={profile}", *args]
         if sys.platform.startswith("linux"):
             command.append("--no-sandbox")
         return subprocess.run([*command, page.as_uri()], capture_output=True, text=True, encoding="utf-8",
@@ -783,11 +784,17 @@ main { max-width: none; padding: 24px 32px; display: grid; grid-template-columns
 .pair { margin: 0; } %s</style>"""
 
 
+# The movement stopped at one moment: the end of it is the same before and after.
+FREEZE = """<script>for (const demo of document.querySelectorAll('.demo'))
+  for (const a of demo.shadowRoot.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 450; }</script>"""
+
+
 def draw(binary: str, folder: Path) -> dict[str, list[str]]:
     """Pictures of every example, and the rules each one shows."""
     folder.mkdir(parents=True, exist_ok=True)
     page = (SKILL / "examples" / "index.html").read_text(encoding="utf-8")
     ids = re.findall(r'data-rule="([^"]+)"', page)
+    moving = re.findall(r'data-rule="([^"]+)"(?:(?!</section>).)*?class="play"', page, re.S)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as work:
         def variant(name: str, css: str = "", script: str = "") -> Path:
             path = Path(work) / f"{name}.html"
@@ -796,7 +803,7 @@ def draw(binary: str, folder: Path) -> dict[str, list[str]]:
 
         measure = """<pre id="heights"></pre><script>document.getElementById('heights').textContent = JSON.stringify(
             [...document.querySelectorAll('.pair')].map((p) => Math.ceil(p.getBoundingClientRect().height)));</script>"""
-        dom = headless(binary, variant("measure", script=measure), f"--window-size={SHEET_WIDTH},2000", "--dump-dom")
+        dom = headless(binary, variant("measure", script=measure), "--force-prefers-reduced-motion", f"--window-size={SHEET_WIDTH},2000", "--dump-dom")
         found = re.search(r'<pre id="heights"[^>]*>(\[.+?\])</pre>', dom)
         heights = json.loads(html.unescape(found[1])) if found else []
         if len(heights) != len(ids):
@@ -815,14 +822,19 @@ def draw(binary: str, folder: Path) -> dict[str, list[str]]:
             rows = [max(heights[ids.index(x)] for x in rules[i:i + 2]) for i in range(0, len(rules), 2)]
             jobs.append((f"examples-{n}.png", variant(str(n), f".pair:not({shown}) {{ display: none; }}"),
                          SHEET_WIDTH, sum(rows) + 40 * (len(rows) - 1) + 48, rules))
+        shown = ", ".join(f'[data-rule="{x}"]' for x in moving)
+        jobs.append(("examples-moving.png", variant("moving", f".pair:not({shown}) {{ display: none; }}", FREEZE), SHEET_WIDTH,
+                     sum(max(heights[ids.index(x)] for x in moving[i:i + 2]) + 40 for i in range(0, len(moving), 2)) + 8,
+                     [*moving, "caught half-way through the movement"]))
         for name in ("screen-before", "screen-after"):
-            jobs.append((f"{name}.png", SKILL / "examples" / f"{name}.html", 1280, 900, ["the whole method on one screen"]))
+            jobs.append((f"{name}.png", SKILL / "examples" / f"{name}.html", 1280, 1000, ["the whole method on one screen"]))
 
         def shoot(job):
             name, source, width, height, _ = job
             target = folder / name
             target.unlink(missing_ok=True)
-            headless(binary, source, f"--window-size={width},{height}", f"--screenshot={target}")
+            still = () if name == "examples-moving.png" else ("--force-prefers-reduced-motion",)
+            headless(binary, source, *still, f"--window-size={width},{height}", f"--screenshot={target}")
             if not target.is_file():
                 raise RuntimeError(f"the browser did not write {name}")
 
@@ -841,7 +853,7 @@ def start(out: str | None) -> int:
               "NOT the same as main on GitHub: " + ", ".join(other))
         if other:
             missing.append("this copy is not the latest (normal only on a branch that changes the skill)")
-    except (OSError, ValueError, KeyError) as err:
+    except (OSError, ValueError, KeyError, http.client.HTTPException) as err:
         print(f"NOT CHECKED against main on GitHub: {err}")
         missing.append("whether this copy is the latest")
     print("\nRead whole: SKILL.md, and each of these that fits the job")
@@ -857,9 +869,7 @@ def start(out: str | None) -> int:
         print(f"\nOpen and look at these {len(pictures)} pictures, before on the left and after on the right, in {folder}")
         for name, rules in pictures.items():
             print(f"  {name}  {', '.join(rules)}")
-        moving = re.findall(r'data-rule="([^"]+)"(?:(?!</section>).)*?class="play"', page.read_text(encoding="utf-8"), re.S)
-        print(f"\nA picture does not move or light up under the pointer. If the job has motion, loading or rows that open, also see "
-              f"{', '.join(moving)} and B1 in a browser: {page.as_uri()}")
+        print(f"\nWhat a picture cannot show: a row lights up under the pointer (B1), and how things move. In a browser: {page.as_uri()}")
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as err:
         print(f"\nNO PICTURES: {err}. Open {page.as_uri()} in a browser and look at it.")
         missing.append("the pictures of the examples")

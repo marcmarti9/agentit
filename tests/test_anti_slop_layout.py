@@ -74,9 +74,10 @@ class LayoutTests(unittest.TestCase):
         page = (EXAMPLES / "index.html").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             pictures = tool.draw(self.browser, Path(folder))
-            drawn = [rule for name, rules in pictures.items() if name.startswith("examples-") for rule in rules]
+            drawn = [rule for name, rules in pictures.items() if re.match(r"examples-\d", name) for rule in rules]
             self.assertEqual(re.findall(r'data-rule="([^"]+)"', page), drawn)
             self.assertLessEqual({"screen-before.png", "screen-after.png"}, set(pictures))
+            self.assertEqual(["L5", "B4", "M1", "M4"], pictures["examples-moving.png"][:-1])
             for name in pictures:
                 data = (Path(folder) / name).read_bytes()
                 width, height = struct.unpack(">II", data[16:24])

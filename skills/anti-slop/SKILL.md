@@ -10,12 +10,12 @@ Slop is what appears when nobody decided. A decoration, a sentence or an animati
 
 ## Before you start
 
-Half read, this skill gives half-done work. Every time, before the first change or finding:
+Every time, before the first change or finding:
 
 1. Run `python <this skill>/scripts/antislop.py start`. It says if this copy is the latest, which files to read, and draws every example as a picture.
 2. Read this file to the end, and every reference that fits the job.
 3. **Open and look at every picture.** Reading the HTML of `examples/index.html` does not count. If the script cannot draw them, go through that page in a browser.
-4. Write one line: version, files read, pictures seen. If anything could not be read, seen or checked, say it now, before starting.
+4. Write down the version, the files read and, for each picture, the pair that matters most for this job. If anything could not be read, seen or checked, say it now, before starting.
 
 ## Who decides
 
@@ -36,7 +36,7 @@ A rule broken on purpose is not slop. Leave a comment with the reason: `anti-slo
 | Review | Steps 1 and 2, then render and answer the final check. Change nothing | You have located findings: place, rule, fix, what gets worse if it stays |
 | Clean up | Steps 1 to 6, plus the ledger in P4 | The final check is all yes and every function still works |
 
-If the screen is already good, say so and stop.
+If the screen already passes the final check, say so and stop.
 
 ## Order of work
 

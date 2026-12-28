@@ -157,7 +157,8 @@ def load_skill_bodies(skill_ids: Iterable[str], *, project_root: Path) -> list[d
             if source != 'project' and 'vendor/ecc/skills/' in _harness_path(skill_id).as_posix()+'/':
                 item['upstream_root'] = str(HARNESS_ROOT/'vendor/ecc')
                 item['upstream_source'] = 'ECC; shared resources require explicit repo:vendor/ecc/... delivery'
-            item['files'] = _other_files(path.parent)
+            # The files its text names come first: a shortened list must not hide them.
+            item['files'] = sorted(_other_files(path.parent), key=lambda name: name not in content)
             loaded.append(item)
             break
         else:

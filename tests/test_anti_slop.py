@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+import http.client
 import importlib.util
 import io
 import json
@@ -312,7 +313,7 @@ class SkillTests(unittest.TestCase):
         sections = re.split(r"^## ", self.text, flags=re.M)
         self.assertTrue(sections[1].startswith("Before you start\n"), "it comes before everything else")
         for part in ("scripts/antislop.py start", "Read this file to the end", "every reference that fits the job",
-                     "Open and look at every picture", "does not count", "the latest", "say it now, before starting"):
+                     "Open and look at every picture", "for each picture, the pair", "does not count", "the latest", "say it now, before starting"):
             with self.subTest(part):
                 self.assertIn(part, sections[1])
         description = re.search(r"^description: (.*)$", self.text, re.M)[1]
@@ -349,6 +350,7 @@ class SkillTests(unittest.TestCase):
         for label, other, pictures, expected in (
                 ("old copy", [["SKILL.md"]], [{}], "this copy is not the latest"),
                 ("no network", OSError("offline"), [{}], "whether this copy is the latest"),
+                ("cut reply", http.client.IncompleteRead(b""), [{}], "whether this copy is the latest"),
                 ("no pictures", [[]], RuntimeError("no browser"), "the pictures of the examples")):
             with self.subTest(label):
                 code, text = start(other, pictures)

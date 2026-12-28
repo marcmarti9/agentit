@@ -32,6 +32,9 @@ class WorkerSkillLoaderTests(unittest.TestCase):
         self.assertIn("examples/index.html", rendered[notice:rendered.index(skills[0]["content"])])
         self.assertIn("read or look at before starting is part of that skill", rendered)
         self.assertRegex(rendered, r" and \d+ more\n")
+        named = [f for f in skills[1]["files"] if f in skills[1]["content"]]
+        self.assertIn("references/redesign.md", named)
+        self.assertEqual(named, skills[1]["files"][:len(named)])
 
     def test_project_local_skill_wins(self):
         with tempfile.TemporaryDirectory() as tmp:

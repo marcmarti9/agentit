@@ -54,7 +54,7 @@ If the screen already passes the final check, say so and stop.
 
 1. **Read the project.** Rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what, and what makes it itself.
 2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>` (`--brand` for a brand page), then walk the rules by eye: the script only sees mechanical signs.
-3. **Delete** what nobody would miss. Text, boxes, badges, tiles, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
+3. **Delete** what nobody would miss. Text, badges, boxes around boxes, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: few things with air (L10), one first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
 6. **Critique.** Render it with real, long, empty and failing data, on a phone and a laptop. Delete what still fails check 3, and put it next to the original: is it better, and is its character still there (L7)?
@@ -73,14 +73,14 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **S2 No gradients, gradient text, glows, blobs or decorative glass.** Flat surfaces, with no grid pattern behind the content.
 - **S3 As few boxes as possible, never one inside another.** Use space first, then a hairline, then a box. A value never gets its own box inside a group. A border or a shadow, not both.
 - **S4 Colour means something.** Neutrals plus one accent, spent on the main action, the selection or the data. In a list, colour only what needs attention, not each row's icon and label. No violet, purple or indigo, and no terracotta, orange or rust, unless it suits this project especially well and you can say why: every model reaches for them. Nor cream paper or black with neon.
-- **S5 Emoji are not icons.** One icon set, one size, one stroke, only where the icon helps. Real logos for real brands.
+- **S5 Emoji are not icons, and good icons stay.** One icon set, one size, one stroke. An envelope or a phone beside its value beats the word: never swap a product's useful icons for text. Real logos for real brands.
 - **S6 Badges are for exceptions.** If every row has one, none is news; the normal value is plain text.
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
 - **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks flat and crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
-- **S12 No card by default.** A section, a form, settings, statistics or a list gets a title, space and hairlines, and equal things are rows even when each one opens. A card needs a reason: choosing by picture or side by side (products, plans), something that floats or is dragged (a dialog, a board), or one loose thing to keep or with its own controls. Without the box the title does the separating: clearly larger than its content, more space above than below, the same all over the product. Never a card inside a card.
+- **S12 Cards are fine; a page made of them is not.** Use one for a thing that stands on its own: a contact, a product, a booking, a figure unrelated to the next one, an item with its own controls, a dialog. A whole section, a form, settings or a long list to run down gets a title, space and hairlines. Without boxes, unrelated things must not look related because they share a line, and the title separates: clearly larger than its content, more space above than below.
 
 ### Type
 
@@ -98,11 +98,11 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **L3 Same things, same size, same line.** One alignment per section; form fields share edges, width, height and gaps. Measure edges, not by eye. The next screen keeps them too: title, rows and main button in the same place and shape.
 - **L4 Nothing is cut off.** Use the free width before truncating. A shortened value stays reachable in full.
 - **L5 Nothing jumps.** Reserve space for images, errors and results. Selecting never changes weight or size.
-- **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles.
+- **L6 No stock sections.** Three icon cards, big-number hero, centred everything, a row of KPI tiles nobody asked for.
 - **L7 One part only this product could have,** made from its real content, drawn with colour and size. A clean grey screen with no character fails too.
 - **L8 Works from 320px up,** without sideways scrolling, with 44px touch targets.
 - **L9 Every page has the same width.** Changing tab moves neither the content's width nor its left edge. A preview, a wide table, an editor or a long read may differ, as a written exception.
-- **L10 A screen has air.** The layout rule that matters most: correct gaps do not save a crowded screen. Show fewer blocks, filters, buttons and facts per row at once, the rest one step away (P4), and only then share out the space.
+- **L10 A screen has air.** The layout rule that matters most: correct gaps do not save a crowded screen. Show fewer things at once by organising them: one day, one project or one question at a time, in named groups. The same pile behind "Ver más" or a menu is hidden, not organised.
 
 ### Behaviour
 
@@ -202,7 +202,7 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 
 1. Do the user's decisions and the project's rules still hold?
 2. Can someone new say in five seconds what this screen is for and what to do? Does it have air at 1440 and 375 (L10)?
-3. Does every sentence, number, badge, icon and box survive the question "what goes wrong if I delete it"? Count the cards on each screen and give the reason for each; one without a reason loses its box.
+3. Does every sentence, number, badge, icon and box survive the question "what goes wrong if I delete it"? Is each card a thing on its own, and is every useful icon from before still there?
 4. Is every fact true, does every total add up, are dates, numbers and money written one way, and is every photo a real one or an honest gap?
 5. Is all text whole and readable at 320, 375, 768 and 1440 wide, in the longest language, with edges and columns aligned as measured in the browser, no control touching its neighbour and pages the same width from tab to tab?
 6. Does nothing jump while loading, selecting or failing?

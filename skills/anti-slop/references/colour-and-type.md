@@ -58,7 +58,7 @@ Keep the project's font. If there is none, the system font is a sound choice for
 
 ## Icons
 
-Use the set the project has. One size per context, one stroke width, the colour of the text next to it. An icon alone needs a name for assistive technology and usually a visible label. Drop the icon when the word already does the job.
+Use the set the project has. One size per context, one stroke width, the colour of the text next to it. An icon alone needs a name for assistive technology and usually a visible label. Keep the ones that help to recognise something at a glance: an envelope before an address, a phone before a number, the symbol of each section in a menu. There the icon can replace the word, not the other way round. Before removing any, look at the screen without it: if it gets plainer or slower to read, it stays.
 
 A tinted square with an icon on top of each card is the most repeated ornament there is. Remove the square first, then see whether the icon is still needed.
 

@@ -66,9 +66,9 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">53 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
-    <nav class="groups" aria-label="Sections"><a href="#text">Text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
-    <h2 id="text">Text</h2>
+    <p class="intro">61 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <nav class="groups" aria-label="Sections"><a href="#text">Copy: interface</a><a href="#writing">Copy: longer text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
+    <h2 id="text">Copy: interface</h2>
     <section class="pair" id="T1" data-rule="T1">
       <header><h3>Delete text nobody acts on</h3><code>T1</code>
         <p>The labels already say it. Help stays only where people make mistakes.</p></header>
@@ -532,6 +532,164 @@
         </div>
       </div>
     </section>
+    <h2 id="writing">Copy: longer text</h2>
+    <section class="pair" id="W2" data-rule="W2">
+      <header><h3>A professional, not a friend</h3><code>W2</code>
+        <p>The same facts for a customer. Nobody asked how the payment works inside.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Almost there, Dana!</h4>
+              <p>So, here is how it works: when you press the button we will take you to Stripe, which is the company that handles the payment for us, so do not worry, because we never get to see your card.</p>
+              <button class="btn primary">Let's do it</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Pay for your repair</h4>
+              <p>Rear wheel, €56.50.</p>
+              <button class="btn primary">Go to payment</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="W3" data-rule="W3">
+      <header><h3>The point first</h3><code>W3</code>
+        <p>An email. The reader needs to know what happened, what it costs and what to do, in that order.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <p><b>An update about your bike</b></p>
+              <p>Hi Dana, I hope this email finds you well. As you know, you left your bike with us on Tuesday. After taking a careful look at it, we wanted to let you know that we have found something worth mentioning.</p>
+              <p>The rim is cracked. Replacing it adds €38.00. Let us know what you think.</p>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <p><b>Your rear rim is cracked: do we replace it?</b></p>
+              <p>Dana, a new rim adds €38.00 to your repair and the bike would be ready on 18 May 2027.</p>
+              <p>Please answer yes or no by 16 May 2027. Without the rim the bike is not safe to ride.</p>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="W4" data-rule="W4">
+      <header><h3>A sentence only this workshop could write</h3><code>W4</code>
+        <p>Cover the name. The first text could belong to any business, the second to one.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Your journey, our passion</h4>
+              <p>We believe every ride tells a story. That is why we offer solutions that adapt to you, with the quality you deserve.</p>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Bike repairs while you work</h4>
+              <p>Leave it at the station before 09:00 and collect it after 18:00. If it needs another day, we lend you a bike.</p>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="W5" data-rule="W5">
+      <header><h3>What happened, not how great it is</h3><code>W5</code>
+        <p>A release note. The change is good enough to be told as it is.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <p>We are thrilled to announce a pivotal milestone: a robust new booking experience that underscores our commitment to riders. Experts agree that this changes everything.</p>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <p>You can now book a repair from your phone and choose the hour. Before, you had to call.</p>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="W6" data-rule="W6">
+      <header><h3>No broken-up drama</h3><code>W6</code>
+        <p>One whole sentence says the same and does not ask for applause.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <p>The chain broke. Then it broke again. And again.</p>
+              <p>The culprit? Salt. Simple. Silent. Deadly.</p>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <p>The chain broke three times in one winter because of the salt on the road. Rinse it with water after each wet ride.</p>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="W9" data-rule="W9">
+      <header><h3>A caption with one idea and one request</h3><code>W9</code>
+        <p>The first line stands alone, because the rest is folded.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <p>🚲✨ STOP SCROLLING! Your bike deserves the best! Tag someone who needs this 👇 Follow for more tips!</p>
+              <p class="muted">#bike #bikes #cycling #love #instagood #fyp</p>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <p>Your brakes squeal because the pads are glazed, and sandpaper fixes it.</p>
+              <p>Take the pads out, rub them flat for a minute and put them back. If they are thinner than 1 mm, change them. Send us a photo if you are not sure.</p>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <h2 id="surface">Surface</h2>
     <section class="pair" id="S1" data-rule="S1">
       <header><h3>No coloured side borders</h3><code>S1</code>
@@ -598,7 +756,7 @@
         <div class="pane" data-pane="after">
           <div class="bar"><span>After</span></div>
           <div class="demo" data-side="after"><template shadowrootmode="open">
-            <div class="card">
+            <div class="block">
               <h4>Yearly service</h4>
               <p>€85.00 per bike, parts not included</p>
               <button class="btn primary">Book a service</button>
@@ -1006,6 +1164,76 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="S12-LIST" data-rule="S12-LIST">
+      <header><h3>Equal things are rows</h3><code>S12-LIST</code>
+        <p>Each customer opens, and that is not a reason for a card. Rows are easier to run down and take half the height.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.card + .card { margin-top: 12px; }</style>
+            <h4 style="margin-bottom: 12px">Customers</h4>
+            <div class="card"><b>Dana Whitlock</b><p class="muted">Gravel bike</p></div>
+            <div class="card"><b>Omar Reyes</b><p class="muted">City bike</p></div>
+            <div class="card"><b>Ivo Marsh</b><p class="muted">Cargo bike</p></div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Customers</h4>
+              <div class="list">
+                <a class="row" href="#"><span>Dana Whitlock</span><span class="muted">Gravel bike</span></a>
+                <a class="row" href="#"><span>Omar Reyes</span><span class="muted">City bike</span></a>
+                <a class="row" href="#"><span>Ivo Marsh</span><span class="muted">Cargo bike</span></a>
+              </div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="S12-TITLES" data-rule="S12-TITLES">
+      <header><h3>Without the box, the title separates</h3><code>S12-TITLES</code>
+        <p>Both sides have no cards. Before, everything has one size and one gap, so the sections run together.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <p>This month</p>
+              <div class="row"><span>Repairs</span><span class="num">42</span></div>
+              <div class="row"><span>Average wait</span><span class="num">2 days</span></div>
+              <p>Parts to order</p>
+              <div class="row"><span>Brake pads</span><span class="num">6</span></div>
+              <div class="row"><span>Chains</span><span class="num">4</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.block > h4 + .list { margin-top: 8px; } .block > .list + h4 { margin-top: 32px; }</style>
+            <div class="block">
+              <h4>This month</h4>
+              <div class="list">
+                <div class="row"><span>Repairs</span><span class="num">42</span></div>
+                <div class="row"><span>Average wait</span><span class="num">2 days</span></div>
+              </div>
+              <h4>Parts to order</h4>
+              <div class="list">
+                <div class="row"><span>Brake pads</span><span class="num">6</span></div>
+                <div class="row"><span>Chains</span><span class="num">4</span></div>
+              </div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
     <h2 id="type">Type and numbers</h2>
     <section class="pair" id="Y1" data-rule="Y1">
       <header><h3>Fewer sizes, clearly apart</h3><code>Y1</code>
@@ -1394,19 +1622,19 @@
               .tabs a { display: flex; align-items: center; min-height: 32px; color: var(--muted); text-decoration: none; }
               .tabs [aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
               @media (max-width: 720px) { .tabs a { min-height: 44px; } .view .row { min-height: 44px; } }
-              .view { background: var(--hover); margin-inline: -8px; }
-              .view .row { margin: 0; padding-inline: 8px; }
-              .card + .card { margin-top: 8px; }
+              .view { background: var(--hover); }
+              .view .row { margin: 0; padding-inline: 0; }
+              .block + .block { margin-top: 24px; }
               .narrow { width: 66%; margin-inline: auto; }
             </style>
-            <div class="card">
+            <div class="block">
               <div class="tabs"><a href="#L9" aria-current="page">Bookings</a><a href="#L9">Customers</a><a href="#L9">Hours</a></div>
               <div class="view">
                   <div class="row"><span>Bikes booked in</span><span class="num">7</span></div>
                   <div class="row"><span>Free places</span><span class="num">3</span></div>
               </div>
             </div>
-            <div class="card">
+            <div class="block">
               <div class="tabs"><a href="#L9">Bookings</a><a href="#L9">Customers</a><a href="#L9" aria-current="page">Hours</a></div>
               <div class="view narrow">
                   <div class="row"><span>Tuesday</span><span class="num">09:00 to 18:00</span></div>
@@ -1424,18 +1652,18 @@
               .tabs a { display: flex; align-items: center; min-height: 32px; color: var(--muted); text-decoration: none; }
               .tabs [aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--ink); }
               @media (max-width: 720px) { .tabs a { min-height: 44px; } .view .row { min-height: 44px; } }
-              .view { background: var(--hover); margin-inline: -8px; }
-              .view .row { margin: 0; padding-inline: 8px; }
-              .card + .card { margin-top: 8px; }
+              .view { background: var(--hover); }
+              .view .row { margin: 0; padding-inline: 0; }
+              .block + .block { margin-top: 24px; }
             </style>
-            <div class="card">
+            <div class="block">
               <div class="tabs"><a href="#L9" aria-current="page">Bookings</a><a href="#L9">Customers</a><a href="#L9">Hours</a></div>
               <div class="view">
                   <div class="row"><span>Bikes booked in</span><span class="num">7</span></div>
                   <div class="row"><span>Free places</span><span class="num">3</span></div>
               </div>
             </div>
-            <div class="card">
+            <div class="block">
               <div class="tabs"><a href="#L9">Bookings</a><a href="#L9">Customers</a><a href="#L9" aria-current="page">Hours</a></div>
               <div class="view">
                   <div class="row"><span>Tuesday</span><span class="num">09:00 to 18:00</span></div>
@@ -1511,7 +1739,7 @@
         <div class="pane" data-pane="before">
           <div class="bar"><span>Before</span></div>
           <div class="demo" data-side="before"><template shadowrootmode="open">
-            <div class="card list">
+            <div class="block list">
               <div class="row"><span>Dana Whitlock</span><a href="#B1">View</a></div>
               <div class="row"><span>Omar Reyes</span><a href="#B1">View</a></div>
               <div class="row"><span>Ivo Marsh</span><a href="#B1">View</a></div>
@@ -1530,7 +1758,7 @@
               a.row::after { content: ""; width: 7px; height: 7px; rotate: 45deg;
                 border: solid var(--muted); border-width: 1.5px 1.5px 0 0; }
             </style>
-            <div class="card list">
+            <div class="block list">
               <a class="row" href="#B1"><span>Dana Whitlock</span></a>
               <a class="row" href="#B1"><span>Omar Reyes</span></a>
               <a class="row" href="#B1"><span>Ivo Marsh</span></a>

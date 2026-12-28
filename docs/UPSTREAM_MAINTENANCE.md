@@ -4,7 +4,7 @@
 
 The canonical lock contains **55 packages / 897 managed files / 17 source
 repositories**: the December 19 refresh below, plus 13 Instagram packages and
-without `unslop` and `stop-slop`, which `anti-slop` replaced. On December 19
+without `unslop`, `stop-slop`, `humanizer` and `ig-human`, which `anti-slop` replaced. On December 19
 every refreshed package matched its source HEAD except
 `design-taste-frontend`, which is held at a reviewed release. No public skill ID
 was added or removed, and no upstream script, launcher, hook or installer was run.

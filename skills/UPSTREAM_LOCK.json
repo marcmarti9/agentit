@@ -6,15 +6,15 @@
       "skill": "anti-slop",
       "repo": "marcmarti9/anti-slop",
       "path": "skills/anti-slop",
-      "snapshot": "858a05a86e777cf4a256243c6a83ce60d851eb74",
+      "snapshot": "d8eea302875a4589a4d8248be3a79bd36df41ff9",
       "kind": "canonical-vendored",
       "files": {
         "SKILL.md": {
-          "sha256": "f56ddd3350e7102502a69149226886b2ca936d05ce716341679dff646c3e60fc",
+          "sha256": "1aaa1f1ebc28755eba124256d19d51641669ae78b2f9f56daf4930041d71a72d",
           "mode": 420
         },
         "examples/index.html": {
-          "sha256": "3f2a8ccb1617c5d18625883d7dbe4556f20553021651130ed09f871b6216c663",
+          "sha256": "3bb622d53649aa40426054a3f9849f6db53e20cfcebcce299d39dbecefaee96b",
           "mode": 420
         },
         "examples/ledger.md": {
@@ -38,11 +38,11 @@
           "mode": 420
         },
         "references/decisions.md": {
-          "sha256": "70c3ce4a75e4226b35fb2d0299c00a32cc3445775e506d2275685503e287e750",
+          "sha256": "89891f7e189a738e5002fe38d3b49ef26c679b5137da357970393943a8f72ad4",
           "mode": 420
         },
         "references/interface.md": {
-          "sha256": "7bb03bb65d3ac7b1fe038478c24c53f3a90ed9af9997e309cda032c4d99044f7",
+          "sha256": "c688dbfb657bd38d8492a63ccacb02baf97e38c36600ef1d6f092d2451479b78",
           "mode": 420
         },
         "references/layout.md": {
@@ -58,15 +58,19 @@
           "mode": 420
         },
         "references/sources.md": {
-          "sha256": "26ea1274383e542fbb57ad377f597299872ab1194b98d059803b958d6d50447f",
+          "sha256": "1e9fc420483f521dddad79c69307ab8abf9620f428c3a211b80c7acdda8b8c73",
           "mode": 420
         },
         "references/text.md": {
-          "sha256": "92a09493f620b604ef5175557043261fe19023fdccd57cd5bd08eed8acb026d9",
+          "sha256": "e1d4f05114dbcf99d1c610f256423346c833583c2f5db6312e1d344d991c5078",
+          "mode": 420
+        },
+        "references/writing.md": {
+          "sha256": "761c5342bcf0dca8bb079077bca9ebd750117798dfb34d465be98c3ac0adccff",
           "mode": 420
         },
         "scripts/antislop.py": {
-          "sha256": "59de1f22b076012055dde3c5f9f7219bceb2fb7ae6b13f7925b069cde2d0db96",
+          "sha256": "b0eedc2019c6f93e5dc4e67c97d23c619859f7455cc2af5fc8e980ff245d41ee",
           "mode": 420
         }
       }
@@ -2696,32 +2700,6 @@
       }
     },
     {
-      "skill": "humanizer",
-      "repo": "blader/humanizer",
-      "path": ".",
-      "snapshot": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-      "kind": "canonical-vendored",
-      "include": [
-        "SKILL.md",
-        "agents",
-        "scripts"
-      ],
-      "files": {
-        "SKILL.md": {
-          "sha256": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62",
-          "mode": 420
-        },
-        "agents/openai.yaml": {
-          "sha256": "9d87ff83149a04f86a372948b8ee35fa249de20923867bbc2a49304290aad736",
-          "mode": 420
-        },
-        "scripts/validate-package.py": {
-          "sha256": "c6ed2b7ddcb13d5adaa5bb5e7a60db670c4749e529505c2424c52bb2934a1e7b",
-          "mode": 493
-        }
-      }
-    },
-    {
       "skill": "i-have-adhd",
       "repo": "ayghri/i-have-adhd",
       "path": "skills/i-have-adhd",
@@ -2836,31 +2814,6 @@
       "files": {
         "SKILL.md": {
           "sha256": "6ce9eaf37997e90e79fc190edcd7b5d3e4d0d0735238a9ae7fd8b08a2ace485b",
-          "mode": 420
-        }
-      }
-    },
-    {
-      "skill": "ig-human",
-      "repo": "Jakeschincariol/instagram-agent-skill",
-      "path": "skills/ig-human",
-      "snapshot": "d03c56bb598be770c60b201f94237e5d1a4268a6",
-      "kind": "canonical-vendored",
-      "files": {
-        "detect.py": {
-          "sha256": "d8cf740741968f25ce49ec6cc65538f53e97f28f6f2ce21b7f21864475fe2075",
-          "mode": 493
-        },
-        "humanize.py": {
-          "sha256": "d1c579613d9201f0f77e09978d870e3454092b94b4cfecfbb4465c4f0f198283",
-          "mode": 493
-        },
-        "SKILL.md": {
-          "sha256": "bd66947ff98edc0ad73bb30f614b3a0060d89b864656bf1401bd472694483b93",
-          "mode": 420
-        },
-        "slop.json": {
-          "sha256": "987dedae2008742c04ba8e2728f9149f67dc6a665beba891731d6e048abdab2d",
           "mode": 420
         }
       }
@@ -4157,14 +4110,6 @@
       "mode": 420
     },
     {
-      "repo": "blader/humanizer",
-      "snapshot": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
-      "source": "LICENSE",
-      "destination": "vendor/licenses/blader--humanizer/LICENSE",
-      "sha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96",
-      "mode": 420
-    },
-    {
       "repo": "cathrynlavery/diagram-design",
       "snapshot": "ff5f21a83c6d9376c111024d0fa8f375c01627fd",
       "source": "LICENSE",
@@ -4190,7 +4135,7 @@
     },
     {
       "repo": "marcmarti9/anti-slop",
-      "snapshot": "858a05a86e777cf4a256243c6a83ce60d851eb74",
+      "snapshot": "d8eea302875a4589a4d8248be3a79bd36df41ff9",
       "source": "LICENSE",
       "destination": "vendor/licenses/marcmarti9--anti-slop/LICENSE",
       "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",

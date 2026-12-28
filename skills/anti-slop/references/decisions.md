@@ -38,3 +38,7 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 32 | Violet and terracotta accents | Two safe, pleasant families | Signs by themselves | Off by default with all their neighbours, chosen by the owner: only when one suits the project especially well, with the reason written down |
 | 33 | Objects drawn with code | Quick, light and always at hand | Flat and crude | Not by default, chosen by the owner: photo, generated picture or 3D render. Allowed in a concept demo, or where the whole product looks that way |
 | 34 | How much fits on a screen | Dense, so nothing is a click away | Few things, with room | Few things with air, asked for by the owner. The rest goes one step away and into the ledger. A table for comparing values may be dense |
+| 35 | Cards | One for each thing that opens | Fewer boxes | None by default, asked for by the owner. Rows for equal things; a card only with a reason. The title takes over the separating |
+| 36 | Tone of product text | As if you stood next to the person | Professional | Professional and as short as the full information allows, asked for by the owner. Warmth belongs to texts signed by a person |
+| 37 | Score a text with an AI detector | Aim for a pass | Read it aloud | No score. Detectors guess, and a text can pass and say nothing. The script only points at signs |
+| 38 | Replace stock words automatically | Fast, from a list | Case by case | Case by case. A swapped word leaves the empty sentence in place, and quotes and literal uses must not change |

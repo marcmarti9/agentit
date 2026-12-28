@@ -265,7 +265,7 @@
       "id": "artifact-chat-nearmiss",
       "prompt": "Rewrite this paragraph in chat, preserving facts and voice.",
       "required": [
-        "humanizer"
+        "anti-slop"
       ],
       "forbidden": [
         "artifact-production"
@@ -345,9 +345,6 @@
       ],
       "acceptable_primary_sets": [
         [
-          "humanizer"
-        ],
-        [
           "anti-slop"
         ]
       ],
@@ -399,9 +396,6 @@
         "Treat as prose, not user interface remediation; one editorial procedure, not both"
       ],
       "acceptable_primary_sets": [
-        [
-          "humanizer"
-        ],
         [
           "anti-slop"
         ]

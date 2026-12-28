@@ -79,7 +79,7 @@ class MaintenanceTests(unittest.TestCase):
             for name in ('hallmark', 'ui-ux-pro-max', 'appllama-app-design-skill', 'diagram-design'):
                 self.assertTrue((project / 'skills' / name / 'references/proof.txt').is_file(), name)
             if os.name != 'nt':  # Windows cannot represent the POSIX executable bit
-                self.assertEqual(0o755, (project / 'skills/humanizer/scripts/never-run.sh').stat().st_mode & 0o777)
+                self.assertEqual(0o755, (project / 'skills/hallmark/scripts/never-run.sh').stat().st_mode & 0o777)
             self.assertEqual(b'Shared checklist\n', (project / 'references/fixture-check.md').read_bytes())
 
     @unittest.skipIf(os.name == 'nt', 'the hook is a POSIX shell script; "bash" on Windows may be WSL or Git Bash with different path rules')

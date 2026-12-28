@@ -6,7 +6,8 @@ This skill is a synthesis, Apache-2.0. Its home is https://github.com/marcmarti9
 | --- | --- | --- | --- |
 | [Unslop](https://heydamir.design/unslop) | Damir Sokolovsky, `@heydamir` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Signs, order of the passes, "one moment, quiet chrome". Adapted, with changes |
 | [stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | Prose structures |
-| [humanizer](https://github.com/blader/humanizer) | Siqi Chen, from Wikipedia's "Signs of AI writing" | MIT | Prose patterns, when not to act |
+| [humanizer](https://github.com/blader/humanizer) | Siqi Chen, from Wikipedia's "Signs of AI writing" | MIT | Prose patterns, voice, what to protect, when not to act |
+| [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (`ig-human`) | Jake Schincariol | MIT | Invisible characters, chat leftovers, bait phrases |
 | [hallmark](https://github.com/Nutlope/hallmark) | Nutlope | MIT | Named signs, input states, small motion |
 | [taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) and [imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) (`image-to-code`) | Leonxlnx | MIT | App screens, charts, registry of signs, first view |
 | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | Quality floor, browser surfaces |

@@ -26,7 +26,6 @@ class JitHygieneTests(unittest.TestCase):
         resolved = resolve_profile("all", catalog, repo_root=REPOSITORY)
         self.assertIn("design-md-workflow", resolved)
         self.assertIn("diagram-design", resolved)
-        self.assertIn("humanizer", resolved)
         self.assertIn("anti-slop", resolved)
         self.assertIn("i-have-adhd", resolved)
 

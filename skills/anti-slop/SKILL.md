@@ -80,7 +80,7 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
 - **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks flat and crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
-- **S12 No card by default.** A section, a form, settings, statistics or a list gets a title, space and hairlines, and equal things are rows even when each one opens. A card needs a reason: choosing by picture or side by side (products, plans), something that floats or is dragged (a dialog, a board), or one loose thing to keep. Without the box the title does the separating: clearly larger than its content, more space above than below, the same all over the product. Never a card inside a card.
+- **S12 No card by default.** A section, a form, settings, statistics or a list gets a title, space and hairlines, and equal things are rows even when each one opens. A card needs a reason: choosing by picture or side by side (products, plans), something that floats or is dragged (a dialog, a board), or one loose thing to keep or with its own controls. Without the box the title does the separating: clearly larger than its content, more space above than below, the same all over the product. Never a card inside a card.
 
 ### Type
 

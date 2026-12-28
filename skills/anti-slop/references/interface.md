@@ -37,11 +37,14 @@ A card earns its box when:
 - it floats over something or is dragged: a dialog, a menu, a board;
 - it is an alert that must stand out from the rest (S1);
 - it is one loose thing inside a flow that can be kept, such as a proposal in a chat;
+- it is one thing with its own controls, such as an exercise with its sets. The section that holds several of them gets none;
 - the product has already approved it. Its design rules win.
 
 Then all the cards of a group have the same size, and the whole card opens if it opens at all.
 
 Removing the box moves its job to the title. If sections are now hard to tell apart, do not bring the boxes back. Make the difference clear between title and content in size, weight or colour, and leave about twice as much space above a title as below it. Use the same few sizes on every screen of the product (Y1).
+
+Hairlines go only between rows of the same section. A loose action with a line above and another below reads as one more row: give it space and draw it as a button.
 
 Order of tools to separate things: space, alignment, a hairline, a tone step, a box. Use the first one that works. A box inside a box always has a simpler answer: remove the outer one, or turn the inner ones into rows with a hairline between them.
 

@@ -50,3 +50,4 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 44 | The default font | Always change it | The system font is fine | Fine when someone chose it, as in a tool. Arriving by default is the sign |
 | 45 | Icons in menus, smooth lines, monospace | Remove them as decoration | Keep them | Kept, as the owner decided before (row 41 and D3). Lists made by others do not reopen it |
 | 46 | How much to change | Restyle everything | Only the findings | By how the screen is: full pass, a few fixes, or none |
+| 47 | What stays under reduced motion | Fades and colour changes | Nothing | The final state at once (M5). It is simple and always right |

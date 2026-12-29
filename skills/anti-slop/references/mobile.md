@@ -19,6 +19,7 @@ A phone screen is another composition, not a narrow desktop.
 - Answer the press at once, by colour, without moving the neighbours.
 - Fields use the right keyboard (`inputmode`, `autocomplete`) and 16px text.
 - The keyboard must not hide the field or the button.
+- A drag that is interrupted (a second finger, a call, letting go outside) ends cleanly, and the next one works.
 
 ## Tablet
 
@@ -40,3 +41,26 @@ Not a stretched phone. From about 768, use the width: the list and its detail si
 - Haptics confirm something important, never decorate a scroll.
 - Test on a slow, real device, with a release build.
 - Onboarding asks for what it needs when it needs it. No three slides of benefits.
+
+### iPhone and iPad
+
+- Two to five sections in the tab bar. Tabs are places, never actions, and the main ones are not behind a menu icon.
+- Going back by swiping from the edge always works, also with a back button of your own.
+- Large title on the first level, small one further in. Settings in grouped lists, not in a pile of cards.
+- Text uses the system's styles, so it grows with the person's setting. Colours are the system's (label, background, separator) plus one tint for what can be pressed.
+- The glass of the system belongs to bars and sheets. Content stays opaque.
+- Nothing to press under the home bar or the camera cut-out. Try the smallest iPhone, the largest text and, if there is an iPad version, half the screen.
+
+### Android
+
+- Three to five sections in the bottom bar; on a tablet, a rail at the side.
+- The system's Back always works, and it is held only when work would be lost.
+- One floating button at most, and only if the screen has one clear action.
+- Text in `sp`, colours by role (`primary`, `surface`), never by hand. If the theme still has `Purple40`, nobody has chosen a colour.
+- No iPhone switches, menus or back arrows. The brand's colour goes before the wallpaper's, unless the owner wants the other.
+- Short messages at the bottom, with Undo when it can be undone. Try it with the font at 200%.
+
+### Lists and speed
+
+- A long list draws only the rows in view, and each row has a stable identity.
+- An app that is slow or fails is worse than an ugly one. Reading the code only gives suspicions: until it is measured on a real device, say "speed not measured".

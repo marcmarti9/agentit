@@ -66,7 +66,7 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">74 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <p class="intro">76 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
     <nav class="groups" aria-label="Sections"><a href="#text">Copy: interface</a><a href="#writing">Copy: longer text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
     <h2 id="text">Copy: interface</h2>
     <section class="pair" id="T1" data-rule="T1">
@@ -329,7 +329,37 @@
         </div>
       </div>
     </section>
-    <section class="pair" id="T8" data-rule="T8">
+     <section class="pair" id="T7-NOTES" data-rule="T7-NOTES">
+      <header><h3>Notes stay out of the screen</h3><code>T7</code>
+        <p>What the team still has to settle goes in the handover. The person reading only needs what is true today.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Collection at home (proposal)</h4>
+              <p>Within 10 km of the shop. To be confirmed with Dana, question 4.</p>
+              <p class="muted">Updates in real time from BookingService.</p>
+              <button class="btn primary">Book a collection</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Collection at home</h4>
+              <p>Within 10 km of the shop.</p>
+              <button class="btn primary">Book a collection</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
+   <section class="pair" id="T8" data-rule="T8">
       <header><h3>No greeting</h3><code>T8</code>
         <p>The title names the screen. The space goes to the work.</p></header>
       <div class="panes">
@@ -1262,7 +1292,40 @@
         </div>
       </div>
     </section>
-    <section class="pair" id="S10" data-rule="S10">
+     <section class="pair" id="S9" data-rule="S9">
+      <header><h3>A bright colour is a background</h3><code>S9</code>
+        <p>Yellow letters on white cannot be read. The same yellow behind dark letters can, and it is still the brand.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.t { color: #f2c500; } .f { background: #f2c500; color: #fff; }</style>
+            <div class="block">
+              <h4 class="t">Spring check, €35.00</h4>
+              <p>Brakes, gears and tyres, ready the same day.</p>
+              <p class="t">Free slots on Thursday</p>
+              <button class="btn f">Book a check</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.f { background: #f2c500; border-color: #f2c500; color: #1f1a00; }</style>
+            <div class="block">
+              <h4>Spring check, €35.00</h4>
+              <p>Brakes, gears and tyres, ready the same day.</p>
+              <p>Free slots on Thursday</p>
+              <button class="btn f">Book a check</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
+   <section class="pair" id="S10" data-rule="S10">
       <header><h3>Finish the scrollbar</h3><code>S10</code>
         <p>Thin, in the palette, and the list still shows that it scrolls.</p></header>
       <div class="panes">

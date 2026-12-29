@@ -34,6 +34,9 @@ Hand it over with the work. A cleaner screen that lost a function is a regressio
 - After deleting, remove what only that thing used: the empty wrapper, its margin, the import, the state, the query, the translation key, and the hidden starting state of an animation that is gone. Search the project first.
 - For a large job, ask for a review by someone who did not build it, or a separate agent with only the pictures and the page: at most eight findings in order, and the question "what did the old one do better?".
 - Try the main task as three people: someone new, someone in a hurry with one thumb or only the keyboard, and someone with very large text or a screen reader.
+- To close a review, take new captures and mark each finding solved, partly solved or not solved. What the person who fixed it says is not proof. Name anything the fix broke, and stop when a round solves nothing.
+- A capture counts only if it is newer than the last edit, starts at the top, shows the right screen and is not blank or half loaded. A saved picture found in the project may be old: compare it with the code first.
+- When you write a project's rules from its screens, list the faults apart. A fault written down as a rule is copied into everything that comes after.
 
 ## Boxes
 
@@ -61,13 +64,15 @@ A value on its line does not need a box either: a group with a box per value, in
 
 Alerts: an icon, one sentence with what happened, one action. A plain surface or a pale full background with dark text of the same hue. No stripe on the side.
 
-Do not put a border under a wide soft shadow. Shadows are for things that float: menus, dialogs, dragged items.
+Do not put a border under a wide soft shadow. Shadows are for things that float: menus, dialogs, dragged items. All shadows on a screen fall the same way.
+
+Two bordered boxes that touch share one line. Two lines together look like a mistake.
 
 ## Badges and status
 
 A "Delete" in every row stays neutral; red is for the dialog that confirms it. A column of red words looks like a column of errors.
 
-Show the state that needs attention and leave the normal one silent. In a list of deliveries where 40 are on time and one is late, only the late one is marked. If people filter by state, state is a column with plain words.
+Show the state that needs attention and leave the normal one silent. In a list of deliveries where 40 are on time and one is late, only the late one is marked. If people filter by state, state is a column with plain words. "Sold out", "closed" or "missed" is grey, not red, unless someone has to act.
 
 A pulsing dot claims "this is happening now". It needs a connection or a running job behind it, and it stops when that stops. A static label such as "Updated at 14:20" is more honest than a dot that always blinks.
 
@@ -128,11 +133,17 @@ A chart, a floor plan, a seat map, a diagram and an icon from the set are not pi
 
 A picture has to belong to the page: no rectangle of another white or black around it, its edges faded or its background matched, and no colour over it so strong that nobody sees what it shows. In one scene everything tells the same story: the customer, the number and the amount on the phone are those on the screen behind.
 
-Look at a generated picture at full size before using it: hands holding something, the text on signs in the background, repeated faces, skin like wax, a yellow tint over everything, ears and glasses that do not match. If one fails, make it again or do without. Never a generated face as a customer, a colleague or a review (T7).
+Photos seen together look like one set: similar light, distance and colour, and suited to the background. A bright daylight photo on a dark page looks like a hole.
+
+Look at a generated picture at full size before using it: hands holding something, the text on signs in the background, repeated faces, skin like wax, a yellow tint over everything, ears and glasses that do not match. Then look at how the scene works, which is what fails last: shadows that point different ways, a mirror or a window that shows something else, stairs that go nowhere, a door handle beside its hinge. In a generated video, look for things that change shape or vanish, walls that shimmer, feet that slide, and lips out of step with the voice. If one fails, make it again or do without. Never a generated face as a customer, a colleague or a review (T7).
 
 ## Pictures that are missing (S11)
 
 A list of products, people or places shows their photos. Without one, use a neutral surface of the same size with the initial, the icon of the type or "No photo". A drawn landscape or a gradient looks like a picture and says nothing, and nobody notices that the photo is missing.
+
+## Logos
+
+A logo is a drawing that can be used, not a picture of one on a shop front. Before handing over or accepting one, check that there is a vector file, a flat version, a one-colour version and one for small sizes; that it can be read at 24px; and that shapes meant to be equal are equal. A symbol any company in the trade could use (a flame for a gym, a shield for a bank) is the same slop as a template.
 
 ## Dialogs
 
@@ -161,6 +172,7 @@ Inputs keep the same border width and the same height in every state. Reserve th
 - Every field has a visible label. The text inside it disappears on typing, so it only shows a format: "name@company.com".
 - The send button works from the start. If something is wrong, sending says what, keeps what was typed and moves to the first field to fix. It is blocked only while it sends, so ten quick presses create one order.
 - Paste is never blocked, not even in passwords and codes.
+- Half-written work survives. Leaving a long form, reloading or taking a call does not lose what was typed.
 - **A form with nothing behind it does not say "Sent".** In a demo it says "Nothing was sent: this form is not connected yet", and the handover names what is missing. The same for a payment, a booking or a sign-up.
 - What cannot be undone asks once and names the object. What can be undone offers "Undo" and does not ask.
 
@@ -193,6 +205,8 @@ Style the scrollbar to the palette and keep it thin, including inside menus and 
 - The content is there without waiting for a script. If a block starts hidden until something runs, one failure leaves the page blank.
 - Back returns to the previous view, and opening in a new tab works. Closing a dialog returns the focus to where it was.
 - After an error, a form keeps what was typed.
+- A control you build yourself, such as a slider, works with the arrow keys and announces its value.
+- The browser console shows no errors when the page opens and during the main task.
 - Nothing of the starter project is left: its page title, its favicon, its colour, "Lorem ipsum", "Built with".
 
 ## Small signs of haste

@@ -43,6 +43,8 @@ Rules: one per screen, short, interruptible, never in front of the next step, an
 - Tooltips wait on hover and appear at once on focus.
 - Nothing animates because it scrolled into view, except one authored moment on a page made to be watched.
 - Content is there on arrival (M4). No section starts invisible and waits for a scroll observer: a fast scroll, a script that fails or a printed page would show a blank.
+- An animation that explains how something works starts and ends on the complete picture, plays once, and can be paused, repeated and followed step by step.
+- If scrolling drives a sequence on a brand page: one message at a time, words in view wherever people stop, no more than a screen per step, and plain stacked content on a phone.
 
 ## Remove on sight
 
@@ -50,7 +52,7 @@ Pulse, ping and breathing on static things. Cards that grow or rise on hover. Ev
 
 ## Look at it slowly
 
-Take a frame before it starts, at the beginning, in the middle, at the end and once it has settled, both opening and closing. Look for content that changes half way, a flash of the background when two things cross, a jump or a shadow that pops in at the end, and things already on screen that enter again. Interrupt it too: press twice quickly.
+Take a frame before it starts, at the beginning, in the middle, at the end and once it has settled, both opening and closing. Look for content that changes half way, a flash of the background when two things cross, a jump or a shadow that pops in at the end, and things already on screen that enter again. Interrupt it too: press twice quickly. On a page driven by scrolling, stop every half screen: no blank, no two sections at once, no heading under the bar. A capture of the whole page does not show this.
 
 ## Reduced motion
 

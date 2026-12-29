@@ -76,7 +76,7 @@ Use these for substantial, risky, delegated or multi-session work, or when asked
 - **Documentation and saved progress**: when a change makes existing docs false or alters architecture or operations, update them and check for documentation drift. Save coherent, reviewable increments. See `docs/DOCUMENTATION_CONTRACT.md`.
 - **Artifacts and tools**: clean up large or remote resources you created and undo only safe task-added MCP changes; never purge what you do not own. See `docs/ARTIFACT_LIFECYCLE.md`.
 - **Current facts**: use authoritative live sources for anything that changes; `reference-intelligence` when provenance matters.
-- **Web UI**: follow `references/web-quality-baseline.md`; select design expertise such as `hallmark` for substantial design work.
+- **Web UI**: follow `references/web-quality-baseline.md`; select design expertise such as `anti-slop` for substantial design work.
 
 ## Completion boundary
 

@@ -1,6 +1,6 @@
 ---
 name: anti-slop
-description: Marc's anti-slop. Read it whole and look at its drawn examples before starting (`scripts/antislop.py start` makes the pictures). Two parts, design (screens, layout, colour, motion, data) and copy (interface text, web copy, emails, posts, captions, articles). Build, review or clean up either so it stops looking or sounding machine-made. Before/after examples, English and Spanish wording, a script that finds the mechanical signs, and a final check with proof for each rule. Use for any anti-slop, humanize, "looks AI-generated", "sounds like AI", "too generic" or "simplify this screen" request, and when writing new screens, text or animations that must not read as a template. Not for choosing a brand direction from nothing or an accessibility audit.
+description: Marc's anti-slop. Read it whole and look at its drawn examples before starting (`scripts/antislop.py start` makes the pictures). Two parts, design (websites, apps, phones, layout, colour, motion, data, charts, diagrams) and copy (interface text, web copy, emails, posts, captions, articles). Build from nothing, redesign, review or clean up either so it does not look or sound machine-made. English and Spanish. Use for any anti-slop, humanize, "looks AI-generated", "sounds like AI", "too generic" or "simplify this screen" request, and for any new or changed screen, page, text, chart or animation. Not a full accessibility audit.
 license: Apache-2.0
 ---
 
@@ -77,7 +77,7 @@ For a large redesign, let the user choose between three sketches whose structure
 - **S6 Badges are for exceptions.** If every row has one, none is news; the normal value is plain text.
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
-- **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes. A bright accent is a background, not a text colour.
+- **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons, focus and chart lines. Check it on the real background, in both themes. A bright accent is a background, not a text colour.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
 - **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
 - **S12 Cards are fine; a page made of them is not.** Use one for a thing that stands on its own: a contact, a product, a booking, a figure unrelated to the next one, an item with its own controls, a dialog. A whole section, a form, settings or a long list to run down gets a title, space and hairlines. Without boxes, unrelated things must not look related, and the title separates: clearly larger than its content, more space above than below.
@@ -129,7 +129,7 @@ For a large redesign, let the user choose between three sketches whose structure
 
 - **D1 A number is on screen because someone acts on it.** Otherwise move it (P4).
 - **D2 A figure is a label, a number and a comparison.** No icon in a circle, no sparkline, no percentage of nothing.
-- **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, a smooth line that invents no value.
+- **D3 Draw a chart only if it answers a question better than a number.** One series, one hue, a visible scale, a smooth line that invents no value. In a diagram, every box and line has evidence.
 - **D4 Totals add up. Zero, missing, "not yet" and "could not load" look different.**
 - **D5 Dates, times, numbers and money are written one way,** in the language's format (es: 4 ene 2027, 1.250,00 €): same decimals, currency position and alignment down a column and across the product.
 
@@ -180,14 +180,14 @@ Web copy, emails, posts, captions, articles, release notes. T3 and T7 to T10 app
 
 | File | When |
 | --- | --- |
-| [interface.md](references/interface.md) | Cards, badges, rows, dialogs, states, pictures, the ledger |
+| [interface.md](references/interface.md) | Cards, rows, dialogs, forms, states, pictures, the ledger |
 | [text.md](references/text.md) | Interface text, English and Spanish |
 | [writing.md](references/writing.md) | Anything longer than a label |
 | [colour-and-type.md](references/colour-and-type.md) | Palette, contrast, sizes, weights, icons |
-| [layout.md](references/layout.md) | App screens, air, landing pages, printing |
+| [layout.md](references/layout.md) | App screens, air, landing pages, desktop, slides |
 | [motion.md](references/motion.md) | Whether to animate, timings, storytelling |
-| [data.md](references/data.md) | Figures, tables, charts, diagrams |
-| [mobile.md](references/mobile.md) | Phones, touch, iPhone and Android apps |
+| [data.md](references/data.md) | Figures, tables, charts, maps, diagrams |
+| [mobile.md](references/mobile.md) | Phones, touch, moving through an app, iPhone, Android |
 | [decisions.md](references/decisions.md) | Where sources disagreed and which rule won |
 | [sources.md](references/sources.md) | Credits and licences |
 

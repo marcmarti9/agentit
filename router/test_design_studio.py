@@ -18,16 +18,13 @@ class DesignStudioTests(unittest.TestCase):
         skills = resolve_profile("design", catalog, repo_root=REPOSITORY)
 
         required = {
-            "design-taste-frontend",
-            "impeccable",
+            "anti-slop",
             "emil-design-eng",
             "design-inspiration-research",
             "design-md-workflow",
             "awesome-design-md",
-            "image-to-code",
             "web-design-guidelines",
             "playwright-cli",
-            "diagram-design",
             "design-trend-researcher",
             "creative-web-experiences",
             "visual-storytelling-director",
@@ -52,12 +49,11 @@ class DesignStudioTests(unittest.TestCase):
         )
         self.assertNotIn("reference-intelligence", core)
         self.assertNotIn("specialist-agent-routing", core)
-        self.assertNotIn("impeccable", core)
+        self.assertNotIn("anti-slop", core)
         self.assertNotIn("scrollytelling-web", core)
         self.assertNotIn("threejs-product-storytelling", core)
         self.assertNotIn("creative-tool-scout", core)
         self.assertNotIn("design-md-workflow", core)
-        self.assertNotIn("diagram-design", core)
 
     def test_design_studio_mcp_stack_includes_figma_and_browser_verification(self):
         stack = recommend_stack("design_studio")

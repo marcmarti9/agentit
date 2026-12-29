@@ -15,6 +15,14 @@ A figure is a label, a number with its unit, and a comparison with its period: "
 - Zero is "0". Missing is "No data". Not finished is "In progress". They never look alike.
 - A percentage of three things is not a percentage: write "2 of 3".
 - A failed load says so. It is not an empty list and it is not a zero.
+- A list cut short, a cut axis or a ranking says so beside it, and "Other" says what it holds.
+- When a count and a rate move in opposite directions, say why and what the rate is divided by. Round once, from the raw numbers.
+- When two sources do not agree, show both and say it. Never adjust one to fit.
+- If the way of measuring changed, mark the date and do not compare across it.
+- When people act on the slow or bad cases, show those, not only the average.
+- "After the change" is a fact. "Because of the change" needs proof.
+- "Skipped", "never reached" and "not applicable" are different answers. Compared items get the same checks, in the same order.
+- A value corrected in one place changes in every place that shows it.
 - A total counts everything, not the page on view. "Recent" is recent and "live" is live: change a value and see if it moves.
 - Every important figure can be traced to its source, its unit and its dates. If you cannot trace it, ask before calling it false (T7).
 - An estimate is called an estimate.
@@ -43,6 +51,7 @@ Not in one column: "Mar 9", "11-03-27", "2027.03.12" and "next Tuesday"; nor "â‚
 - A form that adds rows to a table lines its fields up with the columns.
 - Header, row under the pointer, selected row and keyboard focus can be told apart.
 - The first column stays when it scrolls sideways, and the scroll is visible.
+- In a long table or board, the column names stay in view on the way down.
 - One action per row in view, the rest in a menu. Actions for many rows appear when rows are selected.
 - Sorting and filters show their state and keep it after a reload.
 - For a short list, show it all instead of paginating.
@@ -57,20 +66,47 @@ First ask if a number, a sentence or a short sorted table answers better.
 | Which is bigger? | Sorted horizontal bars |
 | What part? | One stacked bar, five parts at most |
 | How far from the goal? | Bar with a mark at the goal |
+| Why did the total change? | Steps from the old total to the new one, one per cause |
+| Before and after, for several things | Two dots on one scale, joined by a line |
+| Where? | A map only if the place matters; if not, sorted bars |
 
 - One series by default. For another measure, a control changes it.
 - One hue for the subject, greys for the context. No colour per bar.
 - A smooth line, drawn with a monotone cubic (d3's `curveMonotoneX`, `type="monotone"` in Recharts). It passes through every value, never goes above or below the two it joins and is flat between equal ones. A spline with tension, or a plain Catmull-Rom, invents a hump between two equal days: do not use it.
-- No dot on every value. Show the point and its figure on hover, focus and touch.
+- No dot on every value. Show the point and its figure on hover, focus and touch. With six values or fewer, or on paper and slides, the points and figures may stay in view.
 - Square corners on bars, and bars start at zero. A line may start higher if the axis says so: "from 94%".
-- Never two vertical scales on one chart: any two lines can be made to cross. Use two small charts.
+- Never two vertical scales on one chart: any two lines can be made to cross. Use two small charts, with one shared scale if people compare them.
 - A point with no neighbours needs a visible mark, or it vanishes. A gap in the data is a gap in the line.
 - A scale people can read: 3 to 5 faint lines with round values.
 - Direct labels before a legend. With one series, no legend.
 - Mark the event that explains a jump, in words.
 - What has not happened yet is drawn differently from what has.
 - A chart without data keeps its frame and says when there will be some.
+- Never move a point to make room for its label: move the label.
+- A circle sized by a value grows by area, not by width.
+- Hours, weekdays and stages keep their own order. Distances in time are in proportion, or it says they are not.
+- An estimated point looks different from a measured one.
+- Lines, points and edges that carry meaning have 3:1 contrast. A colour scale says which end is more.
+- Say the finding in one sentence, on the chart or beside it. The same sentence, or a table, serves whoever cannot see it.
+- Draw it for the size at which it will be seen. If it is exported, open the file where it will be used.
+- A live chart can be paused.
+
+## Maps
+
+Shade areas by a rate, never by a total: the large areas would always win. Totals are circles. One hue from light to dark, no rainbow. Pins that overlap join into one with its count. Keep the map's credits visible, and give the same places as a list that follows the filters.
 
 ## Diagrams
 
-The same rules: no glow, no icon in every node, no identical boxes for different things. A box means a component and a line means a relation you can name. Labels are horizontal and do not touch the lines. The layout a tool produces by itself is a draft. One accent for the point of the diagram. Animate only to explain an order.
+A diagram shows how things connect; a screenshot shows what people see. If a list or a table says it, use that.
+
+- **Nothing without evidence.** Every box, line and "inside of" comes from the code, a document or a person. What you could not confirm goes in a list beside it, not in the drawing. Say what was left out or joined.
+- Boxes carry the product's own words, not "AI engine".
+- More than nine or so boxes: is it an overview plus a detail?
+- One direction of reading. Lines do not cross, share a path or an end point, or pass behind a box they do not join. Every arrowhead can be seen, and every way out of a decision has its label.
+- Leave out an arrow when the order already says it. The key explains each kind of line used, and nothing else.
+- Different things look different. An icon in a box is fine if it tells its kind, such as a database or a person.
+- Labels are horizontal and do not touch the lines. One accent, for the point of the diagram. No glow.
+- Before and after: what did not change stays in the same place, and each change is named.
+- If sizes mean something, they are in true proportion.
+- On a phone a wide diagram scrolls in its own box, with its text readable.
+- What a tool lays out by itself is a draft. Animate only to explain an order (M1).

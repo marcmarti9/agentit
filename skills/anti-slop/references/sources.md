@@ -6,14 +6,14 @@ This skill is a synthesis, Apache-2.0. Its home is https://github.com/marcmarti9
 | --- | --- | --- | --- |
 | [Unslop](https://heydamir.design/unslop) | Damir Sokolovsky, `@heydamir` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Signs, order of the passes, "one moment, quiet chrome", pictures that fit the page, other scripts. Read again on 29 December 2026. Adapted, with changes |
 | [stop-slop](https://github.com/hardikpandya/stop-slop) | Hardik Pandya | MIT | Prose structures |
-| [humanizer](https://github.com/blader/humanizer) | Siqi Chen, from Wikipedia's "Signs of AI writing" | MIT | Prose patterns, voice, what to protect, when not to act |
+| [humanizer](https://github.com/blader/humanizer) | Siqi Chen, from Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) | MIT | Prose patterns, voice, what to protect, when not to act. Read whole on 29 December 2026: substitutes of a habit, what to leave alone |
 | [instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (`ig-human`) | Jake Schincariol | MIT | Invisible characters, chat leftovers, bait phrases |
 | [hallmark](https://github.com/Nutlope/hallmark) | Nutlope | MIT | Named signs, input states, small motion. Version 2, read with its 50 themes on 29 December 2026: photos as a set, true technical details, limits of a font, forms that are not connected, pictures of the real product, thin pages, the visitor's job |
-| [taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) and [imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) (`image-to-code`) | Leonxlnx | MIT | App screens, charts, registry of signs, first view |
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) (`design-taste-frontend`) and [imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) (`image-to-code`) | Leonxlnx | MIT | App screens, charts, registry of signs, first view, building from a picture. Guides of taste-skill read whole on 29 December 2026: pictures that prove the claim, headings in order, pages moved by scrolling |
 | [impeccable](https://github.com/pbakaus/impeccable) | Paul Bakaus | Apache-2.0 | Quality floor, browser surfaces. Read whole on 29 December 2026: menus that are cut, one press, colour by area, tablet, looking before measuring, closing a review, motion frame by frame |
-| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | nextlevelbuilder | MIT | Icons, touch, dark mode |
-| [appllama-app-design-skill](https://github.com/Appllama/appllama-skills) | Appllama | MIT | Native apps, how often motion is seen |
-| [diagram-design](https://github.com/cathrynlavery/diagram-design) | Cathryn Lavery | MIT | Diagrams |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | nextlevelbuilder | MIT | Icons, touch, dark mode. Guides and tables read whole on 29 December 2026: forms, errors, keyboard and screen readers, maps, desktop |
+| [appllama-app-design-skill](https://github.com/Appllama/appllama-skills) | Appllama | MIT | Native apps, how often motion is seen. Read whole on 29 December 2026: moving through an app, interruptions, app icon |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | Cathryn Lavery | MIT | Diagrams. Guides read whole on 29 December 2026: evidence, lines, before and after, honest charts |
 | [deslop-ui](https://github.com/gwevans/skills) | Grant Evans, `@gwevans` | MIT | Less interface, one skeleton, summaries, offers, tables. Read again on 29 December 2026 |
 | [better-microcopy](https://github.com/rileycx/better-microcopy) | Riley Hennigh | 0BSD | T13, whole: check what the action does, write the button first, facts that change a decision, button names, how to hand it over |
 | [unslop-ui](https://github.com/una/unslop-ui) | Una Kravets | MIT | Three distances, causes of wrong gaps, errors of unknown cause |
@@ -21,9 +21,12 @@ This skill is a synthesis, Apache-2.0. Its home is https://github.com/marcmarti9
 | [unslop-anything](https://github.com/erkamyaman/unslop-anything) | Erkam Yaman | MIT | The calm template, how much to change, wiring list, truth of data, web floor, iPhone and Android, notes left in a prototype |
 | [signs-of-ai-design](https://github.com/febbhav/signs-of-ai-design) | Febian | CC BY-SA 4.0 | Ideas only, in our own words: generated pictures and video, logos, slides, trust sections |
 | Five short videos, "How to unslop your UI", parts 1 to 5 | `@gkurttech` | Not licensed | Ideas only. No frame, card, name, figure or title is reproduced: the examples are written from a bike workshop's own cases |
+| A silent clip about refining an interface, with 14 points | Brought by the owner; author not known | Not licensed | Ideas only: button text, letter spacing, line height, balanced titles, fewer labels, real photography. It was the skill `refine-ui-design` of Agentit |
 | Product pictures in `examples/index.html` | Generated by the owner | Their own | Sample data for S11, reduced to 160 px |
 | Company logos in S5-LOGOS | [Simple Icons](https://github.com/simple-icons/simple-icons) | CC0 1.0 | Marks of their owners, shown only to identify them |
 | Pottery in `examples/screen-after.html` and L7-ANCHOR | Modelled and rendered in 3D for this skill | Apache-2.0 | Sample pictures for S11 |
 | Decisions taken with the owner in real products | The owner | - | Ledger, motion that depicts the action, no reassurance, whole rows |
+
+The skills of this list that Agentit used to include apart were removed from it on 29 December 2026, because this one took their place.
 
 Pinned revisions and licence texts are in that repository, in `sources.json` and `THIRD_PARTY_NOTICES.md`. Keep this file in copies of the skill.

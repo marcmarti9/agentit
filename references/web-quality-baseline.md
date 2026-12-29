@@ -22,4 +22,4 @@ For production/public websites, verify basic legitimacy signals when they are wi
 
 Prefer specific content, real product evidence, coherent visual hierarchy, restrained interaction, and deliberate structural variation over template conventions.
 
-This invariant stays intentionally small. For substantial visual design, redesign, design-system work, or an explicit anti-slop/design audit, select a dedicated design skill such as `hallmark` JIT instead of expanding the global core.
+This invariant stays intentionally small. For substantial visual design, redesign, design-system work, or an explicit anti-slop/design audit, select a dedicated design skill such as `anti-slop` JIT instead of expanding the global core.

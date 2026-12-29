@@ -47,4 +47,4 @@ Work alone unless delegation buys real parallelism, isolation or independent rev
 
 Challenge material weaknesses with evidence; explain the trade-off and preserve the user's final safe discretionary choice. Ask only consequential questions the project cannot answer; resolve reversible details yourself. Stop at acceptance, a true blocker or exhausted bounded attempts; never weaken tests. For repository changes default to branch → verification → PR → authorized merge.
 
-Web work follows `references/web-quality-baseline.md`; substantial design or audits may select `hallmark` JIT.
+Web work follows `references/web-quality-baseline.md`; substantial design or audits may select `anti-slop` JIT.

@@ -67,8 +67,8 @@ Do not claim write support when the current seat/tool surface is read-only.
 
 Select a companion only for a concrete need; this is availability guidance, not a bundle:
 
-- `design-taste-frontend` for art direction;
-- `design-critique` or the `impeccable` critique procedure as one primary visual review method;
+- `anti-slop` for art direction;
+- `design-critique` as the primary visual review method;
 - `emil-design-eng` for creating interaction craft, or `motion-design-review` for diagnosing existing motion;
 - `browser-testing-with-devtools` / Playwright for implementation verification;
 - `scrollytelling-web` when the target includes scroll choreography.

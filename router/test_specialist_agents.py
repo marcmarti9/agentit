@@ -12,7 +12,7 @@ POLICY_DOC = REPOSITORY / "docs" / "AGENTIT_INTERVIEW_AND_PROVIDER_POLICY.md"
 CONTINUITY_DOC = REPOSITORY / "docs" / "PROJECT_CONTINUITY.md"
 PROFILES_PATH = REPOSITORY / "profiles.yaml"
 INTERVIEW_SKILL = SKILLS_DIR / "interview-me" / "SKILL.md"
-UIUX_SKILL = SKILLS_DIR / "ui-ux-pro-max" / "SKILL.md"
+DESIGN_SKILL = SKILLS_DIR / "anti-slop" / "SKILL.md"
 UPSTREAM_LOCK = SKILLS_DIR / "UPSTREAM_LOCK.json"
 LEGACY_EFFORT_PATH = REPOSITORY / "effort" / "levels.yaml"
 
@@ -118,22 +118,13 @@ class SpecialistAgentCatalogTests(unittest.TestCase):
         self.assertIn("work branch -> verification -> pr", text)
         self.assertIn("unless explicitly overridden", text)
 
-    def test_ui_ux_intelligence_remains_jit_and_discoverable(self):
-        self.assertTrue(UIUX_SKILL.is_file())
-        text = UIUX_SKILL.read_text(encoding="utf-8").lower()
-        self.assertIn("name: ui-ux-pro-max", text)
-        self.assertIn("running the search tool", text)
-        self.assertTrue((SKILLS_DIR / "ui-ux-pro-max" / "scripts").is_dir())
-        self.assertTrue((SKILLS_DIR / "ui-ux-pro-max" / "data").is_dir())
-
+    def test_design_skill_remains_jit_and_discoverable(self):
+        self.assertTrue(DESIGN_SKILL.is_file())
+        self.assertIn("name: anti-slop", DESIGN_SKILL.read_text(encoding="utf-8").lower())
         lock = json.loads(UPSTREAM_LOCK.read_text(encoding="utf-8"))
         mapping = {item["skill"]: item for item in lock["mappings"]}
-        self.assertEqual(
-            "nextlevelbuilder/ui-ux-pro-max-skill",
-            mapping["ui-ux-pro-max"]["repo"],
-        )
-        design_skills = self.profiles["profiles"]["design"]["skills"]
-        self.assertIn("ui-ux-pro-max", design_skills)
+        self.assertEqual("marcmarti9/anti-slop", mapping["anti-slop"]["repo"])
+        self.assertIn("anti-slop", self.profiles["profiles"]["design"]["skills"])
 
     def test_legacy_effort_tier_catalog_is_removed(self):
         self.assertFalse(LEGACY_EFFORT_PATH.exists())

@@ -44,8 +44,9 @@ class MaintenanceTests(unittest.TestCase):
                 item.pop('files', None)
                 item['snapshot'] = old_sha
                 by_repo[item['repo']][item['path'] + '/fixture-check.md'] = (b'Shared checklist\n', 0o644)
-            # Entire production registry, including Appllama and root-layout packages.
-            self.assertGreaterEqual(len(by_repo), 16)
+            # Entire production registry.
+            self.assertEqual({item["repo"] for item in lock["mappings"]}, set(by_repo))
+            self.assertGreaterEqual(len(by_repo), 11)
             for repo, files in by_repo.items():
                 for sha in (old_sha, new_sha):
                     archive = cache / (repo.replace('/', '--') + '@' + sha + '.tar.gz')
@@ -76,10 +77,10 @@ class MaintenanceTests(unittest.TestCase):
             self.assertEqual(0, sync.apply_candidate(project, updated, updated, desired)['changed_files'])
             for item in updated['mappings']:
                 self.assertTrue((project / sync.package_destination(item) / 'SKILL.md').is_file(), item['skill'])
-            for name in ('hallmark', 'ui-ux-pro-max', 'appllama-app-design-skill', 'diagram-design'):
+            for name in ('anti-slop', 'appllama-usage', 'emil-design-eng'):
                 self.assertTrue((project / 'skills' / name / 'references/proof.txt').is_file(), name)
             if os.name != 'nt':  # Windows cannot represent the POSIX executable bit
-                self.assertEqual(0o755, (project / 'skills/hallmark/scripts/never-run.sh').stat().st_mode & 0o777)
+                self.assertEqual(0o755, (project / 'skills/anti-slop/scripts/never-run.sh').stat().st_mode & 0o777)
             self.assertEqual(b'Shared checklist\n', (project / 'references/fixture-check.md').read_bytes())
 
     @unittest.skipIf(os.name == 'nt', 'the hook is a POSIX shell script; "bash" on Windows may be WSL or Git Bash with different path rules')

@@ -4,9 +4,8 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 
 | Skill source | Distributed path | Upstream snapshot |
 | --- | --- | --- |
-| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@dfb439a80373](https://github.com/marcmarti9/anti-slop/tree/dfb439a8037382ee4fa9b1c0e24e3dedb8c93299/skills/anti-slop) |
+| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@d678567d8717](https://github.com/marcmarti9/anti-slop/tree/d678567d8717590d9e68ffd4b67b3696ca0eb219/skills/anti-slop) |
 | `api-and-interface-design` | `skills/api-and-interface-design` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design) |
-| `appllama-app-design-skill` | `skills/appllama-app-design-skill` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-app-design-skill) |
 | `appllama-usage` | `skills/appllama-usage` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-usage) |
 | `browser-testing-with-devtools` | `skills/browser-testing-with-devtools` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/browser-testing-with-devtools) |
 | `ci-cd-and-automation` | `skills/ci-cd-and-automation` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/ci-cd-and-automation) |
@@ -16,8 +15,6 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 | `context-engineering` | `skills/context-engineering` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/context-engineering) |
 | `debugging-and-error-recovery` | `skills/debugging-and-error-recovery` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/debugging-and-error-recovery) |
 | `deprecation-and-migration` | `skills/deprecation-and-migration` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/deprecation-and-migration) |
-| `design-taste-frontend` | `skills/design-taste-frontend` | [Leonxlnx/taste-skill@12af471f627f](https://github.com/Leonxlnx/taste-skill/tree/12af471f627f866411b4bd785b19646d3672784c/skills/taste-skill) |
-| `diagram-design` | `skills/diagram-design` | [cathrynlavery/diagram-design@ff5f21a83c6d](https://github.com/cathrynlavery/diagram-design/tree/ff5f21a83c6d9376c111024d0fa8f375c01627fd/skills/diagram-design) |
 | `documentation-and-adrs` | `vendor/agent-skills/documentation-and-adrs` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/documentation-and-adrs) |
 | `doubt-driven-development` | `skills/doubt-driven-development` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/doubt-driven-development) |
 | `emil-design-eng` | `skills/emil-design-eng` | [emilkowalski/skills@82d613b20ae1](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng) |
@@ -26,7 +23,6 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 | `git-workflow-and-versioning` | `vendor/agent-skills/git-workflow-and-versioning` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/git-workflow-and-versioning) |
 | `gsap-performance` | `skills/gsap-performance` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-performance) |
 | `gsap-scrolltrigger` | `skills/gsap-scrolltrigger` | [greensock/gsap-skills@aed9cfd32777](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger) |
-| `hallmark` | `skills/hallmark` | [Nutlope/hallmark@04977e15f3df](https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark) |
 | `i-have-adhd` | `skills/i-have-adhd` | [ayghri/i-have-adhd@658a9d0ff51e](https://github.com/ayghri/i-have-adhd/tree/658a9d0ff51e087300d864d8fa3569426337f997/skills/i-have-adhd) |
 | `idea-refine` | `skills/idea-refine` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/idea-refine) |
 | `ig-audit` | `skills/ig-audit` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-audit) |
@@ -41,8 +37,6 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 | `ig-repurpose` | `skills/ig-repurpose` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-repurpose) |
 | `ig-story` | `skills/ig-story` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-story) |
 | `ig-viral` | `skills/ig-viral` | [Jakeschincariol/instagram-agent-skill@d03c56bb598b](https://github.com/Jakeschincariol/instagram-agent-skill/tree/d03c56bb598be770c60b201f94237e5d1a4268a6/skills/ig-viral) |
-| `image-to-code` | `skills/image-to-code` | [Leonxlnx/imagegen-skills@beb16b0d0f4d](https://github.com/Leonxlnx/imagegen-skills/tree/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e/skills/image-to-code) |
-| `impeccable` | `skills/impeccable` | [pbakaus/impeccable@46fe6de8d5e7](https://github.com/pbakaus/impeccable/tree/46fe6de8d5e75961bf8c950f2b6126ca9044c7a6/.agents/skills/impeccable) |
 | `incremental-implementation` | `skills/incremental-implementation` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/incremental-implementation) |
 | `interview-me` | `skills/interview-me` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/interview-me) |
 | `observability-and-instrumentation` | `skills/observability-and-instrumentation` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/observability-and-instrumentation) |
@@ -55,7 +49,6 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 | `spec-driven-development` | `skills/spec-driven-development` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/spec-driven-development) |
 | `supabase-postgres-best-practices` | `skills/supabase-postgres-best-practices` | [supabase/agent-skills@c9be0e931b79](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices) |
 | `test-driven-development` | `skills/test-driven-development` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/test-driven-development) |
-| `ui-ux-pro-max` | `skills/ui-ux-pro-max` | [nextlevelbuilder/ui-ux-pro-max-skill@8e8e3f932252](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/8e8e3f93225267bf1e3fc11809c111a8e289f943/.claude/skills/ui-ux-pro-max) |
 | `using-agent-skills` | `vendor/agent-skills/using-agent-skills` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/using-agent-skills) |
 | `verification-before-completion` | `skills/verification-before-completion` | [obra/superpowers@522986dabe61](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion) |
 

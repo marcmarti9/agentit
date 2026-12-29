@@ -177,7 +177,7 @@ For claims of better results or lower cost, run paired baseline/treatment tasks 
 
 ## Design craft and review ownership
 
-The [design expansion](audits/2026-10-04-design-skills-audit.md) separates identity, typography, implemented systems, chart encoding and editorial reading from visual/copy critique, task-flow heuristics, access barriers and motion diagnosis. `design-review` is an opt-in availability profile, not a review committee. Choose `design-critique` or Impeccable critique as the primary generic review method; specialized lenses have separate evidence scopes and are not automatic companions. Keep existing canonical taste/Impeccable/Emil packages verbatim.
+The [design expansion](audits/2026-10-04-design-skills-audit.md) separates identity, typography, implemented systems, chart encoding and editorial reading from visual/copy critique, task-flow heuristics, access barriers and motion diagnosis. `design-review` is an opt-in availability profile, not a review committee. Choose `design-critique` as the primary generic review method; specialized lenses have separate evidence scopes and are not automatic companions. Keep existing canonical taste/Impeccable/Emil packages verbatim.
 
 The [design cases](../evals/cases/design-skill-cases.json) include creation/review near misses, approved-brand preservation, cognitive comprehension and absent render/printer evidence. Exact selected bodies and optional cognitive, coverage, debt and broad-report references are mechanically verified. Source-only critic exercises do not establish rendered usability, conformance or better commercial outcomes.
 

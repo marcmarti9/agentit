@@ -16,13 +16,13 @@ A new execution session starts semantically cold: installed profiles and skill f
 
 ## Overlapping approaches
 
-For an actionable visual/copy second opinion choose `design-critique` or the Impeccable critique procedure as the primary method. Their overlapping generic judgment is an explicit alternative, not a reason to load both. Task-flow, accessibility and motion critics have distinct evidence scopes; choose only the lenses that change this review. Creation, system engineering, chart encoding and editorial composition have separate deliverables.
+For an actionable visual/copy second opinion choose `design-critique` as the primary method. Task-flow, accessibility and motion critics have distinct evidence scopes; choose only the lenses that change this review. Creation, system engineering, chart encoding and editorial composition have separate deliverables.
 
-For an existing AI-generic screen requiring implementation changes, choose `anti-slop` as the primary remediation workflow instead of stacking other broad taste workflows. It is the single entry for anti-slop work: building without the usual marks, reviewing and cleaning interfaces, motion and every kind of copy. New UI without a direction still needs a greenfield design owner; native iOS/Android needs platform-aware design. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Its optional detector script does not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
+For an existing AI-generic screen requiring implementation changes, choose `anti-slop` as the primary remediation workflow instead of stacking other broad taste workflows. It is the single entry for anti-slop work: building without the usual marks, reviewing and cleaning interfaces, motion and every kind of copy. It also owns new UI without a direction, and native iOS/Android screens through its phone guide. Mobile, tablet and desktop are viewport/platform branches within the chosen procedure, not cloned skill IDs. Its optional detector script does not authorize browsing, installation, external image services, video rendering or other actions on their own. Agentit's core BUILDER/REVIEW and host permissions govern.
 
 For text that must not sound machine-written use `anti-slop`, Part 2 (Copy): interface text, web copy, emails, posts, captions and long-form prose. `ig-human` only points there for the ig-* skills.
 
-Choose one primary taste approach (`hallmark`, `design-taste-frontend`, or `impeccable`) for a design decision; their different taste constraints should not be concatenated indiscriminately. Data lookup (`ui-ux-pro-max`), research, 3D/motion implementation and performance may complement it. Use `anti-slop` for the editorial pass, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
+`anti-slop` is the one general design skill: it absorbed the separate taste, polish, UI-data, mobile-design and diagram packages, which are retired. Research, 3D/motion implementation and performance may complement it. Use its copy part for the editorial pass, preserving evidence and uncertainty. Spec Kit is opt-in; executive roles are individual capabilities, not an always-on committee. Candidate wording is discovery guidance, never an automatic trigger.
 
 ## Worker projection contract
 
@@ -116,13 +116,13 @@ AEO/GEO is not a parallel permanent skill by default. Treat it as a search surfa
 - Profiles classify installation/discovery availability; packs classify semantic possibilities; neither one is active runtime context by itself.
 - Every new session re-selects non-core skill bodies, references and tools from the actual current task.
 - General Agentit procedures are provider/model-neutral; provider-specific details belong only where the real integration/source requires them.
+- `anti-slop` includes how to draw a diagram; a diagram is never required merely because a task is technical.
 - `reference-intelligence` is JIT, not global. Load it when source/provenance judgment is material.
 - `mcp-tooling-fit` is JIT when external tool/MCP selection itself needs judgment.
 - `security-and-hardening` is JIT when a real security/trust boundary exists, not for every code edit.
 - `architect-orchestrator` / `specialist-agent-routing` are JIT when orchestration/delegation actually helps.
 - `long-horizon-recovery` is JIT for long/resumable work.
 - `design-md-workflow` is JIT even when `DESIGN.md` persists as durable project knowledge.
-- `diagram-design` is JIT; a diagram tool is never required merely because a task is technical.
 - The base Agentit protocol still requires appropriate verification and documentation-drift checks even when no dedicated verification/documentation skill body is selected.
 
 ## Missing pack or skill
@@ -143,9 +143,9 @@ If no pack covers the domain well:
 
 **Skills in this pack:**
 
+- `anti-slop` — the general design skill: new pages and screens, redesign, review and clean-up.
 - `property-based-testing` — parser/validator/state invariants when generated-domain testing is justified; not UI screenshot checks.
 - `security-analysis` — investigate concrete UI/API attack paths or scanner findings; not styling-only changes.
-
 
 - `app-security-gate` — test changed application trust boundaries before release.
 
@@ -158,8 +158,6 @@ If no pack covers the domain well:
 - `modern-web-guidance` — retrieve current GoogleChrome guidance for concrete HTML, CSS, browser JavaScript, compatibility and native web-platform modernization; not generic visual audits or routine tooling.
 - `performance-optimization` — measure and improve frontend performance when evidence shows a bottleneck.
 - `code-simplification` — keep component/state architecture lean.
-- `hallmark` — substantial visual alternative for new pages and components; on an existing design, use its explicit redesign or audit procedure only when that was asked for.
-- `design-taste-frontend` — stronger visual judgment when implementation also needs art-direction sensitivity.
 - `design-md-workflow` — read/maintain a durable project visual-identity contract when `DESIGN.md` or equivalent persistent design memory materially applies.
 - `source-driven-development` — version-specific technical contracts; current framework/browser/API behavior matters.
 - `security-and-hardening` — auth/session/input/trust-boundary work in frontend surfaces.
@@ -187,7 +185,6 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `frontend-design-direction` — Set an ECC-specific frontend design direction for production UI work. Use when building or improving websites, dashboards, applications, components, landing pages, visual tools, or any web UI that needs stronger product-specific design judgment.
 - `frontend-patterns` — Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices. Use when building or reviewing React or Next.js components, state, or render performance.
 - `inherit-legacy-style` — Prevent AI style drift on legacy projects by scanning the codebase for implicit conventions, resolving conflicts with the operator one at a time, and writing an enforceable .ai-style-rules.md (Golden Files, naming rules, DONTs) plus an optional CLAUDE.md hook. Use when onboarding an AI agent onto a hand-written legacy codebase or extracting a project's unwritten coding rules.
-- `refine-ui-design` — bounded 14-point typography, spacing, copy and hero finishing pass for an existing UI or draft; alternative to broad remediation, not an automatic companion.
 - `make-interfaces-feel-better` — Apply concrete design-engineering details that make interfaces feel polished. Use when reviewing or improving UI spacing, typography, borders, shadows, motion, hit areas, icons, text wrapping, and interaction states.
 - `motion-advanced` — Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate), loaders, and the full API decision tree. Requires motion-foundations. Use when building drag and drop, gestures, text or SVG animation, or imperative animation sequences in React or Next.js.
 - `motion-foundations` — Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react. Foundation layer — all other motion skills depend on this. Use when setting up motion tokens, spring presets, reduced-motion handling, or SSR-safe animation in React or Next.js.
@@ -203,11 +200,11 @@ If visual direction is material, inspect the `design` pack too. That does not re
 
 **Skills in this pack:**
 
+- `anti-slop` — diagrams grounded in evidence, when a picture explains the relations better than a list (`references/data.md`).
 - `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Seat architecture, simplicity and whichever of data, security or reliability would hurt most.
 - `property-based-testing` — codecs, validators, numeric rules and state-transition invariants with generators.
 - `security-analysis` — trace a suspected source-code vulnerability to its control and impact.
 - `data-analysis-quality` — metric/query-output grain and reconciliation; not API implementation or database operation.
-
 
 - `reliable-coding` — default lean implementation and review discipline; specialist security checks remain separate.
 - `app-security-gate` — pre-release security evidence for APIs, sessions, data and integrations.
@@ -224,7 +221,6 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `architect-orchestrator` — structural or multi-service work.
 - `debugging-and-error-recovery` — reproduce/localize backend failures.
 - `deprecation-and-migration` — interface/service migration and compatibility work.
-- `diagram-design` — communicate service topology/flows when a maintained visual is materially clearer than prose.
 
 - `anti-overengineering` — Enforces Agentit's two-mode development discipline. Use for feature implementation, refactors, coding plans and code review to prevent speculative architecture, test proliferation, repeated full-suite verification, unrelated cleanup and review loops. BUILDER mode completes requested features with the minimum relevant checks; REVIEW mode freezes feature scope and deeply validates the finished implementation. Risk boundaries still require immediate targeted safety checks.
 - `constraint-driven-development` — Establishes a project's quality bar as a written contract and stops agents quietly lowering it. Interviews the user on which dimensions matter, supplies sane default thresholds when they have no number in mind, records everything in CONSTRAINTS.md, and watches the diff for a weakened bar — new @ts-ignore or eslint-disable suppressions, skipped or deleted tests, assertions stripped out, unimplemented stubs, thresholds edited down. Use when no quality bar is written down, when the user says "set up constraints" or "define our standards", when the user wants dimensions they care about — accessibility, web performance, coverage — set up as enforced constraints, when an agent keeps silencing checks or skipping tests to get to green, when you need a coverage or performance threshold and don't know what number to pick, or when an agent writes more code than anyone will read.
@@ -257,8 +253,8 @@ If visual direction is material, inspect the `design` pack too. That does not re
 
 **Skills in this pack:**
 
+- `anti-slop` — diagrams grounded in evidence, when a picture explains the relations better than a list (`references/data.md`).
 - `data-analysis-quality` — validate counts, rates and product evidence before a product decision.
-
 
 - `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Its contrarian also attacks an idea alone. Not a substitute for code review.
 - `spec-kit-workflow` — only when Spec Kit is present or explicitly requested; opt-in Spec Kit artifact/toolchain specialization; use one spec pipeline, not two.
@@ -272,7 +268,6 @@ If visual direction is material, inspect the `design` pack too. That does not re
 - `reference-intelligence` — source-role/provenance judgment; market/product/comparable evidence materially affects the decision.
 - `architect-orchestrator` — broad product + technical decomposition or multi-stage ownership.
 - `marketing-and-growth` — product positioning/growth concerns are genuinely part of the decision.
-- `diagram-design` — journey/flow/story-map visuals when they materially clarify a product decision.
 
 - `verification-before-completion` — Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
 - `ux-heuristic-review` — Review a concrete user task or prototype flow for navigation, comprehension, state transitions, error prevention/recovery and user control. Use for an expert usability walkthrough before or after implementation. Not a visual polish pass, participant research, keyboard/AT certification or a reason to redesign a functioning flow.
@@ -369,21 +364,15 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `design-system-engineering` — inventory and evolve actual tokens/components with consumers, drift, migration and ownership; not merely recording DESIGN.md.
 - `data-visualization-design` — choose truthful chart encoding, scales, annotation, uncertainty and responsive alternatives; analytical claim validity remains a separate owner.
 - `editorial-design` — compose sustained reading, decks and document layout, with optional printer-contract branch; file opening/editability belongs to artifact-production.
-- `design-critique` — read-only brief-calibrated visual/copy second opinion with located evidence, concrete repairs and retests; primary alternative to Impeccable critique.
+- `design-critique` — read-only brief-calibrated visual/copy second opinion with located evidence, concrete repairs and retests; use `anti-slop` when the screen has to be changed.
 - `ux-heuristic-review` — walk actual tasks/states for understanding, control, prevention and recovery; expert findings are not participant research.
 - `accessibility-design-review` — review names, keyboard/focus, forms, reflow and evidence limits; cognitive comprehension is an explicit JIT branch, not a conformance score.
 - `motion-design-review` — critique animation purpose/frequency, interruption, reduced motion and measured vs suspected runtime cost; not an animation builder.
 
-- `design-taste-frontend` — visual direction, hierarchy, composition and anti-generic frontend design judgment.
-- `hallmark` — build a new page or component against cliché AI aesthetics, fabricated proof and structural repetition; explicit redesign/audit procedures for an existing design.
 - `design-inspiration-research` — research references, extract design DNA, synthesize rather than clone, and preserve provenance. Its references include the distilled premium/high-craft website production playbook.
 - `design-md-workflow` — encode/read/verify durable project visual identity and tokens when persistent multi-session design memory is useful.
 - `awesome-design-md` — selectively read fresh brand DESIGN.md references for inspiration without treating them as project requirements.
-- `image-to-code` — image-first visual direction and faithful implementation of visual section references when authorized and useful.
-- `diagram-design` — route branded/general diagrams, code-grounded architecture maps, or simpler project-native diagrams without defaulting to AI-slop boxes.
-- `impeccable` — structured visual critique and polish passes.
 - `anti-slop` — primary owner for building, reviewing and cleaning UI, interface text and motion that must not look generated; merged rules, before/after examples and a sign detector. Not a brand direction from nothing.
-- `ui-ux-pro-max` — broader UI/UX pattern intelligence when the task benefits from it.
 - `emil-design-eng` — interaction craft and design-engineering judgment.
 - `design-trend-researcher` — investigate current visual/interaction patterns when freshness matters.
 - `creative-web-experiences` — unconventional interactive web concepts when a standard page is not enough.
@@ -401,7 +390,6 @@ Executive skills decide at the business-function level. Pair them with engineeri
 - `browser-testing-with-devtools` — rendered desktop/mobile/browser evidence.
 - `performance-optimization` — visual/motion work where runtime cost needs measurement.
 - `reference-intelligence` — source-role/provenance judgment; use only when external/current references materially affect the design decision or provenance.
-- `appllama-app-design-skill` — inspect only when the actual surface is native Expo/React Native product UI; it is not a default web-design dependency.
 
 The design pack intentionally has many possibilities. **Do not subdivide them into basic/advanced tiers and do not infer that ambitious design work must load more of them.**
 
@@ -411,7 +399,6 @@ The design pack intentionally has many possibilities. **Do not subdivide them in
 - `frontend-design-direction` — Set an ECC-specific frontend design direction for production UI work. Use when building or improving websites, dashboards, applications, components, landing pages, visual tools, or any web UI that needs stronger product-specific design judgment.
 - `design-system` — Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom properties with DESIGN.md rationale and an interactive HTML preview, score the UI across 10 dimensions, and flag AI-slop patterns. Use when starting a design system, auditing visual consistency before a redesign, or reviewing a PR that touches styling.
 - `accessibility` — Design, implement, and audit accessible UI to WCAG 2.2 Level AA across Web, iOS, and Android — semantic ARIA roles and labels, accessibility traits and hints, focus management, contrast, target size, and screen-reader support. Use when building or auditing UI for accessibility compliance, keyboard navigation, or screen-reader support.
-- `refine-ui-design` — bounded 14-point typography, spacing, copy and hero finishing pass for an existing UI or draft; alternative to broad remediation, not an automatic companion.
 - `make-interfaces-feel-better` — Apply concrete design-engineering details that make interfaces feel polished. Use when reviewing or improving UI spacing, typography, borders, shadows, motion, hit areas, icons, text wrapping, and interaction states.
 - `brand-discovery` — Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using laddering, 5 Whys, and projective techniques, persisting answers to disk and producing a master brandbook (90_SYNTHESIS.md). Use when creating or repositioning a brand, briefing designers or writers, or making implicit founder knowledge explicit.
 - `taste` — Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light system, beat-synced editing grammar, and a pipeline chaining ECC's video skills from b-roll generation to distribution. Use when a video must feel intentional rather than merely functional — music videos, fancams, moodboard-driven reels, or giving AI-generated b-roll a coherent visual direction.
@@ -435,18 +422,16 @@ The design pack intentionally has many possibilities. **Do not subdivide them in
 
 **Skills in this pack:**
 
+- `anti-slop` — phone screens, moving through an app and native controls (`references/mobile.md`).
 - `mobile-runtime-engineering` — Expo/React Native hydration, navigation, offline mutation states and measured device performance; not visual inspiration or Flutter implementation.
 
+- `appllama-usage` — research-tool mechanics only when the actual Appllama integration is selected and authorized. Its text names `appllama-app-design-skill`, retired: use `anti-slop` (`references/mobile.md`) wherever it does.
 
-- `appllama-usage` — research-tool mechanics only when the actual Appllama integration is selected and authorized.
-
-- `appllama-app-design-skill` — study shipped mobile winners when useful, extract patterns rather than pixels, implement native-feeling Expo/React Native UI and verify whole flows in a simulator/emulator.
-- `hallmark` — prevent generic AI styling and fabricated visual proof without importing the whole web-design pack.
 - `source-driven-development` — version-specific technical contracts; use current Expo/React Native/platform documentation when API or platform behavior materially affects implementation.
 - `mcp-tooling-fit` — inspect/enable the situational `mobile_design` MCP stack only when Appllama research would materially help and the user has/wants access.
 - `verification-before-completion` — require fresh simulator/build/runtime evidence before claiming mobile UI behavior is complete.
 
-Appllama is **optional, paid and credit-metered**. Its presence never makes `appllama-app-design-skill` global/core, and the pack itself never auto-enables the MCP or dictates a fixed skill count.
+Appllama is **optional, paid and credit-metered**. Its presence never makes `appllama-usage` global/core, and the pack itself never auto-enables the MCP or dictates a fixed skill count.
 
 - `design-inspiration-research` — Research current visual and interaction references before public greenfield or total-redesign art direction; extract design DNA, synthesize original directions, and keep provenance traceable.
 - `react-native-patterns` — React Native and Expo app patterns — Expo Router navigation, state separation (server/client/route/form), TanStack Query data fetching with Zod, performant lists, NativeWind/StyleSheet styling, native APIs, and secure storage. Use when building or editing React Native / Expo screens, components, navigation, or data layers.
@@ -508,9 +493,9 @@ Appllama is **optional, paid and credit-metered**. Its presence never makes `app
 
 **Skills in this pack:**
 
+- `anti-slop` — diagrams grounded in evidence, when a picture explains the relations better than a list (`references/data.md`).
 - `data-analysis-quality` — trace structured-data claims to grain, formula, population and source.
 - `artifact-production` — publishable local report/deck files when file structure/rendering matters.
-
 
 - `source-driven-development` — version-specific technical contracts; establish authoritative/canonical source hierarchy and verify current contracts.
 - `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Use it before treating a research or product direction as decided.
@@ -521,7 +506,6 @@ Appllama is **optional, paid and credit-metered**. Its presence never makes `app
 - `doubt-driven-development` — adversarial source/assumption review.
 - `architect-orchestrator` — parallel independent research branches and synthesis when that actually helps.
 - `documentation-and-adrs` — preserve durable research decisions/knowledge when relevant to a project.
-- `diagram-design` — visualize a researched system/process only when the visual is grounded in the collected evidence.
 
 For current legal, tax, regulatory, medical, financial or other domain-specific work, Agentit does **not** need a permanent domain pack first. Use live authoritative domain sources whenever correctness depends on them.
 
@@ -604,8 +588,8 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 
 **Skills in this pack:**
 
+- `anti-slop` — diagrams grounded in evidence, when a picture explains the relations better than a list (`references/data.md`).
 - `artifact-production` — client-editable deliverables with honest visual/semantic verification.
-
 
 - `git-workflow-and-versioning` — reviewable repository handoff.
 - `anti-overengineering` — prevent client delivery from stalling in speculative architecture, test proliferation or repeated audit loops.
@@ -618,7 +602,6 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 - `marketing-and-growth` — marketing/growth delivery.
 - `verification-before-completion` — prove client-facing changes before claiming completion.
 - `design-md-workflow` — preserve a client's visual identity across repeated delivery when a durable design contract exists or is justified.
-- `diagram-design` — client-facing system/process visuals when they materially improve handoff or decision quality.
 
 - `reliable-coding` — Practical coding discipline for material implementation, bug fixes, refactors and reviews. One JIT owner for simplicity, surgical changes, bounded adversarial thinking and fresh verification evidence. Prefer it to stacking anti-overengineering, doubt-driven-development, verification-before-completion and code-simplification for ordinary coding tasks.
 - `brand-discovery` — Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using laddering, 5 Whys, and projective techniques, persisting answers to disk and producing a master brandbook (90_SYNTHESIS.md). Use when creating or repositioning a brand, briefing designers or writers, or making implicit founder knowledge explicit.
@@ -633,10 +616,10 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 
 **Skills in this pack:**
 
+- `anti-slop` — diagrams grounded in evidence, when a picture explains the relations better than a list (`references/data.md`).
 - `data-analysis-quality` — determine whether metric/query/data claims can support the stated decision, with grain, cut-off, join cardinality and reconciliation.
 - `property-based-testing` — generated-domain contracts for data transforms/codecs, not statistical modelling.
 - `artifact-production` — deliver editable spreadsheet/report files with rendering and calculation checks.
-
 
 - `supabase-postgres-best-practices` — PostgreSQL/Supabase-specific guidance **only when that stack is actually present**.
 - `source-driven-development` — version-specific technical contracts; current database/platform docs and contracts.
@@ -648,7 +631,6 @@ For current legal, tax, regulatory, medical, financial or other domain-specific 
 - `architect-orchestrator` — multi-stage migrations and dependent systems.
 - `deprecation-and-migration` — compatibility and rollout/rollback for schema/system migration.
 - `verification-before-completion` — pre/post evidence for data changes.
-- `diagram-design` — ER/schema/data-flow/lineage visuals when relationships are easier to verify spatially.
 
 If no existing data skill fits the actual engine/domain, discover a better skill or use current canonical sources. Never force PostgreSQL guidance onto an unrelated database because it happens to be the nearest pack entry.
 
@@ -735,11 +717,11 @@ If no existing data skill fits the actual engine/domain, discover a better skill
 
 **Skills in this pack:**
 
-- `design-critique` — read-only brief-calibrated visual/copy second opinion with located evidence, concrete repairs and retests; primary alternative to Impeccable critique.
+- `anti-slop` — the general design skill: new pages and screens, redesign, review and clean-up.
+- `design-critique` — read-only brief-calibrated visual/copy second opinion with located evidence, concrete repairs and retests; use `anti-slop` when the screen has to be changed.
 - `ux-heuristic-review` — walk actual tasks/states for understanding, control, prevention and recovery; expert findings are not participant research.
 - `accessibility-design-review` — review names, keyboard/focus, forms, reflow and evidence limits; cognitive comprehension is an explicit JIT branch, not a conformance score.
 - `motion-design-review` — critique animation purpose/frequency, interruption, reduced motion and measured vs suspected runtime cost; not an animation builder.
-- `impeccable` — optional upstream critique/audit/polish workflow; choose a primary method rather than concatenating generic critics.
 - `browser-testing-with-devtools` — obtain actual rendered/runtime evidence when available and permitted.
 - `reference-intelligence` — establish applicable standards/reference authority when it matters.
 - `verification-before-completion` — fresh evidence before declaring corrections verified.
@@ -856,12 +838,12 @@ Profiles and packs deliver metadata only. References are conditional reads; sele
 
 **Skills in this pack:**
 
+- `anti-slop` — diagrams grounded in evidence, when a picture explains the relations better than a list (`references/data.md`).
 - `round-table` — The Round Table: the right experts for this decision, independent views, one recommendation and its best objection. Seat architecture, simplicity and whichever of data, security or reliability would hurt most.
 - `artifact-retention-and-cleanup` — scoped artifact/capacity inventory, preservation, exact revalidation and measured reclamation; no automatic machine purge.
 
 - `property-based-testing` — generated-domain invariants, independent properties, generators and shrinking; not ordinary example tests.
 - `security-analysis` — scanner/SARIF triage, source-to-sink proof and variants of confirmed flaws; not routine hardening.
-
 
 - `app-security-gate` — evidence-driven attack-path retesting for substantive application changes or release; not a global core skill.
 
@@ -885,7 +867,6 @@ Profiles and packs deliver metadata only. References are conditional reads; sele
 - `context-engineering` — control large or fragmented engineering context deliberately.
 - `git-workflow-and-versioning` — branch/commit/history discipline when Git handoff matters.
 - `documentation-and-adrs` — preserve durable architecture/decision knowledge when it would be expensive to rediscover.
-- `diagram-design` — choose a truthful architecture/flow visualization route when spatial structure materially improves engineering understanding.
 - `observability-and-instrumentation` — logs, metrics, traces and operational diagnostics when runtime behavior matters.
 - `ci-cd-and-automation` — CI/CD and automated quality gates.
 - `deprecation-and-migration` — safely retire or migrate interfaces/systems while preserving compatibility requirements.

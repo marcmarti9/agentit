@@ -83,4 +83,4 @@ Return:
 - mobile/reduced-motion adaptation;
 - implementation implications and specialist skills needed.
 
-Pair with `creative-web-experiences` for concept generation, `design-taste-frontend` for art direction, and scrollytelling/spatial specialists only after the narrative demands them.
+Pair with `creative-web-experiences` for concept generation, `anti-slop` for art direction, and scrollytelling/spatial specialists only after the narrative demands them.

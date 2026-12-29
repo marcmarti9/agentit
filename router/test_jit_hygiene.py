@@ -25,7 +25,6 @@ class JitHygieneTests(unittest.TestCase):
         catalog = load_profile_catalog()
         resolved = resolve_profile("all", catalog, repo_root=REPOSITORY)
         self.assertIn("design-md-workflow", resolved)
-        self.assertIn("diagram-design", resolved)
         self.assertIn("anti-slop", resolved)
         self.assertIn("i-have-adhd", resolved)
 
@@ -54,7 +53,7 @@ class JitHygieneTests(unittest.TestCase):
         self.assertIn("Never fabricate evidence, reviews, testimonials or counters", core_text)
         for text in (core_text, router_text):
             self.assertIn("references/web-quality-baseline.md", text)
-            self.assertIn("`hallmark`", text)
+            self.assertIn("`anti-slop`", text)
         baseline = (REPOSITORY / "references/web-quality-baseline.md").read_text()
         self.assertIn("anti-default rules, not absolute bans", baseline)
         self.assertNotIn("glass-card", core_text)

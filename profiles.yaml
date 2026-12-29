@@ -33,8 +33,7 @@ profiles:
     - constraint-driven-development
     - security-and-hardening
     - app-security-gate
-    - hallmark
-    - design-taste-frontend
+    - anti-slop
     - specialist-agent-routing
     - property-based-testing
     - security-analysis
@@ -55,7 +54,6 @@ profiles:
     - frontend-patterns
     - inherit-legacy-style
     - make-interfaces-feel-better
-    - refine-ui-design
     - motion-advanced
     - motion-foundations
     - motion-patterns
@@ -181,17 +179,11 @@ profiles:
     - core
     skills:
     - round-table
-    - hallmark
-    - ui-ux-pro-max
-    - design-taste-frontend
-    - impeccable
     - anti-slop
     - emil-design-eng
     - design-inspiration-research
     - design-md-workflow
     - awesome-design-md
-    - image-to-code
-    - diagram-design
     - design-trend-researcher
     - creative-web-experiences
     - visual-storytelling-director
@@ -204,7 +196,6 @@ profiles:
     - gsap-performance
     - threejs-spatial-experiences
     - threejs-product-storytelling
-    - appllama-app-design-skill
     - appllama-usage
     - typography-and-layout
     - brand-identity-design
@@ -223,7 +214,6 @@ profiles:
     - design-system
     - accessibility
     - make-interfaces-feel-better
-    - refine-ui-design
     - brand-discovery
     - taste
     - taste-application
@@ -246,9 +236,8 @@ profiles:
     extends:
     - core
     skills:
-    - appllama-app-design-skill
     - appllama-usage
-    - hallmark
+    - anti-slop
     - design-inspiration-research
     - mobile-runtime-engineering
     - react-native-patterns
@@ -496,7 +485,7 @@ profiles:
   design-review:
     description: 'Read-only design review bench: visual/copy critique, task-flow heuristics, accessibility
       and motion diagnostics. Availability only; choose the needed lens and evidence JIT, not an always-on
-      committee. Impeccable is an optional alternative review/polish workflow.'
+      committee. anti-slop is the optional clean-up workflow.'
     extends:
     - core
     skills:
@@ -504,7 +493,7 @@ profiles:
     - ux-heuristic-review
     - accessibility-design-review
     - motion-design-review
-    - impeccable
+    - anti-slop
     - browser-testing-with-devtools
     - playwright-cli
     - web-design-guidelines

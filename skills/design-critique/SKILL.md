@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Produce a read-only, brief-calibrated visual and copy critique of supplied UI, with located findings, evidence limits, priorities and retest instructions. Use for an actionable second opinion or comparison of rendered alternatives. Not a builder, automatic polish pass, usability study or accessibility certification; choose this or Impeccable critique as the primary review method, not both by default.
+description: Produce a read-only, brief-calibrated visual and copy critique of supplied UI, with located findings, evidence limits, priorities and retest instructions. Use for an actionable second opinion or comparison of rendered alternatives. Not a builder, automatic polish pass, usability study or accessibility certification; use anti-slop when the screen has to be changed, not only judged.
 license: Apache-2.0
 ---
 

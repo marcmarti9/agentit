@@ -76,6 +76,8 @@ Show the state that needs attention and leave the normal one silent. In a list o
 
 A pulsing dot claims "this is happening now". It needs a connection or a running job behind it, and it stops when that stops. A static label such as "Updated at 14:20" is more honest than a dot that always blinks.
 
+Rows that all say the same become one sentence: "Open every day, 8 to 20", not seven lines.
+
 ## Rows
 
 - The row opens the main thing. One link covers it, so it can be opened in a new tab and reached with Tab once.
@@ -135,6 +137,8 @@ A picture has to belong to the page: no rectangle of another white or black arou
 
 Photos seen together look like one set: similar light, distance and colour, and suited to the background. A bright daylight photo on a dark page looks like a hole.
 
+A picture shows what the words beside it claim: this model, in a colour that is sold, doing that thing. Another maker's product cannot stand in for it. Use each photo once per page. Never stretch one past its own pixels: look at the large ones on a sharp phone screen. When an edge cuts a picture, the part it is there to show stays whole, and the cut is clear, not by a sliver.
+
 Look at a generated picture at full size before using it: hands holding something, the text on signs in the background, repeated faces, skin like wax, a yellow tint over everything, ears and glasses that do not match. Then look at how the scene works, which is what fails last: shadows that point different ways, a mirror or a window that shows something else, stairs that go nowhere, a door handle beside its hinge. In a generated video, look for things that change shape or vanish, walls that shimmer, feet that slide, and lips out of step with the voice. If one fails, make it again or do without. Never a generated face as a customer, a colleague or a review (T7).
 
 ## Pictures that are missing (S11)
@@ -149,6 +153,10 @@ A logo is a drawing that can be used, not a picture of one on a shop front. Befo
 
 - A menu, a date picker or a tooltip is not cut by the box it sits in: open it above everything (`<dialog>`, `popover`), not inside something with `overflow: hidden`.
 - Never one dialog on top of another. Use a second step in the same one, or a page.
+- An open dialog takes the focus, keeps Tab inside, closes with Escape and gives the focus back.
+- In one that deletes, the focus starts on the safe choice, so a quick Enter destroys nothing.
+- Before confirming a move, show what else it changes: the slot it frees, the one it fills and any clash.
+
 Use one when the person must decide before anything else can continue. Otherwise edit in place, expand the row or open a page. When a dialog needs a second decision, change the content of the same dialog and offer a way back.
 
 Reversible action: do it, then show "Job archived. Undo". Irreversible action: confirm, name the object and its consequence in the dialog, and repeat the verb in the button.
@@ -160,18 +168,28 @@ Reversible action: do it, then show "Job archived. Undo". Irreversible action: c
 - Loading, empty and failed are three different answers. "No repairs yet" appears only when the server has said there are none. A list that starts as `[]` and is drawn before the answer says something false for a moment.
 - When only part refreshes, keep the old content and mark the part that is refreshing.
 - For long work, say what is running and how much is left if you know it.
+- Long work can be stopped, and says "Stopping" until it has stopped.
+- What is ready appears without waiting for the rest. If one part fails, the message and the way out stay in that part.
+- What refreshes in the background never takes the focus or moves what is being read. A panel opened again still has what was in it.
 
 ## States worth designing
 
 Empty for the first time, empty because of a filter, one item, a thousand items, a name with 80 characters, no permission, no connection, saved, not saved, expired. Each is a sentence and an action, not an illustration. The first empty state says what the person will get here: "Repairs you book appear here, with the day they are due", not "No data".
 
-Inputs keep the same border width and the same height in every state. Reserve the line for the error so the form does not move. Validate when the person leaves the field, not on each key.
+Inputs keep the same border width and the same height in every state. Reserve the line for the error so the form does not move. Validate when the person leaves the field, not on each key. A field passed with Tab and left empty is not an error yet. Once an error shows, it goes as soon as the value is right.
 
 ## Forms
 
 - Every field has a visible label. The text inside it disappears on typing, so it only shows a format: "name@company.com".
 - The send button works from the start. If something is wrong, sending says what, keeps what was typed and moves to the first field to fix. It is blocked only while it sends, so ten quick presses create one order.
 - Paste is never blocked, not even in passwords and codes.
+- Accept what people type: spaces in a phone or a card, hyphens, accents, apostrophes, one-word names. Clean it in the code.
+- Say what is optional or required, and any limit ("up to 5 photos, 10 MB each"), before sending. A rejected file says which one and why.
+- Never ask twice. What was chosen in a search bar or an earlier step arrives filled in.
+- With several errors, the top says how many and links to each. An error stays until it is fixed; only small confirmations leave by themselves.
+- Passwords can be shown, and password managers work.
+- An exact count (guests, seats) is a number field, not a slider.
+- Where Enter sends, it does not send while someone is composing Japanese, Chinese or Korean, and there is also a button. Text typed while the last message is being sent is kept.
 - Half-written work survives. Leaving a long form, reloading or taking a call does not lose what was typed.
 - **A form with nothing behind it does not say "Sent".** In a demo it says "Nothing was sent: this form is not connected yet", and the handover names what is missing. The same for a payment, a booking or a sign-up.
 - What cannot be undone asks once and names the object. What can be undone offers "Undo" and does not ask.
@@ -181,6 +199,8 @@ Inputs keep the same border width and the same height in every state. Reserve th
 - One way to switch things on: the same switch everywhere, with the same shape. A checkbox selects; a switch acts at once.
 - Available options first, in the order people use them. Locked ones after, visible, with what unlocks them. Hiding them looks like a missing feature.
 - A section that does not apply to this account is not shown at all.
+- A control that changes almost nothing when used is not needed: write the options in a line.
+- An action that is not allowed is stopped by every way in: the button, the menu, the shortcut and the address.
 - Long settings: a summary line per group and the detail behind it.
 - A long list on a summary screen: the few rows that matter most now, usually three to five, and a button that says how many are left, "Ver 24 más". It opens in place and the rows already read do not move. If only one or two are left, show them all. A screen whose job is the full list has a search and pages instead.
 
@@ -205,6 +225,12 @@ Style the scrollbar to the palette and keep it thin, including inside menus and 
 - The content is there without waiting for a script. If a block starts hidden until something runs, one failure leaves the page blank.
 - Back returns to the previous view, and opening in a new tab works. Closing a dialog returns the focus to where it was.
 - After an error, a form keeps what was typed.
+- Going back restores the place on the page and what was typed, not only the filters.
+- A picture that says something has a description; one that decorates has an empty one.
+- A change of count, state or error is announced to screen readers as a whole phrase, without moving the focus.
+- The order of Tab is the order of reading, and a first link skips the menu.
+- A video, a canvas or a 3D piece has a still image that stays if it fails. No play button without a video.
+- Someone who writes to an AI is told so. A demo with prepared answers says it is one.
 - A control you build yourself, such as a slider, works with the arrow keys and announces its value.
 - The browser console shows no errors when the page opens and during the main task.
 - Nothing of the starter project is left: its page title, its favicon, its colour, "Lorem ipsum", "Built with".
@@ -218,3 +244,4 @@ Style the scrollbar to the palette and keep it thin, including inside menus and 
 - Colours, sizes and fonts come from tokens. A new value goes into the tokens first.
 - One hover signal per element.
 - A shape that only decorates is hidden from assistive technology.
+- The year in the footer is this one.

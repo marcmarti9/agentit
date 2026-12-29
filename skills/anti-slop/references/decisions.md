@@ -51,3 +51,8 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 45 | Icons in menus, smooth lines, monospace | Remove them as decoration | Keep them | Kept, as the owner decided before (row 41 and D3). Lists made by others do not reopen it |
 | 46 | How much to change | Restyle everything | Only the findings | By how the screen is: full pass, a few fixes, or none |
 | 47 | What stays under reduced motion | Fades and colour changes | Nothing | The final state at once (M5). It is simple and always right |
+| 48 | Facts the brief does not give | Fill them with something likely and tell the client | Never | Never on the page (T7). Notes go unread, and someone travels to a shop that is closed |
+| 49 | Movement on a page that sells | A set number of entrances and one large scene on every page | None | No quota. One authored moment if the page is to be watched (M4), and scrolling stays the browser's |
+| 50 | Cards that rise under the pointer | Yes, it says they open | No | No. The chevron and the highlight say it (B1), also on a phone |
+| 51 | Curves between measured days | Straight lines only | Smooth | Smooth and monotone, as the owner decided (D3). |
+| 52 | How many sections, colours or fonts to choose from | A catalogue of ready themes | Nothing | No catalogue: the palette, the type and the sections come from this product (L7, Y4) |

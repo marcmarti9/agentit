@@ -34,6 +34,7 @@ One background, one raised surface, one hairline, three text tones, one accent, 
 - A light, bright accent (yellow, lime, a pale tone) is a background with dark text on it, never the colour of the text. Links, small text and the focus ring take a darker version of it. On a block of colour, the button and the focus ring change too, so they can still be seen.
 - Success, warning and error appear only with that meaning. A zero change is not green.
 - Never by colour alone: add a word, a sign or a shape.
+- With the system's high contrast on, borders, focus and states are still seen. With reduced transparency, glass becomes solid.
 - Check pairs on the real background, including hover, disabled, selected and dark mode.
 - In dark mode show depth with lighter surface steps, not with bigger shadows or a glow. The accent keeps its hue, a little lighter and softer. Apply the saved mode before the first paint so the page does not flash white, and never invert photos.
 - Light or dark follows where and when people use it, or their system setting.
@@ -60,13 +61,13 @@ A working scale for a product: 12, 14, 16, 20, 24, 32. For a landing page: 16, 2
 
 Keep the project's font. If there is none, choose one on purpose (Y4): the face a framework brings by default, and the icon set that comes with it, are in every other product too. Write the reason in one line, such as "round and heavy, because the classes are for children". For a tool used all day the system font is a sound answer, as long as someone chose it. Test it with this product's real words, figures and accents. One family is normal. A second one needs a job, such as large titles. Monospace may be that second one, or the only one, if it suits the product.
 
-Know what the font cannot do. A title font with thin strokes breaks when it is small: set its smallest size and use the text font below it. Load the real weight, because a bold the browser imitates looks swollen. Check that it has every sign you use (€, ñ, arrows) and figures of equal width; many do not.
+Know what the font cannot do. A title font with thin strokes breaks when it is small: set its smallest size and use the text font below it. Load the real weight, because a bold the browser imitates looks swollen. Check that it has every sign you use (€, ñ, arrows) and figures of equal width; many do not. Check too that the page really loaded it and is not showing the fallback. A decorative or handwritten face never carries prices, figures or legal text.
 
 ## Other scripts
 
 In Arabic, Persian, Urdu or Hebrew: `dir="rtl"` and `lang` on the page, logical properties (`margin-inline-start`, `text-align: start`), the whole layout mirrored, and only the icons that show direction turned round. Isolate Latin words and signed numbers with `<bdi>`, or "+12%" reads "12%+". Arabic takes no letter spacing and needs more line height, 1.6 to 1.8. Progress bars and sliders fill from the right; play buttons, clocks, ticks and logos are not turned. Fields for email, addresses and codes stay left to right. One kind of digits per screen. Hebrew titles need a line height of 1.15 to 1.25, and its buttons use the noun or the infinitive, which address everyone. Quoted scripture or poetry is copied from a checked source and never decorated.
 
-In Chinese, Japanese or Korean: the right `lang`, a family drawn for that script, body line height of 1.5 to 1.7 and `word-break: keep-all` in Korean. In none of these scripts use a slanted imitation of italics, or a Latin font that leaves the rest to chance.
+In Chinese, Japanese or Korean: the right `lang`, a family drawn for that script, body line height of 1.5 to 1.7, small labels of 12px or more and `word-break: keep-all` in Korean. In none of these scripts use a slanted imitation of italics, or a Latin font that leaves the rest to chance.
 
 ## Figures
 
@@ -74,7 +75,7 @@ In Chinese, Japanese or Korean: the right `lang`, a family drawn for that script
 
 ## Icons
 
-Use the set the project has. One size per context, the colour of the text next to it, and one stroke width that goes with the weight of the font: thin icons beside heavy letters look borrowed. If the font changes, the icons change with it. An icon alone needs a name for assistive technology and usually a visible label. Keep the ones that help to recognise something at a glance: an envelope before an address, a phone before a number, the symbol of each section in a menu. There the icon can replace the word, not the other way round. Before removing any, look at the screen without it: if it gets plainer or slower to read, it stays.
+Use the set the project has. One size per context, the colour of the text next to it, and one stroke width that goes with the weight of the font: thin icons beside heavy letters look borrowed. If the font changes, the icons change with it. Its shape means what it does: a bin deletes, it does not archive. An icon alone needs a name for assistive technology and usually a visible label. Keep the ones that help to recognise something at a glance: an envelope before an address, a phone before a number, the symbol of each section in a menu. There the icon can replace the word, not the other way round. Before removing any, look at the screen without it: if it gets plainer or slower to read, it stays.
 
 A tinted square with an icon on top of each card is the most repeated ornament there is. Remove the square first, then see whether the icon is still needed.
 

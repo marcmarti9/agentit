@@ -66,7 +66,7 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">76 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <p class="intro">78 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
     <nav class="groups" aria-label="Sections"><a href="#text">Copy: interface</a><a href="#writing">Copy: longer text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
     <h2 id="text">Copy: interface</h2>
     <section class="pair" id="T1" data-rule="T1">
@@ -469,6 +469,40 @@
               <p class="error" role="alert">Your card expired in March. Pay with another card.</p>
               <button class="btn primary">Change card</button>
             </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="T11-FIELD" data-rule="T11">
+      <header><h3>The field at fault, and only that one</h3><code>T11</code>
+        <p>Before, nobody knows which of the three is wrong, and people start deleting the spaces of the phone. After, spaces and apostrophes are accepted and the email says what it lacks. The message goes when the email is right.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <form class="block form" onsubmit="return false">
+              <h4>Book a repair</h4>
+              <label>Name <input value="Ana O'Neill" autocomplete="off"></label>
+              <label>Phone <input value="600 123 456" autocomplete="off"></label>
+              <label>Email <input value="ana@mail" autocomplete="off"></label>
+              <p class="error">Invalid data. Check the form.</p>
+              <button class="btn primary" type="button">Book</button>
+            </form>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <form class="block form" onsubmit="return false">
+              <h4>Book a repair</h4>
+              <label>Name <input value="Ana O'Neill" autocomplete="off"></label>
+              <label>Phone <input value="600 123 456" autocomplete="off"></label>
+              <label>Email <input value="ana@mail" aria-invalid="true" aria-describedby="m" autocomplete="off">
+                <small class="error" id="m">The end is missing, such as .com</small></label>
+              <button class="btn primary" type="button">Book</button>
+            </form>
           </template></div>
         </div>
       </div>
@@ -1755,6 +1789,40 @@
                   <g class="day" tabindex="0" aria-label="Thursday, 4"><rect x="176" y="8" width="40" height="96"/><circle cx="196" cy="60" r="4"/><text x="196" y="50">4</text></g>
                   <circle cx="282" cy="50" r="4"/></g>
               </svg>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+    <section class="pair" id="D3-DIAGRAM" data-rule="D3">
+      <header><h3>A diagram that can be followed</h3><code>D3</code>
+        <p>Before, lines cross and pass behind boxes, no line says what it means and two boxes name nothing real. After, one direction, a label on each way out, and what nobody could confirm is written below instead of drawn.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>How a repair is paid</h4>
+              <svg class="chart" viewBox="0 0 300 210" role="img" aria-label="Five boxes joined by lines that cross and pass behind boxes">
+                <g stroke="#6b7573" stroke-width="1.5"><path d="M50 40L250 190M250 40L50 190M50 40L50 190M150 110L250 190M50 190L250 190"/></g>
+                <g font-size="14.5" fill="#1b1f1e"><rect x="4" y="22" width="100" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="54" y="45" text-anchor="middle">Quote</text><rect x="196" y="22" width="100" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="246" y="45" text-anchor="middle">AI engine</text><rect x="100" y="92" width="100" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="150" y="115" text-anchor="middle">Processing</text><rect x="4" y="170" width="100" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="54" y="193" text-anchor="middle">Payment</text><rect x="196" y="170" width="100" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="246" y="193" text-anchor="middle">Customer</text></g>
+              </svg>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>How a repair is paid</h4>
+              <svg class="chart" viewBox="0 0 300 210" role="img" aria-label="The customer gets a quote. If they accept, they pay when they collect the bike. If not, the bike goes back unrepaired.">
+                <g stroke="#6b7573" stroke-width="1.5"><path d="M150 42V84M100 120V166M200 120V166" fill="none"/><path d="M145 77L150 84L155 77" fill="none"/><path d="M95 159L100 166L105 159" fill="none"/><path d="M195 159L200 166L205 159" fill="none"/></g>
+                <g font-size="14.5" fill="#1b1f1e"><rect x="70" y="6" width="160" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="150" y="29" text-anchor="middle">Quote sent</text><rect x="70" y="84" width="160" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="150" y="107" text-anchor="middle">Customer answers</text><rect x="4" y="166" width="140" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="74" y="189" text-anchor="middle">Pay on collection</text><rect x="156" y="166" width="140" height="36" rx="8" fill="#fff" stroke="#6b7573"/><text x="226" y="189" text-anchor="middle">Bike returned</text></g>
+                <g font-size="14.5" fill="#5a6361"><text x="92" y="148" text-anchor="end">Accepts</text><text x="208" y="148">Says no</text></g>
+              </svg>
+              <p class="muted">Not confirmed: who is told if nobody answers.</p>
             </div>
           </template></div>
         </div>

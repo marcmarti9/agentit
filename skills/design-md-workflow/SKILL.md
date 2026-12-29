@@ -193,8 +193,7 @@ When visual identity changes materially:
 Common JIT pairings:
 
 - `design-inspiration-research` — establish evidence-backed direction before encoding it;
-- `design-taste-frontend` — art direction;
-- `impeccable` — critique/polish;
+- `anti-slop` — art direction and polish;
 - `figma-design-workflow` — when Figma is authoritative;
 - `frontend-ui-engineering` — implement the contract;
 - `browser-testing-with-devtools` — rendered verification.

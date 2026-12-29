@@ -8,9 +8,9 @@ from scripts.ci_change_scope import content_only_path, needs_full_suite
 class SkillChangeScopeTests(unittest.TestCase):
     def test_plain_skill_and_references_use_lightweight_checks(self):
         paths = [
-            "skills/image-to-code/SKILL.md",
+            "skills/emil-design-eng/SKILL.md",
             "skills/playwright-cli/references/tracing.md",
-            "skills/design-taste-frontend/library/directions.json",
+            "skills/anti-slop/examples/sample.json",
             "skills/UPSTREAM_LOCK.json",
             "skills/UPSTREAM_SOURCES.md",
             "references/agentit-skill-packs.md",

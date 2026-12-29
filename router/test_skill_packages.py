@@ -42,16 +42,15 @@ class SkillPackageTests(unittest.TestCase):
             with self.assertRaises(ProfileError):
                 _list_skill_package_files(skill)
 
-    def test_design_profile_uses_canonical_impeccable_package(self):
+    def test_design_profile_uses_one_general_design_package(self):
         root = Path(__file__).resolve().parents[1]
         catalog = load_catalog(root / 'profiles.yaml')
         skills = resolve_profile('design', catalog, repo_root=root)
-        self.assertIn('design-taste-frontend', skills)
-        self.assertIn('impeccable', skills)
+        self.assertIn('anti-slop', skills)
         self.assertIn('emil-design-eng', skills)
-        self.assertNotIn('impeccable-design', skills)
-        self.assertTrue((root / 'skills' / 'impeccable' / 'reference').is_dir())
-        self.assertTrue((root / 'skills' / 'impeccable' / 'scripts').is_dir())
+        self.assertNotIn('impeccable', skills)
+        self.assertTrue((root / 'skills' / 'anti-slop' / 'references').is_dir())
+        self.assertTrue((root / 'skills' / 'anti-slop' / 'examples').is_dir())
 
 
 if __name__ == '__main__':

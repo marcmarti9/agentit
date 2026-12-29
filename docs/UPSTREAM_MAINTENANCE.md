@@ -1,44 +1,19 @@
 # Upstream packages, provenance and authority
 
-## Current maintenance snapshot — December 27, 2026
+## Current maintenance snapshot — December 29, 2026
 
-The canonical lock contains **55 packages / 897 managed files / 17 source
-repositories**: the December 19 refresh below, plus 13 Instagram packages and
-without `unslop`, `stop-slop`, `humanizer` and `ig-human`, which `anti-slop` replaced. On December 19
-every refreshed package matched its source HEAD except
-`design-taste-frontend`, which is held at a reviewed release. No public skill ID
-was added or removed, and no upstream script, launcher, hook or installer was run.
+The canonical lock contains **47 packages / 146 managed files / 11 source
+repositories**. `anti-slop` replaced `unslop`, `stop-slop`, `humanizer`, `ig-human`
+and, on December 29, `hallmark`, `impeccable`, `design-taste-frontend`, `refine-ui-design`, `ui-ux-pro-max`, `appllama-app-design-skill`, `diagram-design`, `image-to-code`. Their credits and licenses are kept as adaptation sources.
+No upstream script, launcher, hook or installer was run.
 
 Material changes: Addy Osmani's packages now carry their shared references;
-Hallmark 2.0 cuts its body from 67 KB to 18 KB, applies to new pages by default
-and needs an explicit redesign/audit request on an existing design; Humanizer 5
-is shorter; Impeccable 4.13 verifies engine downloads against packaged
-checksums; diagram-design adds types, geometry checks and PlantUML import;
-Playwright, UI UX Pro Max, Emil, find-skills, i-have-adhd and Appllama usage receive smaller updates.
+Playwright, Emil, find-skills, i-have-adhd and Appllama usage receive smaller updates.
+
+`appllama-usage` names the retired `appllama-app-design-skill`: read `anti-slop` there.
 
 `emil-design-eng` links to a sibling `choreograph` skill that Agentit does not
 distribute. Treat that pointer as optional.
-
-### Held: `design-taste-frontend` 2.5 and later
-
-The package is pinned to `v2.1.5`
-(`12af471f627f866411b4bd785b19646d3672784c`), not to HEAD. Version 2.6 was
-inspected at `bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb` and not adopted:
-
-- it grows from 39 files / 2.4 MB to about 3,530 files / 117 MB, more than the
-  whole current `skills/` and `vendor/` trees together, copied by every install;
-- its frontmatter registers a `Stop` hook that looks for `gate.mjs` in several
-  home and project folders and runs it whenever the agent stops, for up to ten
-  minutes, and can block the stop. Agentit does not activate hooks implicitly;
-- about 64,000 lines of scripts need their own review. The inspected gate and
-  network module showed no background sending and an explicit host allowlist.
-
-Removing the hook would make the package a modified copy, which the canonical
-lock does not allow. Adopting 2.6 therefore needs an owner decision, for example
-a reference adapter that loads a pinned external checkout on demand.
-
-When refreshing, keep this pin by passing `--heads-file` with that commit. An
-unqualified `--refresh --apply` would import 2.6.
 
 ### Held: ECC
 

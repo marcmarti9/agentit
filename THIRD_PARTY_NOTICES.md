@@ -24,15 +24,15 @@ Source: https://github.com/Leonxlnx/taste-skill
 
 License: MIT. Copyright (c) 2026 Leonxlnx.
 
-Agentit vendors the canonical upstream `skills/taste-skill` package as `skills/design-taste-frontend` without compressing or rewriting its skill body. It is deliberately pinned to the reviewed `v2.1.5` release; releases from 2.5 onwards are held for the reasons in `docs/UPSTREAM_MAINTENANCE.md`.
+The original package is no longer distributed here (retired 2026-12-29). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `033b4aa63209158a6a8dd90c8a20bc2e782efbca`. Original license preserved at `vendor/adaptation-licenses/Leonxlnx--taste-skill/LICENSE`.
 
 ### Leonxlnx / imagegen-skills
 
-Source: [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills), reviewed at [`beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e`](https://github.com/Leonxlnx/imagegen-skills/tree/beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e).
+Source: https://github.com/Leonxlnx/imagegen-skills
 
-License: MIT. Copyright (c) 2026 Leonxlnx. The exact original license is retained at `vendor/licenses/Leonxlnx--imagegen-skills/LICENSE` and hash-locked separately from TasteSkill's license.
+License: MIT. Copyright (c) 2026 Leonxlnx.
 
-The author's README confirms that the image-generation packages moved from TasteSkill in October 2026. Agentit now tracks canonical `skills/image-to-code` from this repository at the same public ID. Its 36,442 bytes and SHA-256 `4c060a8064a8b13380bc2ef3d6e6a1d0b1e316aa093cd9807d0ce9e4eeb037fa` are identical to the previously retained TasteSkill snapshot. The package is active at its new origin; the earlier retirement classification is superseded. No source code, installer or image-generation tool was executed during reconciliation.
+The original package is no longer distributed here (retired 2026-12-29). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e`. Original license preserved at `vendor/adaptation-licenses/Leonxlnx--imagegen-skills/LICENSE`.
 
 ### Emil Kowalski / skills
 
@@ -56,7 +56,7 @@ Source: https://github.com/pbakaus/impeccable
 
 License: Apache License 2.0. Copyright 2025 Paul Bakaus.
 
-Agentit vendors Impeccable's canonical `.agents/skills/impeccable` distribution as `skills/impeccable`, including its skill body, agents, references, launchers and other regular distributed files. The current upstream distribution uses a versioned binary launcher for optional execution; Agentit's bootstrap and source refresh do not execute it or download that binary. When a user chooses to run it, the launcher checks the download against the packaged `engine-checksums.txt`; a signed-in engine can upload critique and audit reports to the author's service, and `IMPECCABLE_NO_TELEMETRY` or `DO_NOT_TRACK` opts out. Agentit-specific routing and composition remain outside the vendored package.
+The original package is no longer distributed here (retired 2026-12-29). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `98b3a9d307d5e2477bac5fba66b557c8728bf3ad`. Original license preserved at `vendor/adaptation-licenses/pbakaus--impeccable/LICENSE`.
 
 ### Next Level Builder / UI UX Pro Max Skill
 
@@ -64,7 +64,7 @@ Source: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
 License: MIT. Copyright (c) 2024 Next Level Builder.
 
-Agentit vendors the canonical `.claude/skills/ui-ux-pro-max` package in full, including its data, references, scripts, and package tests. The former compact `ui-ux-pro-max-intelligence` adapter is retired.
+The original package is no longer distributed here (retired 2026-12-29). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6`. Original license preserved at `vendor/adaptation-licenses/nextlevelbuilder--ui-ux-pro-max-skill/LICENSE`.
 
 ### Appllama / appllama-skills
 
@@ -80,7 +80,7 @@ Source: https://github.com/blader/humanizer
 
 License: MIT. Copyright (c) 2025 Siqi Chen.
 
-The original package is no longer distributed here (retired 2026-12-28). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `a7d8ee075f06e624024beac0d4485b179a5e16ab`. Original license preserved at `vendor/adaptation-licenses/blader--humanizer/LICENSE`.
+The original package is no longer distributed here (retired 2026-12-28). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `897c4c2d4ba6af94e842382c0a1df9fea419e121`. Original license preserved at `vendor/adaptation-licenses/blader--humanizer/LICENSE`.
 
 ### Jake Schincariol / Instagram Agent Skill
 
@@ -104,7 +104,7 @@ Source: https://github.com/cathrynlavery/diagram-design
 
 License: MIT. Copyright (c) 2025 Cathryn Lavery.
 
-Agentit vendors the canonical `diagram-design` package in full, including its references, renderer/example assets, and scripts. The former compact `diagram-and-architecture-visuals` adapter is retired. Its optional `report_issue.py` can open an issue in the author's repository; filing one is an external action that needs the user's explicit approval under Agentit, whatever the package's `DIAGRAM_DESIGN_AUTO_REPORT` variable says.
+The original package is no longer distributed here (retired 2026-12-29). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `023cd7ad047b234c92ce11c769406301f55d9db1`. Original license preserved at `vendor/adaptation-licenses/cathrynlavery--diagram-design/LICENSE`.
 
 ### Supabase / Agent Skills
 
@@ -120,7 +120,7 @@ Source: https://github.com/Nutlope/hallmark
 
 License: MIT. Copyright (c) 2026 Hallmark contributors.
 
-Agentit vendors the canonical `hallmark` package in full, including its reference library. The former local `anti-ai-slop-design` adapter is retired. Version 2 ships opt-in installers, an edit hook and an image-generation client for Together AI; Agentit runs and installs none of them.
+The original package is no longer distributed here (retired 2026-12-29). Parts of its guidance were reworded and merged, with changes, into `skills/anti-slop`. Pinned revision: `04977e15f3dfd6ee4b74c887dac3eb52665d6c92`. Original license preserved at `vendor/adaptation-licenses/Nutlope--hallmark/LICENSE`.
 
 ### Vercel Labs / Skills
 
@@ -454,7 +454,6 @@ installed by these source-informed changes.
 
 ## Additional design and browser QA integrations (2026-10-15)
 
-- **Leonxlnx/taste-skill / image-to-code:** the verbatim skill is vendored at `skills/image-to-code` from commit `f624f37a8c650b9cc550253104925efe4c8de246`. Its MIT license is already retained under `vendor/licenses/Leonxlnx--taste-skill/LICENSE`. The existing `design-taste-frontend` matched that exact upstream revision and required no change.
 - **Microsoft Playwright / playwright-cli:** the official skill and ten references are vendored at `skills/playwright-cli` from commit `343d8e7d0f59b91b5bbce3226fa4a2d17d023745` under Apache-2.0. License at `vendor/licenses/microsoft--playwright/LICENSE`. Bundling the instructions does not install the `@playwright/cli` executable.
 - **Vercel Web Interface Guidelines:** the Agentit-authored `skills/web-design-guidelines` adapter references the official skill at https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines and fetches the live guidelines for reviews. No upstream skill body is copied.
 - **VoltAgent / awesome-design-md:** the Agentit-authored `skills/awesome-design-md` adapter selectively loads live references from https://github.com/VoltAgent/awesome-design-md, an MIT-licensed collection. No reference DESIGN.md files are vendored.
@@ -464,7 +463,7 @@ installed by these source-informed changes.
 The current canonical pins and original license/NOTICE records are authoritative
 in `skills/UPSTREAM_LOCK.json` and `skills/UPSTREAM_SOURCES.md`; dated snapshots
 above remain historical. The active TasteSkill package now uses
-`6010f91a9935f1c167dfc500fb1a475681892e6b`; `image-to-code` now follows
+`033b4aa63209158a6a8dd90c8a20bc2e782efbca`; `image-to-code` now follows
 `Leonxlnx/imagegen-skills@beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e`,
 where the author moved the package without changing its bytes. Playwright CLI
 now uses `ca7ca36145b84183cf423c2a099bd7e9cd8b1cb3`,
@@ -480,7 +479,7 @@ guidance rather than relabeling it as canonical third-party package content.
 
 ### Damir Sokolovsky / Unslop
 
-Source: https://github.com/heydamir/unslop at pinned commit `4652254daff586ff4739849395a127b56f7f8cc7` (inspected 2026-10-31).
+Source: https://github.com/heydamir/unslop at pinned commit `86c7e48a902b3ebab404a79489efdf16ae068773` (inspected 2026-10-31).
 
 License: CC BY 4.0. Author and attribution: Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), https://heydamir.design/unslop. Original license preserved at `vendor/adaptation-licenses/heydamir--unslop/LICENSE`.
 

@@ -91,6 +91,11 @@ Rules of thumb:
 - Put the difference first in a list of similar names, because the end gets cut on small screens.
 - Short strings have no full stop. Sentences do.
 - Quote a deadline as a date, not as "soon".
+- A label that people match with a real thing (a port, a cabinet, a box) copies it exactly, capitals included.
+- A menu item and the heading it leads to use the same words.
+- The texts a component brings by itself ("No rows", "Choose file") are in the product's language too.
+- What leaves the screen, such as a copied summary or a shared message, is read without it: who, when, where, how much and what comes next.
+- Sample data is marked once per page, not on every card, and does not use the names every model picks (Priya, Marcus, Acme, Northwind).
 - A figure, review or customer name that is already there may be real. Ask before deleting it. If nobody can confirm it, say so in the report.
 
 ### Spanish

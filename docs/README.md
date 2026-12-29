@@ -30,7 +30,6 @@ Start with the [project README](../README.md). These documents go deeper.
 - [Skill curation policy](SKILL_CURATION.md)
 - [Upstream packages and refreshes](UPSTREAM_MAINTENANCE.md)
 - [ECC integration](ECC_INTEGRATION.md) and [native install notes](ECC_NATIVE_INSTALL_NOTES.md)
-- [Hallmark provenance](third-party/HALLMARK.md)
 - [Rollback for the legacy shell installer](LEGACY_ROLLBACK.md)
 
 ## Audits

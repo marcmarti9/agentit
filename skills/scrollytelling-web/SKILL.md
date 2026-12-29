@@ -152,8 +152,7 @@ A screenshot of only the hero is not evidence that scrollytelling works.
 
 Use with:
 
-- `design-taste-frontend` — art direction;
-- `impeccable` — composition/craft;
+- `anti-slop` — art direction, composition and craft;
 - `emil-design-eng` — motion feel;
 - `gsap-scrolltrigger` — scroll mechanics;
 - `gsap-performance` — hot-path correctness;

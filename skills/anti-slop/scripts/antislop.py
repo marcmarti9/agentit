@@ -87,6 +87,11 @@ CHECKS = {
     "primary-buttons": ("B2", WARN, "More than one primary button. Keep one per view, the header included."),
     "italic": ("Y3", WARN, "Italics for emphasis. Use weight, size or position."),
     "font-sizes": ("Y1", WARN, "Too many font sizes."),
+    "tiny-text": ("Y6", WARN, "Text under 12px. Make it larger, or remove it."),
+    "tight-text": ("Y6", WARN, "Letters closer than -0.04em. Loosen them until they stop touching."),
+    "justified": ("Y6", WARN, "Justified text leaves holes between words on a screen. Align it to the start."),
+    "border-shadow": ("S3", WARN, "A border under a wide soft shadow. Keep one of the two."),
+    "stripes": ("S2", WARN, "Striped background. Keep it only where the pattern means something."),
     "transition-all": ("M3", ERROR, "Animates every property. Name them."),
     "layout-motion": ("M3", WARN, "Animates layout. Use transform or opacity."),
     "bounce": ("M4", WARN, "Overshooting curve. Use an ease-out."),
@@ -133,7 +138,7 @@ HYPE = re.compile(
     r"de última generación|(?<!qué )(?<!la )(?<!de )(?<!su )(?<!una )(?<!esta )(?<!esa )(?<!con )(?<!en )(?<!más )(?<!menos )(?<!mucha )(?<!tanta )(?<!cuánta )(?<!misma )(?<!poca )(?<!alta )(?<!baja )(?<!máxima )(?<!mínima )(?<!nueva )(?<!mayor )(?<!menor )potencia tus?|impulsa tus?|el poder de|a golpe de clic|solución integral|"
     r"experiencia (?:única|inigualable)|vanguardista|potenciad[oa] (?:por|con) ia)\b", re.I)
 # The same words are literal often enough (a war, a museum, running water, a shelf) to be only a warning.
-HYPE_MAYBE = re.compile(r"\b(revolutionary|de vanguardia|de (?:forma|manera) fluida|elevate your (?:\w+ )?(?:store|shop))\b", re.I)
+HYPE_MAYBE = re.compile(r"\b(revolutionary|de vanguardia|de (?:forma|manera) fluida|streamlin(?:e|es|ed|ing)|enterprise[- ]grade|elevate your (?:\w+ )?(?:store|shop))\b", re.I)
 REASSURE = re.compile(
     r"\b(don['’]?t worry|no worries|rest assured|it['’]?s (?:that|super) (?:easy|simple)|we['’]?ve got you covered|"
     r"sit back|nothing to worry about|"
@@ -156,7 +161,9 @@ RUN_UP = re.compile(r"\b(?:here['\u2019]?s the thing|let['\u2019]?s (?:dive in|f
                     r"when it comes to|in this (?:article|post|section),? (?:we|i|you)(?:['\u2019]ll| will)|cabe (?:destacar|señalar|mencionar) que|en el mundo actual|"
                     r"en la era digital|vale la pena (?:destacar|mencionar)|la verdad es que|en este (?:artículo|post|apartado),? (?:te |vamos|vas|veremos|hablaremos))", re.I)
 CONTRAST = re.compile(r"\b(?:(?:it|this|that)(?:['\u2019]s| is) not (?:just|only|about)|(?:it|this|that) isn['\u2019]?t (?:just|only|about)|not just an? \w+[,.;] (?:but|it)|"
-                      r"no (?:es|se trata) (?:solo|sólo|únicamente|simplemente)|más que (?:una?|un simple) \w+, (?:es|somos))", re.I)
+                      r"no (?:es|se trata) (?:solo|sólo|únicamente|simplemente)|más que (?:una?|un simple) \w+, (?:es|somos))|"
+                      # "Not a tool. A platform." and "No forms. No calls. No waiting."
+                      r"\bnot an? [\w -]{2,30}\. an? \w|(?:\b(?:no|sin) [\w -]{2,24}\.\s+){2}(?:no|sin) \w", re.I)
 BAIT = re.compile(r"\b(?:follow (?:me |us )?for more|tag (?:someone|a friend) who|double tap if|stop scrolling|comment ['\"\u201c]?yes|"
                   r"s[ií]gu(?:e|enos|eme) para más|etiqueta a (?:alguien|un amigo|una amiga|quien)|deja de hacer scroll|dale a me gusta si|doble toque si)", re.I)
 STOCK = re.compile(r"\b(crucial|robust|delv(?:e|es|ing)|tapestry|testament|vibrant|underscor(?:e|es|ing)|foster(?:s|ing)?|showcas(?:e|es|ing)|pivotal|leverag(?:e|es|ing)|"
@@ -394,6 +401,10 @@ def scan_css(f: File, base: int, css: str):
         apart = any(min(abs(a - b), 360 - abs(a - b)) > 25 for a in known for b in known)
         if apart or any(235 <= h <= 330 for h in known) or len(names) > 1 or (names and known):
             f.add("gradient", base + m.start(), m[0])
+        elif hues and "radial-gradient" in m[2].lower() and re.search(r"transparent|,\s*0?\.?0\s*\)|/\s*0%?\s*\)", m[2]):
+            f.add("glow", base + m.start(), m[0])
+        if "repeating-" in m[2].lower():
+            f.add("stripes", base + m.start(), m[0])
     for m in re.finditer(r"(?<![\w-])background(?:-?image)?\s*:\s*([^;{}]+)", css, re.I):
         # Two sets of one-pixel lines, one of them turned a quarter.
         if len(re.findall(r"linear-gradient\(", m[1])) > 1 and "transparent" in m[1] \
@@ -435,6 +446,16 @@ def scan_css(f: File, base: int, css: str):
             track = re.search(r"letter-spacing\s*:\s*(\d*\.?\d+)(em|px|rem)", m[1], re.I)
             wide = track and float(track[1]) >= (0.4 if track[2] == "px" else 0.03)
             f.add("caps" if wide else "uppercase", base + m.start(1) + up.start(), up[0] + ("; " + track[0] if wide else ""))
+        # A menu or a dialog floats, so there the shadow has a job.
+        soft = re.search(r"(?<![\w-])box-shadow\s*:[^;]*?0(?:px)?\s+\d+px\s+(\d+)px", m[1], re.I)
+        if soft and int(soft[1]) >= 20 and re.search(r"(?<![\w-])border\s*:\s*1px\s+solid", m[1], re.I) and not re.search(
+                r"menu|dialog|modal|popover|tooltip|toast|dropdown|sheet|drawer|float|drag", rule_at(css, m.start(1))[0], re.I):
+            f.add("border-shadow", base + m.start(1) + soft.start(), soft[0])
+    for m in re.finditer(r"letter-?spacing\s*:\s*['\"]?-(\d*\.?\d+)em", css, re.I):
+        if float(m[1]) > 0.04:
+            f.add("tight-text", base + m.start(), m[0])
+    for m in re.finditer(r"text-?align\s*:\s*['\"]?justify", css, re.I):
+        f.add("justified", base + m.start(), m[0])
     for m in re.finditer(r"text-decoration(?:-line)?\s*:\s*underline", css, re.I):
         selector = re.sub(r":not\([^)]*\)", "", rule_at(css, m.start())[0])
         if re.search(r"(?<![a-z])(?:button|btn|boton)", selector, re.I) and ":hover" not in selector:
@@ -469,6 +490,8 @@ def scan_css(f: File, base: int, css: str):
         if size and "(" not in m[1][:size.start()]:
             px = float(size[1]) * (16 if size[2] == "rem" else 1)
             f.sizes.append((round(px, 1), base + m.start()))
+            if 0 < px < 12:
+                f.add("tiny-text", base + m.start(), m[0])
 
 
 def class_strings(code: str):
@@ -503,6 +526,11 @@ def scan_classes(f: File, code: str):
         for m in re.finditer(r"(?<!\S)(?:[\w-]+:)*(bg|(?:text-|drop-)?shadow)-\[([^\]\s]+)\]", cls):
             scan_css(f, at + m.start(), ("background: " if m[1] == "bg" else "box-shadow: ") + m[2].replace("_", " "))
         words = set(cls.split())
+        small = re.search(r"(?<!\S)text-\[(\d*\.?\d+)px\]", cls)
+        if small and float(small[1]) < 12:
+            f.add("tiny-text", at, cls)
+        if "text-justify" in words:
+            f.add("justified", at, cls)
         if not words & {"animate-spin", "rounded-full"} and re.search(r"(?<!\S)border-[lrse]-(?:[2-9]|\[\d+px\])(?!\S)", cls) and (
                 re.search(rf"(?<!\S)border(?:-[lrse])?-(?:{HUES})-\d", cls)
                 or any(hue(c) is not None for c in re.findall(r"(?<!\S)border(?:-[lrse])?-\[(#[^\]\s]+)\]", cls))):

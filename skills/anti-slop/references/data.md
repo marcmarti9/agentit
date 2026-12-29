@@ -19,6 +19,8 @@ A figure is a label, a number with its unit, and a comparison with its period: "
 - Every important figure can be traced to its source, its unit and its dates. If you cannot trace it, ask before calling it false (T7).
 - An estimate is called an estimate.
 - Say when it was updated if it can be old.
+- An hour shared by people in different places carries its zone: "17:00, Madrid time".
+- A record of changes says the old value, the new one, who and when, and the reason if there is one.
 
 ## One format (D5)
 

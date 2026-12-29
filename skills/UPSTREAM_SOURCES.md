@@ -4,7 +4,7 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 
 | Skill source | Distributed path | Upstream snapshot |
 | --- | --- | --- |
-| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@0eb660e6888f](https://github.com/marcmarti9/anti-slop/tree/0eb660e6888f6048b796f78c17e99efdf114bd17/skills/anti-slop) |
+| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@dfb439a80373](https://github.com/marcmarti9/anti-slop/tree/dfb439a8037382ee4fa9b1c0e24e3dedb8c93299/skills/anti-slop) |
 | `api-and-interface-design` | `skills/api-and-interface-design` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design) |
 | `appllama-app-design-skill` | `skills/appllama-app-design-skill` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-app-design-skill) |
 | `appllama-usage` | `skills/appllama-usage` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-usage) |

@@ -48,6 +48,10 @@ Rules: one per screen, short, interruptible, never in front of the next step, an
 
 Pulse, ping and breathing on static things. Cards that grow or rise on hover. Every block fading up. Floating shapes, parallax, cursor followers, moving gradients. Counters that run from zero. Shimmer on text. Carousels that move alone. Typing effects on text that is already there.
 
+## Look at it slowly
+
+Take a frame before it starts, at the beginning, in the middle, at the end and once it has settled, both opening and closing. Look for content that changes half way, a flash of the background when two things cross, a jump or a shadow that pops in at the end, and things already on screen that enter again. Interrupt it too: press twice quickly.
+
 ## Reduced motion
 
 ```css

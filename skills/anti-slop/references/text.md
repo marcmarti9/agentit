@@ -61,7 +61,7 @@ In Spanish: "Exportar los 280 clientes", "Pro funciona hasta el 31 de enero y no
 
 This does not bring back the explanations T1 removes. A rename box needs its title, the name and "Rename". A text that is already right stays as it is.
 
-Change a text in the file it comes from (translations, content, a property), in every language there is, not in the screen that shows it. Keep the keys, variables, plurals, accessible names, legal wording and typed confirmations. Try it with 0, 1 and many, with an empty value and with a long name.
+Change a text in the file it comes from (translations, content, a property), in every language there is, not in the screen that shows it. Keep the keys, variables, plurals, accessible names, legal wording and typed confirmations. Write whole sentences, never pieces joined in the code: other languages need another order. Try it with 0, 1 and many, with an empty value and with a long name.
 
 What to hand over: in a build, the text changed in place. If only the copy was asked for, one version in the order of the screen, with no comments or empty slots. In a review, which text can go, and for what stays, the mistake it prevents. Ideas for redesign go apart.
 

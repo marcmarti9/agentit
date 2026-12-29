@@ -33,6 +33,9 @@ Screens of one product are neighbours too (L3). Open them one after another and 
 - The first screen says what it is, for whom, and what to do. The name of a competitor should not fit in the sentence.
 - **Decide the visitor's job first**: book, buy, visit, attend, hire, sign up. Use the parts that trade already has (a menu, a timetable, a programme, a price list) and end on that action or on the address and hours. An email sign-up closes a page only if there is something to send regularly.
 - Show the real product, the real place or the real object, large. If the product runs, open it and take the pictures from it: the main screen, a detail, the phone. Check each one for names, emails, keys and test data before publishing. If you have no picture, use words and space. Never a blob, a robot, a stock illustration or a fake dashboard of grey bars.
+- Two sections of photos in a row look like a stock gallery. Between them goes something only this business has: a large real figure, the timetable, the price list.
+- Let people try one real part of the product if it helps them decide: a price that changes with the quantity, a timetable they can filter. With the real figures, or not at all.
+- A technical-looking detail is true or it goes: measurements, coordinates, a map, a status line, code that works when it is copied.
 - No words, buttons or logos inside a generated picture. Text is real text over or beside a clean image, so it can be read, translated and clicked.
 - Do not draw a fake browser, phone or terminal around a picture.
 - One main action. A second one only if it is really different.
@@ -62,6 +65,8 @@ Often the quickest way is one strong picture: the moon on the page of an observa
 Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-after.html` does it with the kiln shelf by shelf, every piece shown in its own glaze, and the heat curve that says when it can be opened.
 
 Test: put the closest competitor's name on the page. If nothing else has to change, L7 is still missing. One such part is enough. The rest of the screen stays quiet.
+
+When one section is weak, bring it up to its neighbours with what the page already has: one clear move, such as a larger picture or figure, and calm around it. Not five small effects. Hide the words: the structure should still say what matters.
 
 ## Spacing
 
@@ -99,6 +104,7 @@ Look at it at 1440 and at 375. If you cannot say which part you saw first, it is
 - Keep a button's width while it changes to "Saving".
 - Messages that appear and go do not push the content.
 - A sticky header must not cover the target of an anchor.
+- Text can be read while its font arrives (`font-display: swap`), with a fallback of similar size so the lines do not move. Load only the weights in use.
 
 ## Widths to look at
 
@@ -114,7 +120,17 @@ Long words in large titles need `overflow-wrap: break-word`. Titles in capitals,
 - Video starts muted, or when someone presses play. It has a poster and controls. Anything that moves for more than 5 seconds can be paused, and stops when it is off the screen.
 - A photo is large or it is not there: about half the width, cropped to one subject. A set of products may be smaller. If the page loses nothing without it, take it out.
 - An animation library or a 3D scene is worth its weight only if people can handle what it shows. A photograph or a few lines of SVG usually do.
+- Text over a photo goes on its calmest part, and only what is behind the words is darkened or lightened. If the photo has no calm part, the text goes beside it.
+- Sound starts only when someone presses play, and stopping it is as easy.
 - Do not use as decoration symbols that carry a political, religious or military meaning.
+
+## Printed pages
+
+An invoice, a quote, a ticket or a booking gets printed or saved as a PDF. Without menus or buttons, with what was folded now open, dark text on white, the full address of a link that matters, and no table row or block cut between two pages.
+
+## Prototypes
+
+The most common fault of a prototype is its own notes on the screen: "to be confirmed", "proposal", the number of a question, the name of whoever asked for it. They go in the handover (T7).
 
 ## Brand pages
 

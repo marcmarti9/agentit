@@ -19,7 +19,7 @@ Before the first change or finding:
 
 ## Judge before you apply
 
-These rules are general, and most come from screens people work in. They describe what goes wrong when nobody decided. They are not a list of forbidden things, and following them all can ruin a good design. Think first:
+These rules are general, mostly from screens people work in. They are not a list of forbidden things: following them all can ruin a good design. Think first:
 
 1. **What is it?** In a tool (an app, a dashboard, a checkout) the work comes first and the rules apply as written. In a brand page (a company site, a landing page, a portfolio, a campaign, a game) shapes, blocks of colour, huge type and movement can be the point. There S2, S3, S7, S12, L6, L10, M1 and M4 are questions, not faults.
 2. **What makes it itself?** Write it in one line. That stays, and gets better, never quieter.
@@ -27,14 +27,14 @@ These rules are general, and most come from screens people work in. They describ
 
 Always a fault, everywhere: text that cannot be read or is cut off, broken layout or states, invented facts, a lost function, motion that ignores M5.
 
-Tell the user only what you would defend to the person who designed it: few findings, the most important first, small ones together in one line. A rule's number is not a reason. What was chosen on purpose is not a finding.
+Tell the user only what you would defend to its designer: few findings, the most important first, small ones in one line. A rule's number is not a reason. What was chosen on purpose is not a finding.
 
 ## Who decides
 
 When two sources disagree, the higher one wins:
 
 1. What the user has asked for or already decided.
-2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. A gradient or colour reserved for one meaning keeps only that meaning.
+2. The project's own rules: design system, tokens, components, brand, glossary, written decisions. A gradient or colour reserved for one meaning keeps only that meaning. A fault repeated on every screen is not a rule.
 3. The rules below.
 4. Your taste.
 
@@ -52,8 +52,8 @@ If the screen already passes the final check, say so and stop.
 
 ## Order of work
 
-1. **Read the project.** Rules, tokens and existing components. Open the screen and look at it at the sizes people use. Write one line: who opens this, to do what, and what makes it itself.
-2. **Find.** Run `python <this skill>/scripts/antislop.py check <folder>` (`--brand` for a brand page), then walk the rules by eye: the script only sees mechanical signs.
+1. **Read the project.** Rules, tokens and existing components. Open the screen at the sizes people use; if it will not run, say so. Write one line: who opens this, to do what, and what makes it itself.
+2. **Find.** Look first and write your own opinion, before a list steers it. Then run `python <this skill>/scripts/antislop.py check <folder>` (`--brand` for a brand page), which only sees mechanical signs, and walk the rules.
 3. **Delete** what nobody would miss. Text, badges, boxes around boxes, duplicated facts. Move functions, never drop them; ask before deleting one (P4).
 4. **Arrange.** What is left: few things with air (L10), one first, related things together, one alignment.
 5. **Rewrite, then restyle, then move.** Words decide sizes, sizes decide layout, motion comes last.
@@ -61,11 +61,11 @@ If the screen already passes the final check, say so and stop.
 
 Text with no screen: read [references/writing.md](references/writing.md), then find, delete, rewrite and read it aloud, and answer only the checks that apply.
 
-For a large redesign, let the user choose between three sketches with different structures.
+For a large redesign, let the user choose between three sketches whose structure differs even at thumbnail size.
 
 ## Part 1: Design
 
-An id in the pictures is its rule here. `antislop.py example S1` prints the code of a pair.
+`antislop.py example S1` prints the code of a pair.
 
 ### Surface
 
@@ -77,10 +77,10 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 - **S6 Badges are for exceptions.** If every row has one, none is news; the normal value is plain text.
 - **S7 A dot pulses only if something is live.** Bind it to real state.
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
-- **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes.
+- **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons and focus. Check it on the real background, in both themes. A bright accent is a background, not a text colour.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
 - **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
-- **S12 Cards are fine; a page made of them is not.** Use one for a thing that stands on its own: a contact, a product, a booking, a figure unrelated to the next one, an item with its own controls, a dialog. A whole section, a form, settings or a long list to run down gets a title, space and hairlines. Without boxes, unrelated things must not look related because they share a line, and the title separates: clearly larger than its content, more space above than below.
+- **S12 Cards are fine; a page made of them is not.** Use one for a thing that stands on its own: a contact, a product, a booking, a figure unrelated to the next one, an item with its own controls, a dialog. A whole section, a form, settings or a long list to run down gets a title, space and hairlines. Without boxes, unrelated things must not look related, and the title separates: clearly larger than its content, more space above than below.
 
 ### Type
 
@@ -135,7 +135,7 @@ An id in the pictures is its rule here. `antislop.py example S1` prints the code
 
 ## Part 2: Copy
 
-Everything people read. On a screen, both parts apply.
+On a screen, both parts apply.
 
 ### Interface text
 
@@ -180,14 +180,14 @@ Web copy, emails, posts, captions, articles, release notes. T3 and T7 to T10 app
 
 | File | When |
 | --- | --- |
-| [interface.md](references/interface.md) | Cards, badges, rows, dialogs, states, the ledger |
+| [interface.md](references/interface.md) | Cards, badges, rows, dialogs, states, pictures, the ledger |
 | [text.md](references/text.md) | Interface text, English and Spanish |
-| [writing.md](references/writing.md) | Anything longer than a label: web copy, emails, posts, captions, articles |
+| [writing.md](references/writing.md) | Anything longer than a label |
 | [colour-and-type.md](references/colour-and-type.md) | Palette, contrast, sizes, weights, icons |
-| [layout.md](references/layout.md) | App screens, air, landing pages, instead of the template |
+| [layout.md](references/layout.md) | App screens, air, landing pages, printing |
 | [motion.md](references/motion.md) | Whether to animate, timings, storytelling |
 | [data.md](references/data.md) | Figures, tables, charts, diagrams |
-| [mobile.md](references/mobile.md) | Phone layouts, touch, native apps |
+| [mobile.md](references/mobile.md) | Phones, touch, iPhone and Android apps |
 | [decisions.md](references/decisions.md) | Where sources disagreed and which rule won |
 | [sources.md](references/sources.md) | Credits and licences |
 
@@ -199,7 +199,7 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 - B9: "Ver más" and "Ver tu plan" are buttons; no underlined action left on the 3 screens.
 - No motion here: M1 to M6.
 
-"Done" is not proof, and a rule without proof is not finished. Then answer from the rendered result; one no means not finished.
+"Done" is not proof, and a rule without proof is not finished. Then answer from new captures, whole and taken after the last edit; one no means not finished.
 
 1. Do the user's decisions and the project's rules still hold?
 2. Can someone new say in five seconds what this screen is for and what to do? Does it have air at 1440 and 375 (L10)?
@@ -212,7 +212,7 @@ First, rule by rule. Write one line for every rule that touches the work, with i
 9. Read the copy aloud: would this business say it to this customer, is anything missing, and could it be shorter?
 10. Does every function from before still exist, with its place in the ledger?
 11. Is there something here that only this product could have?
-12. Does the script finish with no errors, or with a written reason for each exception?
+12. Does the script finish with no errors, or a written reason for each exception, and is the browser console clean?
 13. Did you go through the rules and this list again after the last change?
 
 The rule list is your own check: show it only if asked. Report what changed, the ledger, the exceptions and what you could not check. Claim it converts better only if you measured it.

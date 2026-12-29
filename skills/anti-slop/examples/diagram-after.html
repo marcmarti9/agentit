@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- The same content and functions as diagram-before.html, designed with this skill. Everything in it is invented. The thickness of the band is the weight. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From cherry to cup</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+ body { font: 18px/1.35 Candara, Optima, "Gill Sans", "Segoe UI", sans-serif; background: #fff; color: #2a1710; font-variant-numeric: lining-nums tabular-nums; }
+ main { max-width: 1220px; margin: auto; padding: 44px 40px; }
+ h1 { font-size: clamp(34px, 5vw, 62px); line-height: 1.02; font-weight: 700; letter-spacing: -.02em; max-width: 14em; }
+ .flow { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 60px; }
+ .flow > svg { grid-column: 1 / -1; grid-row: 2; width: 100%; height: auto; display: block; }
+ .s { grid-row: 1; align-self: end; } .s h2 { font-size: 22px; line-height: 1.2; font-weight: 400; } .s b { display: block; font-size: 34px; line-height: 1.1; }
+ .off { grid-row: 3; } .off b { font-size: 22px; display: block; }
+ .end { margin-top: 28px; font-size: 22px; } .end b { font-size: 34px; }
+ .flow, h1 { margin-bottom: 20px; }
+ @media (max-width: 760px) { main { padding: 24px 16px; } .flow { grid-template-columns: 1fr; } .flow > svg { display: none; } .s, .off { grid-row: auto; }
+   .s { border-left: calc(var(--kg) * .16px) solid var(--c); padding: 10px 0 10px 14px; min-height: 84px; } .off { padding: 10px 0 14px; } }
+  </style>
+</head>
+<body>
+<!-- anti-slop-off: the two colours of each join are the real colours of the coffee before and after that step -->
+<main>
+  <h1>It takes 1,000 kg of cherries to fill 9,300 cups</h1>
+  <div class="flow">
+    <div class="s" style="--kg:1000;--c:#b01c2e"><h2>Picked cherries</h2><b>1,000 kg</b></div>
+    <div class="off" style="grid-column-start:1">Pulping and drying take away <b>750 kg</b> of pulp and water</div>
+    <div class="s" style="--kg:250;--c:#e3c78c"><h2>Dried beans, in husk</h2><b>250 kg</b></div>
+    <div class="off">Milling takes away <b>50 kg</b> of husk</div>
+    <div class="s" style="--kg:200;--c:#8c9f7c"><h2>Green coffee</h2><b>200 kg</b></div>
+    <div class="off">The roaster takes away <b>32 kg</b> of water and gas</div>
+    <div class="s" style="--kg:168;--c:#4a2413"><h2>Roasted coffee</h2><b>168 kg</b></div>
+    <div class="off">Ground at 18 g a cup, <b>9,300 cups</b></div>
+    <svg viewBox="0 0 1020 460" role="img" aria-label="A band as thick as the weight that is left: 1,000, 250, 200 and 168 kg"><defs><linearGradient id="g0"><stop stop-color="#b01c2e"/><stop offset="1" stop-color="#e3c78c"/></linearGradient><linearGradient id="g1"><stop stop-color="#e3c78c"/><stop offset="1" stop-color="#8c9f7c"/></linearGradient><linearGradient id="g2"><stop stop-color="#8c9f7c"/><stop offset="1" stop-color="#4a2413"/></linearGradient></defs><rect x="-0.5" y="30.0" width="201" height="400.0" fill="#b01c2e"/><path fill="url(#g0)" d="M200 30.0C250.0 30.0 250.0 180.0 300 180.0V280.0C250.0 280.0 250.0 430.0 200 430.0Z"/><rect x="299.5" y="180.0" width="201" height="100.0" fill="#e3c78c"/><path fill="url(#g1)" d="M500 180.0C530.0 180.0 530.0 190.0 560 190.0V270.0C530.0 270.0 530.0 280.0 500 280.0Z"/><rect x="559.5" y="190.0" width="201" height="80.0" fill="#8c9f7c"/><path fill="url(#g2)" d="M760 190.0C790.0 190.0 790.0 196.4 820 196.4V263.6C790.0 263.6 790.0 270.0 760 270.0Z"/><rect x="819.5" y="196.4" width="201" height="67.2" fill="#4a2413"/></svg>
+  </div>
+</main>
+<!-- anti-slop-on -->
+</body>
+</html>

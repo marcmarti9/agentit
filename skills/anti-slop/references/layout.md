@@ -67,7 +67,7 @@ Removing every sign leaves a tidy page that could belong to anyone. Fill it with
 
 Often the quickest way is one strong picture: the moon on the page of an observatory, the pot on the page of a pottery. One, large, real (S11) and of the thing itself, first in the screen, with the title, the date and the button next to it. The paragraphs that described it are then not needed. In a tool, the anchor is the work: the plan, the map, the day.
 
-Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-after.html` does it with the kiln shelf by shelf, every piece shown in its own glaze, and the heat curve that says when it can be opened.
+Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-after.html` does it with the mountain itself: the runs and lifts lie on the relief, the new snow stands behind the peaks and the light is that of the chosen hour.
 
 Test: put the closest competitor's name on the page. If nothing else has to change, L7 is still missing. One such part is enough. The rest of the screen stays quiet.
 

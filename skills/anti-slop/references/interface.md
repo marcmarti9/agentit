@@ -124,14 +124,14 @@ A coding model cannot paint, so when a screen asks for a backpack it builds one 
 
 1. The real photo: the user's, the product's, or a free one whose licence you have read.
 2. A picture from an image model, if there is one to use. Say what it costs first, and say that it is generated.
-3. A 3D render with materials and light, for example with Blender if it is installed.
+3. A 3D render with materials and light, for example with Blender. If it is missing, offer to install it ([tools.md](tools.md)).
 4. None: the neutral gap below, and say which picture is missing.
 
 Not by default, but a flat drawing can work in a quick demo of a concept, or in a product whose whole look is flat drawing, if it matches the rest in line, colour and detail. Look at it at its real size next to the interface: if it looks worse than an empty gap, remove it.
 
 A chart, a floor plan, a seat map, a diagram and an icon from the set are not pictures of things, and code draws them well.
 
-`examples/screen-after.html` shows its pottery as 3D renders, all at one scale.
+`examples/screen-after.html` uses a 3D render of its mountain as the whole screen.
 
 A picture has to belong to the page: no rectangle of another white or black around it, its edges faded or its background matched, and no colour over it so strong that nobody sees what it shows. In one scene everything tells the same story: the customer, the number and the amount on the phone are those on the screen behind.
 

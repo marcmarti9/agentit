@@ -66,7 +66,7 @@
   </div></div>
   <main>
     <h1>Marc's anti-slop</h1>
-    <p class="intro">63 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
+    <p class="intro">74 pairs from an invented bicycle workshop. Each pair changes one decision. The id beside a title is its rule in SKILL.md.</p>
     <nav class="groups" aria-label="Sections"><a href="#text">Copy: interface</a><a href="#writing">Copy: longer text</a><a href="#surface">Surface</a><a href="#type">Type and numbers</a><a href="#layout">Layout and behaviour</a><a href="#motion">Motion</a></nav>
     <h2 id="text">Copy: interface</h2>
     <section class="pair" id="T1" data-rule="T1">
@@ -470,6 +470,100 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="T13" data-rule="T13">
+      <header><h3>Say what the button really does</h3><code>T13</code>
+        <p>Four rows were ticked, but the code exports every customer, and a hidden column goes with them.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="card" role="group">
+              <h4>Export customers</h4>
+              <p class="muted">Your data will be exported in CSV format. This may take a few moments. Would you like to continue?</p>
+              <div class="end"><button class="btn">Cancel</button>
+                <button class="btn primary">Continue</button></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card" role="group">
+              <h4>Export all 280 customers?</h4>
+              <p class="muted">Not only the 4 you ticked. The CSV includes their phone numbers.</p>
+              <div class="end"><button class="btn">Cancel</button>
+                <button class="btn primary">Export 280</button></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pair" id="T13-CANCEL" data-rule="T13-CANCEL">
+      <header><h3>Shorter, without hiding the bill</h3><code>T13</code>
+        <p>When it ends, whether it renews, what comes back and what is still owed are four different facts.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="card" role="group">
+              <h4>Cancel subscription?</h4>
+              <p class="muted">We are sorry to see you go! Please confirm below to proceed with the cancellation of your subscription.</p>
+              <div class="end"><button class="btn">Go back</button>
+                <button class="btn primary">Confirm</button></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="card" role="group">
+              <h4>Cancel the workshop plan?</h4>
+              <p class="muted">It works until 31 January and will not renew. There is no refund.</p>
+              <p class="muted">The €12.00 invoice for messages is still due on 1 February.</p>
+              <div class="end"><button class="btn">Keep plan</button>
+                <button class="btn danger">Cancel plan</button></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pair" id="T11-FILTER" data-rule="T11-FILTER">
+      <header><h3>Empty, or hidden by a filter?</h3><code>T11</code>
+        <p>There are 32 repairs. The screen says why none shows and how to see them.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Repairs</h4>
+              <p>Waiting for a part, Ines</p>
+              <p class="muted">No repairs yet! Create your first repair to get started.</p>
+              <button class="btn primary">New repair</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Repairs</h4>
+              <p>Waiting for a part, Ines</p>
+              <p class="muted">None of the 32 repairs matches these filters.</p>
+              <button class="btn">Clear filters</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="T3-ES" data-rule="T3-ES">
       <header><h3>The same in Spanish</h3><code>T3</code>
         <p>Sin palabras de relleno ni mayúsculas en cada palabra, y con un botón que dice qué hace.</p></header>
@@ -917,6 +1011,38 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="S4-BEIGE" data-rule="S4-BEIGE">
+      <header><h3>Beige is not a personality</h3><code>S4</code>
+        <p>Cream paper, a serif title and a terracotta button: a tennis club and a dentist become the same page. After, each has the colour of its own place.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.two { display: grid; gap: 16px; } .shop { padding: 24px; border-radius: 12px; } .shop h4 { font-size: 24px; line-height: 1.2; } .shop p { margin-top: 8px; } .shop .btn { margin-top: 16px; }
+              .shop { background: #f6eee1; color: #3b322a; } .shop h4 { font-family: Georgia, serif; font-weight: 400; } .shop .btn { background: #b5532f; border-color: #b5532f; color: #fff; border-radius: 99px; }</style>
+            <div class="two">
+            <div class="shop"><h4>Book a court for tonight</h4><p>Six indoor courts, open until 23:00.</p><button class="btn">Book a court</button></div>
+            <div class="shop"><h4>A dentist who runs on time</h4><p>Check-ups and fillings, six days a week.</p><button class="btn">Book a visit</button></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.two { display: grid; gap: 16px; } .shop { padding: 24px; border-radius: 12px; } .shop h4 { font-size: 24px; line-height: 1.2; } .shop p { margin-top: 8px; } .shop .btn { margin-top: 16px; }
+              .court { background: #14573a; color: #fff; } .court h4 { font-family: "Arial Narrow", "Roboto Condensed", sans-serif; } .court .btn { background: #dcea3c; border-color: #dcea3c; color: #14301f; }
+              .mint { background: #d3f0ea; color: #0c3b3f; } .mint .btn { background: #0c3b3f; border-color: #0c3b3f; color: #fff; }</style>
+            <div class="two">
+            <div class="shop court"><h4>Book a court for tonight</h4><p>Six indoor courts, open until 23:00.</p><button class="btn">Book a court</button></div>
+            <div class="shop mint"><h4>A dentist who runs on time</h4><p>Check-ups and fillings, six days a week.</p><button class="btn">Book a visit</button></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="S5" data-rule="S5">
       <header><h3>Emoji are not icons</h3><code>S5</code>
         <p>One set, one stroke, the colour of the text.</p></header>
@@ -985,6 +1111,48 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="S5-LOGOS" data-rule="S5-LOGOS">
+      <header><h3>Logos people already know</h3><code>S5</code>
+        <p>Everyone recognises these six, so the logo says it faster than its name. The name is still there for a screen reader and on hover.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block list">
+              <h4>Connect an app</h4>
+              <div class="row"><div>Google Calendar</div><button class="btn">Connect</button></div>
+              <div class="row"><div>WhatsApp</div><button class="btn">Connect</button></div>
+              <div class="row"><div>Instagram</div><button class="btn">Connect</button></div>
+              <div class="row"><div>Stripe</div><button class="btn">Connect</button></div>
+              <div class="row"><div>Shopify</div><button class="btn">Connect</button></div>
+              <div class="row"><div>PayPal</div><button class="btn">Connect</button></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+              .app { display: grid; place-items: center; height: 88px; padding: 0; border: 0; border-radius: 12px; background: var(--hover); color: var(--ink); cursor: pointer; }
+              .app:hover { background: var(--line); } .app svg { width: 32px; height: 32px; fill: currentColor; }</style>
+            <div class="block">
+              <h4>Connect an app</h4>
+              <div class="apps">
+                <button class="app" aria-label="Connect Google Calendar" title="Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.316 5.684H24v12.632h-5.684V5.684zM5.684 24h12.632v-5.684H5.684V24zM18.316 5.684V0H1.895A1.894 1.894 0 0 0 0 1.895v16.421h5.684V5.684h12.632zm-7.207 6.25v-.065c.272-.144.5-.349.687-.617s.279-.595.279-.982c0-.379-.099-.72-.3-1.025a2.05 2.05 0 0 0-.832-.714 2.703 2.703 0 0 0-1.197-.257c-.6 0-1.094.156-1.481.467-.386.311-.65.671-.793 1.078l1.085.452c.086-.249.224-.461.413-.633.189-.172.445-.257.767-.257.33 0 .602.088.816.264a.86.86 0 0 1 .322.703c0 .33-.12.589-.36.778-.24.19-.535.284-.886.284h-.567v1.085h.633c.407 0 .748.109 1.02.327.272.218.407.499.407.843 0 .336-.129.614-.387.832s-.565.327-.924.327c-.351 0-.651-.103-.897-.311-.248-.208-.422-.502-.521-.881l-1.096.452c.178.616.505 1.082.977 1.401.472.319.984.478 1.538.477a2.84 2.84 0 0 0 1.293-.291c.382-.193.684-.458.902-.794.218-.336.327-.72.327-1.149 0-.429-.115-.797-.344-1.105a2.067 2.067 0 0 0-.881-.689zm2.093-1.931l.602.913L15 10.045v5.744h1.187V8.446h-.827l-2.158 1.557zM22.105 0h-3.289v5.184H24V1.895A1.894 1.894 0 0 0 22.105 0zm-3.289 23.5l4.684-4.684h-4.684V23.5zM0 22.105C0 23.152.848 24 1.895 24h3.289v-5.184H0v3.289z"/></svg></button>
+                <button class="app" aria-label="Connect WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>
+                <button class="app" aria-label="Connect Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></button>
+                <button class="app" aria-label="Connect Stripe" title="Stripe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></svg></button>
+                <button class="app" aria-label="Connect Shopify" title="Shopify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.73c-.018-.116-.114-.192-.211-.192s-1.929-.136-1.929-.136-1.275-1.274-1.439-1.411c-.045-.037-.075-.057-.121-.074l-.914 21.104h.023zM11.71 11.305s-.81-.424-1.774-.424c-1.447 0-1.504.906-1.504 1.141 0 1.232 3.24 1.715 3.24 4.629 0 2.295-1.44 3.76-3.406 3.76-2.354 0-3.54-1.465-3.54-1.465l.646-2.086s1.245 1.066 2.28 1.066c.675 0 .975-.545.975-.932 0-1.619-2.654-1.694-2.654-4.359-.034-2.237 1.571-4.416 4.827-4.416 1.257 0 1.875.361 1.875.361l-.945 2.715-.02.01zM11.17.83c.136 0 .271.038.405.135-.984.465-2.064 1.639-2.508 3.992-.656.213-1.293.405-1.889.578C7.697 3.75 8.951.84 11.17.84V.83zm1.235 2.949v.135c-.754.232-1.583.484-2.394.736.466-1.777 1.333-2.645 2.085-2.971.193.501.309 1.176.309 2.1zm.539-2.234c.694.074 1.141.867 1.429 1.755-.349.114-.735.231-1.158.366v-.252c0-.752-.096-1.371-.271-1.871v.002zm2.992 1.289c-.02 0-.06.021-.078.021s-.289.075-.714.21c-.423-1.233-1.176-2.37-2.508-2.37h-.115C12.135.209 11.669 0 11.265 0 8.159 0 6.675 3.877 6.21 5.846c-1.194.365-2.063.636-2.16.674-.675.213-.694.232-.772.87-.075.462-1.83 14.063-1.83 14.063L15.009 24l.927-21.166z"/></svg></button>
+                <button class="app" aria-label="Connect PayPal" title="PayPal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/></svg></button>
+              </div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="S6" data-rule="S6">
       <header><h3>Badges are for exceptions</h3><code>S6</code>
         <p>The normal state is a plain date. The badge is kept for the one that needs a call.</p></header>
@@ -1310,6 +1478,39 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="Y4" data-rule="Y4">
+      <header><h3>A font somebody chose</h3><code>Y4</code>
+        <p>Cycling classes for children. The default face and thin icons fit any product. After, round heavy letters with icons of the same weight.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.block { font-family: Inter, Roboto, system-ui, sans-serif; } .icon { stroke-width: 1; }</style>
+            <div class="block list">
+              <h4>Cycling classes</h4>
+              <div class="row"><svg class="icon" viewBox="0 0 16 16"><path d="M4 8a3 3 0 1 0 .1 0M12 8a3 3 0 1 0 .1 0M4 11l3-6h4l1 6"/></svg><div><b>First pedals</b><br><span class="muted">Ages 3 to 5</span></div><span class="num">Tuesday 17:00</span></div>
+              <div class="row"><svg class="icon" viewBox="0 0 16 16"><path d="M8 14V9M4 2.5h8l2 3-2 3H4z"/></svg><div><b>Road ready</b><br><span class="muted">Ages 6 to 9</span></div><span class="num">Thursday 17:00</span></div>
+              <div class="row"><svg class="icon" viewBox="0 0 16 16"><path d="M5 2.5h6V7a3 3 0 0 1-6 0zM5 4H2.5c0 2 1 3 2.5 3M11 4h2.5c0 2-1 3-2.5 3M8 10v3M5.5 13.5h5"/></svg><div><b>Race team</b><br><span class="muted">Ages 10 to 14</span></div><span class="num">Saturday 10:00</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.block { font-family: "Arial Rounded MT Bold", ui-rounded, "Trebuchet MS", sans-serif; } .icon { width: 28px; height: 28px; stroke-width: 2; }</style>
+            <div class="block list">
+              <h4>Cycling classes</h4>
+              <div class="row"><svg class="icon" viewBox="0 0 16 16"><path d="M4 8a3 3 0 1 0 .1 0M12 8a3 3 0 1 0 .1 0M4 11l3-6h4l1 6"/></svg><div><b>First pedals</b><br><span class="muted">Ages 3 to 5</span></div><span class="num">Tuesday 17:00</span></div>
+              <div class="row"><svg class="icon" viewBox="0 0 16 16"><path d="M8 14V9M4 2.5h8l2 3-2 3H4z"/></svg><div><b>Road ready</b><br><span class="muted">Ages 6 to 9</span></div><span class="num">Thursday 17:00</span></div>
+              <div class="row"><svg class="icon" viewBox="0 0 16 16"><path d="M5 2.5h6V7a3 3 0 0 1-6 0zM5 4H2.5c0 2 1 3 2.5 3M11 4h2.5c0 2-1 3-2.5 3M8 10v3M5.5 13.5h5"/></svg><div><b>Race team</b><br><span class="muted">Ages 10 to 14</span></div><span class="num">Saturday 10:00</span></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="Y5" data-rule="Y5">
       <header><h3>Numbers line up</h3><code>Y5</code>
         <p>Same decimals, right-aligned, digits of one width.</p></header>
@@ -1497,6 +1698,70 @@
       </div>
     </section>
     <h2 id="layout">Layout and behaviour</h2>
+    <section class="pair" id="L2" data-rule="L2">
+      <header><h3>A control sits on what it changes</h3><code>L2</code>
+        <p>Before, you match each button with its line further down.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.q { display: flex; flex-wrap: wrap; gap: 8px; }</style>
+            <div class="block list">
+              <h4>Account</h4>
+              <div class="card"><p><b>Quick actions</b></p><div class="q"><button class="btn">Change plan</button><button class="btn">Replace card</button><button class="btn">Edit address</button></div></div>
+              <div class="row"><div><b>Plan</b><br><span class="muted">Two mechanics, €42.00 a month</span></div></div>
+              <div class="row"><div><b>Card</b><br><span class="muted">Visa ending in 4417</span></div></div>
+              <div class="row"><div><b>Address</b><br><span class="muted">52 Weir Street, Leeds</span></div></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <div class="block list">
+              <h4>Account</h4>
+              <div class="row"><div><b>Plan</b><br><span class="muted">Two mechanics, €42.00 a month</span></div><button class="btn" aria-label="Change plan">Change</button></div>
+              <div class="row"><div><b>Card</b><br><span class="muted">Visa ending in 4417</span></div><button class="btn" aria-label="Replace card">Replace</button></div>
+              <div class="row"><div><b>Address</b><br><span class="muted">52 Weir Street, Leeds</span></div><button class="btn" aria-label="Edit address">Edit</button></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pair" id="L2-GROUPS" data-rule="L2-GROUPS">
+      <header><h3>The gaps say what goes together</h3><code>L2</code>
+        <p>The same gap everywhere hides the two groups. After: 8 from label to field, 20 between fields, 40 between groups.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.g, .block { display: grid; gap: 24px; } .block > *, .block > .btn { margin: 0; } label:not(.row) { gap: 24px; }</style>
+            <div class="block">
+              <div class="g"><h4>Owner</h4><label>Name <input value="Lena Ortiz"></label><label>Email <input value="lena@example.com"></label></div>
+              <div class="g"><h4>Bike</h4><label>Model <input value="Cargo, long tail"></label><label>Frame number <input value="K4410872"></label></div>
+              <button class="btn primary wide">Book the repair</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.block { display: grid; gap: 40px; } .block > *, .block > .btn { margin: 0; } .g { display: grid; gap: 20px; } label:not(.row) { gap: 8px; }</style>
+            <div class="block">
+              <div class="g"><h4>Owner</h4><label>Name <input value="Lena Ortiz"></label><label>Email <input value="lena@example.com"></label></div>
+              <div class="g"><h4>Bike</h4><label>Model <input value="Cargo, long tail"></label><label>Frame number <input value="K4410872"></label></div>
+              <button class="btn primary wide">Book the repair</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="L3-APPS" data-rule="L3-APPS">
       <header><h3>Every screen looks like the same app</h3><code>L3</code>
         <p>Title, rows, hours and button keep their size, format and place from one screen to the next.</p></header>
@@ -1619,6 +1884,41 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="L4-SQUEEZE" data-rule="L4-SQUEEZE">
+      <header><h3>A control does not squeeze its text</h3><code>L4</code>
+        <p>Three options in every row leave the text a thin column. A menu shows the chosen one.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.seg { flex: none; display: flex; background: var(--hover); border-radius: 8px; padding: 4px; } .seg button { font: inherit; border: 0; background: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+              .seg .on { background: var(--ink); color: #fff; }</style>
+            <div class="block list">
+              <h4>Privacy</h4>
+              <div class="row"><div><b>Repair photos</b><br><span class="muted">Who can open the photos of a repair.</span></div><div class="seg" style="flex:none"><button>Everyone</button><button class=on>Team</button><button>Only me</button></div></div>
+              <div class="row"><div><b>Comments</b><br><span class="muted">Who can write under a repair.</span></div><div class="seg" style="flex:none"><button class=on>Everyone</button><button>Team</button><button>Only me</button></div></div>
+              <div class="row"><div><b>Invoices</b><br><span class="muted">Who can download an invoice.</span></div><div class="seg" style="flex:none"><button>Everyone</button><button>Team</button><button class=on>Only me</button></div></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>select { font: inherit; flex: none; width: 112px; height: 40px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: inherit; }
+              @media (max-width: 720px) { select { height: 44px; } }</style>
+            <div class="block list">
+              <h4>Privacy</h4>
+              <div class="row"><div><b>Repair photos</b><br><span class="muted">Who can open the photos of a repair.</span></div><select aria-label="Repair photos"><option>Everyone</option><option selected>Team</option><option>Only me</option></select></div>
+              <div class="row"><div><b>Comments</b><br><span class="muted">Who can write under a repair.</span></div><select aria-label="Comments"><option selected>Everyone</option><option>Team</option><option>Only me</option></select></div>
+              <div class="row"><div><b>Invoices</b><br><span class="muted">Who can download an invoice.</span></div><select aria-label="Invoices"><option>Everyone</option><option>Team</option><option selected>Only me</option></select></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="L5" data-rule="L5">
       <header><h3>Nothing jumps</h3><code>L5</code>
         <p>The photo arrives in a space that was waiting for it, so the button stays under the finger.</p></header>
@@ -1690,6 +1990,42 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="L7-ANCHOR" data-rule="L7-ANCHOR">
+      <header><h3>One strong picture</h3><code>L7</code>
+        <p>An open evening at a pottery. Before, the text describes the glaze. After, you see it, and the practical part fits in a line.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <div class="block">
+              <h4>Blue glaze evening</h4>
+              <p class="muted">22 Jan 2027, 19:00, €12.00</p>
+              <p><b>What you will see</b></p><p>A cobalt glaze, how it is mixed and how it changes in the kiln.</p>
+              <p><b>What to bring</b></p><p>Old clothes. Aprons are provided.</p>
+              <p><b>Getting here</b></p><p>Bus 14 stops at the gate.</p>
+              <button class="btn primary">Book a place</button>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.hero { background: #fff; }
+              .hero img { display: block; width: 100%; height: 260px; object-fit: contain; mask: radial-gradient(86px 150px at 50% 47%, #000 82%, transparent); }</style>
+            <div class="block">
+              <div class="hero"><img alt="Vase with a cobalt blue glaze" width="308" height="420" src="data:image/webp;base64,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"></div>
+              <h4>Blue glaze evening</h4>
+              <p class="muted">22 Jan 2027, 19:00, €12.00</p>
+              <p>Aprons are provided. Bus 14 stops at the gate.</p>
+              <button class="btn primary">Book a place</button>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="L9" data-rule="L9">
       <header><h3>Changing tab moves nothing</h3><code>L9</code>
         <p>The content keeps one width and one left edge from tab to tab. The shaded area is the content.</p></header>
@@ -2106,6 +2442,44 @@
         </div>
       </div>
     </section>
+    <section class="pair" id="B8" data-rule="B8">
+      <header><h3>Filters live in the address</h3><code>B8</code>
+        <p>The same page after a reload, or opened by a friend who got the link.</p></header>
+      <div class="panes">
+        <!-- anti-slop-off: deliberate bad sample -->
+        <div class="pane" data-pane="before">
+          <div class="bar"><span>Before</span></div>
+          <div class="demo" data-side="before"><template shadowrootmode="open">
+            <style>.url { background: var(--hover); border-radius: 99px; padding: 8px 16px; overflow-wrap: anywhere; } .f { display: flex; gap: 8px; }
+              .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }</style>
+            <div class="block list">
+              <p class="url">wheelhouse.example/bikes</p>
+              <h4>Bikes</h4>
+              <div class="f"><button class="btn" aria-pressed="false">Cargo</button><button class="btn" aria-pressed="false">Up to €900</button></div>
+              <div class="row"><div>Road bike, steel</div><span class="num">€1,200.00</span></div>
+              <div class="row"><div>Cargo bike, long tail</div><span class="num">€850.00</span></div>
+              <div class="row"><div>Folding bike</div><span class="num">€640.00</span></div>
+            </div>
+          </template></div>
+        </div>
+        <!-- anti-slop-on -->
+        <div class="pane" data-pane="after">
+          <div class="bar"><span>After</span></div>
+          <div class="demo" data-side="after"><template shadowrootmode="open">
+            <style>.url { background: var(--hover); border-radius: 99px; padding: 8px 16px; overflow-wrap: anywhere; } .f { display: flex; gap: 8px; }
+              .btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }</style>
+            <div class="block list">
+              <p class="url">wheelhouse.example/bikes<b>?type=cargo&amp;max=900</b></p>
+              <h4>Bikes</h4>
+              <div class="f"><button class="btn" aria-pressed="true">Cargo</button><button class="btn" aria-pressed="true">Up to €900</button></div>
+              <div class="row"><div>Cargo bike, long tail</div><span class="num">€850.00</span></div>
+              <div class="row"><div>Cargo bike, front box</div><span class="num">€890.00</span></div>
+            </div>
+          </template></div>
+        </div>
+      </div>
+    </section>
+
     <section class="pair" id="B9" data-rule="B9">
       <header><h3>An action looks like a button</h3><code>B9</code>
         <p>Underlined text is for the conditions. What opens something is a button or a row.</p></header>

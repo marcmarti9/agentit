@@ -1,6 +1,6 @@
 # Text
 
-Detail for T1 to T12, the words on a screen. Longer text is in [writing.md](writing.md). Edit words without changing facts: keep every number, name, condition and warning that was there.
+Detail for T1 to T13, the words on a screen. Longer text is in [writing.md](writing.md). Edit words without changing facts: keep every number, name, condition and warning that was there.
 
 ## Interface text
 
@@ -8,7 +8,7 @@ Write as a professional who respects the reader's time: neither a friend chattin
 
 | Slop | Plain |
 | --- | --- |
-| Welcome back, Dana! Here's what's happening today | Repairs |
+| Welcome back, Dana! Here's what's happening today | Repairs, or 5 repairs today |
 | Effortlessly manage your entire fleet | Bikes |
 | Get started | Add a bike |
 | Submit | Send quote |
@@ -18,6 +18,52 @@ Write as a professional who respects the reader's time: neither a friend chattin
 | No data yet! | Repairs appear here when a customer books one. |
 | Are you sure? | Delete the quote for Dana's bike? It cannot be recovered. |
 | +20% | +20% on last week, 3 more |
+
+### What a short text may not leave out (T13)
+
+Work in this order. It gives the shortest text that is still true:
+
+1. Look at what the action does: the handler, the state it changes, the existing strings. A screenshot does not show behaviour. If a fact that changes the decision is missing, ask one question, or flag it outside the interface. Never fill it in.
+2. Write the button: the real action and its target. Asking to join is not joining, closing is not declining, and opening a list of formats is not exporting. Keep the product's own terms, capitals and shortcuts, and what the platform does: an ellipsis when another choice follows, for example.
+3. Cover the body and read only the title, the values and the buttons. If nobody could be wrong, there is no body. If they could, add that fact, where it is read before pressing, and stop. An empty slot is removed, not filled.
+4. Compare with the facts from step 1: who, how many, how much, until when, how to go back. Check that shortening did not promise more: "admins can read your drafts while your account is suspended" is not "admins can read your drafts". Then remove what is said twice.
+
+Only the lines that apply to this screen:
+
+| Moment | What can surprise | Example |
+| --- | --- | --- |
+| Export, or act on many | Ticked rows, this page, every match or everything; hidden fields; format; who receives it, how and until when | Export all 280 customers. The CSV includes their email. |
+| Delete | Trash or gone; who can bring it back and until when; what stays | Move to trash. You can restore it until 30 January. |
+| Cancel a plan | When access ends, if it renews, if money comes back, what is still owed: four different facts | Pro works until 31 January and will not renew. No refund. The $12 invoice is still due on 1 February. |
+| Invite, share, change a role | What they can see and do, and what they cannot; the role, the price of the seat and having signed in are three things; when it starts. One rule per case if the powers change | Jo can edit every project and spend credits. No extra cost. |
+| Empty list | Nothing yet, nothing matches or could not load | No project matches these filters. (button: Clear filters) |
+| After doing it | Saving, sent and delivered are different; how long Undo lasts | Sending to Lee in 10 seconds. (button: Undo) |
+| Ask for a permission | What it is for, whether it is optional and the other way to do it | The camera reads the code on the frame. You can also type it. |
+| A time limit | What starts the clock and what ends | The link works for 7 days. Access lasts 30 days from when Jo accepts. |
+| Error | What failed, what was kept if you know it, how to go on | The photo did not upload. Your text is saved. |
+
+Never write a retry, a countdown, an undo or a button that the product does not have, nor a cause you only suppose. If the cause is unknown, say what is safe: "Not saved. Your text is still here."
+
+Button names that say the difference:
+
+| Vague | Clear |
+| --- | --- |
+| Save | Save as new, or Replace the original |
+| Continue (it hands over the job and leaves) | Assign and leave |
+| Allow | Allow once, Always allow |
+| Edit event | This event, This and the next ones, All |
+| Remove | Remove from the home screen, or Delete the app |
+| Yes, No (closing with changes) | Save, Close without saving, Keep editing |
+
+If no label can explain the action, the problem is the screen. Say so apart from the text.
+
+In Spanish: "Exportar los 280 clientes", "Pro funciona hasta el 31 de enero y no se renueva", "Mover a la papelera", "Ningún proyecto cumple estos filtros".
+
+This does not bring back the explanations T1 removes. A rename box needs its title, the name and "Rename". A text that is already right stays as it is.
+
+Change a text in the file it comes from (translations, content, a property), in every language there is, not in the screen that shows it. Keep the keys, variables, plurals, accessible names, legal wording and typed confirmations. Try it with 0, 1 and many, with an empty value and with a long name.
+
+What to hand over: in a build, the text changed in place. If only the copy was asked for, one version in the order of the screen, with no comments or empty slots. In a review, which text can go, and for what stays, the mistake it prevents. Ideas for redesign go apart.
 
 ### Words to delete (T3)
 

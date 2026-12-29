@@ -15,10 +15,14 @@ A phone screen is another composition, not a narrow desktop.
 
 - Targets of at least 44 by 44, or 48 on Android, with 8 between them. The icon can be small; the area cannot.
 - Nothing depends on hover. Tooltips with important text become text or open on tap.
-- Every gesture has a visible alternative.
+- Every gesture has a visible alternative. Dragging a slider moves it, and swiping across it still scrolls the page. A narrow window does not prove it: say on what it was tried.
 - Answer the press at once, by colour, without moving the neighbours.
 - Fields use the right keyboard (`inputmode`, `autocomplete`) and 16px text.
 - The keyboard must not hide the field or the button.
+
+## Tablet
+
+Not a stretched phone. From about 768, use the width: the list and its detail side by side, the menu at the side, and both orientations.
 
 ## Text
 

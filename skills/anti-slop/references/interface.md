@@ -26,6 +26,15 @@ Before removing anything a person could click or read to make a decision, write 
 
 Hand it over with the work. A cleaner screen that lost a function is a regression.
 
+## Before and after, without losses (P4)
+
+- **How much to change.** A screen with signs everywhere gets the full pass, and its direction is agreed first in a few lines. A good one with two or three gets those two or three. A healthy one stays as it is: say so.
+- Before editing, list every link, button, field, handler, route and test id of the screen. After it, look for each one. What is missing is restored or goes in the ledger with its yes.
+- A control used every day keeps its place, its gesture and its address unless the user agrees to move it.
+- After deleting, remove what only that thing used: the empty wrapper, its margin, the import, the state, the query, the translation key, and the hidden starting state of an animation that is gone. Search the project first.
+- For a large job, ask for a review by someone who did not build it, or a separate agent with only the pictures and the page: at most eight findings in order, and the question "what did the old one do better?".
+- Try the main task as three people: someone new, someone in a hurry with one thumb or only the keyboard, and someone with very large text or a screen reader.
+
 ## Boxes
 
 Cards are not bad; too many are (S12). When everything is in a card, no card says anything.
@@ -55,6 +64,8 @@ Alerts: an icon, one sentence with what happened, one action. A plain surface or
 Do not put a border under a wide soft shadow. Shadows are for things that float: menus, dialogs, dragged items.
 
 ## Badges and status
+
+A "Delete" in every row stays neutral; red is for the dialog that confirms it. A column of red words looks like a column of errors.
 
 Show the state that needs attention and leave the normal one silent. In a list of deliveries where 40 are on time and one is late, only the late one is marked. If people filter by state, state is a column with plain words.
 
@@ -115,12 +126,18 @@ A chart, a floor plan, a seat map, a diagram and an icon from the set are not pi
 
 `examples/screen-after.html` shows its pottery as 3D renders, all at one scale.
 
+A picture has to belong to the page: no rectangle of another white or black around it, its edges faded or its background matched, and no colour over it so strong that nobody sees what it shows. In one scene everything tells the same story: the customer, the number and the amount on the phone are those on the screen behind.
+
+Look at a generated picture at full size before using it: hands holding something, the text on signs in the background, repeated faces, skin like wax, a yellow tint over everything, ears and glasses that do not match. If one fails, make it again or do without. Never a generated face as a customer, a colleague or a review (T7).
+
 ## Pictures that are missing (S11)
 
 A list of products, people or places shows their photos. Without one, use a neutral surface of the same size with the initial, the icon of the type or "No photo". A drawn landscape or a gradient looks like a picture and says nothing, and nobody notices that the photo is missing.
 
 ## Dialogs
 
+- A menu, a date picker or a tooltip is not cut by the box it sits in: open it above everything (`<dialog>`, `popover`), not inside something with `overflow: hidden`.
+- Never one dialog on top of another. Use a second step in the same one, or a page.
 Use one when the person must decide before anything else can continue. Otherwise edit in place, expand the row or open a page. When a dialog needs a second decision, change the content of the same dialog and offer a way back.
 
 Reversible action: do it, then show "Job archived. Undo". Irreversible action: confirm, name the object and its consequence in the dialog, and repeat the verb in the button.
@@ -138,6 +155,14 @@ Reversible action: do it, then show "Job archived. Undo". Irreversible action: c
 Empty for the first time, empty because of a filter, one item, a thousand items, a name with 80 characters, no permission, no connection, saved, not saved, expired. Each is a sentence and an action, not an illustration. The first empty state says what the person will get here: "Repairs you book appear here, with the day they are due", not "No data".
 
 Inputs keep the same border width and the same height in every state. Reserve the line for the error so the form does not move. Validate when the person leaves the field, not on each key.
+
+## Forms
+
+- Every field has a visible label. The text inside it disappears on typing, so it only shows a format: "name@company.com".
+- The send button works from the start. If something is wrong, sending says what, keeps what was typed and moves to the first field to fix. It is blocked only while it sends, so ten quick presses create one order.
+- Paste is never blocked, not even in passwords and codes.
+- **A form with nothing behind it does not say "Sent".** In a demo it says "Nothing was sent: this form is not connected yet", and the handover names what is missing. The same for a payment, a booking or a sign-up.
+- What cannot be undone asks once and names the object. What can be undone offers "Undo" and does not ask.
 
 ## Choices
 
@@ -160,6 +185,15 @@ Selling a plan or an extra is the one part of a product allowed to call attentio
 ## Browser surfaces
 
 Style the scrollbar to the palette and keep it thin, including inside menus and tables. If you reserve its space with `scrollbar-gutter`, paint the header and the page background under that space, or a strip of another colour appears at the edge. Set the focus ring, the selection colour and `color-scheme`. Put `accent-color` on native controls you keep.
+
+## What the web already gives
+
+- An action is a `<button>` and a destination is an `<a href>`. A `div` with a click cannot be reached with the keyboard.
+- Zoom stays on: no `user-scalable=no`, no `maximum-scale=1`.
+- The content is there without waiting for a script. If a block starts hidden until something runs, one failure leaves the page blank.
+- Back returns to the previous view, and opening in a new tab works. Closing a dialog returns the focus to where it was.
+- After an error, a form keeps what was typed.
+- Nothing of the starter project is left: its page title, its favicon, its colour, "Lorem ipsum", "Built with".
 
 ## Small signs of haste
 

@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- A deliberately generic sample. The same content and functions as motion-after.html, designed with this skill. Everything in it is invented. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pickup</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+ body { font: 15px/1.5 system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #ddd6fe, #bfdbfe); color: #1e1b4b; }
+ .card { position: relative; width: min(420px, 92vw); text-align: center; background: #fff; border-radius: 28px; padding: 40px 28px; box-shadow: 0 24px 60px rgba(76, 29, 149, .25); }
+ .tick { width: 96px; height: 96px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; font-size: 48px; background: #dcfce7; animation: bounce 1s infinite alternate; }
+ @keyframes bounce { to { transform: translateY(-14px); } }
+ h1 { font-size: 30px; font-weight: 800; } .btn { font: inherit; font-weight: 700; margin-top: 20px; color: #fff; border: 0; border-radius: 99px; padding: 14px 28px; background: linear-gradient(90deg, #7c3aed, #3b82f6); }
+ .confetti { position: absolute; font-size: 26px; animation: bounce .7s infinite alternate; }
+  </style>
+</head>
+<body>
+<div class="card"><span class="confetti" style="left:24px;top:20px">🎉</span><span class="confetti" style="right:30px;top:36px">🎊</span><span class="confetti" style="right:60px;bottom:40px">✨</span>
+<div class="tick">✅</div><h1>Success! Locker opened!</h1><p>Your parcel is waiting for you in locker 14. Yay!</p><p>Please close the door within 2 minutes.</p><button class="btn">Open it again 🔓</button></div>
+</body>
+</html>

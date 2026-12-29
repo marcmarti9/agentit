@@ -42,6 +42,8 @@ Rules: one per screen, short, interruptible, never in front of the next step, an
 - Write the properties: `transition: background-color .15s, color .15s`. Never `all`.
 - Tooltips wait on hover and appear at once on focus.
 - Nothing animates because it scrolled into view, except one authored moment on a page made to be watched.
+- A picture fed by live data (a map with moving vans, a shoal with one fish per visitor) may move while the data is live (S7), slowly, with a pause button, and still under reduced motion. That is not the loop M4 forbids.
+- Something that crosses a whole scene once, because the user chose it, may take up to 1.5 s. The controls answer at once and nobody has to wait for it.
 - Content is there on arrival (M4). No section starts invisible and waits for a scroll observer: a fast scroll, a script that fails or a printed page would show a blank.
 - An animation that explains how something works starts and ends on the complete picture, plays once, and can be paused, repeated and followed step by step.
 - If scrolling drives a sequence on a brand page: one message at a time, words in view wherever people stop, no more than a screen per step, and plain stacked content on a phone.

@@ -32,6 +32,8 @@ A figure is a label, a number with its unit, and a comparison with its period: "
 
 ## One format (D5)
 
+A format given in the brief wins over the one of the language: if they write 18 €, write 18 €.
+
 Decide once, format in one function and use it everywhere: lists, detail, totals, exports and messages.
 
 | | English | Spanish |

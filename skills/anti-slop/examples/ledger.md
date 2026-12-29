@@ -1,4 +1,20 @@
-# Ledger of the example screen
+# The whole pieces, before and after
+
+One pair for each kind of work, always with the same content and functions on both sides. Each looks different because each product is different: take the way of thinking, not the look. Four use 3D because a place or an object is their subject; the other five need none.
+
+| Files | The idea | Made with |
+| --- | --- | --- |
+| `screen-*` | The mountain is the interface of the ski resort | Blender, SVG |
+| `page-*` | The lamp lights the page that sells it, and its switch works | Blender |
+| `phone-*` | You see the road to the island dry, flooding or gone, at the hour you choose | Blender |
+| `chart-*` | Every loaf is a mark at the time it was sold, so the empty space is the news | SVG |
+| `diagram-*` | The band is as thick as the weight that is left, in the colours of the coffee | SVG |
+| `motion-*` | The door that opens is the real one, in its place on the wall | Blender, CSS |
+| `words-*` | The new time first, then the only doubt the passenger has | Words |
+| `letter-*` | The price in the subject, and where the three euros go | Words |
+| `slide-*` | One claim, the bars that prove it and the decision to take | HTML |
+
+## Ledger of the screen
 
 `screen-before.html` and `screen-after.html` are the same page of the same ski resort: same figures, same functions, same button. What the first one had and where it is in the second (rule P4).
 

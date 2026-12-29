@@ -14,6 +14,9 @@ A figure is a label, a number with its unit, and a comparison with its period: "
 - Parts add up to the total as displayed, after rounding.
 - Zero is "0". Missing is "No data". Not finished is "In progress". They never look alike.
 - A percentage of three things is not a percentage: write "2 of 3".
+- A failed load says so. It is not an empty list and it is not a zero.
+- A total counts everything, not the page on view. "Recent" is recent and "live" is live: change a value and see if it moves.
+- Every important figure can be traced to its source, its unit and its dates. If you cannot trace it, ask before calling it false (T7).
 - An estimate is called an estimate.
 - Say when it was updated if it can be old.
 
@@ -33,7 +36,10 @@ Not in one column: "Mar 9", "11-03-27", "2027.03.12" and "next Tuesday"; nor "â‚
 
 - Text on the left, numbers on the right with tabular figures, headers aligned like their column.
 - Headers in sentence case. A hairline or space between rows. No stripes, no filled header band by default.
-- Columns as wide as their content needs. The name gets the free width.
+- Columns as wide as their content needs. The name gets the free width, and on a very wide screen the table stops growing before the action ends up far from the value it changes.
+- A date, an amount or a state stays on one line. If something has to use two, it is the name.
+- A form that adds rows to a table lines its fields up with the columns.
+- Header, row under the pointer, selected row and keyboard focus can be told apart.
 - The first column stays when it scrolls sideways, and the scroll is visible.
 - One action per row in view, the rest in a menu. Actions for many rows appear when rows are selected.
 - Sorting and filters show their state and keep it after a reload.
@@ -54,7 +60,8 @@ First ask if a number, a sentence or a short sorted table answers better.
 - One hue for the subject, greys for the context. No colour per bar.
 - A smooth line, drawn with a monotone cubic (d3's `curveMonotoneX`, `type="monotone"` in Recharts). It passes through every value, never goes above or below the two it joins and is flat between equal ones. A spline with tension, or a plain Catmull-Rom, invents a hump between two equal days: do not use it.
 - No dot on every value. Show the point and its figure on hover, focus and touch.
-- Square corners on bars, and bars start at zero.
+- Square corners on bars, and bars start at zero. A line may start higher if the axis says so: "from 94%".
+- Never two vertical scales on one chart: any two lines can be made to cross. Use two small charts.
 - A point with no neighbours needs a visible mark, or it vanishes. A gap in the data is a gap in the line.
 - A scale people can read: 3 to 5 faint lines with round values.
 - Direct labels before a legend. With one series, no legend.

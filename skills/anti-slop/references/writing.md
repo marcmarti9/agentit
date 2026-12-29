@@ -85,6 +85,7 @@ Keep the contrast when it corrects a real mistake: "We did not lose the bike. We
 - **Reply:** decision first. Do not tell people what they told you.
 - **Post or caption:** the first line stands alone, because the rest is folded. One idea, one request. Few hashtags, no wall of them.
 - **Script to be spoken:** say it aloud. If you stumble, cut the sentence in two.
+- **Slides and carousels:** one idea per slide, with a title that says the conclusion, not the topic. Slides look different when their content is different: not three cards with an icon on every one. No round figures without a source, no "Intro, Problem, Solution, Benefits" by habit.
 - **Article or guide:** open with the example, the figure or the problem, then explain it. Each section adds something new. No summary of what was just read.
 - **Release note, pull request:** what changes for the person, and what they must do.
 

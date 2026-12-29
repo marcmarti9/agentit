@@ -45,3 +45,8 @@ The merged sources disagree. This is what won here and why. A project rule or a 
 | 39 | Decoration on a brand page | None without a function | It can be the point | Kept when it is a style with one idea behind it, asked for by the owner after a review stripped the shapes and colour from a company site. The strict reading is for tools |
 | 40 | How much to report | Every rule that touches the work | Only what matters | Few findings, the ones you would defend. The full list is the agent's own check |
 | 41 | Icons next to text | Remove the ones that repeat a word | Keep them | Kept when they help to recognise something. The owner missed the envelope and the phone when words replaced them |
+| 42 | How short a text can be | As short as possible | Explain it, to be safe | As short as it can be while nobody is surprised by what happens next (T13). The fact stays, the explanation goes |
+| 43 | Logos without names | A grid of logos | Name and logo | Logos alone when everyone knows them, with the name for assistive technology and on hover. The name stays for the rest |
+| 44 | The default font | Always change it | The system font is fine | Fine when someone chose it, as in a tool. Arriving by default is the sign |
+| 45 | Icons in menus, smooth lines, monospace | Remove them as decoration | Keep them | Kept, as the owner decided before (row 41 and D3). Lists made by others do not reopen it |
+| 46 | How much to change | Restyle everything | Only the findings | By how the screen is: full pass, a few fixes, or none |

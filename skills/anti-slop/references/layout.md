@@ -12,6 +12,10 @@ People come back to these every day. Familiar beats original.
 4. The title is a noun, at 20 to 24px. No hero, no greeting, no banner.
 5. Use the width. A table that cuts names while half the screen is empty has the wrong layout.
 
+The person always knows where they are: the menu marks the section, a process says which step this is, and a fact from step 1 that is needed in step 3 is shown again.
+
+Text lines up with text: the label inside a button or a field, set back by its padding, can fall on the same line as the titles. Icons of different widths share a centre line, and what ends a row shares the right edge. If one of ten is off, move that one, in the shared padding, not with a margin of its own.
+
 Neighbours align: titles on one line, columns on one line, actions on one side. Put the padding on the container, not on each child. Equal items have equal size; different items do not have to be forced into equal cards.
 
 Screens of one product are neighbours too (L3). Open them one after another and compare: title size and alignment, row shape, the way a time is written, and the main button's height, shape, words and place. Fix the shared component, not each screen (P3).
@@ -27,14 +31,19 @@ Screens of one product are neighbours too (L3). Open them one after another and 
 ## Pages that explain or sell
 
 - The first screen says what it is, for whom, and what to do. The name of a competitor should not fit in the sentence.
-- Show the real product, the real place or the real object, large. If you have no picture, use words and space. Never a blob, a robot, a stock illustration or a fake dashboard of grey bars.
+- **Decide the visitor's job first**: book, buy, visit, attend, hire, sign up. Use the parts that trade already has (a menu, a timetable, a programme, a price list) and end on that action or on the address and hours. An email sign-up closes a page only if there is something to send regularly.
+- Show the real product, the real place or the real object, large. If the product runs, open it and take the pictures from it: the main screen, a detail, the phone. Check each one for names, emails, keys and test data before publishing. If you have no picture, use words and space. Never a blob, a robot, a stock illustration or a fake dashboard of grey bars.
 - No words, buttons or logos inside a generated picture. Text is real text over or beside a clean image, so it can be read, translated and clicked.
 - Do not draw a fake browser, phone or terminal around a picture.
 - One main action. A second one only if it is really different.
 - Order the sections by the doubts a buyer has, not by the usual list of hero, logos, three features, quote, prices and call to action.
+- Go down the page one screen at a time at 1440. Each screen has something large enough to deserve it. A title and one line beside an empty half need a bigger picture, larger words or joining the next section, never filler text.
 - Neighbouring sections have different shapes because their content is different. If you have two reasons, show two.
 - Centre one short moment at most. Long text and lists align left.
+- No row of customer logos, reviews, seals or user counts unless they are real and you can say from where (T7).
+- Questions people really ask, or no FAQ. One that repeats the page is filler.
 - Section labels above headings add nothing. The heading does the work.
+- A fact you do not have is shown as missing, "Place to be announced", and goes in the handover. More than two, and the page is not ready to publish.
 - Prices, limits and conditions are complete. A page can be short without hiding what people need to decide.
 
 ## Instead of the template (L7)
@@ -48,13 +57,25 @@ Removing every sign leaves a tidy page that could belong to anyone. Fill it with
 - the shape its data has: a tide table, a seating plan, a route;
 - one detail repeated with sense, such as the way it writes job numbers.
 
+Often the quickest way is one strong picture: the moon on the page of an observatory, the pot on the page of a pottery. One, large, real (S11) and of the thing itself, first in the screen, with the title, the date and the button next to it. The paragraphs that described it are then not needed. In a tool, the anchor is the work: the plan, the map, the day.
+
 Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-after.html` does it with the kiln shelf by shelf, every piece shown in its own glaze, and the heat curve that says when it can be opened.
 
 Test: put the closest competitor's name on the page. If nothing else has to change, L7 is still missing. One such part is enough. The rest of the screen stays quiet.
 
 ## Spacing
 
-One scale, such as 4, 8, 12, 16, 24, 32, 48, 64. Give everything room (L2): 8 between a control and its neighbour, 12 or 16 under a header line before the content, 24 to 48 between blocks. A button squeezed into a header line and resting on the card below needs a taller line, not a smaller button. More than the next step up is a hole. Less space inside a group than between groups, and more above a heading than below it. Odd values such as 13px are allowed when they correct an optical error, not by accident.
+One scale, such as 4, 8, 12, 16, 24, 32, 48, 64. Give everything room (L2): 8 between a control and its neighbour, 12 or 16 under a header line before the content, 24 to 48 between blocks. A button squeezed into a header line and resting on the card below needs a taller line, not a smaller button. More than the next step up is a hole. Less space inside a group than between groups, and more above a heading than below it. In a form: 8 from a label to its field, 16 to 24 to the next field, 40 or more to the next group. With the same gap everywhere, nobody can see what goes with what. When a gap comes out wrong, look for the usual causes: an empty wrapper that still counts in a `gap`, a `min-height` kept for something hidden, two paddings adding up. Inside anything with a border or a fill, 12 to 16 between the edge and the text, never under 8; between the text and the edge of the screen, 16. Odd values such as 13px are allowed when they correct an optical error, not by accident.
+
+## Controls and the text beside them (L2, L4)
+
+A box of "Quick actions" makes people match each button with what it changes further down. Put "Change" on the row of the plan and "Replace" on the row of the card, and the box is not needed.
+
+When a control leaves its text a thin column, the control is too wide. Three options side by side in every row become a menu that shows the chosen one, and the explanation fits in one line. With room to spare, or when seeing all the options matters, they stay side by side.
+
+## The address (B8)
+
+What the person chose, such as filters, order, tab, page or search, goes into the address: `/bikes?type=cargo&max=900`. Reloading, going back and sending the link then show the same list. Only choices: never personal data, a key or a half-written text. In a native app, the same state comes back when it is opened again.
 
 ## Air (L10)
 
@@ -81,7 +102,7 @@ Look at it at 1440 and at 375. If you cannot say which part you saw first, it is
 
 ## Widths to look at
 
-320, 375, 768, 1024, 1440 and the widest one your users have. Look for sideways scrolling, buttons in two lines, words cut in half, orphan cards, a header that ends before the edge. Use `minmax(0, 1fr)` for grid columns with long content or images, and avoid `100vw`.
+320, 375, 768, 1024, 1440 and the widest one your users have. Look for sideways scrolling, buttons in two lines, words cut in half, orphan cards, a header that ends before the edge. On a very wide screen a page that sells keeps its content width and the margins grow; a tool uses the width (L9). Use `minmax(0, 1fr)` for grid columns with long content or images, and avoid `100vw`.
 
 Long words in large titles need `overflow-wrap: break-word`. Titles in capitals, if the brand has them, need line height of 1 or more when they wrap.
 
@@ -90,7 +111,8 @@ Long words in large titles need `overflow-wrap: break-word`. Titles in capitals,
 - The header holds the few places people go. The footer holds what is true for this business: address, hours, legal text. Four columns named Product, Company, Resources and Legal need four columns of real links.
 - A second sticky bar sits below the first one, not at `top: 0`.
 - The first large image loads first; lazy loading is for what is further down.
-- Video starts muted, or when someone presses play. It has a poster and controls.
+- Video starts muted, or when someone presses play. It has a poster and controls. Anything that moves for more than 5 seconds can be paused, and stops when it is off the screen.
+- A photo is large or it is not there: about half the width, cropped to one subject. A set of products may be smaller. If the page loses nothing without it, take it out.
 - An animation library or a 3D scene is worth its weight only if people can handle what it shows. A photograph or a few lines of SVG usually do.
 - Do not use as decoration symbols that carry a political, religious or military meaning.
 

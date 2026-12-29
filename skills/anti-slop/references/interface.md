@@ -131,7 +131,7 @@ Not by default, but a flat drawing can work in a quick demo of a concept, or in 
 
 A chart, a floor plan, a seat map, a diagram and an icon from the set are not pictures of things, and code draws them well.
 
-`examples/screen-after.html` shows its pottery as 3D renders, all at one scale.
+`examples/screen-after.html` uses a 3D render of its mountain as the whole screen.
 
 A picture has to belong to the page: no rectangle of another white or black around it, its edges faded or its background matched, and no colour over it so strong that nobody sees what it shows. In one scene everything tells the same story: the customer, the number and the amount on the phone are those on the screen behind.
 

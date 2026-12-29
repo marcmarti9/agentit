@@ -4,7 +4,7 @@ Canonical packages are copied byte-for-byte from pinned upstream commits. File h
 
 | Skill source | Distributed path | Upstream snapshot |
 | --- | --- | --- |
-| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@d678567d8717](https://github.com/marcmarti9/anti-slop/tree/d678567d8717590d9e68ffd4b67b3696ca0eb219/skills/anti-slop) |
+| `anti-slop` | `skills/anti-slop` | [marcmarti9/anti-slop@cdfcb9fbf3c3](https://github.com/marcmarti9/anti-slop/tree/cdfcb9fbf3c377e3cceb038aa5527f74eb1350b2/skills/anti-slop) |
 | `api-and-interface-design` | `skills/api-and-interface-design` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design) |
 | `appllama-usage` | `skills/appllama-usage` | [Appllama/appllama-skills@7682d2c38224](https://github.com/Appllama/appllama-skills/tree/7682d2c38224e35366029dfac57e22d64d17f9f8/skills/appllama-usage) |
 | `browser-testing-with-devtools` | `skills/browser-testing-with-devtools` | [addyosmani/agent-skills@57d90c8b288b](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/browser-testing-with-devtools) |

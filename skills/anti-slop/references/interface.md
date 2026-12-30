@@ -131,7 +131,9 @@ Pictures matter. A page about food, a place, a product or people with no photo i
 Finding a free photo:
 
 - [Openverse](https://openverse.org) and [Wikimedia Commons](https://commons.wikimedia.org) can be searched without an account, also through their APIs, and give the licence of each picture. [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com) have their own licences.
-- Take CC0, public domain or CC BY, or read the site's licence. Not NC or ND in work for a client. CC BY needs the author's credit on the page.
+- Which licence, best first. **CC0 or public domain:** no conditions. **Unsplash or Pexels:** free on a business page, not to resell the photo itself. **CC BY:** the page names the author, the photo, the licence with a link, and says it was changed if it was cropped, cut out or recoloured.
+- **CC BY-SA** also makes you share your changed version of the photo under the same licence. Leave it for when nothing above will do, and tell the user. **NC** (no business use) and **ND** (no changes) do not go in work for a client. No licence written down means no permission.
+- A licence covers the photo, not what is in it: a face you can recognise, a brand or a work of art needs its own permission.
 - Search for the exact thing ("clay pot on a wheel"), not the mood ("craftsmanship"). Open several and choose with your eyes: light, sharpness, room for the words, no other brand.
 - Save the file in the project at the size it is used, never linked from the other site. Write down its address, author and licence.
 - A free photo sets the scene. It is not their shop, their dish or their team, so no caption says that it is, and the user is told which ones to replace.

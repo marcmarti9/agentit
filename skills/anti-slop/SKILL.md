@@ -6,16 +6,15 @@ license: Apache-2.0
 
 # Marc's anti-slop
 
+**Read the whole skill before doing anything: this file to its last line and every file in `references/`.** Not the start, not a search, not only what seems to fit. If a read stops halfway, read the rest.
+
 Slop is what appears when nobody decided: a decoration, a sentence or an animation that could belong to any product. The fix is a decision, and it never costs a function.
 
 ## Before you start
 
-Before the first change or finding:
-
-1. Run `python <this skill>/scripts/antislop.py start`. It says if this copy is the latest and what to read, and draws every example.
-2. Read this file to the end, and every reference that fits the job.
-3. **Open and look at every picture.** Reading the HTML of `examples/index.html` does not count. If they cannot be drawn, use a browser.
-4. Write down the version, the files read and, for each picture, the pair that matters most for this job. If anything could not be read, seen or checked, say it now, before starting.
+1. Run `python <this skill>/scripts/antislop.py start`. It says if this copy is the latest and draws every example.
+2. **Open and look at every picture.** Reading the HTML of `examples/index.html` does not count. If none are drawn, use a browser.
+3. Write down the version, one rule for this job from the end of each file and, for each picture, the pair that matters most. Say now what you could not read or see.
 
 ## Aim for your best work
 
@@ -177,12 +176,12 @@ Web copy, emails, posts, captions, articles, release notes. T3 and T7 to T10 app
 
 - **P1 Exceptions are written down** with their reason, next to the code.
 - **P2 Study real products** used daily for the same task. Copy the reasoning, not the screen.
-- **P3 Fix the pattern, not the instance.** Change the shared component and check every place that uses it. Remove the styles and code it leaves behind.
+- **P3 Fix the pattern, not the instance.** Change the shared component and check every place that uses it. Remove what it leaves behind.
 - **P4 Simplifying never removes a function.** Keep a ledger: each control or fact taken off a screen, and where it lives now. Deleting one, or moving one used every day, needs the user's yes.
 
 ## References
 
-| File | When |
+| File | About |
 | --- | --- |
 | [interface.md](references/interface.md) | Cards, rows, dialogs, forms, states, pictures, the ledger |
 | [text.md](references/text.md) | Interface text, English and Spanish |
@@ -198,12 +197,12 @@ Web copy, emails, posts, captions, articles, release notes. T3 and T7 to T10 app
 
 ## Final check
 
-First, rule by rule. Write one line for every rule that touches the work, with its proof: a measure, a capture, the words on screen or the place in the code.
+First, write one line for every rule that touches the work, with its proof: a measure, a capture, the words on screen or the place in the code.
 
 - L3: 4 fields, left edge 24 and width 320 in all, measured at 390 and 1440.
-- B9: "Ver más" and "Ver tu plan" are buttons; no underlined action left on the 3 screens.
+- B9: "Ver más" and "Ver tu plan" are buttons; no underlined action left.
 
-"Done" is not proof, and a rule without proof is not finished. Then answer from new captures, whole and taken after the last edit; one no means not finished.
+"Done" is not proof, and a rule without proof is not finished. Then answer from new captures, taken whole after the last edit; one no means not finished.
 
 1. Do the user's decisions and the project's rules still hold?
 2. Can someone new say in five seconds what this screen is for and what to do? Does it have air at 1440 and 375 (L10)?

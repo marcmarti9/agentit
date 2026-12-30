@@ -875,6 +875,10 @@ FREEZE = """<script>for (const demo of document.querySelectorAll('.demo'))
   for (const a of demo.shadowRoot.getAnimations({ subtree: true })) { a.pause(); a.currentTime = 450; }</script>"""
 
 
+def lines(path: Path) -> int:
+    return len(path.read_text(encoding="utf-8").splitlines())
+
+
 KINDS = {"screen": ("app screen", 1280, 1000), "page": ("brand page", 1280, 890), "phone": ("phone", 430, 860), "chart": ("chart", 1280, 820),
          "diagram": ("diagram", 1280, 900), "motion": ("motion, once it has ended", 1280, 760), "words": ("interface text", 960, 800),
          "letter": ("email", 760, 860), "slide": ("slide", 1280, 720)}
@@ -954,9 +958,10 @@ def start(out: str | None) -> int:
     except (OSError, ValueError, KeyError, http.client.HTTPException) as err:
         print(f"NOT CHECKED against main on GitHub: {err}")
         missing.append("whether this copy is the latest")
-    print("\nRead whole: SKILL.md, and each of these that fits the job")
+    print("\nRead all of these to the last line, whatever the job is. If you got fewer lines, the read stopped halfway: read the rest")
+    print(f"  SKILL.md  {lines(SKILL / 'SKILL.md')} lines")
     for name, when in re.findall(r"^\| \[[^\]]+\]\((references/[^)]+)\) \| (.+?) \|$", (SKILL / "SKILL.md").read_text(encoding="utf-8"), re.M):
-        print(f"  {name}  {when}")
+        print(f"  {name}  {lines(SKILL / name)} lines  {when}")
     page = SKILL / "examples" / "index.html"
     try:
         binary = browser()

@@ -65,7 +65,7 @@ Removing every sign leaves a tidy page that could belong to anyone. Fill it with
 - the shape its data has: a tide table, a seating plan, a route;
 - one detail repeated with sense, such as the way it writes job numbers.
 
-Often the quickest way is one strong picture: the moon on the page of an observatory, the pot on the page of a pottery. One, large, real (S11) and of the thing itself, first in the screen, with the title, the date and the button next to it. The paragraphs that described it are then not needed. In a tool, the anchor is the work: the plan, the map, the day.
+Often the quickest way is one strong photo: the moon on the page of an observatory, the pot on the page of a pottery. One, large, real (S11) and of the thing itself, first in the screen, with the title, the date and the button next to it. The paragraphs that described it are then not needed. In a tool, the anchor is the work: the plan, the map, the day.
 
 Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-after.html` does it with the mountain itself: the runs and lifts lie on the relief, the new snow stands behind the peaks and the light is that of the chosen hour.
 

@@ -11,24 +11,24 @@ Body cost includes inherited skills once per profile. Estimated tokens = UTF-8 b
 | Profile | Use for | Skills incl. inherited | Body bytes | Estimated tokens |
 | --- | --- | ---: | ---: | ---: |
 | [core](#core) | Enter Agentit, make the task decision, discover and activate selected skills. | 3 | 14633 | ~3660 |
-| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 42 | 425322 | ~106346 |
+| [frontend](#frontend) | Build accessible web UI, use framework patterns, check browser behavior and performance. | 42 | 425328 | ~106347 |
 | [backend](#backend) | Design APIs and services, database boundaries, observability and application security. | 25 | 248187 | ~62056 |
 | [supabase](#supabase) | Work with Supabase, PostgreSQL and database migrations. | 26 | 251418 | ~62864 |
 | [product](#product) | Refine product ideas, gather requirements, compare alternatives and define outcomes. | 20 | 149979 | ~37504 |
 | [executive](#executive) | Use strategy, finance, people, legal, operations, board or chief-of-staff judgment. | 29 | 196627 | ~49170 |
-| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 12 | 83529 | ~20887 |
-| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 54 | 442043 | ~110533 |
-| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 21 | 213080 | ~53278 |
+| [writing](#writing) | Write and edit documentation, articles, voice and reusable content. | 12 | 83535 | ~20888 |
+| [design](#design) | Create visual direction, design systems, interaction, typography and brand experiences. | 54 | 442049 | ~110534 |
+| [mobile](#mobile) | Build native mobile experiences across React Native, Flutter, SwiftUI and Android. | 21 | 213086 | ~53279 |
 | [release](#release) | Prepare CI, migrations, security gates, launch and operational readiness. | 19 | 174159 | ~43548 |
 | [research](#research) | Investigate current sources, competitors and scientific literature; check evidence quality. | 28 | 237721 | ~59445 |
 | [growth](#growth) | Plan marketing, SEO, campaigns, lead intelligence and outreach. | 31 | 217987 | ~54510 |
-| [social](#social) | Social posts, Reels and stories. | 48 | 318100 | ~79543 |
+| [social](#social) | Social posts, Reels and stories. | 48 | 318106 | ~79544 |
 | [agency](#agency) | Deliver client product/growth work with implementation and Git handoffs. | 38 | 269800 | ~67466 |
 | [data](#data) | Analyze data, build pipelines, work with databases and machine learning. | 30 | 257050 | ~64274 |
 | [security](#security) | Investigate vulnerabilities, threat models, dependency risks and hardening. | 21 | 250243 | ~62569 |
-| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 17 | 112054 | ~28020 |
-| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 409 | 3707800 | ~927106 |
-| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 130298 | ~32581 |
+| [artifacts](#artifacts) | Produce editable documents, spreadsheets, slide decks, reports and translations. | 17 | 112060 | ~28021 |
+| [all](#all) | Inspect the complete canonical inventory only when explicitly needed; never auto-activate. | 409 | 3707806 | ~927107 |
+| [design-review](#design-review) | Review visual quality, task flows, accessibility and motion using relevant evidence. | 16 | 130304 | ~32582 |
 | [video](#video) | Produce motion graphics, video ads, Remotion, Blender and media workflows. | 21 | 159832 | ~39964 |
 | [languages](#languages) | Use language/framework-specific architecture, coding, tests and verification. | 62 | 808006 | ~202024 |
 | [engineering](#engineering) | Implement, debug, refactor and verify repository work with proportional checks. | 64 | 574569 | ~143667 |

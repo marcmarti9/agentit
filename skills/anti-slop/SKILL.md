@@ -19,7 +19,7 @@ Before the first change or finding:
 
 ## Aim for your best work
 
-When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Find this product's own. 3D is optional: type, colour, data, a photo or one gesture carry an idea just as well ([tools.md](references/tools.md)). The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
+When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Find this product's own. Real photos come before 3D (S11), and type, colour, data or one gesture can carry it too ([tools.md](references/tools.md)). The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
 
 ## Judge before you apply
 
@@ -83,7 +83,7 @@ For a large redesign, let the user choose between three sketches whose structure
 - **S8 One radius scale.** Inner radius is the outer radius minus the padding.
 - **S9 Readable contrast.** 4.5:1 for text, 3:1 for large text, icons, focus and chart lines. Check it on the real background, in both themes. A bright accent is a background, not a text colour.
 - **S10 Finish what the browser draws.** Thin scrollbar in the project's colours, focus ring, selection, native controls.
-- **S11 Do not draw things with code.** A bag or a person made of SVG or CSS shapes looks crude. Use a real photo, a generated picture or a 3D render, or else a neutral gap with an initial, an icon or "No photo". Exceptions: a concept demo, or a product drawn that way throughout. Charts, plans and icons are fine.
+- **S11 Use real photos, not things made with code.** Places, food, products and people need them: first theirs, then free ones, then an image model. An SVG, CSS or scripted 3D object looks fake: 3D only for what no photo can show, and only if it passes for real. Else a neutral gap. Charts, plans and icons are fine.
 - **S12 Cards are fine; a page made of them is not.** Use one for a thing that stands on its own: a contact, a product, a booking, a figure unrelated to the next one, an item with its own controls, a dialog. A whole section, a form, settings or a long list to run down gets a title, space and hairlines. Without boxes, unrelated things must not look related, and the title separates: clearly larger than its content, more space above than below.
 
 ### Type

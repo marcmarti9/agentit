@@ -118,20 +118,30 @@ A switch that is now on, a row that left the list and a name that changed in pla
 
 An arrow beside the words of a button adds nothing: the button already says it can be pressed. Remove it. A row that opens another screen keeps its chevron (B1). What leaves the site is not a button but a link, and it shows that it leaves. Choose what tells the most: the logo or icon of the destination, its domain, a small picture of what is there, an underline of its own, or ↗. One page does not need the same mark everywhere. An icon-only button, such as previous and next, keeps its arrow and has a name.
 
-## Drawings made with code (S11)
+## Pictures: photos first, nothing made with code that looks fake (S11)
 
-A coding model cannot paint, so when a screen asks for a backpack it builds one from rectangles and curves. It nearly always looks like a toy, and it is one of the clearest signs of a generated page. In this order:
+Pictures matter. A page about food, a place, a product or people with no photo is as weak as one with a fake. A coding model cannot paint, so when a screen asks for a backpack it builds one from rectangles and curves, or from cubes and spheres in Blender. It nearly always looks like a toy, and it is one of the clearest signs of a generated page. In this order, going to the next only when the one before is not possible:
 
-1. The real photo: the user's, the product's, or a free one whose licence you have read.
-2. A picture from an image model, if there is one to use. Say what it costs first, and say that it is generated.
-3. A 3D render with materials and light, for example with Blender. If it is missing, offer to install it ([tools.md](tools.md)).
-4. None: the neutral gap below, and say which picture is missing.
+1. **Their own photos.** Look in the project, on their current site and in what they sent. Ask for them.
+2. **A free photo of the right thing.** Search as below. This is what most pages without their own photos need.
+3. **An image model,** if there is one to use. Say what it costs first, and say that it is generated.
+4. **3D,** only for what no photo can show: an object people turn or open, a place that changes with the hour or the data, something that does not exist yet. Having Blender on the computer is not a reason. What looks false is the model, not the program: start from scanned objects, materials and light, such as those of [Poly Haven](https://polyhaven.com) (CC0), not from shapes built by a script. Put the render beside a photo of the same thing: if it looks like a toy, plastic or a game, it does not go in.
+5. **None:** the neutral gap below, and say which picture is missing.
+
+Finding a free photo:
+
+- [Openverse](https://openverse.org) and [Wikimedia Commons](https://commons.wikimedia.org) can be searched without an account, also through their APIs, and give the licence of each picture. [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com) have their own licences.
+- Take CC0, public domain or CC BY, or read the site's licence. Not NC or ND in work for a client. CC BY needs the author's credit on the page.
+- Search for the exact thing ("clay pot on a wheel"), not the mood ("craftsmanship"). Open several and choose with your eyes: light, sharpness, room for the words, no other brand.
+- Save the file in the project at the size it is used, never linked from the other site. Write down its address, author and licence.
+- A free photo sets the scene. It is not their shop, their dish or their team, so no caption says that it is, and the user is told which ones to replace.
+- With no network, say so and leave the gap. Do not fill it with a drawing or a model.
 
 Not by default, but a flat drawing can work in a quick demo of a concept, or in a product whose whole look is flat drawing, if it matches the rest in line, colour and detail. Look at it at its real size next to the interface: if it looks worse than an empty gap, remove it.
 
 A chart, a floor plan, a seat map, a diagram and an icon from the set are not pictures of things, and code draws them well.
 
-`examples/screen-after.html` uses a 3D render of its mountain as the whole screen.
+`examples/screen-after.html` uses 3D because the runs lie on the relief and the sun moves with the hour. A page that only wanted a mountain would use a photo.
 
 A picture has to belong to the page: no rectangle of another white or black around it, its edges faded or its background matched, and no colour over it so strong that nobody sees what it shows. In one scene everything tells the same story: the customer, the number and the amount on the phone are those on the screen behind.
 

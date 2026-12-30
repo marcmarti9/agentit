@@ -1,6 +1,6 @@
 # The whole pieces, before and after
 
-One pair for each kind of work, always with the same content and functions on both sides. Each looks different because each product is different: take the way of thinking, not the look. Four use 3D because a place or an object is their subject; the other five need none.
+One pair for each kind of work, always with the same content and functions on both sides. Each looks different because each product is different: take the way of thinking, not the look. Four use 3D because something in them changes: the sun, the lamp, the tide, the door. Do not read that as the way to make pictures: for a thing that stays still, use a photo (S11).
 
 | Files | The idea | Made with |
 | --- | --- | --- |

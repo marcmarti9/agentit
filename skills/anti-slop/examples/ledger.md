@@ -1,29 +1,22 @@
 # The whole pieces, without and with this skill
 
-Nine jobs, each done twice on 29 to 31 December 2026 by the same model (Claude Opus 5.6) with the same brief. `*-without.html` had no skill and no instructions of any kind. `*-with.html` had the same brief and this skill. One attempt each, not corrected afterwards.
+Nine jobs, each done twice on 29 to 31 December 2026 by the same model (Claude Opus 5.6) with the same brief. `*-without.html` had no skill and no instructions of any kind. `*-with.html` had the same brief and this skill. The files are as they came out.
 
-What is not equal:
-
-- The bakery was chosen for the pair of the page after seeing the one made with the skill. It replaces another product, whose half without the skill was good too. Its brief also said that the network could be used.
-- That bakery used a slightly older version of the skill. The rest used one version.
-- The only changes to the files are a comment at the top and, in the bakery, its photos, fonts and script put inside the page.
-- Several look dark because that computer uses dark mode.
-
-The verdicts are of whoever keeps this skill, looking at them on a computer and a phone, so they are an opinion.
+The page, the chart and the diagram were made again with the skill after improving it with what the first ones taught. The rest are first attempts. Photos, fonts and scripts of the bakery were put inside its file. The verdicts are ours, the one of the bakery from the owner of this skill.
 
 | Pair | Product | Verdict | Why | Minutes without / with |
 | --- | --- | --- | --- | --- |
 | `screen` | Observatory, tonight | Tie | With: real photos, and each planet stands as high as the time it has left. Without: a clearer timetable, and all in red so that eyes stay used to the dark, a better idea for that place | 5 / 13 |
-| `page` | Bakery | With | You see the real bread, its price and what there is each day at once. Without: a drawn oven with charm, and the bread and prices further down | 7 / 17 |
+| `page` | Bakery | Without | Its drawn tile oven, large name and year could only be that bakery. With: a tiled wall and real bread, but it is still a shelf of products | 7 / 17 |
 | `phone` | Shared garden | With | Photos of the crops, and the soil gets dark when you water. Without: small repeated drawings, but clear | 2 / 17 |
-| `chart` | Swimming pool | Without | Boxes that fill up to the limit are compared at a glance. With: a better title, but the dots are a stain and some figures sit beside the wrong group | 1 / 5 |
-| `diagram` | Phone repairs | Without | Easier to follow. With: the title gives the result, but a thousand tiny marks repeat what the bands say | 2 / 7 |
+| `chart` | Swimming pool | With | It opens on today, the title says when it is quiet and the bars are read at a glance. Without: the whole week at once, smaller and with more to read | 1 / 4 |
+| `diagram` | Phone repairs | Tie | With: the title gives the result, in two colours. Without: each step is told apart better | 2 / 4 |
 | `motion` | Car park | Tie | Both draw the way from the ramp to the bay. With: larger and calmer. Without: the countdown is in view, and on a phone it all fits | 6 / 9 |
 | `words` | Documents for a flat | With, by little | Shorter, and the date has its own place. Both explain the fault and how to fix it | 3 / 6 |
 | `letter` | Swimming school | Tie | Almost the same letter | 1 / 2 |
 | `slide` | Freezer doors | With | The bars are the freezers, with and without doors. Without: correct and ordinary | 1 / 6 |
 
-Take from them the way of thinking, not the look, and learn from the ones that lost.
+Take from them the way of thinking, not the look, and learn from the one that lost.
 
 ## The briefs
 

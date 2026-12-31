@@ -139,7 +139,7 @@ Finding a free photo:
 - A free photo sets the scene. It is not their shop, their dish or their team, so no caption says that it is, and the user is told which ones to replace.
 - With no network, say so and leave the gap. Do not fill it with a drawing or a model.
 
-Not by default, but a flat drawing can work in a quick demo of a concept, or in a product whose whole look is flat drawing, if it matches the rest in line, colour and detail. Look at it at its real size next to the interface: if it looks worse than an empty gap, remove it.
+Not by default, but a flat drawing can work in a quick demo of a concept, or as the illustration of a brand when it has a style of its own (a tile panel, a woodcut, a sign), is rich in detail, and the type and the borders of the page belong to it. A lone object made of simple shapes is not that. Look at it at its real size next to the interface: if it looks worse than an empty gap, remove it.
 
 A chart, a floor plan, a seat map, a diagram and an icon from the set are not pictures of things, and code draws them well.
 

@@ -1,6 +1,6 @@
 # Tools for each kind of work
 
-A bold idea often needs more than HTML. Choose the idea first, then the tool that makes it real: a bakery needs photos of its bread, a tide needs its data, a clip needs a timeline. Nothing here is compulsory, and a small job needs none of it.
+A bold idea often needs more than HTML. Choose the idea first, then the tool that makes it real: a restaurant needs photos of its food, a tide needs its data, a clip needs a timeline. Nothing here is compulsory, and a small job needs none of it.
 
 **Photos before 3D.** To show a real thing, look for a photo: how and where is in [interface.md](interface.md) (S11). 3D is for what no photo can show, and it stays only if it passes for real. If the idea is a figure, a sentence, an order or a movement, a model only makes the page heavier. When the last few pieces were 3D, look first for one that is not.
 

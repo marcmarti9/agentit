@@ -1,6 +1,6 @@
 # The whole pieces, without and with this skill
 
-Nine jobs, each done twice on 29 to 31 December 2026 by the same model (Claude Opus 5.6) with the same brief. `*-without.html` had no skill and no instructions of any kind. `*-with.html` had the same brief and this skill. The files are as they came out.
+Nine jobs, each done twice on 29 to 31 December 2026 by the same model (Claude Opus 5.6) with the same brief. `*-without.html` had no skill and no advice about design, only the technical notes that Claude Code always carries, which both had. `*-with.html` had the same brief and this skill. The files are as they came out.
 
 The page, the chart and the diagram were made again with the skill after improving it with what the first ones taught. The rest are first attempts. Photos, fonts and scripts of the bakery were put inside its file. The verdicts are ours, the one of the bakery from the owner of this skill.
 

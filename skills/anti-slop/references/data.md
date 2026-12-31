@@ -74,7 +74,7 @@ First ask if a number, a sentence or a short sorted table answers better.
 
 - One mark for each person or thing works when there are few of them, or when each has its own place or hour. With dozens in every group they turn into a stain, and nobody can compare two: use a length, or a box that fills up to its limit.
 - A figure touches its own mark and stays clearly further from the next one. If a reader could give it to the neighbour, move it.
-- Put the bold version beside the plain bars and ask someone the main question of the chart. If the plain one answers sooner, keep the plain one and be bold with the title and the colour.
+- **The chart does not dress up as its subject.** A pool drawn as lanes full of dots hid its answer behind the idea; plain bars with the answer in the title worked (`examples/chart-with.html`). Make the plain version first, look at both from far away and at phone size, and keep the one that answers sooner. Put the character in the title, the type and the colour.
 - One series by default. For another measure, a control changes it.
 - One hue for the subject, greys for the context. No colour per bar.
 - A smooth line, drawn with a monotone cubic (d3's `curveMonotoneX`, `type="monotone"` in Recharts). It passes through every value, never goes above or below the two it joins and is flat between equal ones. A spline with tension, or a plain Catmull-Rom, invents a hump between two equal days: do not use it.

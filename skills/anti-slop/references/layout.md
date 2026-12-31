@@ -69,6 +69,8 @@ Often the quickest way is one strong photo: the moon on the page of an observato
 
 Cleaning is half of the work. If the "after" is white, grey and tidy but the "before" was easier to remember, it lost its character: give it back with the content, not with decoration. `examples/screen-with.html` does it with the sky itself: each thing to look at stands as high as the time it has left.
 
+A brand page needs the character of the house, not only its goods. Good photos cut out on a flat colour, with a price and a button, are a shop shelf: clear, and anyone's. In `examples/page-*.html` the page made without this skill is the better one: its tile oven, its large name and its year could only be that bakery. Decide first what the place is like (its building, its trade, its age, its lettering), make one large piece out of it, and let the photos of the goods come after or live inside it.
+
 Test: put the closest competitor's name on the page. If nothing else has to change, L7 is still missing. One such part is enough. The rest of the screen stays quiet.
 
 When one section is weak, bring it up to its neighbours with what the page already has: one clear move, such as a larger picture or figure, and calm around it. Not five small effects. Hide the words: the structure should still say what matters.

@@ -165,7 +165,18 @@ The most common fault of a prototype is its own notes on the screen: "to be conf
 
 A page that presents a company, a person or a product may be loud. Floating shapes, a different colour per section, letters that fill the screen and movement on touch are fine when they repeat with one idea behind them: the same family of shapes, the same few colours, the same way of moving. That is a style. Slop is the same decoration dropped in with no link to anything else on the page.
 
-Improve it from inside its style:
+Building one from nothing, in this order:
+
+1. **Write the house in three lines** before any part of the page: what the place is made of, how the trade looks and sounds, and what only this one has (its year, its people, its street, an odd rule). Only from what you were given; what you add is style, not facts.
+2. **Choose one world and stay in it.** A material or a way of printing that the trade already has: a painted sign, a ticket, a tile, a label, a chalk mark. The lettering, the borders, the list and the footer all come from it, not only the first screen.
+3. **The first screen is the house, not its stock.** One large piece, about half of the screen or more, with the name big, one hard fact and one or two buttons. The row of products with prices, the calendar and the form start below it. If the first screen could be the ordering screen of an app, start again. The main button is seen whole when the page opens, also on a laptop 800px high or less and on a phone: make the large piece smaller before pushing the button out.
+4. **The large piece is a scene, not a row of objects.** Things are where they live, with depth, light and something cut by the edge. A good real photo of it and a rich illustration in the world of step 2 are worth the same here: take the one that has more of this house. Either beats loose objects stuck on a flat colour. A simple flat drawing of one object, such as a cone with three scoops, is neither.
+5. **Then the functions,** as easy as in any tool, dressed in the same world.
+6. **The idea serves the business.** What a customer comes for has its own visible section: what it offers, prices, hours, how to get there, how to book or call. If the facts were not given, the section is there with its gaps marked, and the handover lists them. A hut called after the wolf needs its beds and its path on the page, not an essay about wolves.
+
+Test: cover the name. Can someone still tell the trade, and that this is not the one across the street?
+
+Improving one that exists, from inside its style:
 
 - Keep the shapes and the colour. Move the one that crosses a word, fix the contrast that fails, drop the size that is nearly another size.
 - Loops are slow, use transform, stop with reduced motion and never sit behind text being read.

@@ -879,9 +879,9 @@ def lines(path: Path) -> int:
     return len(path.read_text(encoding="utf-8").splitlines())
 
 
-KINDS = {"screen": ("app screen", 1280, 1000), "page": ("brand page", 1280, 890), "phone": ("phone", 430, 860), "chart": ("chart", 1280, 820),
-         "diagram": ("diagram", 1280, 900), "motion": ("motion, once it has ended", 1280, 760), "words": ("interface text", 960, 800),
-         "letter": ("email", 760, 860), "slide": ("slide", 1280, 720)}
+KINDS = {"screen": ("app screen", 1280, 1000), "page": ("brand page", 1280, 890), "phone": ("phone", 430, 860), "chart": ("chart", 1280, 1100),
+         "diagram": ("diagram", 1280, 900), "motion": ("motion, once it has ended", 1280, 760), "words": ("interface text", 1280, 960),
+         "letter": ("email", 760, 940), "slide": ("slide", 1280, 720)}
 
 
 def draw(binary: str, folder: Path) -> dict[str, list[str]]:
@@ -921,12 +921,12 @@ def draw(binary: str, folder: Path) -> dict[str, list[str]]:
         jobs.append(("examples-moving.png", variant("moving", f".pair:not({shown}) {{ display: none; }}", FREEZE), SHEET_WIDTH,
                      sum(max(heights[ids.index(x)] for x in moving[i:i + 2]) + 40 for i in range(0, len(moving), 2)) + 8,
                      [*moving, "caught half-way through the movement"]))
-        # A whole piece of each kind of work, before and after side by side in one picture.
+        # A whole piece of each kind of work, made without and with this skill, side by side in one picture.
         for kind, (what, wide, high) in KINDS.items():
             scale = min(1, 960 / wide)
             frames = "".join(f'<iframe src="{(SKILL / "examples" / f"{kind}-{side}.html").as_uri()}" scrolling="no" style="border:0;width:{wide}px;height:{high}px;'
                              f'position:absolute;top:0;left:{left}px;transform-origin:0 0;transform:scale({scale})"></iframe>'
-                             for side, left in (("before", 0), ("after", round(wide * scale) + 20)))
+                             for side, left in (("without", 0), ("with", round(wide * scale) + 20)))
             both = Path(work) / f"kind-{kind}.html"
             both.write_text(f'<!doctype html><body style="margin:0;background:#888">{frames}', encoding="utf-8")
             jobs.append((f"kind-{kind}.png", both, round(wide * scale) * 2 + 20, round(high * scale), [what]))
@@ -969,7 +969,9 @@ def start(out: str | None) -> int:
             raise RuntimeError("no Chrome, Chromium or Edge here")
         folder = Path(out).resolve() if out else Path(tempfile.mkdtemp(prefix="anti-slop-"))
         pictures = draw(binary, folder)
-        print(f"\nOpen and look at these {len(pictures)} pictures, before on the left and after on the right, in {folder}")
+        print(f"\nOpen and look at these {len(pictures)} pictures in {folder}")
+        print("In examples-*, before on the left and after on the right. In kind-*, the same job done without this skill on the left and with it on the right;")
+        print("not every right side won: examples/ledger.md says which and why.")
         for name, rules in pictures.items():
             print(f"  {name}  {', '.join(rules)}")
         print(f"\nWhat a picture cannot show: a row lights up under the pointer (B1), and how things move. In a browser: {page.as_uri()}")

@@ -1,0 +1,301 @@
+<!doctype html>
+<!-- Made by an agent without any skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dce8ec">
+<title>Plot 12 today</title>
+<style>
+:root{
+  color-scheme:light;
+  --air:#dce8ec; --air-deep:#c3d5dc; --ink:#17211f; --ink-soft:#40504f;
+  --water:#0a4fb8; --water-deep:#083b8a; --leaf:#1d5f33; --leaf-deep:#154726;
+  --dry:#dfbf97; --rest:#bd9670; --wet:#452d21; --on-wet:#fbeedd;
+  --side:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--air);color:var(--ink);
+  font:400 16px/1.35 "Avenir Next",Bahnschrift,Roboto,system-ui,sans-serif;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1:focus{outline:none}
+.pad{padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px))}
+
+/* top */
+.now{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding-top:calc(14px + env(safe-area-inset-top,0px));color:var(--ink-soft)}
+.now b{color:var(--ink);font-weight:600}
+h1{font-size:30px;line-height:1.12;font-weight:700;letter-spacing:-.01em;margin-top:8px;min-height:2.24em;text-wrap:balance}
+
+/* tap */
+.tap{margin-top:18px}
+.tap-head{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px}
+.tap-head h2{font-size:17px;font-weight:600}
+.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--water-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.slot{min-height:52px;border:0;padding:6px 14px;display:flex;align-items:center;font-weight:600;text-align:left}
+.slot.mine{border-radius:12px 0 0 12px;background:var(--water);color:#fff}
+.slot.mine:hover{background:var(--water-deep)}
+.slot.booked,.slot.booked:hover{background:#fff;color:var(--water-deep);box-shadow:inset 0 0 0 3px var(--water)}
+.slot.marta{border-radius:0 12px 12px 0;background:var(--air-deep)}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* plot: the soil itself carries the text and its colour says how thirsty it is */
+.plot{margin-top:14px}
+.plants{display:flex;flex-wrap:wrap;justify-content:space-around;overflow:hidden;height:var(--h);padding:0 8px;pointer-events:none}
+.plants svg{display:block;height:var(--h);width:var(--w);flex:none;overflow:visible;transform-origin:50% 100%}
+.plants svg:nth-child(3n+2){transform:scale(-.93,.93)}
+.plants svg:nth-child(4n+3){transform:scale(.88,.9)}
+.plants svg:nth-child(5n+4){transform:scale(-1,.96)}
+.soil{position:relative;isolation:isolate;overflow:hidden;background:var(--rest);display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:68px;padding-top:9px;padding-bottom:9px;transition:color .35s .1s}
+.soil.quiet{min-height:58px}
+.soil.dry{background:var(--dry)}
+.soil::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wet);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.watered .soil{color:var(--on-wet)}
+.watered .soil::before{transform:none}
+.soil h3{font-size:19px;line-height:1.2;font-weight:700}
+.soil p{font-size:16px}
+.soil div{min-width:0}
+.act{flex:none;min-height:46px;padding:0 16px;border-radius:12px;border:0;font-weight:600;background:var(--water);color:#fff}
+.act:hover{background:var(--water-deep)}
+.act.pick{background:var(--leaf)} .act.pick:hover{background:var(--leaf-deep)}
+.done .act{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.watered :focus-visible{outline-color:var(--on-wet);outline-offset:-6px}
+.pod{transition:opacity .4s,transform .5s}
+.picked .pod{opacity:0;transform:translateY(8px)}
+.later{padding-top:22px;padding-bottom:8px}
+.later h2{font-size:17px;font-weight:600}
+.rain{display:flex;align-items:center;gap:8px;margin-top:2px}
+.rain svg{flex:none;width:20px;height:20px}
+
+/* other places */
+.page{max-width:640px}
+.page h1{min-height:0}
+.list{margin-top:20px}
+.list>li{padding:14px 0;border-top:2px solid var(--air-deep)}
+.list h2{font-size:19px;font-weight:700}
+.list button{margin-left:-4px}
+
+/* navigation */
+nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--ink);color:#d5e2e3;padding:0 max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px))}
+nav ul{display:grid;grid-template-columns:repeat(4,1fr)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:62px;color:inherit;text-decoration:none;font-size:14px;font-weight:500}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:#fff;font-weight:700;box-shadow:inset 0 4px 0 #7fb2ff}
+nav a:hover{color:#fff}
+nav :focus-visible{outline-color:#fff;outline-offset:-5px}
+
+@media (max-width:350px){:root{--side:14px} h1{font-size:26px} .act{padding:0 12px} nav a{font-size:13px}}
+
+@media (min-width:860px){
+  :root{--side:40px}
+  body{padding-bottom:0;padding-top:64px}
+  nav{inset:0 0 auto;padding:0 34px}
+  nav ul{display:flex;gap:8px}
+  nav a{flex-direction:row;gap:9px;height:64px;padding:0 18px;font-size:16px}
+  nav a[aria-current]{box-shadow:inset 0 -4px 0 #7fb2ff}
+  #plot{display:grid;grid-template-columns:minmax(340px,5fr) 8fr;min-height:calc(100vh - 64px)}
+  .side{position:sticky;top:64px;align-self:start;padding-top:18px;padding-bottom:32px}
+  h1{font-size:42px;margin-top:20px}
+  .tap{margin-top:36px}
+  .plot{margin-top:20px;padding-bottom:32px}
+  .plot .pad{--side:28px}
+  .page{padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+  <section id="plot">
+    <div class="side">
+      <div class="pad">
+        <p class="now"><b>Plot 12</b><time datetime="2026-07-14T19:30">Tuesday 14 July, 19:30</time></p>
+        <h1 id="headline" tabindex="-1" aria-live="polite">Water 9 litres, pick the beans</h1>
+      </div>
+      <section class="tap pad" aria-labelledby="tapTitle">
+        <div class="tap-head">
+          <h2 id="tapTitle" aria-live="polite">Shared tap, free until 20:00</h2>
+          <button class="link" id="cancel" hidden>Cancel booking</button>
+        </div>
+        <div class="slots">
+          <button class="slot mine" id="book" aria-label="Book the tap from 19:30 to 20:00">Book the tap</button>
+          <div class="slot marta">Marta</div>
+        </div>
+        <div class="ticks"><span>19:30</span><span>20:00</span><span>20:30</span></div>
+      </section>
+    </div>
+
+    <div class="plot">
+      <article class="crop" data-crop="tomatoes" data-kind="water">
+        <div class="plants" data-plant="tomato" style="--h:56px;--w:46px" aria-hidden="true"></div>
+        <div class="soil dry pad"><div><h3>Tomatoes</h3><p>Water today, 6 litres</p></div><button class="act">Mark watered</button></div>
+      </article>
+      <article class="crop" data-crop="lettuces" data-kind="water">
+        <div class="plants" data-plant="lettuce" style="--h:34px;--w:50px" aria-hidden="true"></div>
+        <div class="soil dry pad"><div><h3>Lettuces</h3><p>Water today, 3 litres</p></div><button class="act">Mark watered</button></div>
+      </article>
+      <article class="crop" data-crop="beans" data-kind="pick">
+        <div class="plants" data-plant="bean" style="--h:60px;--w:44px" aria-hidden="true"></div>
+        <div class="soil pad"><div><h3>Beans</h3><p>Ready to pick since Sunday</p></div><button class="act pick">Mark picked</button></div>
+      </article>
+
+      <div class="later pad">
+        <h2>Later this week</h2>
+        <p class="rain"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5C13 6 16 9 16 12.500a6 6 0 0 1-12 0C4 9 7 6 10 1.500Z" fill="#0a4fb8"/></svg>Rain expected on Thursday, 8 mm</p>
+      </div>
+      <article class="crop">
+        <div class="plants" data-plant="courgette" style="--h:42px;--w:80px" aria-hidden="true"></div>
+        <div class="soil quiet pad"><div><h3>Courgettes</h3><p>Watered yesterday, next on Thursday</p></div></div>
+      </article>
+      <article class="crop">
+        <div class="plants" data-plant="onion" style="--h:40px;--w:30px" aria-hidden="true"></div>
+        <div class="soil quiet pad"><div><h3>Onions</h3><p>Nothing until Friday</p></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="garden" class="page pad" hidden>
+    <p class="now"><b>Plot 12</b><span>Tuesday 14 July, 19:30</span></p>
+    <h1 tabindex="-1">Garden</h1>
+    <ul class="list">
+      <li><h2>Shared tap</h2><p data-tap></p><p>Marta has it from 20:00 to 20:30</p></li>
+      <li><h2>Rain</h2><p>Expected on Thursday, 8 mm</p></li>
+    </ul>
+  </section>
+  <section id="calendar" class="page pad" hidden>
+    <p class="now"><b>Plot 12</b><span>Tuesday 14 July, 19:30</span></p>
+    <h1 tabindex="-1">Calendar</h1>
+    <ul class="list">
+      <li><h2>Today, 14 July</h2><p data-cal="tomatoes"></p><p data-cal="lettuces"></p><p data-cal="beans"></p></li>
+      <li><h2>Wednesday 15 July</h2><p>Nothing planned</p></li>
+      <li><h2>Thursday 16 July</h2><p>Courgettes: water</p><p>Rain expected, 8 mm</p></li>
+      <li><h2>Friday 17 July</h2><p>Onions: next job</p></li>
+    </ul>
+  </section>
+  <section id="neighbours" class="page pad" hidden>
+    <p class="now"><b>Plot 12</b><span>Tuesday 14 July, 19:30</span></p>
+    <h1 tabindex="-1">Neighbours</h1>
+    <ul class="list"><li><h2>Marta</h2><p>Has the shared tap today from 20:00 to 20:30</p></li></ul>
+  </section>
+</main>
+
+<nav aria-label="Main">
+  <ul>
+    <li><a href="#plot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V10M12 13C12 8 8 6 4 6c0 5 3 7 8 7ZM12 10c0-4 3-7 8-7 0 5-3 7-8 7ZM5 21h14"/></svg>Plot 12</a></li>
+    <li><a href="#garden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM12 4v16M3 12h18"/></svg>Garden</a></li>
+    <li><a href="#calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendar</a></li>
+    <li><a href="#neighbours"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.8 3.500 2.800 3.500 5.500"/></svg>Neighbours</a></li>
+  </ul>
+</nav>
+
+<script>
+/* ---------- plants, drawn in code; y = 0 is the soil line ---------- */
+const leaf=(x,y,len,w,deg,fill)=>`<path transform="translate(${x} ${y}) rotate(${deg})" d="M0 0C${len*.25} ${-w} ${len*.7} ${-w*.9} ${len} 0C${len*.7} ${w*.9} ${len*.25} ${w} 0 0Z" fill="${fill}"/>`;
+const line=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const G=['#1d5f33','#2f7d3f','#4c9a48'];
+const draw={
+  tomato(){
+    let s=line('M23 0V-54','#8a6748',2.5)+line('M23 0C19 -14 27 -26 22 -46',G[0],2.5);
+    [[-10,17],[-19,18],[-28,16],[-37,13],[-45,9]].forEach(([y,l],i)=>{
+      s+=leaf(23,y,l,5.5,-18-i*5,G[i%2])+leaf(23,y-3,l,5.5,198+i*5,G[(i+1)%2]);
+    });
+    [[13,-13],[31,-9],[33,-22],[15,-28]].forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="${i==3?3.6:4.8}" fill="${i==3?'#e58a2b':'#cf2f22'}"/>`);
+    return [46,56,s];
+  },
+  lettuce(){
+    let s='';
+    [[-168,20],[-12,20],[-145,24],[-35,24],[-118,26],[-62,26],[-90,27]].forEach(([a,l],i)=>s+=leaf(25,1,l,11,a,['#4f9a3c','#4f9a3c','#6fb146','#6fb146','#8cc552','#8cc552','#abd96b'][i]));
+    [-118,-90,-62].forEach(a=>{const r=a*Math.PI/180;s+=line(`M25 0L${25+16*Math.cos(r)} ${16*Math.sin(r)}`,'#dff0b4',1.3)});
+    return [50,34,s];
+  },
+  bean(){
+    let s=line('M22 0V-59','#8a6748',2.5)+line('M22 0C14 -10 30 -16 22 -26S14 -42 22 -54',G[1],2);
+    [[-12,0],[-22,1],[-32,0],[-42,1],[-51,0]].forEach(([y,f],i)=>{
+      const k=1-i*.09;
+      s+=leaf(22,y,15*k,8*k,f?-30:210,G[i%2])+leaf(22,y-4,13*k,7*k,f?205:-25,G[(i+1)%3]);
+    });
+    s+='<g class="pod">'+['M9 -20C7 -14 9 -9 11 -4','M14 -19C13 -13 15 -9 17 -5','M34 -30C36 -23 34 -17 32 -12','M29 -27C30 -21 29 -16 27 -12','M11 -43C9 -37 10 -33 12 -29'].map(d=>line(d,'#14401f',5)+line(d,'#b4dc4e',3.4)).join('')+'</g>';
+    return [44,60,s];
+  },
+  courgette(){
+    let s='';
+    const big=(x,y,r,c)=>{s+=line(`M40 0Q${(40+x)/2} ${y*.4} ${x} ${y}`,'#6ea653',2.5)};
+    const top=(x,y,r,c)=>{s+=`<path transform="translate(${x} ${y}) scale(${r})" d="M0 .5L-.6 .75 -.62 .3-1.150 .1-.75-.3-.8-.75-.25-.65 0-1 .25-.65 .8-.75 .75-.3 1.150 .1 .62 .3 .6 .75Z" fill="${c}" stroke="${c}" stroke-width=".18" stroke-linejoin="round"/>`+line(`M${x} ${y+r*.4}V${y-r*.6}M${x} ${y}L${x-r*.5} ${y-r*.35}M${x} ${y}L${x+r*.5} ${y-r*.35}`,'#a9cf86',1)};
+    const L=[[14,-16,11,G[0]],[66,-17,11,G[0]],[29,-27,12,G[1]],[52,-28,12,G[1]]];
+    L.forEach(l=>big(...l));L.forEach(l=>top(...l));
+    s+=line('M47 -4L63 -3.500','#14401f',7)+line('M49 -5L62 -4.500','#5c9a4a',1.5);
+    [-150,-120,-90,-60,-30].forEach(a=>s+=leaf(36,-3,11,3,a,'#f2b51d'));
+    return [80,42,s];
+  },
+  onion(){
+    let s='';
+    [[4,-26],[10,-35],[16,-38],[22,-33],[27,-24]].forEach(([x,y],i)=>s+=line(`M15 -6Q15 ${y*.7} ${x} ${y}`,['#3f8a5a','#2f7d5a','#5aa36c','#2f7d5a','#3f8a5a'][i],2.6));
+    s+='<path d="M7 0C6 -8 13 -9 15 -13C17 -9 24 -8 23 0Z" fill="#c9782d"/>'+line('M12 -1Q11 -6 14.500 -10M18 -1Q19 -6 15.500 -10','#f0b46a',1);
+    return [30,40,s];
+  }
+};
+document.querySelectorAll('[data-plant]').forEach(el=>{
+  const [w,h,s]=draw[el.dataset.plant]();
+  // more than any screen needs: whole plants that do not fit wrap out of sight
+  el.innerHTML=`<svg viewBox="0 ${-h} ${w} ${h}">${s}</svg>`.repeat(48);
+});
+
+/* ---------- state ---------- */
+const NOW='19:30';
+const litres={tomatoes:6,lettuces:3};
+const done={tomatoes:false,lettuces:false,beans:false};
+let booked=false;
+const $=id=>document.getElementById(id);
+const put=(el,t)=>{if(el.textContent!==t)el.textContent=t};
+const original={};
+document.querySelectorAll('[data-crop]').forEach(row=>{
+  const id=row.dataset.crop,btn=row.querySelector('.act');
+  original[id]={sub:row.querySelector('p').textContent,act:btn.textContent};
+  btn.onclick=()=>{done[id]=!done[id];render()};
+});
+$('book').onclick=()=>{if(!booked){booked=true;render();$('cancel').focus({preventScroll:true})}};
+$('cancel').onclick=()=>{booked=false;render();$('book').focus({preventScroll:true})};
+
+function render(){
+  document.querySelectorAll('[data-crop]').forEach(row=>{
+    const id=row.dataset.crop,d=done[id],water=row.dataset.kind==='water',btn=row.querySelector('.act');
+    row.classList.toggle('done',d);
+    row.classList.toggle(water?'watered':'picked',d);
+    put(row.querySelector('p'),d?`${water?'Watered':'Picked'} today, ${NOW}`:original[id].sub);
+    put(btn,d?'Undo':original[id].act);
+    btn.setAttribute('aria-label',d?`Undo ${id} ${water?'watered':'picked'}`:`${original[id].act}: ${id}`);
+    put(document.querySelector(`[data-cal=${id}]`),`${row.querySelector('h3').textContent}: ${d?(water?'watered':'picked'):(water?`water, ${litres[id]} litres`:'ready to pick since Sunday')}`);
+  });
+  const left=Object.keys(litres).reduce((n,k)=>n+(done[k]?0:litres[k]),0);
+  put($('headline'),left&&!done.beans?`Water ${left} litres, pick the beans`:left?`Water ${left} litres`:!done.beans?'Pick the beans':'All done for today');
+  put($('tapTitle'),booked?'Shared tap, yours until 20:00':'Shared tap, free until 20:00');
+  put(document.querySelector('[data-tap]'),booked?'Yours until 20:00':'Free until 20:00');
+  $('cancel').hidden=!booked;
+  const b=$('book');
+  b.classList.toggle('booked',booked);b.disabled=booked;
+  put(b,booked?'Yours':'Book the tap');
+  b.setAttribute('aria-label',booked?'The tap is yours from 19:30 to 20:00':'Book the tap from 19:30 to 20:00');
+}
+render();
+
+/* ---------- places ---------- */
+const places=['plot','garden','calendar','neighbours'];
+function go(e){
+  const at=places.includes(location.hash.slice(1))?location.hash.slice(1):'plot';
+  places.forEach(p=>$(p).hidden=p!==at);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+  if(e)$(at).querySelector('h1').focus({preventScroll:true});
+}
+addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>

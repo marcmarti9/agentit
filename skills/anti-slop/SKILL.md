@@ -18,7 +18,7 @@ Slop is what appears when nobody decided: a decoration, a sentence or an animati
 
 ## Aim for your best work
 
-When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it until it works perfectly. A ski resort does not get cards about the mountain; the mountain is the interface (`examples/screen-after.html`). Find this product's own. Real photos come before 3D (S11), and type, colour, data or one gesture can carry it too ([tools.md](references/tools.md)). The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
+When you build or redesign, give everything you have. Picture the safe version any model would make, and drop it. Then go wild: find the boldest idea that only this product could carry, big enough to show a friend, and build it until it works perfectly. A bakery does not get cards about bread; its counter is the page (`examples/page-with.html`). Find this product's own. Real photos come before 3D (S11), and type, colour, data or one gesture can carry it too ([tools.md](references/tools.md)). The rules polish it, never shrink it. In a tool, be bold in how the work is shown, not at the cost of speed or clarity.
 
 ## Judge before you apply
 

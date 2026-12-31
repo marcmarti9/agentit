@@ -143,7 +143,7 @@ Not by default, but a flat drawing can work in a quick demo of a concept, or in 
 
 A chart, a floor plan, a seat map, a diagram and an icon from the set are not pictures of things, and code draws them well.
 
-`examples/screen-after.html` uses 3D because the runs lie on the relief and the sun moves with the hour. A page that only wanted a mountain would use a photo.
+`examples/page-with.html`, `screen-with.html` and `phone-with.html` are built on free photos, cut out or cropped, with their credits.
 
 A picture has to belong to the page: no rectangle of another white or black around it, its edges faded or its background matched, and no colour over it so strong that nobody sees what it shows. In one scene everything tells the same story: the customer, the number and the amount on the phone are those on the screen behind.
 

@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Made by an agent without any skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Freezer doors for the North shop</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f6f9fa;
+  --surround: #dbe4e8;
+  --ink: #12283a;
+  --soft: #4a6070;
+  --rule: #c3d0d7;
+  --others: #8ba3b1;
+  --north: #c93a16;
+  /* one unit = 1% of the slide's width, whatever the screen */
+  --u: min(1vw, 1.7778vh);
+}
+@supports (height: 1dvh) { :root { --u: min(1vw, 1.7778dvh); } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  background: var(--surround); color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+.slide {
+  width: calc(100 * var(--u)); height: calc(56.25 * var(--u));
+  padding: calc(4 * var(--u)) calc(5 * var(--u));
+  background: var(--paper);
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 57fr 33fr;
+  column-gap: calc(6 * var(--u)); row-gap: calc(3.4 * var(--u));
+  font-size: calc(1.9 * var(--u)); line-height: 1.3;
+}
+h1 {
+  grid-column: 1 / -1;
+  font-size: calc(4.5 * var(--u)); line-height: 1.1; font-weight: 700;
+  letter-spacing: -.02em; text-wrap: balance;
+}
+.chart { display: flex; flex-direction: column; min-width: 0; }
+h2 { font-size: calc(2.3 * var(--u)); line-height: 1.25; font-weight: 600; }
+.unit { color: var(--soft); }
+.group { font-weight: 600; margin-top: calc(1.5 * var(--u)); color: var(--soft); }
+.group.open { color: var(--north); }
+ul { list-style: none; }
+li {
+  display: grid; grid-template-columns: 4.4em 1fr; align-items: center;
+  margin-top: calc(.55 * var(--u));
+}
+.track { display: flex; align-items: center; gap: .5em; }
+.bar {
+  width: calc(var(--v) / 58 * 88%); height: calc(2.58 * var(--u));
+  background: var(--others);
+}
+.n { font-weight: 600; }
+.north .bar { background: var(--north); }
+.north { font-weight: 700; }
+.north .n { color: var(--north); font-weight: 700; }
+dl { display: flex; flex-direction: column; justify-content: space-between; }
+dl div { border-top: 1px solid var(--rule); padding-top: calc(.8 * var(--u)); }
+dt { color: var(--soft); }
+dd { font-size: calc(3.6 * var(--u)); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+
+/* Phones and narrow windows: same content, one column, readable type */
+@media screen and (max-width: 640px), screen and (max-width: 900px) and (orientation: portrait) {
+  body { display: block; overflow: auto; background: var(--paper); }
+  .slide {
+    display: block; width: auto; height: auto; max-width: 40rem; margin: 0 auto;
+    padding: max(1.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+    font-size: 1rem; line-height: 1.4;
+  }
+  h1 { font-size: 1.95rem; }
+  h2 { font-size: 1.2rem; }
+  .chart { margin-top: 1.75rem; }
+  .group { margin-top: 1.1rem; }
+  li { margin-top: .4rem; }
+  .bar { height: 1.6rem; }
+  dl { margin-top: 2rem; gap: 1rem; }
+  dl div { padding-top: .8rem; }
+  dd { font-size: 1.8rem; }
+}
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  :root { --u: .13333in; }
+  body { display: block; min-height: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main class="slide">
+  <h1>Approve freezer doors for the North shop: they pay for themselves within a year</h1>
+
+  <section class="chart">
+    <h2>North used 58,000 kWh last month; the other five shops averaged 31,000</h2>
+    <p class="unit">Electricity per shop, thousands of kWh</p>
+    <p class="group open">Open freezers</p>
+    <ul>
+      <li class="north"><span>North</span><span class="track"><span class="bar" style="--v:58"></span><span class="n">58</span></span></li>
+    </ul>
+    <p class="group">Freezers with doors since 2024</p>
+    <ul>
+      <li><span>Station</span><span class="track"><span class="bar" style="--v:33"></span><span class="n">33</span></span></li>
+      <li><span>Market</span><span class="track"><span class="bar" style="--v:32"></span><span class="n">32</span></span></li>
+      <li><span>Centre</span><span class="track"><span class="bar" style="--v:31"></span><span class="n">31</span></span></li>
+      <li><span>Hill</span><span class="track"><span class="bar" style="--v:30"></span><span class="n">30</span></span></li>
+      <li><span>Port</span><span class="track"><span class="bar" style="--v:29"></span><span class="n">29</span></span></li>
+    </ul>
+  </section>
+
+  <dl>
+    <div><dt>Cost of the doors, paid once</dt><dd>€46,000</dd></div>
+    <div><dt>Saving, every month</dt><dd>€3,900</dd></div>
+    <div><dt>Time to recover the cost</dt><dd>11.8 months</dd></div>
+    <div><dt>If approved today, work ends</dt><dd>before 15 March</dd></div>
+  </dl>
+</main>
+</body>
+</html>

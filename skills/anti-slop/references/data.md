@@ -72,6 +72,9 @@ First ask if a number, a sentence or a short sorted table answers better.
 | Before and after, for several things | Two dots on one scale, joined by a line |
 | Where? | A map only if the place matters; if not, sorted bars |
 
+- One mark for each person or thing works when there are few of them, or when each has its own place or hour. With dozens in every group they turn into a stain, and nobody can compare two: use a length, or a box that fills up to its limit.
+- A figure touches its own mark and stays clearly further from the next one. If a reader could give it to the neighbour, move it.
+- Put the bold version beside the plain bars and ask someone the main question of the chart. If the plain one answers sooner, keep the plain one and be bold with the title and the colour.
 - One series by default. For another measure, a control changes it.
 - One hue for the subject, greys for the context. No colour per bar.
 - A smooth line, drawn with a monotone cubic (d3's `curveMonotoneX`, `type="monotone"` in Recharts). It passes through every value, never goes above or below the two it joins and is flat between equal ones. A spline with tension, or a plain Catmull-Rom, invents a hump between two equal days: do not use it.
@@ -102,6 +105,7 @@ Shade areas by a rate, never by a total: the large areas would always win. Total
 A diagram shows how things connect; a screenshot shows what people see. If a list or a table says it, use that.
 
 - **Nothing without evidence.** Every box, line and "inside of" comes from the code, a document or a person. What you could not confirm goes in a list beside it, not in the drawing. Say what was left out or joined.
+- A flow already says how much with its width. Do not add a mark for each unit on top: it is the same fact twice, and the eye stops at the texture.
 - Boxes carry the product's own words, not "AI engine".
 - More than nine or so boxes: is it an overview plus a detail?
 - One direction of reading. Lines do not cross, share a path or an end point, or pass behind a box they do not join. Every arrowhead can be seen, and every way out of a decision has its label.

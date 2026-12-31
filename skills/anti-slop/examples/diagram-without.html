@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Made by an agent without any skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happened to 1,000 broken phones</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f5f8f9; --ink: #1b2833; --soft: #4b5b67;
+  --all: #34495a;    --all-band: #cdd7de;
+  --home: #0d7558;   --home-band: #abdac9;
+  --sold: #b87200;   --sold-band: #f2cd86;
+  --parts: #574cad;  --parts-band: #cdc8ef;
+  --back: #b2432d;   --back-band: #f0c0b3;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+main { max-width: 1240px; margin: 0 auto; padding: 32px 16px 36px; }
+h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+.lead { margin: 0 0 28px; max-width: 46em; font-size: 18px; text-wrap: pretty; }
+.note { margin: 28px 0 0; max-width: 46em; font-size: 15px; color: var(--soft); }
+.note p { margin: 0 0 4px; }
+
+svg { display: block; width: 100%; height: auto; }
+.wide { display: none; }
+.tall { max-width: 460px; margin: 0 auto; }
+@media (min-width: 900px) { .wide { display: block; } .tall { display: none; } }
+
+svg text { fill: var(--ink); font-size: 17px; }
+svg .n { font-size: 30px; font-weight: 700; }
+svg .big { font-size: 42px; font-weight: 700; }
+svg .b { font-weight: 700; }
+svg .on text { fill: #fff; }
+.tall text { font-size: 14px; }
+.tall .n { font-size: 23px; }
+.tall .big { font-size: 30px; }
+.tall .s { font-size: 13px; }
+
+.all { fill: var(--all); }     .all-b { fill: var(--all-band); }
+.home { fill: var(--home); }   .home-b { fill: var(--home-band); }
+.sold { fill: var(--sold); }   .sold-b { fill: var(--sold-band); }
+.parts { fill: var(--parts); } .parts-b { fill: var(--parts-band); }
+.back { fill: var(--back); }   .back-b { fill: var(--back-band); }
+.dash { fill: none; stroke: var(--parts); stroke-width: 3; stroke-dasharray: 7 5; }
+.tall .dash { stroke-width: 2.5; stroke-dasharray: 5 4; }
+</style>
+</head>
+<body>
+<main>
+<h1>What happened to 1,000 broken phones</h1>
+<p class="lead">Of the phones people brought to the repair shop last year, 702 went back to their owners cleaned or repaired. Another 180 were used for parts, 90 were returned without repair and 28 were sold second hand.</p>
+
+<!-- Computer: left to right, 0.4 units per phone -->
+<svg class="wide" viewBox="0 20 1200 640" role="img" aria-labelledby="wt wd">
+<title id="wt">The route of 1,000 phones through the repair shop</title>
+<desc id="wd">1,000 phones arrive. 90 only need cleaning and go back the same day. 910 are opened: 640 are repaired, 180 are used for parts and 90 are returned without repair because the owner did not accept the price. Of the 640 repaired, 612 go back to their owner and 28 are never collected and are sold second hand. The 180 used for parts give 410 parts, which go into the repairs, and 21 kg of material for recycling.</desc>
+<g>
+  <path class="home-b" d="M150 110C210 110 210 40 270 40H900V76H270C210 76 210 146 150 146Z"/>
+  <path class="all-b" d="M150 146C210 146 210 156 270 156V520C210 520 210 510 150 510Z"/>
+  <path class="home-b" d="M400 156C470 156 470 130 540 130V386C470 386 470 412 400 412Z"/>
+  <path class="parts-b" d="M400 412C470 412 470 476 540 476V548C470 548 470 484 400 484Z"/>
+  <path class="back-b" d="M400 484C470 484 470 600 540 600H900V636H540C470 636 470 520 400 520Z"/>
+  <path class="home-b" d="M730 130H900V374.8H730Z"/>
+  <path class="sold-b" d="M730 374.8C815 374.8 815 420 900 420V431.2C815 431.2 815 386 730 386Z"/>
+</g>
+<g>
+  <rect class="all" x="0" y="110" width="150" height="400"/>
+  <rect class="all" x="270" y="156" width="130" height="364"/>
+  <rect class="home" x="540" y="130" width="190" height="256"/>
+  <rect class="parts" x="540" y="476" width="190" height="72"/>
+  <rect class="home" x="900" y="40" width="12" height="36"/>
+  <rect class="home" x="900" y="130" width="12" height="244.8"/>
+  <rect class="sold" x="900" y="420" width="12" height="11.2"/>
+  <rect class="back" x="900" y="600" width="12" height="36"/>
+</g>
+<g class="on">
+  <text class="big" x="18" y="308">1,000</text><text x="18" y="334">phones arrive</text>
+  <text class="big" x="288" y="336">910</text><text x="288" y="362">are opened</text>
+  <text class="big" x="558" y="256">640</text><text x="558" y="282">are repaired</text>
+  <text class="n" x="558" y="510">180</text><text x="558" y="533">are used for parts</text>
+</g>
+<path class="dash" d="M580 476V401"/><path class="parts" d="M571 402L580 388L589 402Z"/>
+<text class="b" x="600" y="428">410 parts</text><text x="600" y="449">went into the repairs</text>
+<path class="dash" d="M730 512H897"/><path class="parts" d="M896 503L912 512L896 521Z"/>
+
+<text class="n" x="928" y="54">90</text><text x="928" y="76">only needed cleaning,</text><text x="928" y="97">went back the same day</text>
+<text class="n" x="928" y="244">612</text><text x="928" y="266">repaired phones went</text><text x="928" y="287">back to their owner</text>
+<text class="n" x="928" y="420">28</text><text x="928" y="442">repaired but never collected,</text><text x="928" y="463">sold second hand</text>
+<text class="n" x="928" y="516">21 kg</text><text x="928" y="538">of material for recycling</text>
+<text class="n" x="928" y="607">90</text><text x="928" y="629">returned without repair: the</text><text x="928" y="650">owner did not accept the price</text>
+</svg>
+
+<!-- Phone: top to bottom, 0.24 units per phone -->
+<svg class="tall" viewBox="0 0 360 690" role="img" aria-labelledby="tt td">
+<title id="tt">The route of 1,000 phones through the repair shop</title>
+<desc id="td">1,000 phones arrive. 90 only need cleaning and go back the same day. 910 are opened: 640 are repaired, 180 are used for parts and 90 are returned without repair because the owner did not accept the price. Of the 640 repaired, 612 go back to their owner and 28 are never collected and are sold second hand. The 180 used for parts give 410 parts, which go into the repairs, and 21 kg of material for recycling.</desc>
+<g>
+  <path class="all-b" d="M0 76H218.4V140H0Z"/>
+  <path class="home-b" d="M218.4 76C218.4 112 254 104 254 140V160H275.6V140C275.6 104 240 112 240 76Z"/>
+  <path class="home-b" d="M0 206H153.6V350H0Z"/>
+  <path class="parts-b" d="M153.6 206V250C153.6 300 222 300 222 350H265.2C265.2 300 196.8 300 196.8 250V206Z"/>
+  <path class="back-b" d="M196.8 206V250C196.8 300 290 300 290 350V420H311.6V350C311.6 300 218.4 300 218.4 250V206Z"/>
+  <path class="home-b" d="M0 420H146.9V500H0Z"/>
+  <path class="sold-b" d="M146.9 420V430C146.9 465 160 465 160 500V612H166.7V500C166.7 465 153.6 465 153.6 430V420Z"/>
+</g>
+<g>
+  <rect class="all" x="0" y="0" width="240" height="76"/>
+  <rect class="all" x="0" y="140" width="218.4" height="66"/>
+  <rect class="home" x="0" y="350" width="153.6" height="70"/>
+  <rect class="parts" x="222" y="350" width="43.2" height="70"/>
+  <rect class="home" x="254" y="160" width="21.6" height="8"/>
+  <rect class="home" x="0" y="500" width="146.9" height="8"/>
+  <rect class="sold" x="160" y="612" width="6.7" height="8"/>
+  <rect class="back" x="290" y="412" width="21.6" height="8"/>
+</g>
+<g class="on">
+  <text class="big" x="12" y="40">1,000</text><text x="12" y="60">phones arrive</text>
+  <text class="big" x="12" y="176">910</text><text x="12" y="195">are opened</text>
+  <text class="big" x="12" y="388">640</text><text x="12" y="407">are repaired</text>
+</g>
+<path class="dash" d="M222 370H166"/><path class="parts" d="M167 363L155 370L167 377Z"/>
+<g text-anchor="middle"><text class="s b" x="189" y="391">410 parts</text><text class="s" x="189" y="407">went into</text><text class="s" x="189" y="423">repairs</text></g>
+
+<text class="n" x="254" y="192">90</text><text x="254" y="210">only needed</text><text x="254" y="227">cleaning, back</text><text x="254" y="244">the same day</text>
+<text class="n" x="222" y="444">180</text><text x="222" y="462">used for</text><text x="222" y="479">parts</text>
+<path class="dash" d="M230 490V525"/><path class="parts" d="M223 524L230 536L237 524Z"/>
+<text class="n" x="222" y="561">21 kg</text><text x="222" y="579">of material</text><text x="222" y="596">for recycling</text>
+<text class="n" x="290" y="444">90</text><text x="290" y="462">returned</text><text x="290" y="479">without</text><text x="290" y="496">repair: the</text><text x="290" y="513">owner did</text><text x="290" y="530">not accept</text><text x="290" y="547">the price</text>
+<text class="n" x="0" y="532">612</text><text x="0" y="550">repaired phones</text><text x="0" y="567">went back to</text><text x="0" y="584">their owner</text>
+<text class="n" x="160" y="644">28</text><text x="160" y="662">repaired but never</text><text x="160" y="679">collected, sold second hand</text>
+</svg>
+
+<div class="note">
+<p>The thicker the band, the more phones took that route. The dashed arrows are parts and kilos, not phones, so they are not drawn to scale.</p>
+<p>All the data is invented.</p>
+</div>
+</main>
+</body>
+</html>

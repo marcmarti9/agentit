@@ -45,10 +45,10 @@ These go into one project, or run once with `npx`. Licences change: read them on
 
 ## Which one for which idea
 
-- **App screen.** The idea is in how the work is shown. Chrome and Playwright to look. Photos wherever people choose between things or places. Before and after: `examples/screen-*.html`.
-- **Brand page.** One strong thing: a photo, a film, a piece of type or something that works. FFmpeg, and Motion or GSAP if it moves. Before and after: `examples/page-*.html`.
-- **Phone.** The platform's own simulator when there is one: Xcode on a Mac, the Android emulator. Otherwise Playwright with touch, and a real phone before finishing. Before and after: `examples/phone-*.html`.
-- **Chart, map or diagram.** Try it first with the data on paper. D3 when the shape of the data is the idea. Before and after: `examples/chart-*.html`, `examples/diagram-*.html`.
-- **Motion.** CSS, and FFmpeg to see the frames one by one (`ffmpeg -i clip.webm -vf fps=20 frame-%03d.png`). Before and after: `examples/motion-*.html`.
-- **Slides and documents.** The format the user will edit. Typst or HTML only if nobody has to edit it. Before and after: `examples/slide-*.html`.
-- **Text.** No tool writes it better. Vale and LanguageTool catch slips; reading aloud catches the rest. Before and after: `examples/words-*.html`, `examples/letter-*.html`.
+- **App screen.** The idea is in how the work is shown. Chrome and Playwright to look. Photos wherever people choose between things or places. Without and with this skill: `examples/screen-*.html`.
+- **Brand page.** One strong thing: a photo, a film, a piece of type or something that works. FFmpeg, and Motion or GSAP if it moves. Without and with this skill: `examples/page-*.html`.
+- **Phone.** The platform's own simulator when there is one: Xcode on a Mac, the Android emulator. Otherwise Playwright with touch, and a real phone before finishing. Without and with this skill: `examples/phone-*.html`.
+- **Chart, map or diagram.** Try it first with the data on paper. D3 when the shape of the data is the idea. Without and with this skill: `examples/chart-*.html`, `examples/diagram-*.html`.
+- **Motion.** CSS, and FFmpeg to see the frames one by one (`ffmpeg -i clip.webm -vf fps=20 frame-%03d.png`). Without and with this skill: `examples/motion-*.html`.
+- **Slides and documents.** The format the user will edit. Typst or HTML only if nobody has to edit it. Without and with this skill: `examples/slide-*.html`.
+- **Text.** No tool writes it better. Vale and LanguageTool catch slips; reading aloud catches the rest. Without and with this skill: `examples/words-*.html`, `examples/letter-*.html`.

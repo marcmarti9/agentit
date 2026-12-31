@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- Made by an agent without any skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work contract not received – Carrer Nou 18</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #17233b;
+  --soft: #526079;
+  --line: #d3dae6;
+  --field: #8390a8;
+  --blue: #1d44a3;
+  --blue-deep: #14327c;
+  --on-blue: #ffffff;
+  --plate: #1d44a3;
+  --bad: #b3261e;
+  --bad-bg: #fdf0ee;
+  --busy-bg: #edf2fc;
+  --good: #17683f;
+  --good-bg: #ebf6f0;
+  --track: #ffffff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111827;
+    --ink: #eaeffa;
+    --soft: #a9b5cc;
+    --line: #334059;
+    --field: #7685a1;
+    --blue: #a3bdff;
+    --blue-deep: #c3d4ff;
+    --on-blue: #0f1b3a;
+    --plate: #2450bd;
+    --bad: #ffa79e;
+    --bad-bg: #33202a;
+    --busy-bg: #1b2742;
+    --good: #82d6a8;
+    --good-bg: #17302b;
+    --track: #111827;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.0625rem/1.5 "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.page { max-width: 66rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1, h2, p, ul { margin: 0; }
+h1 { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.75rem); line-height: 1.12; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; max-width: 17em; }
+h2 { font-size: 1.1875rem; line-height: 1.3; font-weight: 650; }
+h1:focus { outline: none; }
+.soft { color: var(--soft); }
+
+/* The flat, shown as its enamel door number */
+.flat { display: flex; align-items: center; gap: .9rem; margin-bottom: 2rem; line-height: 1.35; }
+.plate {
+  flex: none; width: 3.5rem; height: 3.5rem; display: grid; place-items: center;
+  background: var(--plate); color: #fff; border-radius: 5px;
+  box-shadow: inset 0 0 0 3px var(--plate), inset 0 0 0 4.5px #fff;
+  font-size: 1.55rem; font-weight: 700; font-variant-numeric: lining-nums;
+}
+.flat strong { font-weight: 650; }
+
+.layout { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+.lede { margin-top: .9rem; max-width: 36em; font-size: 1.125rem; }
+
+/* Contract panel */
+.panel { margin-top: 1.6rem; padding: 1.4rem 1.25rem; border-radius: 10px; background: var(--bad-bg); }
+.panel.busy { background: var(--busy-bg); }
+.panel.good { background: var(--good-bg); }
+.size { position: relative; padding-bottom: 1.9rem; margin-bottom: 1.25rem; font-variant-numeric: tabular-nums; }
+.size-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.size-top > * { white-space: nowrap; }
+.size-top b { font-weight: 650; }
+.over { color: var(--bad); font-weight: 650; text-align: right; }
+.bar { display: flex; height: 1.25rem; border-radius: 4px; overflow: hidden; }
+.bar .in { background: var(--blue); }
+.bar .out { flex: 1; background: repeating-linear-gradient(-45deg, var(--bad) 0 5px, var(--bad-bg) 5px 8px); }
+.limit { position: absolute; bottom: 0; right: 0; padding-right: .5rem; border-right: 2px solid var(--ink); height: 3.55rem; display: flex; align-items: flex-end; line-height: 1.3; white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+  padding: .6rem 1.35rem; border: 1.5px solid var(--blue); border-radius: 7px;
+  background: transparent; color: var(--blue); font: inherit; font-weight: 650; cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--blue-deep); color: var(--blue-deep); }
+.btn.main { background: var(--blue); color: var(--on-blue); }
+.btn.main:hover { background: var(--blue-deep); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.hint { margin-top: .75rem; }
+.msg { color: var(--bad); font-weight: 600; margin-top: .9rem; overflow-wrap: anywhere; }
+#emailMsg { margin: 0 0 .5rem; }
+.msg:empty { display: none; }
+.tip { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); max-width: 38em; }
+
+.sending-name { font-weight: 650; overflow-wrap: anywhere; }
+progress { display: block; width: 100%; height: 1.25rem; margin: .7rem 0 .5rem; border: 0; border-radius: 4px; overflow: hidden; appearance: none; background: var(--track); }
+progress::-webkit-progress-bar { background: var(--track); }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+#sending .btn { margin-top: 1rem; }
+
+/* Documents */
+.docs ul { list-style: none; padding: 0; margin-top: .75rem; border-top: 1px solid var(--line); }
+.docs li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0 .75rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.docs svg { width: 1.5rem; height: 1.5rem; }
+.docs .name { font-weight: 600; }
+.docs .state { grid-column: 2; font-size: 1rem; }
+.ok { color: var(--good); }
+.no { color: var(--bad); }
+
+/* Other ways */
+.others { display: grid; gap: 2rem; }
+.others section > p, #linkForm > .soft { margin-top: .3rem; }
+label { display: block; margin: .9rem 0 .35rem; font-weight: 600; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; }
+input[type=email] {
+  flex: 1 1 13rem; min-width: 0; min-height: 3rem; padding: .5rem .8rem; font: inherit;
+  color: var(--ink); background: var(--bg); border: 1.5px solid var(--field); border-radius: 7px;
+}
+input[aria-invalid=true] { border-color: var(--bad); }
+.others .btn { white-space: nowrap; }
+#linkSent p { margin: .3rem 0 .9rem; overflow-wrap: anywhere; }
+#call { margin-top: .9rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 30rem) {
+  #again, #call, #linkForm .btn { width: 100%; }
+}
+@media (min-width: 60rem) {
+  .page { padding: 2.25rem 2.5rem 4rem; }
+  .flat { margin-bottom: 2.75rem; }
+  .layout { grid-template-columns: minmax(0, 1fr) 17.5rem; column-gap: 4.5rem; row-gap: 2.75rem; }
+  .docs { grid-column: 2; grid-row: 1 / span 2; padding-top: .5rem; }
+  .others { grid-column: 1; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; }
+  .others.one { grid-template-columns: 1fr; }
+  .panel { padding: 1.75rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="flat">
+    <span class="plate" aria-hidden="true">18</span>
+    <p><span class="soft">Your application for the flat at</span><br><strong>Carrer Nou 18</strong></p>
+  </header>
+
+  <main class="layout">
+    <section aria-labelledby="title">
+      <h1 id="title" tabindex="-1">We haven’t received your work contract</h1>
+      <p class="lede" id="lede">Your file was <span id="ledeSize">14&nbsp;MB</span> and the limit is 10&nbsp;MB. Send a smaller version by <strong>Friday 9&nbsp;October at&nbsp;18:00</strong>. Your other two documents are saved.</p>
+
+      <div class="panel" id="panel">
+        <div id="failed">
+          <div class="size">
+            <div class="size-top"><span>Your file: <b id="fileSize">14 MB</b></span><span class="over" id="over">4 MB too big</span></div>
+            <div class="bar" aria-hidden="true"><span class="in" id="barIn" style="width:71.43%"></span><span class="out"></span></div>
+            <span class="limit" id="limit" style="right:28.57%">Limit: 10 MB</span>
+          </div>
+          <button class="btn main" id="again" type="button" aria-describedby="againHint">Send the contract again</button>
+          <input type="file" id="file" hidden aria-label="Work contract">
+          <p class="msg" id="fileMsg" role="alert"></p>
+          <p class="hint soft" id="againHint">Choose a file of up to 10 MB. It is sent as soon as you choose it.</p>
+          <p class="tip"><strong>To make it smaller,</strong> scan the contract again in black and white or at a lower quality. If you have the original PDF, use that instead of a scan.</p>
+        </div>
+
+        <div id="sending" hidden>
+          <p>Sending <span class="sending-name" id="sendName"></span></p>
+          <progress id="bar" max="100" value="0" aria-label="Sending the work contract"></progress>
+          <p class="soft"><span id="pct">0%</span> of <span id="sendSize"></span>. Keep this page open.</p>
+          <button class="btn" id="cancel" type="button">Cancel</button>
+        </div>
+
+        <div id="done" hidden>
+          <p>Work contract received: <span class="sending-name" id="doneName"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="docs" aria-labelledby="docsTitle">
+      <h2 id="docsTitle">2 of 3 documents received</h2>
+      <ul>
+        <li><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span class="name">ID card</span><span class="state ok">Received and saved</span></li>
+        <li><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg><span class="name">Last three payslips</span><span class="state ok">Received and saved</span></li>
+        <li><svg class="no" id="cIcon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg><span class="name">Work contract</span><span class="state no" id="cState">Not received</span></li>
+      </ul>
+    </aside>
+
+    <div class="others" id="others">
+      <section id="device" aria-labelledby="deviceTitle">
+        <h2 id="deviceTitle">Send it from another device</h2>
+        <form id="linkForm" novalidate>
+          <p class="soft">If the contract is on another phone or computer, we’ll email you a link to send it from there.</p>
+          <label for="email">Your email</label>
+          <p class="msg" id="emailMsg" role="alert"></p>
+          <div class="row">
+            <input type="email" id="email" autocomplete="email" aria-describedby="emailMsg">
+            <button class="btn" type="submit">Send me the link</button>
+          </div>
+        </form>
+        <div id="linkSent" hidden>
+          <p id="linkText" tabindex="-1"></p>
+          <button class="btn" id="otherEmail" type="button">Use another email</button>
+        </div>
+      </section>
+      <section aria-labelledby="agencyTitle">
+        <h2 id="agencyTitle">Contact the agency</h2>
+        <p class="soft" id="agencyText">If you can’t make the file smaller, call and ask what to do.</p>
+        <a class="btn" id="call" href="tel:5550142">Call 555 0142</a>
+      </section>
+    </div>
+  </main>
+  <p class="vh" id="live" role="status"></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.2 12.4 3.2 3.2 6.4-7" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="wait" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 17V7.5m-4 4 4-4 4 4" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5" fill="currentColor"/><path d="m8 8 8 8m0-8-8 8" stroke="var(--bg)" stroke-width="2.4"/></symbol>
+</svg>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MB = 1024 * 1024, LIMIT = 10;
+  var stop = null;
+
+  /* ---- Connect to the real service here. Both calls are simulated. ---- */
+  function uploadContract(file, onProgress, onDone) {
+    var p = 0, step = Math.max(2, 9 - file.size / MB * 0.6);
+    var t = setInterval(function () {
+      p = Math.min(100, p + step);
+      onProgress(Math.round(p));
+      if (p === 100) { clearInterval(t); onDone(); }
+    }, 120);
+    return function () { clearInterval(t); };
+  }
+  function sendLink(email, onDone) { setTimeout(onDone, 500); }
+  /* --------------------------------------------------------------------- */
+
+  // Round up, so a file just over the limit never reads as "10 MB".
+  function mb(n) { return Math.ceil(n * 10 - 1e-6) / 10; }
+  function sizeText(bytes) {
+    return bytes < MB / 10 ? Math.max(1, Math.ceil(bytes / 1024)) + ' KB' : mb(bytes / MB) + ' MB';
+  }
+  function show(name) {
+    ['failed', 'sending', 'done'].forEach(function (id) { $(id).hidden = id !== name; });
+    $('panel').className = 'panel' + ({ sending: ' busy', done: ' good' }[name] || '');
+  }
+
+  function contract(text, tone, icon) {
+    $('cState').textContent = text;
+    $('cState').className = 'state ' + tone;
+    $('cIcon').setAttribute('class', tone);
+    $('cIcon').firstElementChild.setAttribute('href', icon);
+  }
+
+  function tooBig(file) {
+    var size = mb(file.size / MB), over = mb(size - LIMIT), part = LIMIT / size * 100;
+    $('ledeSize').textContent = $('fileSize').textContent = size + '\u00a0MB';
+    $('over').textContent = over + ' MB too big';
+    $('barIn').style.width = part + '%';
+    // Keep the limit label inside the panel when the file is very large.
+    var left = part < 40;
+    $('limit').style.right = left ? 'auto' : (100 - part) + '%';
+    $('limit').style.left = left ? part + '%' : 'auto';
+    $('limit').style.borderRight = left ? '0' : '';
+    $('limit').style.borderLeft = left ? '2px solid' : '';
+    $('limit').style.padding = left ? '0 0 0 .5rem' : '';
+    $('fileMsg').textContent = '“' + file.name + '” is ' + size + ' MB, so it wasn’t sent.';
+  }
+
+  $('again').addEventListener('click', function () { $('file').click(); });
+
+  $('file').addEventListener('change', function () {
+    var file = this.files[0];
+    this.value = '';
+    if (!file) return;
+    $('fileMsg').textContent = '';
+    if (file.size > LIMIT * MB) { tooBig(file); return; }
+    if (!file.size) {
+      $('fileMsg').textContent = '“' + file.name + '” is empty, so it wasn’t sent. Choose another file.';
+      return;
+    }
+    $('sendName').textContent = $('doneName').textContent = file.name;
+    $('sendSize').textContent = sizeText(file.size);
+    $('bar').value = 0; $('pct').textContent = '0%';
+    show('sending');
+    contract('Sending', 'soft', '#wait');
+    $('live').textContent = 'Sending the work contract.';
+    $('cancel').focus();
+    stop = uploadContract(file, function (p) {
+      $('bar').value = p; $('pct').textContent = p + '%';
+    }, received);
+  });
+
+  $('cancel').addEventListener('click', function () {
+    if (stop) stop();
+    stop = null;
+    show('failed');
+    contract('Not received', 'no', '#cross');
+    $('fileMsg').textContent = 'You cancelled, so the contract wasn’t sent.';
+    $('again').focus();
+  });
+
+  function received() {
+    stop = null;
+    show('done');
+    document.title = 'All documents received – Carrer Nou 18';
+    $('title').textContent = 'We’ve received all your documents';
+    $('lede').textContent = 'Your work contract is now saved with your ID card and payslips. You don’t need to send anything else.';
+    $('docsTitle').textContent = '3 of 3 documents received';
+    contract('Received and saved', 'ok', '#tick');
+    $('device').hidden = true;
+    $('others').classList.add('one');
+    $('agencyText').textContent = 'Call if you have a question about your application.';
+    $('live').textContent = '';
+    $('title').focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  $('linkForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('email'), value = input.value.trim(), btn = this.querySelector('button');
+    if (btn.getAttribute('aria-disabled')) return;
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    input.setAttribute('aria-invalid', String(!ok));
+    $('emailMsg').textContent = ok ? '' : value
+      ? 'Check the email. It should look like name@example.com.'
+      : 'Enter the email where you want the link.';
+    if (!ok) { input.focus(); return; }
+    btn.setAttribute('aria-disabled', 'true');
+    btn.textContent = 'Sending…';
+    sendLink(value, function () {
+      btn.removeAttribute('aria-disabled');
+      btn.textContent = 'Send me the link';
+      $('linkText').textContent = 'We’ve sent the link to ' + value + '. Open it on the other device and send the contract by Friday 9 October at 18:00.';
+      $('linkForm').hidden = true;
+      $('linkSent').hidden = false;
+      if (!$('device').hidden && !stop) $('linkText').focus();
+    });
+  });
+  $('otherEmail').addEventListener('click', function () {
+    $('linkSent').hidden = true;
+    $('linkForm').hidden = false;
+    $('email').focus(); $('email').select();
+  });
+})();
+</script>
+</body>
+</html>

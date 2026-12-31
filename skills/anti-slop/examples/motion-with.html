@@ -1,0 +1,331 @@
+<!doctype html>
+<!-- Made by an agent with this skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a6452">
+<title>Mercat, level 2: reserve a bay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231a6452' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffd21a' d='M5 3h6v13H5z'/%3E%3C/svg%3E">
+<style>
+/* Floor: the green epoxy coat of a car park. White: permanent paint, and solid white means free.
+   Yellow: temporary road marking, which overrides white. Here it is only the driver's own: button, route, bay.
+   Type: DIN, the letter of road signs. Radius: 4 on buttons and plate, none on floor paint. */
+:root {
+  --floor: #1a6452; --car: #08332a; --glass: #2b7a66;
+  --ink: #06241d; --bar: #06241d;
+  --paint: #fff; --quiet: #d3e8e0; --mine: #ffd21a;
+  --plate-size: 15px; --num-free: 26px; --num-taken: 17px; --route: 8px;
+  color-scheme: dark; scrollbar-color: #6fa595 var(--floor); scrollbar-width: thin;
+}
+* { box-sizing: border-box; margin: 0; }
+::selection { background: var(--mine); color: var(--ink); }
+body {
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  background: var(--floor); color: var(--paint);
+  font: 17px/1.3 Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent;
+}
+h1, h2 { font-weight: 600; }
+button { font: inherit; }
+
+header {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+}
+h1 { font-size: 20px; }
+
+/* ---------- the floor, upright on a phone: row A left, aisle, row B right ---------- */
+.floor {
+  position: relative; flex: 1; display: grid; isolation: isolate;
+  grid-template: "ramp . ." 34px "a aisle b" 1fr ". . lift" 34px / minmax(0,1fr) 84px minmax(0,1fr);
+}
+.row { list-style: none; padding: 0; display: grid; grid-auto-rows: minmax(47px, 1fr); border-bottom: 3px solid var(--quiet); }
+.row.a { grid-area: a; } .row.b { grid-area: b; }
+.row li { position: relative; border-top: 3px solid var(--quiet); }
+
+.bay {
+  position: absolute; inset: 0; width: 100%; display: flex; align-items: center; gap: 8px; padding: 0 16px;
+  border: 0; background: none; color: var(--quiet); font-size: var(--num-taken); font-weight: 600;
+}
+.b .bay { flex-direction: row-reverse; }
+.bay .num { position: relative; min-width: 1.35em; text-align: center; }
+.bay svg { flex: 1; min-width: 0; height: 74%; }
+.car-up { display: none; }
+.b .bay svg { transform: scaleX(-1); }
+
+button.bay { color: var(--ink); font-size: var(--num-free); cursor: pointer; }
+.coat, .yellow { position: absolute; inset: 3px; }
+.a .coat, .a .yellow { inset-inline-end: 0; } .b .coat, .b .yellow { inset-inline-start: 0; }
+.coat { background: var(--paint); transition: background-color .15s; }
+.yellow { background: var(--mine); display: none; transform-origin: right; }
+.b .yellow { transform-origin: left; }
+@media (hover: hover) { button.bay:enabled:hover .coat { background: #cfe9df; } }
+button.bay:enabled:active .coat { background: #b3dacb; }
+button.bay[aria-pressed="true"] .coat { box-shadow: inset 0 0 0 5px var(--ink); }
+button.bay:disabled { cursor: default; }
+/* once one bay is reserved, the other free ones cannot be pressed: empty floor, no white coat */
+.reserved button.bay:not(.mine) { color: var(--paint); }
+.reserved button.bay:not(.mine) .coat { background: transparent; }
+.bay.mine .coat { box-shadow: none !important; }
+.bay.mine .yellow { display: block; }
+
+.ramp, .lift { display: flex; align-items: center; gap: 8px; padding: 0 16px; font-size: 14px; color: var(--paint); }
+.ramp, .lift, header { white-space: nowrap; }
+.ramp { grid-area: ramp; justify-content: space-between; }
+.lift { grid-area: lift; justify-content: flex-end; }
+.ramp svg, .lift svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.ramp svg { transform: rotate(-90deg); }
+
+/* route and plate: placed by the script from the real position of the bay */
+.route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; fill: none; stroke: var(--mine); stroke-width: var(--route); }
+.plate {
+  position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; white-space: nowrap;
+  padding: .28em .42em .2em; border: 2px solid var(--ink); border-radius: 4px;
+  background: #fff; color: var(--ink); font-size: var(--plate-size); line-height: 1; font-weight: 600;
+}
+.floor:not(.reserved) :is(.route, .plate) { visibility: hidden; }
+
+/* ---------- what is being reserved, and the action ---------- */
+.desk {
+  position: sticky; bottom: 0; z-index: 3; background: var(--bar);
+  display: grid; gap: 12px;
+  padding: 14px max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+h2 { font-size: 22px; line-height: 1.2; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+dt { font-size: 14px; color: var(--quiet); }
+.act {
+  min-height: 50px; padding: 0 12px; white-space: nowrap; border-radius: 4px; border: 2px solid var(--mine);
+  background: var(--mine); color: var(--ink); font-weight: 600; cursor: pointer;
+}
+@media (hover: hover) { .act:enabled:hover { background: #ffe26b; } .act.quiet:enabled:hover { background: #1a4a3e; } }
+.act:enabled:active { background: #e6b800; }
+.act.quiet { background: transparent; border-color: var(--quiet); color: var(--paint); }
+.act.quiet:enabled:active { background: #27594c; }
+.act:disabled { background: #1a4a3e; border-color: #1a4a3e; color: var(--quiet); cursor: default; }
+
+:focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; }
+button.bay:focus-visible { outline: 3px solid var(--mine); outline-offset: -3px; z-index: 1; box-shadow: inset 0 0 0 7px var(--ink); }
+h2:focus { outline: none; }
+html { scroll-padding-bottom: 200px; }
+
+@media (max-width: 359px) {
+  :root { --plate-size: 13px; --num-free: 22px; }
+  .floor { grid-template-columns: minmax(0,1fr) 76px minmax(0,1fr); }
+  .bay, .ramp, .lift { padding: 0 8px; } .ramp svg { display: none; }
+}
+
+@media (min-width: 600px) and (orientation: portrait) {
+  :root { --plate-size: 24px; --num-free: 40px; --num-taken: 22px; --route: 12px; }
+  .floor { grid-template: "ramp . ." 56px "a aisle b" 1fr ". . lift" 56px / minmax(0,1fr) 148px minmax(0,1fr); }
+  .ramp, .lift { font-size: 17px; } .ramp { justify-content: flex-end; }
+}
+
+/* ---------- lying down on a computer or a turned phone: ramp left, lift right ---------- */
+@media (min-width: 780px) and (orientation: landscape) {
+  :root { --plate-size: clamp(13px, 1.35vw, 28px); --num-free: clamp(28px, 4.4vw, 84px); --num-taken: clamp(16px, 1.5vw, 26px); --route: clamp(8px, .9vw, 16px); }
+  html { scroll-padding-bottom: 110px; }
+  .floor { grid-template: "ramp a ." minmax(96px, 1fr) "aisle aisle aisle" minmax(56px, .62fr) ". b lift" minmax(96px, 1fr) / minmax(0,1fr) minmax(0,8fr) minmax(0,1fr); }
+  .row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-auto-rows: auto; border: 0 solid var(--quiet); border-right-width: 4px; }
+  .row.a { border-top-width: 4px; } .row.b { border-bottom-width: 4px; }
+  .row li { border: 0; border-left: 4px solid var(--quiet); }
+  .bay, .b .bay { flex-direction: column; padding: clamp(6px, 1.4vh, 16px) 8px; gap: clamp(2px, .8vh, 10px); }
+  .b .bay { flex-direction: column-reverse; }
+  .bay .num { line-height: 1.1; }
+  .bay svg.car-side { display: none; }
+  .bay svg.car-up { display: block; min-height: 0; width: 100%; height: auto; }
+  .b .bay svg { transform: scaleY(-1); }
+  .coat, .yellow { inset: 6px; }
+  .a .coat, .a .yellow { inset: 6px 6px 0; } .b .coat, .b .yellow { inset: 0 6px 6px; }
+  .yellow { transform-origin: bottom; } .b .yellow { transform-origin: top; }
+  .ramp, .lift { flex-direction: column; justify-content: center; text-align: center; padding: 8px; white-space: normal; }
+  .ramp svg { transform: none; }
+  .ramp svg, .lift svg { width: clamp(24px, 2.6vw, 44px); height: clamp(24px, 2.6vw, 44px); }
+  .desk { grid-template-columns: minmax(0, 1fr) auto 184px; align-items: center; gap: 24px; padding-top: 14px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  dl { grid-template-columns: 92px 96px 88px; gap: 20px; }
+}
+@media (min-width: 1100px) and (min-height: 640px) and (orientation: landscape) {
+  header { min-height: 68px; padding-inline: 32px; } h1 { font-size: 22px; }
+  .ramp, .lift { font-size: 17px; }
+  .desk { padding: 24px 32px; grid-template-columns: minmax(0, 1fr) auto 260px; gap: 48px; } h2 { font-size: 32px; } dl { grid-template-columns: 110px 124px 110px; gap: 32px; } dd { font-size: 22px; }
+}
+@media (forced-colors: active) { button.bay { outline: 2px solid; outline-offset: -6px; } button.bay[aria-pressed="true"] { outline-width: 6px; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="car" viewBox="0 0 60 124">
+    <path fill="var(--car)" d="M12 4Q30-2 48 4Q56 8 56 22V38l4 4v5l-4-1V104Q56 120 46 122Q30 125 14 122Q4 120 4 104V46l-4 1V42l4-4V22Q4 8 12 4Z"/>
+    <path fill="var(--glass)" d="M10 44Q30 32 50 44L46 58Q30 53 14 58ZM14 100Q30 104 46 100L49 110Q30 116 11 110ZM9 52L13 63V94L9 102ZM51 52L47 63V94L51 102Z"/>
+  </symbol>
+  <symbol id="car-side" viewBox="0 0 124 60"><use href="#car" width="60" height="124" transform="translate(0 60) rotate(-90)"/></symbol>
+</svg>
+
+<header>
+  <h1>Mercat, level 2</h1>
+  <p id="count"></p>
+</header>
+
+<main class="floor" id="floor">
+  <div class="ramp" id="ramp"><span>Entrance ramp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l8 7 8-7M4 13l8 7 8-7"/></svg></div>
+  <ul class="row a" id="A" aria-label="Row A, starting next to the entrance ramp"></ul>
+  <ul class="row b" id="B" aria-label="Row B, ending next to the lift"></ul>
+  <div class="lift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h20v20H2z"/><path d="M5.500 14.500l3-5 3 5zM12.500 9.500l3 5 3-5z" fill="currentColor" stroke="none"/></svg><span>Lift</span></div>
+  <svg class="route" aria-hidden="true"><path id="line" pathLength="1" stroke-dasharray="1"/></svg>
+  <div class="plate" id="plate" aria-hidden="true">4821 KLM</div>
+</main>
+
+<section class="desk" aria-label="Your reservation">
+  <h2 id="title" tabindex="-1" role="status"></h2>
+  <dl>
+    <div><dt>Price an hour</dt><dd>€2.40</dd></div>
+    <div><dt id="keptLabel">Kept for</dt><dd id="kept">20 minutes</dd></div>
+    <div><dt>Plate</dt><dd>4821 KLM</dd></div>
+  </dl>
+  <button class="act" id="act" type="button"></button>
+</section>
+
+<script>
+const free = new Set(['A3', 'A7', 'B2', 'B5', 'B6']);
+const KEEP = 20 * 60 * 1000;
+const $ = id => document.getElementById(id);
+const floor = $('floor'), plate = $('plate'), line = $('line'), act = $('act');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+// phase: choose, asking, reserved. news: a title that replaces the usual one until the next choice.
+let state = { phase: 'choose', bay: null, until: 0, news: '' };
+let running = [], expiry;
+
+/* The car park's answer. There is no server behind this file, so it accepts after a moment.
+   Open index.html?answer=taken to see the screen when somebody else got the bay first. */
+function askCarPark() {
+  const taken = new URLSearchParams(location.search).get('answer') === 'taken';
+  return new Promise((yes, no) => setTimeout(taken ? no : yes, 600));
+}
+
+function drawBays() {
+  for (const row of 'AB') $(row).innerHTML = Array.from({ length: 8 }, (_, i) => {
+    const id = row + (i + 1);
+    return free.has(id)
+      ? `<li><button type="button" class="bay" id="${id}" aria-label="Bay ${id}, free"><span class="coat"></span><span class="yellow"></span><span class="num">${id}</span></button></li>`
+      : `<li><div class="bay" role="img" aria-label="Bay ${id}, taken"><span class="num">${id}</span><svg class="car-side"><use href="#car-side"/></svg><svg class="car-up"><use href="#car"/></svg></div></li>`;
+  }).join('');
+}
+
+function render() {
+  const { phase, bay, until, news } = state, mine = phase === 'reserved';
+  floor.classList.toggle('reserved', mine);
+  document.querySelectorAll('button.bay').forEach(b => {
+    const own = mine && b.id === bay;
+    b.setAttribute('aria-pressed', b.id === bay);
+    b.setAttribute('aria-label', `Bay ${b.id}, ${own ? 'reserved for you' : 'free'}`);
+    b.classList.toggle('mine', own);
+    b.disabled = phase !== 'choose';
+  });
+  $('count').textContent = `${free.size - mine} of 16 bays free`;
+  $('title').textContent = news || (mine ? `${bay} is reserved for you` : bay ? `Bay ${bay}` : 'Choose a free bay');
+  $('keptLabel').textContent = mine ? 'Kept until' : 'Kept for';
+  $('kept').textContent = mine
+    ? new Date(until).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+    : '20 minutes';
+  act.textContent = mine ? 'Cancel reservation' : phase === 'asking' ? `Reserving ${bay}` : bay ? `Reserve ${bay}` : 'Reserve';
+  act.classList.toggle('quiet', mine);
+  act.disabled = phase === 'asking' || !bay;
+  if (mine) place();
+  clearTimeout(expiry);
+  if (mine) expiry = setTimeout(checkTime, Math.max(0, until - Date.now()));
+  // Kept for this tab only: a reload does not lose the reservation.
+  try { mine ? sessionStorage.setItem('mercat', JSON.stringify({ bay, until })) : sessionStorage.removeItem('mercat'); } catch {}
+}
+
+const set = change => { state = { ...state, ...change }; render(); };
+
+/* From the mouth of the ramp, along the middle of the aisle, into the bay. Works in both layouts. */
+function place() {
+  const o = floor.getBoundingClientRect();
+  const box = el => { const r = el.getBoundingClientRect(); return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top, x: (r.left + r.right) / 2 - o.left, y: (r.top + r.bottom) / 2 - o.top }; };
+  const ramp = box($('ramp')), a = box($('A')), b = box($('B')), bay = box($(state.bay)), inA = state.bay[0] === 'A';
+  const lying = b.t > a.b;
+  // If the phone has no DIN the letters are wider: the plate shrinks until it fits beside the number.
+  plate.style.fontSize = '';
+  const room = bay.r - bay.l - (lying ? 20 : $(state.bay).querySelector('.num').offsetWidth + 32);
+  if (plate.offsetWidth > room) plate.style.fontSize = parseFloat(getComputedStyle(plate).fontSize) * room / plate.offsetWidth * .97 + 'px';
+  const w = plate.offsetWidth, h = plate.offsetHeight;
+  let p;
+  if (lying) {
+    const aisle = (a.b + b.t) / 2, deep = h / 2 + (bay.b - bay.t) * .16;
+    p = [[ramp.x, ramp.b], [ramp.x, aisle], [bay.x, aisle], [bay.x, inA ? bay.b - deep : bay.t + deep]];
+  } else {
+    const aisle = (a.r + b.l) / 2, deep = w / 2 + 8;
+    p = [[ramp.r, ramp.y], [aisle, ramp.y], [aisle, bay.y], [inA ? bay.r - deep : bay.l + deep, bay.y]];
+  }
+  const len = (m, n) => Math.hypot(n[0] - m[0], n[1] - m[1]);
+  const toward = (m, n, d) => { const k = d / (len(m, n) || 1); return `${m[0] + (n[0] - m[0]) * k} ${m[1] + (n[1] - m[1]) * k}`; };
+  let d = `M${p[0].join(' ')}`;
+  for (const i of [1, 2]) {
+    const r = Math.min(lying ? 36 : 20, len(p[i - 1], p[i]) / 2, len(p[i], p[i + 1]) / 2);
+    d += `L${toward(p[i], p[i - 1], r)}Q${p[i].join(' ')} ${toward(p[i], p[i + 1], r)}`;
+  }
+  line.setAttribute('d', d + `L${p[3].join(' ')}`);
+  const at = q => `translate(${q[0] - w / 2}px, ${q[1] - h / 2}px)`;
+  plate.style.transform = at(p[3]);
+  return { at, lying, inside: lying ? Math.abs(p[3][1] - (inA ? bay.b : bay.t)) : Math.abs(p[3][0] - (inA ? bay.r : bay.l)) };
+}
+
+/* The plate comes off the ramp and marks the route as it goes; its bay turns yellow when it crosses the line.
+   About 1.2 s because it crosses the whole floor, once, after a press. Nothing waits for it: Cancel already works.
+   The screen underneath is already in its final state, so stopping at any moment is safe. */
+function driveIn() {
+  if (still.matches || !plate.animate) return;
+  const { at, lying, inside } = place(), total = line.getTotalLength();
+  const time = Math.min(1500, Math.max(900, total * 1.5)), N = 60;
+  const ease = t => (1 - Math.cos(Math.PI * Math.pow(t, .85))) / 2;
+  const steps = Array.from({ length: N + 1 }, (_, i) => ease(i / N));
+  const enters = steps.findIndex(s => s * total >= total - inside) / N * time;
+  const opt = { duration: time, fill: 'backwards' };
+  running = [
+    plate.animate(steps.map(s => { const q = line.getPointAtLength(s * total); return { transform: at([q.x, q.y]) }; }), opt),
+    line.animate(steps.map(s => ({ strokeDashoffset: 1 - s })), opt),
+    $(state.bay).querySelector('.yellow').animate(
+      [{ transform: `scale${lying ? 'Y' : 'X'}(0)` }, { transform: 'none' }],
+      { duration: 320, delay: enters, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' })
+  ];
+}
+const stop = () => { running.forEach(a => a.cancel()); running = []; };
+
+async function reserve() {
+  const bay = state.bay;
+  set({ phase: 'asking', news: '' });
+  try {
+    await askCarPark();
+    set({ phase: 'reserved', until: Date.now() + KEEP });
+    driveIn();
+  } catch {
+    free.delete(bay); drawBays();
+    set({ phase: 'choose', bay: null, news: `${bay} taken, choose another` });
+  }
+  $('title').focus({ preventScroll: true });
+}
+// The bay stays chosen after cancelling, so a wrong press is undone with "Reserve".
+function cancel() { stop(); set({ phase: 'choose', news: 'Reservation cancelled' }); }
+function checkTime() {
+  if (state.phase === 'reserved' && Date.now() >= state.until) { stop(); set({ phase: 'choose', news: `${state.bay} is no longer kept` }); }
+}
+
+act.addEventListener('click', () => state.phase === 'reserved' ? cancel() : reserve());
+floor.addEventListener('click', e => { const b = e.target.closest('button.bay'); if (b && !b.disabled) set({ bay: b.id, news: '' }); });
+document.addEventListener('visibilitychange', checkTime);
+new ResizeObserver(() => { if (state.phase === 'reserved') { stop(); place(); } }).observe(floor);
+
+drawBays();
+try {
+  const saved = JSON.parse(sessionStorage.getItem('mercat'));
+  if (saved && free.has(saved.bay) && saved.until > Date.now()) state = { ...state, phase: 'reserved', ...saved };
+} catch {}
+render();
+</script>
+</body>
+</html>

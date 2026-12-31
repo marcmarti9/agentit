@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Made by an agent with this skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aina's class moves to Wednesdays at 18:00</title>
+<link rel="icon" href="data:,">
+<style>
+/* Ground: the flat turquoise of a lit pool. The letter itself stays black on white.
+   Type: the system font, because that is what a mail program shows a letter in. */
+:root {
+  color-scheme: light;
+  --pool: #96d5dd;
+  --sheet: #ffffff;
+  --ink: #10292f;
+  --quiet: #4b636a;
+  --line: #d3dfe2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--pool); scrollbar-width: thin; scrollbar-color: var(--quiet) var(--pool); }
+body {
+  font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+  padding: 64px 16px;
+}
+::selection { background: var(--pool); color: var(--ink); }
+main { max-width: 680px; margin: 0 auto; padding: 48px; background: var(--sheet); }
+header { padding-bottom: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 600; text-wrap: balance; overflow-wrap: break-word; }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 16px; margin-top: 16px; }
+dt { color: var(--quiet); }
+p { text-wrap: pretty; }
+p + p, p + ul, ul + p { margin-top: 20px; }
+ul { padding-left: 24px; }
+li + li { margin-top: 8px; }
+li::marker { color: var(--quiet); }
+@media (max-width: 600px) {
+  body { padding: 16px 12px; }
+  main { padding: 24px 20px 32px; }
+  header { padding-bottom: 20px; margin-bottom: 24px; }
+  h1 { font-size: 24px; }
+}
+@media print { html { background: none; } body, main { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Aina's class moves to Wednesdays at&nbsp;18:00</h1>
+    <dl>
+      <dt>From</dt><dd>Clara, swimming school</dd>
+      <dt>To</dt><dd>Jordi</dd>
+    </dl>
+  </header>
+
+  <p>Hello Jordi,</p>
+  <p>From 3&nbsp;November, Aina's Tuesday class at 17:30 moves to Wednesday at 18:00. This is because Pau, the teacher, is starting a job at a school.</p>
+  <p>The group and the teacher stay the same, and so does the price, 42&nbsp;euros a month.</p>
+  <p>Please reply to this email before 27&nbsp;October and tell me which of these you want:</p>
+  <ul>
+    <li>Aina stays with the group, on Wednesday at 18:00.</li>
+    <li>Aina changes to the Monday class at 17:30, where there are 4&nbsp;places.</li>
+    <li>Aina stops, and I refund you for November.</li>
+  </ul>
+  <p>I need your reply even if Wednesday suits you.</p>
+  <p>Thank you,</p>
+  <p>Clara<br>Head of the swimming school</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Made by an agent without any skill, in one attempt, and not corrected afterwards. Brief: examples/ledger.md. The data is invented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aina's Tuesday class moves to Wednesday at 18:00</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ground: #e6eced; --sheet: #ffffff; --ink: #1b2628; --soft: #566569;
+  --line: #d5dedf; --mark: #0d5c6b; --on-mark: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111819; --sheet: #1b2527; --ink: #e5ecec; --soft: #a0b0b3;
+    --line: #354447; --mark: #8accd8; --on-mark: #10262b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 48px 16px; background: var(--ground); color: var(--ink);
+  font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+article {
+  max-width: 700px; margin: 0 auto; padding: 40px 48px 48px;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 6px;
+}
+h1 { margin: 0 0 24px; font-size: 27px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.from {
+  display: flex; gap: 14px; align-items: center;
+  padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line);
+}
+.initial {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--mark); color: var(--on-mark);
+  font-size: 19px; font-weight: 600;
+}
+.from p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--soft); }
+.from b { color: var(--ink); font-weight: 600; }
+.body { max-width: 62ch; }
+.body p { margin: 0 0 18px; }
+.body ul { margin: 0 0 18px; padding-left: 22px; }
+.body li { margin-bottom: 8px; }
+.body li::marker { color: var(--mark); }
+.body .sign { margin: 28px 0 0; }
+@media (max-width: 600px) {
+  body { padding: 0; background: var(--sheet); }
+  article { padding: 24px 20px 40px; border: 0; border-radius: 0; }
+  h1 { font-size: 23px; margin-bottom: 20px; }
+  .from { padding-bottom: 20px; margin-bottom: 22px; }
+}
+</style>
+</head>
+<body>
+<article>
+  <header>
+    <h1>Aina's Tuesday class moves to Wednesday at 18:00 from 3 November</h1>
+    <div class="from">
+      <span class="initial" aria-hidden="true">C</span>
+      <div>
+        <p>From: <b>Clara, swimming school</b></p>
+        <p>To: Jordi</p>
+      </div>
+    </div>
+  </header>
+  <div class="body">
+    <p>Hello Jordi,</p>
+    <p>From Wednesday 3 November, Aina's Tuesday class at 17:30 moves to <strong>Wednesdays at 18:00</strong>. Pau, the teacher, is starting a job at a school, so we have to change the day.</p>
+    <p>The rest stays the same: the same group, Pau teaching it, and 42 euros a month.</p>
+    <p>Please reply to this email <strong>before 27 October</strong> and tell me which of these you want:</p>
+    <ul>
+      <li><strong>Wednesday at 18:00.</strong> Aina carries on with Pau and the group.</li>
+      <li><strong>Monday at 17:30.</strong> Aina moves to the Monday class, which has 4 places.</li>
+      <li><strong>Stop.</strong> Aina leaves the class and we give you back the 42 euros for November.</li>
+    </ul>
+    <p>I need your answer even if Wednesday suits you.</p>
+    <p>I'm sorry for the trouble. I know it isn't always easy to rearrange an afternoon.</p>
+    <p class="sign">Clara<br>Head of the swimming school</p>
+  </div>
+</article>
+</body>
+</html>
